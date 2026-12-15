@@ -18,35 +18,42 @@ def company(kind: str, **options) -> Company:
 
 # --- http retries ------------------------------------------------------------
 
-def test_rate_limited_request_is_retried(monkeypatch):
-    import io
+def test_rate_limited_site_is_left_alone_for_the_run(monkeypatch):
     import urllib.error
     from jobwatcher import http
 
     calls = []
     def fake_urlopen(req, timeout):
         calls.append(req.full_url)
-        if len(calls) == 1:
-            raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {"Retry-After": "2"}, None)
-        return io.BytesIO(b'{"ok": true}')
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {"Retry-After": "2"}, None)
     slept = []
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
     monkeypatch.setattr(http.urllib.request, "urlopen", fake_urlopen)
     monkeypatch.setattr(http.time, "sleep", slept.append)
-    assert http.get_json("https://x/api") == {"ok": True}
-    assert slept == [2.0] and len(calls) == 2
+    http.reset_stats()
+    with pytest.raises(http.FetchError, match="not contacting x again in this run"):
+        http.get_json("https://x/api")
+    with pytest.raises(http.FetchError, match="asked for a pause earlier"):
+        http.get_json("https://x/other")
+    assert len(calls) == 1 and slept == []    # no retry, no second request to that site
+    http.reset_stats()
 
 
-def test_persistent_rate_limit_gives_clear_error(monkeypatch):
+def test_busy_server_is_retried(monkeypatch):
+    import io
     import urllib.error
     from jobwatcher import http
 
+    calls = []
     def fake_urlopen(req, timeout):
-        raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {}, None)
+        calls.append(1)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(req.full_url, 503, "Busy", {}, None)
+        return io.BytesIO(b'{"ok": true}')
+    monkeypatch.setattr(http, "MIN_GAP", 0.0)
     monkeypatch.setattr(http.urllib.request, "urlopen", fake_urlopen)
     monkeypatch.setattr(http.time, "sleep", lambda s: None)
-    with pytest.raises(http.FetchError, match="limiting requests"):
-        http.get_json("https://x/api")
+    assert http.get_json("https://y/api") == {"ok": True} and len(calls) == 2
 
 
 # --- filters ---------------------------------------------------------------

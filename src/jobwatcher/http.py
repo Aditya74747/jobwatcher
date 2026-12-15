@@ -67,17 +67,14 @@ def request(
             if e.code in (403, 429):
                 _count(host, refused=e.code)
             wait = _retry_after(e)
-            if e.code == 429 and _lane(host)[0] in PAUSE_ON_FIRST_429:
-                # These sites refuse GitHub's shared servers outright: retrying only adds load.
-                _pause_lane(host, 3600)
-                raise FetchError(f"HTTP 429 from {url}: not contacting {_lane(host)[0]} again in this run") from e
-            if e.code == 429 and wait is not None and wait > MAX_RETRY_WAIT:
-                # The site asks for a long pause: send it nothing more in this run.
-                _pause_lane(host, wait)
-                raise FetchError(f"HTTP 429 from {url}: the site asks for a pause of {wait / 3600:.1f} h; "
-                                 "not contacting it again in this run") from e
-            # Busy or rate-limited: wait as the site asks (within reason) and try again.
-            if e.code in (429, 502, 503, 504) and attempt < len(RETRY_DELAYS):
+            if e.code == 429:
+                # "Too many requests": retrying only adds load. Leave this site alone for the rest of
+                # the run (every company on it), and let the backoff decide when to try again.
+                _pause_lane(host, max(wait or 0, 3600))
+                asked = f" (the site asks for a pause of {wait / 3600:.1f} h)" if wait and wait > MAX_RETRY_WAIT else ""
+                raise FetchError(f"HTTP 429 from {url}{asked}: not contacting {_lane(host)[0]} again in this run") from e
+            # Busy (temporary server trouble): wait a little and try again.
+            if e.code in (502, 503, 504) and attempt < len(RETRY_DELAYS):
                 time.sleep(wait or RETRY_DELAYS[attempt])
                 continue
             hint = " (the site is limiting requests; a longer interval may help)" if e.code == 429 else ""
@@ -167,8 +164,6 @@ def _wait_turn(host: str) -> None:
         _last_request[lane] = time.monotonic()
 
 
-# Lanes where one "too many requests" ends all requests to them for the rest of the run.
-PAUSE_ON_FIRST_429 = {"workday"}
 MAX_RETRY_WAIT = 60.0   # longer requested pauses are honoured by not asking again in this run
 _paused_until: dict[str, float] = {}
 

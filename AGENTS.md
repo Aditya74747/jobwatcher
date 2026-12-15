@@ -70,7 +70,7 @@ Company names must be unique; a duplicate makes the config invalid. `add`, `add-
 - **Shared lanes:** all Workday sites share one lane at 5 s, because Workday rate-limits per client across tenants. Personio and Recruitee subdomains also share a lane each.
 - **Workday 429s:** Workday answered 429 after about 100 requests in a few minutes, and two companies stayed limited for hours. The Workday reader therefore filters by country on Workday's side and caps each search word at 10 pages.
 - **Workable:** a few hundred guesses earned a **23-hour ban** (429 with `Retry-After: 83853`). `discover` no longer tries Workable.
-- **Long pauses are obeyed:** a 429 asking for more than 60 s makes the run stop contacting that site entirely. Never retry-loop a 403 or 429.
+- **One 429 is enough:** any "too many requests" makes the run stop contacting that site (every company on it) for the rest of the run, with no retries. The backoff then rests the companies. Only 502/503/504 (temporary server trouble) are retried. Infineon refused 8 requests on 2026-12-15 before this rule, so Eightfold now uses 5 search words and runs every 60 minutes.
 - **Failing companies are rested:** they're skipped for 1, 3, 7, then up to 12 rounds (state in the DB).
 - **Settings changes don't spam:** when a company's settings fingerprint changes (other board, search words, countries), its next check records the jobs now visible without alerting. Keep this, or a settings change will flood the owner's phone.
 - **Load report:** each run's report lists requests per site and any 403/429. Check it after changes, on the `state` branch README.

@@ -18,7 +18,7 @@ max_parallel = 24
 # stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
 # Workday refuses GitHub's shared servers ("too many requests") almost every time, so it is
 # only tried every 4 hours: one request per attempt, and alerts still come if it gets through.
-check_every_minutes = { workday = 240, eightfold = 30, phenom = 30, embedded = 30 }
+check_every_minutes = { workday = 240, eightfold = 60, phenom = 30, embedded = 30 }
 
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the
@@ -27,7 +27,9 @@ search_terms = ["Werkstudent", "Working Student", "Praktikum", "Internship", "In
                 "Thesis", "Abschlussarbeit", "Masterarbeit", "Stage", "Prácticas", "Tirocinio"]
 # Workday filters by country on its side already and all Workday sites share one slow queue (5 s),
 # so it gets a shorter list.
-search_terms_by_type = { workday = ["Werkstudent", "Working Student", "Praktikum", "Intern", "Thesis", "Abschlussarbeit"] }
+# Eightfold (Infineon, Vodafone) searches every word in every country: Infineon refused 8 requests
+# with the full list, so it gets 5 words.
+search_terms_by_type = { workday = ["Werkstudent", "Working Student", "Praktikum", "Intern", "Thesis", "Abschlussarbeit"], eightfold = ["Werkstudent", "Working Student", "Intern", "Praktikum", "Thesis"] }
 
 
 # How matching works: whole words, upper/lower case and accents ignored ("munchen" = "München",
@@ -2764,3 +2766,123 @@ search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit", "Workin
 name = "Slack"
 type = "workday"
 url = "https://salesforce.wd12.myworkdayjobs.com/Slack"
+
+[[company]]
+name = "Ambos Security"
+type = "personio"
+account = "ambos-security-gmbh"
+
+[[company]]
+name = "ASM"
+type = "greenhouse"
+board = "asm"
+
+[[company]]
+name = "auxmoney"
+type = "personio"
+account = "auxmoney-gmbh"
+
+[[company]]
+name = "Bundesdruckerei Gruppe"
+type = "smartrecruiters"
+company = "Bundesdruckerei"
+
+[[company]]
+name = "Comdesk"
+type = "personio"
+account = "comdesk-gmbh"
+
+[[company]]
+name = "Communardo"
+type = "personio"
+account = "communardo"
+
+[[company]]
+name = "D TS"
+type = "recruitee"
+account = "dts"
+
+[[company]]
+name = "flexlog"
+type = "smartrecruiters"
+company = "FlexlogGmbH"
+
+[[company]]
+name = "gematik"
+type = "personio"
+account = "gematik"
+
+[[company]]
+name = "Glasfaser Plus"
+type = "personio"
+account = "glasfaser-plus-gmbh"
+
+[[company]]
+name = "Kinderland PLUS"
+type = "personio"
+account = "kinderland-plus-gmbh"
+
+[[company]]
+name = "medDV"
+type = "personio"
+account = "meddv-gmbh"
+
+[[company]]
+name = "Medicover"
+type = "smartrecruiters"
+company = "Medicover"
+
+[[company]]
+name = "Movianto Deutschland"
+type = "personio"
+account = "movianto"
+
+[[company]]
+name = "NRW Global Business"
+type = "personio"
+account = "nrw-global-business-gmbh"
+
+[[company]]
+name = "payever"
+type = "smartrecruiters"
+company = "Payever"
+
+[[company]]
+name = "Pleil"
+type = "personio"
+account = "pleil-gmbh"
+
+[[company]]
+name = "Robert Bosch"
+type = "smartrecruiters"
+company = "RobertBosch"
+
+[[company]]
+name = "Schwer Fittings"
+type = "personio"
+account = "schwer-fittings-gmbh"
+
+[[company]]
+name = "Sweco"
+type = "recruitee"
+account = "sweco"
+
+[[company]]
+name = "TB International"
+type = "personio"
+account = "tbinternational"
+
+[[company]]
+name = "Thomann"
+type = "personio"
+account = "thomann"
+
+[[company]]
+name = "Yalwa"
+type = "recruitee"
+account = "yalwa"
+
+[[company]]
+name = "zollsoft"
+type = "personio"
+account = "zollsoft"
