@@ -14,7 +14,7 @@ on:
 
 permissions:
   contents: write   # to save jobwatcher.db on the state branch
-  actions: write    # to keep this schedule switched on
+  actions: write    # to keep this schedule switched on, and to start the next run (fallback below)
 
 concurrency:
   group: jobwatcher
@@ -23,8 +23,11 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25   # a round can take ~10 min: Workday sites share one slow lane
+    timeout-minutes: 45   # check (max 25) + waiting until the next run is due (max 15)
     steps:
+      - name: Note the start time
+        run: echo "RUN_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
 
       - name: Load the jobs already seen
@@ -40,6 +43,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
 
       - name: Check career pages
+        timeout-minutes: 25   # a round takes ~5-10 min; this cap makes sure the steps below always run
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
         run: uv run --frozen jobwatcher check --summary last-run.md
@@ -65,3 +69,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/watch.yml/enable" || true
+
+      # Fallback while GitHub's own schedule does not fire (it can take hours or days to start on a
+      # new repository): each run starts the next one 15 minutes after it began. It steps aside as
+      # soon as scheduled runs appear, and never queues a second run, so the load on career sites
+      # stays at one round per 15 minutes. To stop everything: Actions > jobwatcher > Disable workflow.
+      - name: Start the next run (fallback while the schedule is not firing)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          last=$(gh run list --repo "$REPO" --workflow watch.yml --event schedule --limit 1 \
+                   --json createdAt --jq '.[0].createdAt // ""')
+          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 1800 ]; then
+            echo "GitHub's schedule is running (last scheduled run: $last), so no extra run is needed."
+            exit 0
+          fi
+          wait=$(( 900 - ($(date +%s) - RUN_STARTED) ))
+          if [ "$wait" -gt 0 ]; then
+            echo "Waiting ${wait}s so runs stay 15 minutes apart."
+            sleep "$wait"
+          fi
+          queued=$(gh run list --repo "$REPO" --workflow watch.yml --status queued --json databaseId --jq 'length')
+          if [ "$queued" != "0" ]; then
+            echo "A run is already queued; not starting another."
+            exit 0
+          fi
+          gh workflow run watch.yml --repo "$REPO" --ref "$GITHUB_REF_NAME"
+          echo "Started the next run."

@@ -1975,3 +1975,178 @@ company = "BESIX"
 name = "Max Mara Fashion Group"
 type = "smartrecruiters"
 company = "MaxMaraFashionGroup"
+
+[[company]]
+name = "InPost"
+type = "smartrecruiters"
+company = "InPost"
+
+[[company]]
+name = "Numberly"
+type = "smartrecruiters"
+company = "Numberly"
+
+[[company]]
+name = "Rydge Conseil"
+type = "smartrecruiters"
+company = "Rydge"
+
+[[company]]
+name = "ÖBB Business Competence Center"
+type = "smartrecruiters"
+company = "OBB-BusinessCompetenceCenterGmbH"
+
+[[company]]
+name = "Veolia"
+type = "smartrecruiters"
+company = "VeoliaEnvironnementSA"
+
+[[company]]
+name = "MSX International"
+type = "smartrecruiters"
+company = "MSXInternational"
+
+[[company]]
+name = "Optimizely"
+type = "smartrecruiters"
+company = "Optimizely"
+
+[[company]]
+name = "Generix Group"
+type = "smartrecruiters"
+company = "GenerixGroup"
+
+[[company]]
+name = "Coface"
+type = "smartrecruiters"
+company = "Coface"
+
+[[company]]
+name = "Mystic Invest Holding"
+type = "smartrecruiters"
+company = "MysticInvestHoldingSA"
+
+[[company]]
+name = "Inetum"
+type = "smartrecruiters"
+company = "Inetum2"
+
+[[company]]
+name = "Wüest Partner"
+type = "smartrecruiters"
+company = "wuestpartner"
+
+[[company]]
+name = "Roomhero"
+type = "smartrecruiters"
+company = "ROOMHEROGmbH"
+
+[[company]]
+name = "Securitas"
+type = "smartrecruiters"
+company = "Securitas"
+
+[[company]]
+name = "NETZSCH"
+type = "smartrecruiters"
+company = "NETZSCHGroup"
+
+[[company]]
+name = "Beckers Group"
+type = "smartrecruiters"
+company = "BeckersGroup"
+
+[[company]]
+name = "Sony Music France"
+type = "greenhouse"
+board = "sonymusiccareersfrance"
+
+[[company]]
+name = "DEPT"
+type = "greenhouse"
+board = "dept"
+
+[[company]]
+name = "COFRA Holding"
+type = "greenhouse"
+board = "cofraholding"
+
+[[company]]
+name = "NLC Health Ventures"
+type = "greenhouse"
+board = "nlcventures"
+
+[[company]]
+name = "Artefact"
+type = "greenhouse"
+board = "artefactjobs"
+
+[[company]]
+name = "The Brattle Group"
+type = "greenhouse"
+board = "thebrattlegroup"
+
+[[company]]
+name = "AutoScout24"
+type = "greenhouse"
+board = "autoscout24"
+
+[[company]]
+name = "WPP Media"
+type = "greenhouse"
+board = "wppmedia"
+
+[[company]]
+name = "Landor"
+type = "greenhouse"
+board = "landor"
+
+[[company]]
+name = "Virtu Financial"
+type = "greenhouse"
+board = "virtu"
+
+[[company]]
+name = "Hanover Communications"
+type = "greenhouse"
+board = "hanover"
+
+[[company]]
+name = "GoCardless"
+type = "greenhouse"
+board = "gocardless"
+
+[[company]]
+name = "Deliveroo"
+type = "greenhouse"
+board = "deliveroo"
+
+[[company]]
+name = "Catawiki"
+type = "greenhouse"
+board = "catawiki"
+
+[[company]]
+name = "Ekimetrics"
+type = "lever"
+site = "ekimetrics"
+
+[[company]]
+name = "Ovrsea"
+type = "lever"
+site = "foresea-technologies"
+
+[[company]]
+name = "Emma - The Sleep Company"
+type = "lever"
+site = "emma-sleep"
+
+[[company]]
+name = "Match Group"
+type = "lever"
+site = "matchgroup"
+
+[[company]]
+name = "Keyrock"
+type = "ashby"
+board = "Keyrock"
