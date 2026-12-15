@@ -2257,3 +2257,20 @@ search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit", "Thesis
 name = "Bertelsmann"
 type = "rss"
 url = "https://jobsearch.createyourowncareer.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Fresenius Medical Care"
+type = "workday"
+url = "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme"
+
+[[company]]
+name = "Leibniz Association"
+type = "html"
+url = "https://www.leibniz-gemeinschaft.de/karriere/stellenportal"
+link_pattern = "/stellenportal/detail/job/show/Job/"
+
+[[company]]
+name = "GSI Helmholtz Centre"
+type = "html"
+url = "https://www.gsi.de/jobskarriere/stellenangebote"
+link_pattern = "/stellenangebote_details/"

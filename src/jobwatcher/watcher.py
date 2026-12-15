@@ -117,6 +117,8 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
             try:
                 jobs = fut.result()
             except Exception as e:  # noqa: BLE001 - one broken site must not stop the rest
+                # Count the attempt too, so a failing heavy site is still tried only every N minutes.
+                store.mark_checked(company.name, time.time())
                 result.failed[company.name] = str(e)
                 if backoff:
                     rounds = backoff.failed(company.name)

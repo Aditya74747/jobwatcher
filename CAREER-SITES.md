@@ -83,11 +83,10 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Organisation | Careers page | Checked | Notes |
 |---|---|---|---|
 | Fraunhofer | watched automatically | | See COMPANIES.md |
-| Max Planck Society | https://www.mpg.de/stellenboerse | opens | Filter "Studentische Hilfskräfte" |
+| Max Planck Society | https://www.mpg.de/stellenboerse | opens | Job list loads with JavaScript; filter "Studentische Hilfskräfte" |
 | Helmholtz Association | https://www.helmholtz.de/karriere/ | opens | Covers DLR, KIT, DESY, Jülich and more |
 | Forschungszentrum Jülich | https://www.fz-juelich.de/de/karriere/stellenangebote | opens | |
 | DLR | https://www.dlr.de/de/karriere | opens | |
-| Leibniz Association | https://www.leibniz-gemeinschaft.de/karriere/stellenportal | opens | |
 
 ## Other places to look
 

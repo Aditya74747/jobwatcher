@@ -1119,3 +1119,40 @@ def test_careers_url_override_and_fingerprint():
     b = Company("G", "greenhouse", {"board": "g", "careers_url": "https://g.org/karriere"}, Filters())
     assert careers_link(b) == "https://g.org/karriere"
     assert a.fingerprint() == b.fingerprint()     # setting a link must not re-record the jobs
+
+
+def test_workday_lane_stops_after_first_refusal(monkeypatch):
+    import urllib.error
+    from jobwatcher import http
+    calls = []
+    def refuse(req, timeout):
+        calls.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {}, None)
+    monkeypatch.setattr(http, "MIN_GAP", 0.0)
+    monkeypatch.setattr(http, "SHARED_LANES", {".myworkdayjobs.com": ("workday", 0.0)})
+    monkeypatch.setattr(http.urllib.request, "urlopen", refuse)
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    http.reset_stats()
+    with pytest.raises(http.FetchError):
+        http.post_json("https://a.wd3.myworkdayjobs.com/wday/cxs/a/x/jobs", {})
+    with pytest.raises(http.FetchError, match="asked for a pause earlier"):
+        http.post_json("https://b.wd3.myworkdayjobs.com/wday/cxs/b/x/jobs", {})
+    assert len(calls) == 1          # no retries, and the other Workday company sends nothing
+    http.reset_stats()
+
+
+def test_failed_heavy_site_waits_its_interval(tmp_path, monkeypatch):
+    path = write_config(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace("[filters]", "check_every_minutes = { greenhouse = 240 }\n[filters]"),
+                    encoding="utf-8")
+    cfg = load(path)
+    store = Store(cfg.database)
+    calls = []
+    def failing(c):
+        calls.append(c.name)
+        raise sources.FetchError("HTTP 429")
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", failing)
+    check_once(cfg, store, [])
+    check_once(cfg, store, [])       # failed a moment ago: not tried again until its interval passes
+    assert calls == ["Acme"]
+    store.close()
