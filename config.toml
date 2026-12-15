@@ -4295,3 +4295,791 @@ account = "swisscom"
 name = "Symrise (France)"
 type = "join"
 company = "symrise"
+
+[[company]]
+name = "R+V Allgemeine Versicherung AG"
+type = "smartrecruiters"
+company = "RVAllgemeineVersicherungenAG"
+
+[[company]]
+name = "A.T.U Auto-Teile-Unger"
+type = "smartrecruiters"
+company = "ATUAuto-Teile-Unger"
+
+[[company]]
+name = "Bertelsmann-Jobs"
+type = "smartrecruiters"
+company = "Bertelsmann-Jobs"
+
+[[company]]
+name = "Thalia Bücher GmbH"
+type = "smartrecruiters"
+company = "ThaliaBcherGmbH1"
+
+[[company]]
+name = "JYSK"
+type = "smartrecruiters"
+company = "jysk"
+
+[[company]]
+name = "Vitos gGmbH"
+type = "smartrecruiters"
+company = "VitosgGmbH"
+
+[[company]]
+name = "Ströer SE & Co. KGaA (Ströer Gruppe)"
+type = "smartrecruiters"
+company = "StrerSECoKGaAStrerGruppe"
+
+[[company]]
+name = "Neura Robotics"
+type = "ashby"
+board = "neura-robotics-gmbh"
+
+[[company]]
+name = "Tipico"
+type = "smartrecruiters"
+company = "tipico"
+
+[[company]]
+name = "Döhler GmbH"
+type = "smartrecruiters"
+company = "DohlerGmbH"
+
+[[company]]
+name = "Ramboll"
+type = "smartrecruiters"
+company = "ramboll3"
+
+[[company]]
+name = "METRO/MAKRO"
+type = "smartrecruiters"
+company = "metromakro"
+
+[[company]]
+name = "Quantum-Systems GmbH"
+type = "recruitee"
+account = "quantumsystemsgmbh"
+
+[[company]]
+name = "Arsipa GmbH"
+type = "recruitee"
+account = "arsipa"
+
+[[company]]
+name = "Continental Group Sector ContiTech"
+type = "smartrecruiters"
+company = "ContinentalGroupSectorContiTech"
+
+[[company]]
+name = "Artemed SE"
+type = "smartrecruiters"
+company = "ArtemedSE"
+
+[[company]]
+name = "SAP IT Business Systeme"
+type = "smartrecruiters"
+company = "SAPITBusinessSysteme"
+
+[[company]]
+name = "Contilia"
+type = "smartrecruiters"
+company = "Contilia1"
+
+[[company]]
+name = "StepStone Group"
+type = "smartrecruiters"
+company = "StepStoneGroup"
+
+[[company]]
+name = "SWARCO"
+type = "smartrecruiters"
+company = "SWARCO"
+
+[[company]]
+name = "BarmeniaGothaer AG"
+type = "smartrecruiters"
+company = "BarmeniaGothaerAG"
+
+[[company]]
+name = "Bäcker Görtz GmbH"
+type = "recruitee"
+account = "baeckergoertz"
+
+[[company]]
+name = "encontec GmbH"
+type = "recruitee"
+account = "encontecgmbh"
+
+[[company]]
+name = "DO & CO"
+type = "smartrecruiters"
+company = "DOCO1"
+
+[[company]]
+name = "Rhein Group"
+type = "smartrecruiters"
+company = "RheinGroup"
+
+[[company]]
+name = "Dein Einstieg bei der ]init[ AG"
+type = "personio"
+account = "init-ag"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Bjak"
+type = "ashby"
+board = "bjakcareer"
+
+[[company]]
+name = "Wiegel"
+type = "smartrecruiters"
+company = "Wiegel"
+
+[[company]]
+name = "Pflegedienst Kremer GmbH"
+type = "recruitee"
+account = "pflegedienstkremer"
+
+[[company]]
+name = "Radisson Hotel Group"
+type = "smartrecruiters"
+company = "RHG"
+
+[[company]]
+name = "Salonkee"
+type = "ashby"
+board = "salonkee"
+
+[[company]]
+name = "Young Talents GmbH"
+type = "recruitee"
+account = "youngtalents"
+
+[[company]]
+name = "Krombacher"
+type = "smartrecruiters"
+company = "Krombacher"
+
+[[company]]
+name = "Sika AG"
+type = "smartrecruiters"
+company = "SikaAG"
+
+[[company]]
+name = "cigus GmbH"
+type = "recruitee"
+account = "cigusgmbh"
+
+[[company]]
+name = "Deutsche Glasfaser"
+type = "smartrecruiters"
+company = "DeutscheGlasfaser"
+
+[[company]]
+name = "Fenix Outdoor"
+type = "rss"
+url = "https://fenixoutdoor.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "MEINDENTIST"
+type = "personio"
+account = "meindentist"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "A11"
+type = "greenhouse"
+board = "projectaservicesgmbhcokg"
+
+[[company]]
+name = "TYTAN Technologies GmbH"
+type = "recruitee"
+account = "tytantechnologiesgmbh"
+
+[[company]]
+name = "AFRY"
+type = "smartrecruiters"
+company = "afry"
+
+[[company]]
+name = "60 seconds to napoli Holding GmbH"
+type = "recruitee"
+account = "60secondstonapoli"
+
+[[company]]
+name = "The Quality Group GmbH"
+type = "greenhouse"
+board = "thequalitygroupgmbh1"
+
+[[company]]
+name = "Wabtec"
+type = "smartrecruiters"
+company = "wabtec"
+
+[[company]]
+name = "BEW Berliner Energie und Wärme GmbH"
+type = "smartrecruiters"
+company = "bew"
+
+[[company]]
+name = "Vebego Facility Services Germany"
+type = "recruitee"
+account = "vebegofacilityservices3"
+
+[[company]]
+name = "Devoteam"
+type = "smartrecruiters"
+company = "devoteam"
+
+[[company]]
+name = "Jack Link's Protein Snacks"
+type = "smartrecruiters"
+company = "jacklinksproteinsnacks"
+
+[[company]]
+name = "Rentokil Initial"
+type = "smartrecruiters"
+company = "RentokilInitial1"
+
+[[company]]
+name = "Robert Bosch Krankenhaus GmbH"
+type = "smartrecruiters"
+company = "RobertBoschKrankenhausGmbH"
+
+[[company]]
+name = "Miltenyi Biotec"
+type = "smartrecruiters"
+company = "MiltenyiBiotec1"
+
+[[company]]
+name = "AniCura Group"
+type = "rss"
+url = "https://anicuraglobal.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Dressel Immobilien GmbH"
+type = "recruitee"
+account = "dresselimmobiliengmbh"
+
+[[company]]
+name = "Andercore"
+type = "ashby"
+board = "andercore"
+
+[[company]]
+name = "Goldmantax"
+type = "recruitee"
+account = "goldmantax"
+
+[[company]]
+name = "Avaloq"
+type = "smartrecruiters"
+company = "avaloq1"
+
+[[company]]
+name = "DEIN DENTAL / EDG"
+type = "smartrecruiters"
+company = "DEINDENTALEDG"
+
+[[company]]
+name = "Caritas Gesundheit Berlin gGmbH"
+type = "recruitee"
+account = "caritasgesundheitberlinggmbh"
+
+[[company]]
+name = "Tabel GmbH"
+type = "recruitee"
+account = "tabelgruppe"
+
+[[company]]
+name = "FeverUp"
+type = "greenhouse"
+board = "feverup"
+
+[[company]]
+name = "HR Dpt."
+type = "smartrecruiters"
+company = "HRDpt"
+
+[[company]]
+name = "Anton Paar"
+type = "smartrecruiters"
+company = "AntonPaar1"
+
+[[company]]
+name = "Umdasch Group"
+type = "smartrecruiters"
+company = "umdaschgroup"
+
+[[company]]
+name = "Kanadevia Inova"
+type = "smartrecruiters"
+company = "kanadeviainova"
+
+[[company]]
+name = "VERBUND AG"
+type = "smartrecruiters"
+company = "VERBUNDAG"
+
+[[company]]
+name = "Salesianer Miettex Gmbh"
+type = "smartrecruiters"
+company = "SalesianerMiettex"
+
+[[company]]
+name = "BLP Digital AG"
+type = "ashby"
+board = "blp-digital"
+
+[[company]]
+name = "Intuitive"
+type = "smartrecruiters"
+company = "intuitive"
+
+[[company]]
+name = "Sportradar"
+type = "smartrecruiters"
+company = "sportradar"
+
+[[company]]
+name = "Tieto"
+type = "smartrecruiters"
+company = "Tieto2"
+
+[[company]]
+name = "Konecranes"
+type = "smartrecruiters"
+company = "Konecranes"
+
+[[company]]
+name = "Agile Robots SE"
+type = "greenhouse"
+board = "agilerobotsse"
+
+[[company]]
+name = "McDonald's Österreich"
+type = "smartrecruiters"
+company = "McDonaldsOesterreich"
+
+[[company]]
+name = "Schwarz IT KG"
+type = "smartrecruiters"
+company = "SchwarzITKG1"
+
+[[company]]
+name = "REWE International Dienstleistungsgesellschaft m.b.H"
+type = "smartrecruiters"
+company = "REWEInternationalDienstleistungsgesellschaftmbH"
+
+[[company]]
+name = "Deloitte"
+type = "smartrecruiters"
+company = "DeloitteAT"
+
+[[company]]
+name = "illwerke vkw AG"
+type = "smartrecruiters"
+company = "IllwerkeVkwAG"
+
+[[company]]
+name = "ATP architekten ingenieure"
+type = "smartrecruiters"
+company = "ATParchitekteningenieure"
+
+[[company]]
+name = "Renesas Electronics"
+type = "smartrecruiters"
+company = "renesaselectronics"
+
+[[company]]
+name = "REXEL"
+type = "smartrecruiters"
+company = "rexel1"
+
+[[company]]
+name = "sungrow-emea"
+type = "personio"
+account = "sungrow-emea"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "ALTEN"
+type = "smartrecruiters"
+company = "alten"
+
+[[company]]
+name = "Tomra"
+type = "smartrecruiters"
+company = "tomra"
+
+[[company]]
+name = "bp4b personaldienstleistung gmbh"
+type = "recruitee"
+account = "bestpeople"
+
+[[company]]
+name = "PlanetHome Group GmbH"
+type = "recruitee"
+account = "planethomegroupgmbh"
+
+[[company]]
+name = "cip marketing GmbH"
+type = "smartrecruiters"
+company = "CipMarketingGmbH1"
+
+[[company]]
+name = "Kronospan"
+type = "smartrecruiters"
+company = "Kronospan"
+
+[[company]]
+name = "MAI Group"
+type = "personio"
+account = "mai-group"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Accor"
+type = "smartrecruiters"
+company = "Accor"
+
+[[company]]
+name = "cbs Corporate Business Solutions GmbH"
+type = "recruitee"
+account = "cbsconsulting"
+
+[[company]]
+name = "fonio"
+type = "ashby"
+board = "fonio"
+
+[[company]]
+name = "WALTER GROUP"
+type = "smartrecruiters"
+company = "WALTERGROUP"
+
+[[company]]
+name = "McMakler"
+type = "smartrecruiters"
+company = "McMakler1"
+
+[[company]]
+name = "Werner & Mertz GmbH"
+type = "smartrecruiters"
+company = "WernerMertzGmbH"
+
+[[company]]
+name = "Sobi"
+type = "smartrecruiters"
+company = "sobi"
+
+[[company]]
+name = "Armstark Handels-GmbH"
+type = "recruitee"
+account = "armstarkhandelsgmbh"
+
+[[company]]
+name = "XAL"
+type = "recruitee"
+account = "xalholdinggmbh"
+
+[[company]]
+name = "IMS Nanofabrication GmbH"
+type = "smartrecruiters"
+company = "IMSNanofabricationGmbH"
+
+[[company]]
+name = "Smiths Group"
+type = "smartrecruiters"
+company = "smithsgroup2"
+
+[[company]]
+name = "Check Point Software Technologies"
+type = "smartrecruiters"
+company = "CheckPointSoftwareTechnologies2"
+
+[[company]]
+name = "Everpure"
+type = "greenhouse"
+board = "purestorage"
+
+[[company]]
+name = "Lucanet Group"
+type = "greenhouse"
+board = "lucanetgroup"
+
+[[company]]
+name = "Delta Electronics"
+type = "smartrecruiters"
+company = "DeltaElectronics"
+
+[[company]]
+name = "DENZEL GRUPPE"
+type = "personio"
+account = "denzel-gruppe"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Bybit"
+type = "greenhouse"
+board = "bybit"
+
+[[company]]
+name = "REPA GROUP"
+type = "smartrecruiters"
+company = "repagroup"
+
+[[company]]
+name = "gambit"
+type = "personio"
+account = "gambit"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "AccorHotel"
+type = "smartrecruiters"
+company = "AccorHotel"
+
+[[company]]
+name = "Erste Digital GmbH"
+type = "recruitee"
+account = "erstedigital"
+
+[[company]]
+name = "Wellhub"
+type = "greenhouse"
+board = "gympass"
+
+[[company]]
+name = "The Social Hub"
+type = "greenhouse"
+board = "thesocialhub"
+
+[[company]]
+name = "Revolution Medicines"
+type = "greenhouse"
+board = "revolutionmedicines"
+
+[[company]]
+name = "VusionGroup SA"
+type = "smartrecruiters"
+company = "vusiongroupsa"
+
+[[company]]
+name = "REPLOID Group AG"
+type = "recruitee"
+account = "reploidgroupag"
+
+[[company]]
+name = "eyes and more Österreich GmbH"
+type = "rss"
+url = "https://eyesandmoreosterreichgmbh.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Swiss Medical Network"
+type = "smartrecruiters"
+company = "swissmedicalnetwork1"
+
+[[company]]
+name = "Hôpitaux Universitaires de Genève"
+type = "smartrecruiters"
+company = "HUG"
+
+[[company]]
+name = "CERN"
+type = "smartrecruiters"
+company = "CERN"
+
+[[company]]
+name = "Sword Services"
+type = "recruitee"
+account = "swordservices"
+
+[[company]]
+name = "SMCP"
+type = "smartrecruiters"
+company = "SMCP"
+
+[[company]]
+name = "WAREMA Renkhoff SE"
+type = "smartrecruiters"
+company = "WAREMARenkhoffSE"
+
+[[company]]
+name = "Adaptyv"
+type = "ashby"
+board = "adaptyv"
+
+[[company]]
+name = "Relais & Châteaux"
+type = "smartrecruiters"
+company = "relaischateaux"
+
+[[company]]
+name = "Audemars Piguet"
+type = "smartrecruiters"
+company = "AudemarsPiguet"
+
+[[company]]
+name = "Huber + Suhner AG"
+type = "smartrecruiters"
+company = "HuberSuhnerAG"
+
+[[company]]
+name = "CKW"
+type = "rss"
+url = "https://ckw.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Huawei Europe"
+type = "rss"
+url = "https://huaweidusseldorf-1719303222.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Tether Operations Limited"
+type = "recruitee"
+account = "tether"
+
+[[company]]
+name = "PureGym AG"
+type = "recruitee"
+account = "puregymswiss"
+
+[[company]]
+name = "TransPerfect"
+type = "recruitee"
+account = "transperfect"
+
+[[company]]
+name = "Swissquote"
+type = "smartrecruiters"
+company = "swissquote"
+
+[[company]]
+name = "SYNTEGON"
+type = "smartrecruiters"
+company = "SYNTEGON"
+
+[[company]]
+name = "Expeditors"
+type = "smartrecruiters"
+company = "expeditors"
+
+[[company]]
+name = "Stäubli"
+type = "smartrecruiters"
+company = "staubligroup"
+
+[[company]]
+name = "Implement Consulting Group"
+type = "smartrecruiters"
+company = "ImplementConsultingGroup"
+
+[[company]]
+name = "ALPADIA Language Schools SA"
+type = "smartrecruiters"
+company = "AlpadiaLanguageSchoolsSA"
+
+[[company]]
+name = "CH Media"
+type = "recruitee"
+account = "chmedia"
+
+[[company]]
+name = "Lyceum"
+type = "ashby"
+board = "lyceum"
+
+[[company]]
+name = "Syngenta Group"
+type = "smartrecruiters"
+company = "SyngentaGroup"
+
+[[company]]
+name = "Turner & Townsend"
+type = "smartrecruiters"
+company = "turnertownsend"
+
+[[company]]
+name = "NielsenIQ"
+type = "smartrecruiters"
+company = "nielseniq"
+
+[[company]]
+name = "SMG Swiss Marketplace Group"
+type = "smartrecruiters"
+company = "SMGSwissMarketplaceGroup"
+
+[[company]]
+name = "Infront"
+type = "rss"
+url = "https://infrontsportsmediaag.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Infotree Global Solutions"
+type = "rss"
+url = "https://infotreeglobalsolutions.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "swisselect ag"
+type = "recruitee"
+account = "swisselect"
+
+[[company]]
+name = "SGS"
+type = "smartrecruiters"
+company = "sgs"
+
+[[company]]
+name = "SQLI"
+type = "smartrecruiters"
+company = "sqli1"
+
+[[company]]
+name = "Wemolo"
+type = "ashby"
+board = "wemolo"
+
+[[company]]
+name = "atlantic.vc"
+type = "recruitee"
+account = "jobsatlanticlabsfoodlabs"
+
+[[company]]
+name = "Ardentis"
+type = "smartrecruiters"
+company = "Ardentis1"
+
+[[company]]
+name = "BridgeBio Pharma"
+type = "greenhouse"
+board = "bridgebio"
+
+[[company]]
+name = "Benchling"
+type = "ashby"
+board = "benchling"
+
+[[company]]
+name = "Duni Group"
+type = "rss"
+url = "https://dunigroup.teamtailor.com/jobs.rss"
+
+# Workday companies added without a local test (Workday rate-limits the owner's PC after test
+# searches); GitHub's first check records their jobs without alerting. Add 2 or 3 per round.
+[[company]]
+name = "Mastercard"
+type = "workday"
+url = "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
+
+[[company]]
+name = "Sartorius"
+type = "workday"
+url = "https://sartorius.wd3.myworkdayjobs.com/sartoriuscareers"
+
+[[company]]
+name = "Stryker"
+type = "workday"
+url = "https://stryker.wd1.myworkdayjobs.com/StrykerCareers"
