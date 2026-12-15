@@ -36,6 +36,8 @@ exclude = [
 # The job's location must mention one of these (jobs with no location are kept).
 locations = [
   "germany", "deutschland", ", de", "deu", "remote germany", "germany remote",
+  # Only "Remote"/"Hybrid" with no country: German start-ups mean Germany; "Remote - US" stays out.
+  "=remote", "=hybrid", "=remote / hybrid", "=hybrid / remote", "=home office", "=homeoffice",
   "berlin", "munich", "münchen", "muenchen", "hamburg", "frankfurt", "cologne", "köln", "koeln",
   "stuttgart", "düsseldorf", "duesseldorf", "dusseldorf", "leipzig", "dresden", "hannover", "hanover",
   "nuremberg", "nürnberg", "nuernberg", "erlangen", "fürth", "bremen", "essen", "dortmund", "duisburg",
@@ -119,11 +121,6 @@ url = "https://careers.merckgroup.com/global/en"
 name = "PwC Germany"
 type = "phenom"
 url = "https://jobs.pwc.de/de/en"
-
-[[company]]
-name = "HelloFresh"
-type = "phenom"
-url = "https://careers.hellofresh.com/global/en"
 
 [[company]]
 name = "Fraunhofer"
@@ -254,11 +251,6 @@ type = "greenhouse"
 board = "grover"
 
 [[company]]
-name = "Miro"
-type = "greenhouse"
-board = "realtimeboardglobal"
-
-[[company]]
 name = "Datadog"
 type = "greenhouse"
 board = "datadog"
@@ -279,16 +271,6 @@ type = "greenhouse"
 board = "airbnb"
 
 [[company]]
-name = "Twilio"
-type = "greenhouse"
-board = "twilio"
-
-[[company]]
-name = "Cloudflare"
-type = "greenhouse"
-board = "cloudflare"
-
-[[company]]
 name = "Elastic"
 type = "greenhouse"
 board = "elastic"
@@ -302,11 +284,6 @@ board = "gitlab"
 name = "Databricks"
 type = "greenhouse"
 board = "databricks"
-
-[[company]]
-name = "Pinterest"
-type = "greenhouse"
-board = "pinterest"
 
 [[company]]
 name = "Riot Games"
@@ -399,11 +376,6 @@ type = "ashby"
 board = "notion"
 
 [[company]]
-name = "Ramp"
-type = "ashby"
-board = "ramp"
-
-[[company]]
 name = "Palantir"
 type = "lever"
 site = "palantir"
@@ -484,6 +456,7 @@ board = "awin"
 name = "Cargoboard"
 type = "personio"
 account = "cargoboard"
+locations = []   # German company that lists its company name as the job location
 
 [[company]]
 name = "Codecentric"
@@ -509,11 +482,6 @@ board = "mindpeak"
 name = "Merantix"
 type = "personio"
 account = "merantix"
-
-[[company]]
-name = "Rasa"
-type = "ashby"
-board = "rasa"
 
 [[company]]
 name = "Luminovo"
@@ -634,8 +602,3 @@ board = "babbel"
 name = "Gostudent"
 type = "greenhouse"
 board = "gostudent"
-
-[[company]]
-name = "Forto"
-type = "ashby"
-board = "forto"

@@ -421,7 +421,9 @@ def test_add_many(tmp_path, monkeypatch, capsys):
             import re
             re.compile(c.options["link_pattern"])   # like the real reader: a bad pattern raises
         return [Job("1", "Werkstudent", "u")]
-    monkeypatch.setattr(cli, "fetch_jobs", fake_fetch)
+    from jobwatcher import report as report_mod
+    monkeypatch.setattr(report_mod, "fetch_jobs", fake_fetch)
+    monkeypatch.setattr(report_mod, "request", lambda url, timeout=30: b"ok")
     report = tmp_path / "failed.txt"
     assert cli.main(["-c", str(cfg), "add-many", str(listing), "--report", str(report)]) == 0
     names = [c.name for c in load(cfg).companies]
@@ -429,7 +431,7 @@ def test_add_many(tmp_path, monkeypatch, capsys):
     assert load(cfg).companies[3].options["link_pattern"] == "/(job|stelle)/"
     assert load(cfg).companies[2].options == {"account": "gamma"}
     report_text = report.read_text(encoding="utf-8")
-    assert "Delta | HTTP 404" in report_text and "Zeta |" in report_text
+    assert "Delta | lever: HTTP 404" in report_text and "Zeta |" in report_text
 
 
 # --- Eightfold, Phenom, search pages, single instance ---------------------------------
@@ -551,3 +553,96 @@ def test_no_desktop_alerts_on_ci(monkeypatch):
     monkeypatch.delenv("CI")
     monkeypatch.setenv("JOBWATCHER_NO_DESKTOP", "1")
     assert notify.build({"desktop": {"enabled": True}}) == []
+
+
+# --- verification and reports --------------------------------------------------------
+
+def test_verify_company_checks_germany_and_link(monkeypatch):
+    from jobwatcher import report
+    germany = Filters(locations=["germany", "berlin"])
+    c = Company("Acme", "lever", {"site": "a"}, Filters(include=["werkstud*"], locations=["germany", "berlin"]))
+    monkeypatch.setattr(report, "fetch_jobs", lambda c: [Job("1", "Engineer", "u1", "Paris, France")])
+    assert "none of its 1 jobs is in Germany" in report.verify_company(c, germany).problem
+
+    jobs = [Job("1", "Engineer", "u1", "Berlin, Germany"), Job("2", "Werkstudent IT", "u2", "Berlin")]
+    monkeypatch.setattr(report, "fetch_jobs", lambda c: jobs)
+    opened = []
+    def fake_request(url, timeout=30):
+        opened.append(url)
+        raise sources.FetchError(f"HTTP 404 from {url}")
+    monkeypatch.setattr(report, "request", fake_request)
+    v = report.verify_company(c, germany)
+    assert opened == ["u2", "u1"]                 # the student job first, then others
+    assert "job links do not open: HTTP 404" in v.problem
+
+    monkeypatch.setattr(report, "request", lambda url, timeout=30: (_ for _ in ()).throw(
+        sources.FetchError(f"HTTP 403 from {url}")))
+    v = report.verify_company(c, germany)
+    assert v.ok and v.matching == 1 and v.in_germany == 2 and "403" in v.link_note
+
+
+def test_run_summary_lists_new_jobs_and_errors():
+    from jobwatcher.report import run_summary
+    from jobwatcher.watcher import CheckResult
+    r = CheckResult(alerted={"Acme": [Job("1", "Werkstudent | Data", "https://a/1", "Berlin")]},
+                    failed={"Beta": "HTTP 403 from https://b"}, skipped=["Gamma"])
+    md = run_summary(r, 3)
+    assert "[Werkstudent / Data](https://a/1) (Berlin)" in md
+    assert "| Beta | HTTP 403 from https://b |" in md and "Gamma" in md
+
+
+# --- discover ----------------------------------------------------------------------------
+
+def test_discover_slugs():
+    from jobwatcher.discover import slugs
+    assert slugs("Würth Elektronik GmbH", "greenhouse") == ["wurthelektronik", "wurth-elektronik"]
+    assert slugs("Rohde & Schwarz", "lever") == ["rohdeandschwarz", "rohde-and-schwarz"]
+    assert slugs("Deutsche Börse", "smartrecruiters")[0] == "DeutscheBorse"
+    assert "trade-republic-gmbh" in slugs("Trade Republic", "personio")
+
+
+def test_discover_keeps_boards_with_german_jobs(monkeypatch):
+    from jobwatcher import discover as d
+    boards = {
+        ("greenhouse", "acme"): [Job("1", "Werkstudent", "u", "Berlin, Germany")],
+        ("greenhouse", "globex"): [Job("2", "Engineer", "u", "Paris, France")],     # exists, no German jobs
+        ("ashby", "globex"): [Job("3", "Praktikum", "u", "München")],
+        ("personio", "initech"): [Job("4", "Thesis", "u", "")],                     # no locations given
+    }
+    def fake_fetch(c):
+        key = (c.type, next(iter(c.options.values())))
+        if key not in boards:
+            raise sources.FetchError("HTTP 404")
+        return boards[key]
+    monkeypatch.setattr(d, "fetch_jobs", fake_fetch)
+    f = Filters(include=["werkstud*", "praktikum", "thesis"], locations=["germany", "münchen", "berlin"])
+    hits = {h.name: h for h in d.discover(["Acme", "Globex", "Initech", "Nobody"], f, progress=lambda *_: None)}
+    assert set(hits) == {"Acme", "Globex", "Initech"}
+    assert (hits["Globex"].platform, hits["Globex"].students) == ("ashby", 1)
+    assert hits["Initech"].line() == "Initech | initech | personio"
+
+
+def test_exact_location_keywords():
+    f = Filters(locations=["germany", "=remote", "=remote / hybrid"])
+    assert f.matches(Job("1", "x", "u", "Remote"))
+    assert f.matches(Job("2", "x", "u", " remote/hybrid "))
+    assert not f.matches(Job("3", "x", "u", "Remote - US"))
+    assert not f.matches(Job("4", "x", "u", "Remote (US)"))
+
+
+def test_verify_tolerates_one_closed_job(monkeypatch):
+    from jobwatcher import report
+    c = Company("Acme", "lever", {"site": "a"}, Filters(locations=["berlin"]))
+    monkeypatch.setattr(report, "fetch_jobs", lambda c: [Job("1", "A", "dead", "Berlin"), Job("2", "B", "live", "Berlin")])
+    monkeypatch.setattr(report, "request", lambda url, timeout=30: (_ for _ in ()).throw(
+        sources.FetchError(f"HTTP 404 from {url}")) if url == "dead" else b"ok")
+    v = report.verify_company(c, Filters(locations=["germany"]))
+    assert v.ok and v.link == "live"
+
+
+def test_company_without_location_rule_is_not_rejected(monkeypatch):
+    from jobwatcher import report
+    c = Company("Cargo", "personio", {"account": "c"}, Filters(locations=[]))
+    monkeypatch.setattr(report, "fetch_jobs", lambda c: [Job("1", "Werkstudent", "u", "Cargo GmbH")])
+    monkeypatch.setattr(report, "request", lambda url, timeout=30: b"ok")
+    assert report.verify_company(c, Filters(locations=["germany"])).ok

@@ -6,6 +6,7 @@ import argparse
 import json
 import logging
 import logging.handlers
+import os
 import re
 import sys
 from datetime import datetime
@@ -20,6 +21,7 @@ from .http import FetchError
 from .models import Job
 from .sources import fetch_jobs
 from .store import Store
+from .report import run_summary, verify_company
 from .watcher import Backoff, check_once, watch
 
 log = logging.getLogger("jobwatcher")
@@ -119,6 +121,7 @@ def cmd_add_many(args: argparse.Namespace) -> int:
     cfg = load(path)
     http.set_min_gap(cfg.request_gap_seconds)
     existing = {c.name.lower() for c in cfg.companies}
+    germany = Filters(locations=cfg.filters.locations)
 
     added, failed = 0, []
     lines = Path(args.file).read_text(encoding="utf-8").splitlines()
@@ -150,20 +153,23 @@ def cmd_add_many(args: argparse.Namespace) -> int:
             preview_opts = dict(options)
             if kind in SEARCHABLE and "search" not in preview_opts:
                 preview_opts["search"] = cfg.search_terms
-            jobs = fetch_jobs(Company(name=name, type=kind, options=preview_opts, filters=Filters()))
+            company = Company(name=name, type=kind, options=preview_opts, filters=cfg.filters)
         except Exception as e:  # noqa: BLE001 - report this line and carry on with the rest
             failed.append((name, str(e)))
             print(f"  FAIL  {name}: {e}")
             continue
-        if not jobs:
-            failed.append((name, f"{kind}: found 0 jobs (wrong board name?)"))
-            print(f"  FAIL  {name}: {kind} returned 0 jobs")
+        v = verify_company(company, germany, open_link=not args.no_link_check,
+                           require_germany=not args.any_location)
+        if not v.ok:
+            failed.append((name, f"{kind}: {v.problem}"))
+            print(f"  FAIL  {name}: {kind}: {v.problem}")
             continue
         with path.open("a", encoding="utf-8") as f:
             f.write(_company_block(name, kind, options))
         existing.add(name.lower())
         added += 1
-        print(f"  OK    {name}: {kind}, {len(jobs)} job(s)")
+        print(f"  OK    {name}: {kind}, {v.jobs} job(s), {v.in_germany} in Germany, "
+              f"{v.matching} student job(s) now")
 
     print(f"\nAdded {added} compan{'y' if added == 1 else 'ies'}; {len(failed)} could not be added.")
     if failed and args.report:
@@ -226,6 +232,51 @@ def cmd_remove(args: argparse.Namespace) -> int:
     return 0 if not missing else 1
 
 
+def cmd_discover(args: argparse.Namespace) -> int:
+    """Try company names on the hiring platforms; write the boards with jobs in Germany."""
+    from .discover import discover
+    cfg = load(config_path(args.config))
+    http.set_min_gap(cfg.request_gap_seconds)
+    have = {c.name.lower() for c in cfg.companies}
+    names = []
+    for raw in Path(args.file).read_text(encoding="utf-8").splitlines():
+        name = raw.split("#", 1)[0].strip()
+        if name and name.lower() not in have and name not in names:
+            names.append(name)
+    print(f"Trying {len(names)} companies on {7} platforms. This can take a while.")
+    hits = discover(names, cfg.filters)
+    hits.sort(key=lambda h: h.name.lower())
+    Path(args.out).write_text("".join(h.line() + "\n" for h in hits), encoding="utf-8")
+    print(f"\nFound {len(hits)} of {len(names)} companies with jobs in Germany; written to {args.out}.")
+    print(f"Add them with:  jobwatcher add-many {args.out}")
+    return 0
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    """Check every company: its jobs load, it has jobs in Germany, and a job link opens."""
+    from concurrent.futures import ThreadPoolExecutor
+    cfg = load(config_path(args.config))
+    http.set_min_gap(cfg.request_gap_seconds)
+    germany = Filters(locations=cfg.filters.locations)
+    companies = [c for c in cfg.companies if c.enabled and (not args.company or c.name.lower() == args.company.lower())]
+    with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
+        results = list(pool.map(lambda c: verify_company(c, germany, open_link=not args.no_link_check), companies))
+    problems = [v for v in results if not v.ok]
+    total_matching = 0
+    for v in sorted(results, key=lambda v: v.name.lower()):
+        total_matching += v.matching
+        state = "OK  " if v.ok else "FAIL"
+        detail = v.problem if not v.ok else (
+            f"{v.jobs} jobs, {v.in_germany} in Germany, {v.matching} student jobs now"
+            + (f"; link {v.link_note}" if v.link_note else ""))
+        print(f"{state}  {v.name:<26} {detail}")
+    print(f"\n{len(results) - len(problems)} of {len(results)} companies OK; "
+          f"{total_matching} student jobs in Germany open right now.")
+    if problems:
+        print("Problems: " + ", ".join(v.name for v in problems))
+    return 1 if problems else 0
+
+
 def cmd_detect(args: argparse.Namespace) -> int:
     kind, options, found = _resolve(args.url)
     try:
@@ -279,6 +330,14 @@ def cmd_check(args: argparse.Namespace) -> int:
         store.close()
     total = sum(len(v) for v in result.alerted.values())
     log.info("Done: %d new matching job(s), %d site error(s).", total, len(result.failed))
+    enabled = len([c for c in cfg.companies if c.enabled])
+    summary = run_summary(result, enabled)
+    targets = [args.summary] if args.summary else []
+    if os.environ.get("GITHUB_STEP_SUMMARY"):  # shown on the GitHub Actions run page
+        targets.append(os.environ["GITHUB_STEP_SUMMARY"])
+    for target in targets:
+        with open(target, "a", encoding="utf-8") as f:
+            f.write(summary)
     return 1 if result.failed and len(result.failed) == len([c for c in cfg.companies if c.enabled]) else 0
 
 
@@ -430,6 +489,8 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("add-many", help="add many companies from a text file (Name | URL per line)")
     s.add_argument("file")
     s.add_argument("--report", help="write the companies that could not be added to this file")
+    s.add_argument("--any-location", action="store_true", help="also add companies with no jobs in Germany")
+    s.add_argument("--no-link-check", action="store_true", help="do not open a job link to confirm it works")
     s.set_defaults(func=cmd_add_many)
 
     s = sub.add_parser("remove", help="remove companies from the config by name")
@@ -441,7 +502,18 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(func=cmd_detect)
 
     s = sub.add_parser("check", help="check every company once (good for Task Scheduler)")
+    s.add_argument("--summary", help="also write a Markdown report of this round to this file")
     s.set_defaults(func=cmd_check)
+
+    s = sub.add_parser("discover", help="find the job boards of many companies by name (one name per line)")
+    s.add_argument("file")
+    s.add_argument("--out", default="discovered.txt", help="where to write the boards found (add-many format)")
+    s.set_defaults(func=cmd_discover)
+
+    s = sub.add_parser("verify", help="test every company: jobs load, jobs in Germany, a job link opens")
+    s.add_argument("--company", help="only this company")
+    s.add_argument("--no-link-check", action="store_true", help="do not open a job link per company")
+    s.set_defaults(func=cmd_verify)
 
     s = sub.add_parser("watch", help="keep checking on a timer and alert on new jobs")
     s.add_argument("--interval", type=float, help="minutes between checks (overrides the config)")

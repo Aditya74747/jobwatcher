@@ -1,0 +1,108 @@
+"""Check that a company's board really works, and write run reports."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timezone
+
+from .config import Company, Filters
+from .http import FetchError, request
+from .models import Job
+from .sources import fetch_jobs
+
+
+@dataclass
+class Verified:
+    name: str
+    jobs: int = 0
+    in_germany: int = 0       # jobs whose location matches the location filter
+    with_location: int = 0    # jobs that state a location at all
+    matching: int = 0         # jobs that pass all filters (student jobs in Germany)
+    link: str = ""            # the job link that was opened
+    link_note: str = ""       # what happened when it was opened
+    problem: str = ""         # empty when everything is fine
+    sample: str = ""          # a matching job title, if any
+
+    @property
+    def ok(self) -> bool:
+        return not self.problem
+
+
+def check_link(url: str) -> tuple[bool, str]:
+    """Open a job link. False only when the job is clearly gone or the link is wrong."""
+    try:
+        request(url, timeout=30)
+        return True, "opens"
+    except FetchError as e:
+        text = str(e)
+        if text.startswith(("HTTP 404", "HTTP 410")):
+            return False, text.split(" from ")[0]
+        # 403/429/5xx usually mean the site does not like automated visits, not a missing job.
+        return True, f"could not be opened automatically ({text.split(' from ')[0]})"
+
+
+def verify_company(company: Company, germany: Filters, open_link: bool = True,
+                   require_germany: bool = True) -> Verified:
+    v = Verified(company.name)
+    try:
+        jobs = fetch_jobs(company)
+    except Exception as e:  # noqa: BLE001 - reported, not raised
+        v.problem = str(e)
+        return v
+    v.jobs = len(jobs)
+    if not jobs:
+        v.problem = "found 0 jobs (wrong board name, or the site has moved)"
+        return v
+    if company.filters.locations != germany.locations:
+        germany = Filters(locations=company.filters.locations)   # the company's own location rule
+    v.with_location = sum(1 for j in jobs if j.location)
+    v.in_germany = sum(1 for j in jobs if j.location and germany.matches(j))
+    matching = [j for j in jobs if company.filters.matches(j)]
+    v.matching = len(matching)
+    if matching:
+        v.sample = matching[0].title
+    if require_germany and germany.locations and v.with_location and not v.in_germany:
+        v.problem = f"none of its {v.jobs} jobs is in Germany"
+        return v
+    if open_link:
+        # A feed can still list a job that closed minutes ago, so one dead link is not enough.
+        tried = []
+        for job in list(dict.fromkeys(matching + jobs))[:3]:
+            v.link = job.url
+            ok, v.link_note = check_link(job.url)
+            if ok:
+                break
+            tried.append(job.url)
+        else:
+            v.problem = f"job links do not open: {v.link_note} ({', '.join(tried)})"
+    return v
+
+
+def run_summary(result, companies: int, interval_note: str = "") -> str:
+    """Markdown report of one check round (shown on the GitHub Actions run page)."""
+    when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    new = sum(len(v) for v in result.alerted.values())
+    lines = [
+        f"## jobwatcher check, {when}",
+        "",
+        f"- Companies: {companies}, of which {len(result.failed)} failed and {len(result.skipped)} are resting after errors",
+        f"- New student jobs in Germany: **{new}**",
+    ]
+    if interval_note:
+        lines.append(f"- {interval_note}")
+    if result.baselined:
+        lines.append(f"- First check (no alerts) for: {', '.join(sorted(result.baselined))}")
+    if result.alerted:
+        lines += ["", "### New jobs", "", "| Company | Job |", "|---|---|"]
+        for company, jobs in sorted(result.alerted.items()):
+            for j in jobs:
+                title = j.title.replace("|", "/")
+                loc = f" ({j.location.replace('|', '/')})" if j.location else ""
+                lines.append(f"| {company} | [{title}]({j.url}){loc} |")
+    if result.failed:
+        lines += ["", "### Sites that failed", "", "| Company | Error |", "|---|---|"]
+        for company, err in sorted(result.failed.items()):
+            lines.append(f"| {company} | {err.replace('|', '/')} |")
+    if result.skipped:
+        lines += ["", f"Resting this round: {', '.join(sorted(result.skipped))}"]
+    return "\n".join(lines) + "\n"

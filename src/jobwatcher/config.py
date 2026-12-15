@@ -28,14 +28,21 @@ def keyword_regex(keywords: list[str]) -> re.Pattern[str] | None:
     A * at either end allows more letters there: "werkstud*" matches "Werkstudent:in"
     and "Werkstudierende", "*praktikum" matches "Pflichtpraktikum". Without a *, "intern"
     matches "Intern (m/w/d)" but not "International". A space also matches - _ or /.
+    A leading = means the whole text must be exactly that: "=remote" matches "Remote"
+    but not "Remote - US".
     """
     parts = []
     for raw in keywords:
         k = raw.strip().lower()
+        if k.startswith("="):  # "=remote": the whole text must be exactly this
+            exact = r"[\s\-_/]+".join(re.escape(w) for w in re.split(r"[\s\-_/]+", k[1:]) if w)
+            if exact:
+                parts.append(rf"^\s*{exact}\s*$")
+            continue
         core = k.strip("*")
         if not core:
             continue
-        body = r"[\s\-_/]+".join(re.escape(w) for w in core.split())
+        body = r"[\s\-_/]+".join(re.escape(w) for w in re.split(r"[\s\-_/]+", core) if w)
         # Word boundaries apply only where the keyword itself starts/ends with a letter or digit,
         # so ", de" still matches the end of "Regensburg, BY, DE".
         start = r"\w*" if k.startswith("*") else (r"(?<!\w)" if re.match(r"\w", core) else "")

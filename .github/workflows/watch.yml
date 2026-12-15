@@ -41,7 +41,7 @@ jobs:
       - name: Check career pages
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
-        run: uv run --frozen jobwatcher check
+        run: uv run --frozen jobwatcher check --summary last-run.md
 
       - name: Save the jobs seen
         if: always()
@@ -49,9 +49,10 @@ jobs:
           [ -s jobwatcher.db ] || exit 0
           dir="$(mktemp -d)"
           cp jobwatcher.db "$dir/"
+          if [ -f last-run.md ]; then cp last-run.md "$dir/README.md"; fi   # the report shows on the branch page
           cd "$dir"
           git init --quiet --initial-branch=state
-          git add jobwatcher.db
+          git add -A
           git -c user.name="jobwatcher" -c user.email="jobwatcher@users.noreply.github.com" \
               commit --quiet -m "Jobs seen up to $(date -u +%Y-%m-%dT%H:%MZ)"
           # One commit, replaced each run, so the branch never grows.

@@ -1,0 +1,784 @@
+# Employers with jobs in Germany. Used by:  uv run jobwatcher discover company-names-germany.txt
+# One name per line. discover tries each on the hiring platforms with public job APIs
+# and keeps the boards that list jobs in Germany. Companies already in config.toml are skipped.
+
+# DAX, MDAX, SDAX, TecDAX
+Airbus
+BASF
+Bayer
+Beiersdorf
+BMW
+Brenntag
+Commerzbank
+Continental
+Covestro
+Daimler Truck
+Deutsche Börse
+Deutsche Telekom
+E.ON
+Fresenius
+Fresenius Medical Care
+Hannover Re
+Heidelberg Materials
+Henkel
+Mercedes-Benz
+Munich Re
+Porsche
+Qiagen
+Rheinmetall
+RWE
+SAP
+Sartorius
+Siemens Energy
+Siemens Healthineers
+Symrise
+Volkswagen
+Vonovia
+Zalando
+Aixtron
+Aurubis
+Bechtle
+Bilfinger
+CTS Eventim
+Carl Zeiss Meditec
+Lufthansa
+Evonik
+Evotec
+Fielmann
+Fraport
+freenet
+Fuchs
+GEA
+Gerresheimer
+Hapag-Lloyd
+Hensoldt
+Hochtief
+Hugo Boss
+Jenoptik
+K+S
+Kion
+Knorr-Bremse
+Krones
+Lanxess
+LEG Immobilien
+Nemetschek
+Nordex
+Puma
+Rational
+Redcare Pharmacy
+Scout24
+Siltronic
+Software AG
+Stabilus
+Ströer
+Süss MicroTec
+Talanx
+TeamViewer
+thyssenkrupp
+thyssenkrupp nucera
+Traton
+United Internet
+1&1
+IONOS
+Wacker Chemie
+Atoss
+Cancom
+Datagroup
+Elmos
+Eckert & Ziegler
+GFT Technologies
+Hypoport
+Kontron
+Nagarro
+PNE
+Pfeiffer Vacuum
+SMA Solar
+SUSE
+SAF-Holland
+Stratec
+Verbio
+Wacker Neuson
+Westwing
+Grenke
+Dürr
+Jungheinrich
+KSB
+Hornbach
+Ceconomy
+Metro
+ProSiebenSat.1
+RTL
+Axel Springer
+Bertelsmann
+Douglas
+About You
+Mytheresa
+Home24
+Mister Spex
+Flaconi
+Check24
+Verivox
+Idealo
+Hellofresh
+Deutsche Wohnen
+Aumovio
+Vitesco
+Schott
+Heraeus
+Carl Zeiss
+
+# Large family-owned and Mittelstand
+Schaeffler
+Mahle
+Freudenberg
+Würth
+Trumpf
+Festo
+Boehringer Ingelheim
+B. Braun
+Otto
+Kaufland
+Schwarz Gruppe
+Lidl
+Aldi Süd
+Aldi Nord
+Edeka
+Rewe
+dm
+Rossmann
+Haribo
+Miele
+Vorwerk
+Stihl
+Kärcher
+Liebherr
+Voith
+Claas
+BSH
+Webasto
+Brose
+Benteler
+Leoni
+Diehl
+Rohde & Schwarz
+Dräger
+Endress+Hauser
+Sick
+Pilz
+Phoenix Contact
+Weidmüller
+Harting
+Wago
+Beckhoff
+Lapp
+Viessmann
+Vaillant
+Stiebel Eltron
+Knauf
+Bosch Rexroth
+Bosch Sensortec
+Hella
+Eberspächer
+Mann+Hummel
+Dachser
+Rhenus
+DB Schenker
+Hermes
+DPD
+GLS
+Kuehne+Nagel
+Deutsche Bahn
+Lufthansa Technik
+Lufthansa Systems
+DFS
+MBDA
+OHB
+Rocket Factory Augsburg
+The Exploration Company
+Arx Robotics
+Stark Defence
+Tesla
+Intel
+GlobalFoundries
+ESMC
+Bosch Siemens Hausgeräte
+Infineon
+Elring Klinger
+Kostal
+Hettich
+Hager
+Testo
+Zeppelin
+Bauer
+Krauss-Maffei
+KUKA
+Dematic
+SSI Schäfer
+Körber
+Sartorius Stedim
+Merck KGaA
+Wilo
+Grundfos
+Sennheiser
+Bose
+Bosch Power Tools
+Hilti
+Fischer
+Rittal
+Siemens Mobility
+Alstom
+Stadler
+Vossloh
+Knorr
+Continental Automotive
+Valeo
+Magna
+Forvia
+Denso
+Aptiv
+Ford
+Opel
+Stellantis
+Hyundai
+Toyota
+Polestar
+NIO
+Rivian
+Lucid
+Cariad
+MAN Energy Solutions
+MAN Truck & Bus
+Everllence
+
+# Banks, insurance, finance
+DZ Bank
+KfW
+Union Investment
+DekaBank
+Helaba
+LBBW
+BayernLB
+ING Deutschland
+Comdirect
+Allianz Global Investors
+DWS
+ERGO
+HUK-Coburg
+Debeka
+Signal Iduna
+AXA
+Generali
+R+V
+Hannover Rück
+Deutsche Bundesbank
+Deutsche Pfandbriefbank
+Aareal Bank
+Berenberg
+Metzler
+Hauck Aufhäuser Lampe
+Oddo BHF
+Goldman Sachs
+J.P. Morgan
+Morgan Stanley
+BNP Paribas
+UBS
+Barclays
+Citi
+HSBC
+Santander
+UniCredit
+HypoVereinsbank
+Mastercard
+Visa
+American Express
+PayPal
+Adyen
+Klarna
+Wise
+Revolut
+Bitpanda
+Nuri
+Unzer
+Ratepay
+Computop
+Mollie
+Billie
+Pliant
+Payone
+Fiserv
+Worldline
+Finanzinformatik
+Atruvia
+Deutsche Bank
+Commerzbank
+Postbank
+N26
+C24 Bank
+Tomorrow Bank
+Raisin
+Moonfare
+Scalable Capital
+Trade Republic
+Smava
+Interhyp
+Hypoport
+
+# Pharma, health, biotech
+BioNTech
+CureVac
+Roche
+Novartis
+Sandoz
+Sanofi
+Pfizer
+AbbVie
+Boehringer
+Bayer Pharmaceuticals
+Merck Healthcare
+Medigene
+MorphoSys
+Brainlab
+Ottobock
+Siemens Healthcare
+Philips
+GE HealthCare
+Stryker
+Medtronic
+Johnson & Johnson
+Abbott
+Baxter
+Fresenius Kabi
+Helios
+Asklepios
+Sana Kliniken
+Doctolib
+Ada Health
+Kaia Health
+Avi Medical
+Climedo
+Mindpeak
+Temedica
+Caspar Health
+Doctari
+Teleclinic
+Vara
+Smart Reporting
+Nelly
+Cara Care
+
+# Consulting, IT services, audit
+Deloitte
+EY
+KPMG
+McKinsey
+BCG
+Bain
+Roland Berger
+Oliver Wyman
+Simon-Kucher
+Porsche Consulting
+MHP
+Horváth
+Capgemini
+Atos
+Sopra Steria
+msg systems
+adesso
+Allgeier
+CGI
+NTT Data
+Infosys
+Wipro
+Cognizant
+TCS
+HCLTech
+Capco
+Zühlke
+Thoughtworks
+Netlight
+Valtech
+Publicis Sapient
+Accenture Song
+Bearingpoint
+Detecon
+Q_PERIOR
+Sopra
+Itemis
+Codecentric
+inovex
+TNG Technology Consulting
+Exxeta
+Diconium
+Reply
+Materna
+Bechtle
+Computacenter
+Cancom
+SVA
+Datev
+Fiducia
+
+# Energy and climate
+Uniper
+Vattenfall
+50Hertz
+Amprion
+TenneT
+TransnetBW
+Siemens Gamesa
+Enercon
+Sunfire
+Envision
+Northvolt
+CATL
+Ørsted
+Statkraft
+Octopus Energy
+Tibber
+Enviria
+Juwi
+ABO Energy
+Encavis
+BayWa
+Zolar
+Enpal
+1Komma5
+Sonnen
+Ampere
+Thermondo
+Node Energy
+Ostrom
+Ecoplanet
+Planetly
+Cloover
+Reev
+Wallbox
+Elli
+Ionity
+EnBW
+Thüga
+Stadtwerke München
+Mainova
+N-ERGIE
+
+# International tech with German offices
+Google
+Microsoft
+Amazon
+AWS
+Apple
+Meta
+Salesforce
+Oracle
+IBM
+Adobe
+Nvidia
+AMD
+Qualcomm
+NXP
+STMicroelectronics
+Texas Instruments
+Analog Devices
+Micron
+Huawei
+Cisco
+Ericsson
+Nokia
+Vodafone
+Telefonica
+Booking.com
+Expedia
+Uber
+Snowflake
+Canva
+Figma
+Atlassian
+Shopify
+HubSpot
+Zendesk
+Intercom
+Algolia
+Snyk
+JetBrains
+Bloomberg
+Spotify
+Netflix
+Workday
+ServiceNow
+Siemens Digital Industries Software
+Dassault Systemes
+PTC
+Autodesk
+Ansys
+Synopsys
+Cadence
+MathWorks
+Bosch.IO
+Mozilla
+Red Hat
+SUSE
+Canonical
+Celonis
+Personio
+DeepL
+Contentful
+Miro
+Notion
+Datadog
+MongoDB
+Elastic
+GitLab
+Cloudflare
+Stripe
+Databricks
+Palantir
+OpenAI
+Anthropic
+Mistral AI
+Hugging Face
+Scale AI
+Cohere
+Wolt
+Lieferando
+Just Eat Takeaway
+Bolt
+Free Now
+Miles
+Share Now
+Voi
+Lime
+Dott
+Flix
+Omio
+GetYourGuide
+HomeToGo
+Trivago
+Tourlane
+Holidu
+Sennder
+Forto
+InstaFreight
+Cargo.one
+Quantum Systems
+Helsing
+Isar Aerospace
+Neura Robotics
+Agile Robots
+Franka Robotics
+Wandelbots
+Magazino
+Konux
+NavVis
+Blickfeld
+Celus
+Aleph Alpha
+Black Forest Labs
+Parloa
+n8n
+Langfuse
+Cognigy
+Merantix
+Deepset
+Luminovo
+Twaice
+Kinexon
+
+# German start-ups and scale-ups
+Delivery Hero
+Flink
+Gorillas
+Knuspr
+Picnic
+Rewe Digital
+Grover
+Finn
+Auto1
+Wirkaufendeinauto
+Mobile.de
+Kleinanzeigen
+Immowelt
+Immoscout24
+McMakler
+Homeday
+Wunderflats
+Housinganywhere
+Taxfix
+Wundertax
+Smartsteuer
+Accountable
+SevDesk
+Lexware
+Candis
+Moss
+Spendesk
+Pleo
+Agicap
+Qonto
+Kontist
+Penta
+Solaris
+Upvest
+Lemon Markets
+Finanzguru
+Getsafe
+Wefox
+Clark
+Ottonova
+Element Insurance
+Hepster
+Friday Versicherung
+Coya
+Babbel
+Blinkist
+Komoot
+GoStudent
+Knowunity
+StudySmarter
+Simpleclub
+Sofatutor
+Masterplan
+Zenjob
+Studitemps
+Heyjobs
+Jobvalley
+Workwise
+Join
+Personio
+Leapsome
+Staffbase
+Workpath
+Factorial
+Kenjo
+Rippling
+Deel
+Remote
+Pitch
+Superchat
+Langdock
+Cosuno
+Buena
+Tacto
+Remberg
+Workist
+Xentral
+Everphone
+Cargoboard
+Statista
+Awin
+Simplesurance
+Egym
+Urban Sports Club
+Gymondo
+Freeletics
+Yfood
+Holy
+Ankerkraut
+Ooia
+Mammut
+Bergzeit
+Outfittery
+Kapten & Son
+Snocks
+Armedangels
+Vinted
+Shpock
+Ebay
+Etsy
+Zalando Lounge
+Lounge by Zalando
+Otto Payments
+Spryker
+Commercetools
+Emporix
+Shopware
+Plentymarkets
+JTL
+Billbee
+Sendcloud
+Parcel Lab
+Seven Senders
+Sennheiser
+Teufel
+Tado
+Gridx
+Sunhat
+Cleverly
+Ecosia
+Too Good To Go
+Vytal
+Einhorn
+Sirplus
+Rebuy
+Momox
+Medimops
+Back Market
+Refurbed
+Swapfiets
+Bonify
+Billomat
+FastBill
+Fyrst
+Kontoführung
+Vivid Money
+Bunq
+Tink
+Fintecture
+Unite
+Mercateo
+Wucato
+Contorion
+Hornbach Digital
+Manomano
+Sell X
+Pickware
+Store2be
+Instagrid
+Volocopter
+Lilium
+Vay
+Moia
+Holoride
+Arculus
+Fernride
+Driveblocks
+Motor Ai
+Avelios
+Kertos
+Heyflow
+Make.com
+Retool
+Typeform
+Hygraph
+Strapi
+Storyblok
+Directus
+Appwrite
+Supabase
+Neon
+Prisma
+Cloudsmith
+Grafana Labs
+Sumo Logic
+Dynatrace
+New Relic
+Instana
+Signavio
+LeanIX
+Usercentrics
+Cookiebot
+Sevenval
+Contentsquare
+Mapp
+Emarsys
+Inxmail
+CleverReach
+Brevo
+Teamviewer
+Anydesk
+Nextcloud
+Ionos
+Strato
+Hetzner
+Plusserver
+Stackit
+Open Telekom Cloud
