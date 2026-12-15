@@ -29,6 +29,7 @@ class CheckResult:
     baselined: dict[str, int] = field(default_factory=dict)
     skipped: list[str] = field(default_factory=list)
     not_due: list[str] = field(default_factory=list)   # heavy platforms waiting for their next slot
+    reposts: dict[str, list[tuple[Job, int]]] = field(default_factory=dict)  # dropped: (job, days since first copy)
 
 
 class Backoff:
@@ -108,20 +109,45 @@ CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "emb
 OLD_JOB_DAYS = 21
 
 
-def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> bool:
-    """True if a capped source itself dates this job weeks back. Unknown dates count as new."""
-    if company.type not in CAPPED_TYPES or not job.posted:
-        return False
+def _date(text: str) -> datetime | None:
+    """A source's posting date (ISO 8601 or RSS style) or a first-seen time; None if unreadable."""
+    if not text:
+        return None
     try:
-        posted = datetime.fromisoformat(job.posted)
+        when = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
         try:
-            posted = parsedate_to_datetime(job.posted)
+            when = parsedate_to_datetime(text)
         except (TypeError, ValueError):
-            return False
-    if posted.tzinfo is None:
-        posted = posted.replace(tzinfo=timezone.utc)
-    return (now or datetime.now(timezone.utc)) - posted > timedelta(days=OLD_JOB_DAYS)
+            return None
+    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> bool:
+    """True if a capped source itself dates this job weeks back. Unknown dates count as new."""
+    if company.type not in CAPPED_TYPES:
+        return False
+    posted = _date(job.posted)
+    return posted is not None and (now or datetime.now(timezone.utc)) - posted > timedelta(days=OLD_JOB_DAYS)
+
+
+# A job taken down and put up again under a new id is a repost. If the first copy went up this
+# long ago, the job is likely a ghost job (always open, rarely filled), so it is not alerted.
+REPOST_MAX_DAYS = 30
+# Boards listing many employers: the same title there is usually another employer's job.
+MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow"}
+
+
+def repost_age_days(store: Store, company: Company, job: Job, skip_ids: set[str],
+                    now: datetime | None = None) -> int | None:
+    """Days since the first copy of this job went up, if it is a repost; None if it is not."""
+    if company.type in MANY_EMPLOYERS:
+        return None
+    dates = [d for posted, seen in store.earlier_copies(company.name, job, skip_ids)
+             for d in (_date(posted), _date(seen)) if d is not None]
+    if not dates:
+        return None
+    return ((now or datetime.now(timezone.utc)) - min(dates)).days
 
 
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
@@ -189,6 +215,16 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
 
             matching = [j for j in new if company.filters.matches(j) and not is_old_posting(company, j)]
             matching = [j for j in (_with_page_location(j) for j in matching) if company.filters.location_ok(j.location)]
+            new_ids = {j.id for j in new}
+            fresh = []
+            for j in matching:
+                age = repost_age_days(store, company, j, new_ids)
+                if age is not None and age >= REPOST_MAX_DAYS:
+                    result.reposts.setdefault(company.name, []).append((j, age))
+                    log.info("REPOST (first up %d days ago, not alerted)  %s | %s", age, company.name, j.title)
+                else:
+                    fresh.append(j)
+            matching = fresh
             skipped = len(new) - len(matching)
             if matching:
                 result.alerted[company.name] = matching

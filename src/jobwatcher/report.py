@@ -156,6 +156,12 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
                 title = j.title.replace("|", "/")
                 loc = f" ({j.location.replace('|', '/')})" if j.location else ""
                 lines.append(f"| {company} | [{title}]({j.url}){loc} |")
+    if getattr(result, "reposts", None):
+        lines += ["", "### Reposted jobs, not alerted (first copy up 30+ days ago, likely ghost jobs)", "",
+                  "| Company | Job | First up |", "|---|---|---|"]
+        for company, items in sorted(result.reposts.items()):
+            for j, age in items:
+                lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {age} days ago |")
     if result.failed:
         lines += ["", "### Sites that failed", "", "| Company | Error |", "|---|---|"]
         for company, err in sorted(result.failed.items()):

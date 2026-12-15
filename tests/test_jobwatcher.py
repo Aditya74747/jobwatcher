@@ -1430,3 +1430,31 @@ def test_board_name_guesses_ignore_the_legal_form():
     assert slugs("VEOLO UG (haftungsbeschränkt)", "join") == ["veolo"]
     assert slugs("Weber & Sohn GmbH", "join") == ["weber-and-sohn", "weberandsohn"]
     assert slugs("Waldfriede e. V.", "join") == ["waldfriede"]
+
+
+def test_jobs_posted_again_long_after_the_first_copy_are_ghost_jobs(tmp_path):
+    from datetime import datetime, timezone
+
+    from jobwatcher.config import Company
+    from jobwatcher.store import Store
+    from jobwatcher.watcher import REPOST_MAX_DAYS, repost_age_days
+
+    store = Store(tmp_path / "jobs.db")
+    now = datetime(2026, 12, 15, 15, 0, tzinfo=timezone.utc)
+    company = Company(name="Acme", type="greenhouse", options={}, filters=Filters())
+    store.record("Acme", [
+        Job("1", "Werkstudent (w/m/d) IT-Systemadministration (IAM)", "u1", "Stuttgart, BW, Germany",
+            "2026-07-20T13:44:40.828Z"),
+        Job("2", "Working Student – Software Development", "u2", "St.Leon-Rot, Germany", "2026-12-14T15:13:28Z"),
+        Job("3", "Praktikum Data Science", "u3", "Berlin, Germany", "2026-10-01T00:00:00Z"),
+    ])
+    again = Job("4", "Werkstudent (w/m/d) IT-Systemadministration (IAM)", "u4", "Stuttgart, BW, Germany")
+    assert repost_age_days(store, company, again, {"4"}, now) >= REPOST_MAX_DAYS   # up since July: dropped
+    copy = Job("5", "Copy of Working Student - Software Development", "u5", "St.Leon-Rot, Germany")
+    assert repost_age_days(store, company, copy, {"5"}, now) < REPOST_MAX_DAYS     # 1 day: still alerted
+    elsewhere = Job("6", "Praktikum Data Science", "u6", "München, Germany")
+    assert repost_age_days(store, company, elsewhere, {"6"}, now) is None          # other city: another job
+    brand_new = Job("7", "Praktikum KI", "u7", "Berlin, Germany")
+    assert repost_age_days(store, company, brand_new, {"7"}, now) is None
+    agency = Company(name="Acme", type="arbeitsagentur", options={}, filters=Filters())
+    assert repost_age_days(store, agency, again, {"4"}, now) is None               # many employers share titles

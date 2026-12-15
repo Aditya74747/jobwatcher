@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import re
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .config import fold
 from .models import Job
 
 _SCHEMA = """
@@ -34,6 +36,13 @@ CREATE TABLE IF NOT EXISTS backoff (
     wait      INTEGER NOT NULL
 );
 """
+
+
+def same_job_key(text: str) -> str:
+    """Title or place reduced for comparing postings: accents, case, punctuation and a
+    "Copy of" prefix (left by some job systems when a job is posted again) don't count."""
+    text = re.sub(r"\W+", " ", fold(text)).strip()
+    return re.sub(r"^(copy of|kopie von) ", "", text)
 
 
 def _now() -> str:
@@ -84,6 +93,22 @@ class Store:
                 if cur.rowcount:
                     new.append(job)
         return new
+
+    def earlier_copies(self, company: str, job: Job, skip_ids: set[str]) -> list[tuple[str, str]]:
+        """Earlier jobs of this company with the same title (and place, when both name one),
+        as (posted, first_seen). A job posted again under a new id shows up here."""
+        title, place = same_job_key(job.title), same_job_key(job.location)
+        found = []
+        for jid, t, loc, posted, seen in self.db.execute(
+            "SELECT job_id, title, location, posted, first_seen FROM jobs WHERE company = ?", (company,)
+        ):
+            if jid in skip_ids or same_job_key(t) != title:
+                continue
+            other = same_job_key(loc)
+            if place and other and other != place:
+                continue
+            found.append((posted, seen))
+        return found
 
     def recent(self, limit: int = 30, company: str | None = None) -> list[tuple[str, str, Job]]:
         """Most recently discovered jobs, as (first_seen, company, job)."""
