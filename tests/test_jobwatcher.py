@@ -1570,3 +1570,24 @@ def test_tech_inside_other_jobs_counts_but_does_not_rescue_unwanted_fields(monke
                "Werkstudent Graphic Design & Digital Content Production", "Praktikum Marketing (m/w/d)"]
     assert [t for t in kept if not f.matches(Job("x", t, "u"))] == []
     assert [t for t in dropped if f.matches(Job("x", t, "u"))] == []
+
+
+def test_german_ai_and_data_compounds_count_but_not_lookalikes(monkeypatch):
+    monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "test")
+    f = load(Path(__file__).parent.parent / "config.toml").filters
+    kept = ["Praktikant/in Stammdatenmanagement (m/w/d)", "Werkstudent:in Multikopterbefliegung & Geodaten",
+            "Masterarbeit Fachkontext für Sprachmodelle im Controlling", "Praktikum Analyse Sensordaten (w/m/d)",
+            "Masterarbeit: Reinforcement Learning & Multi-Agenten-Systeme", "Praktikum mit Künstlicher Intelligenz",
+            "Werkstudent Maschinelles Lernen", "Abschlussarbeit Datenbankoptimierung", "Werkstudent KI-gestützte Prozesse",
+            "Studienbegleitende Tätigkeit Softwareentwicklung (m/w/d)"]
+    dropped = ["Werkstudent Kandidatenmanagement (m/w/d)", "Werkstudent Datenschutz (m/w/d)",
+               "Praktikum Soldaten-Betreuung", "Werkstudent Kundenservice (m/w/d)"]
+    assert [t for t in kept if not f.matches(Job("x", t, "u"))] == []
+    assert [t for t in dropped if f.matches(Job("x", t, "u"))] == []
+
+
+def test_a_star_inside_a_keyword_is_refused():
+    import pytest
+    from jobwatcher.config import ConfigError, keyword_regex
+    with pytest.raises(ConfigError):
+        keyword_regex(["kunstlich* intelligenz"])

@@ -38,7 +38,7 @@ Two goals rank above everything else:
 | `alert_text.py` | What each alert says, made to be read in two seconds by someone applying in a sprint: title `<kind emoji> <kind> · <employer>` (🎓 Thesis, 🔬 HiWi, 🧪 Internship, 💼 Werkstudent, 📌 other), then the job title, field (🤖 AI · 📊 Data · 💻 Software), 📍 place · 🏠 remote · 🕒 age, 🗓 start · ⏳ duration, 👥 openings, ⚠️ mandatory internship, ↻ recent repost. No "New job" wording (owner's choice) |
 | `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
 
-Tests: `uv run pytest` (about 116 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
+Tests: `uv run pytest` (about 118 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
 
 ## Data files
 
@@ -120,7 +120,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 ## Matching (filters in `config.toml`)
 
 - **Accents ignored:** title, location and keywords all go through `fold()`, so "München" = "munchen" and "Stażysta" = "stazysta".
-- **Keywords:** whole words; a `*` at either end allows more letters there; `=remote` matches the whole text exactly.
+- **Keywords:** whole words; a `*` at either end allows more letters there; `=remote` matches the whole text exactly. A `*` inside a keyword ("kunstlich* intelligenz") is refused with a config error: write each form out ("kunstliche intelligenz", "kunstlicher intelligenz").
 - **Include** covers German, English, French, Italian, Spanish/Portuguese, Dutch, Polish/Czech, Nordic, Hungarian and Romanian student words.
 - **Field of work:**
   - `avoid` drops mechanical, production and electrical jobs, unless the title also has a `field` word, so a data or AI job in production is kept.
@@ -132,6 +132,8 @@ A round lasts as long as its **longest single-site queue**, because each site ge
   - `field` (strong): AI, data, software, also in French/Spanish/Italian/Dutch/Polish ("IA", "données", "logiciel", "informatique"…) and tools (Salesforce, Power Apps, VBA, APIs, digital twin, process mining…). A strong word also rescues a job in an `avoid` field.
   - `broad`: digital, tech/technology, e-commerce, SEO, CRM, simulation, modelling, optimization, automation, reporting, robotics, embedded, quantum… They count for `only_field` but do **not** rescue an `avoid` job, so "Production Technology Assembly" and "HR Digital Transformation" stay out.
   - Measured on one day of the `state` DB: 475 more student jobs in Europe pass (e.g. "Stage Ingénieur – Solutions IA", "Salesforce Center of Excellence", "Tech Advisory", "Quantum Compilation Intern"). To find new missing words, list the jobs `matches` drops and count their title words.
+- **German compounds** (owner's report, 2026-12-16): AI and data hide inside longer words: Stammdatenmanagement, Geodaten, Sensordaten, Sprachmodelle, Multi-Agenten, "mit Künstlicher Intelligenz", "maschinelles Lernen". They're listed one by one in `field`; never use "*daten" (matches Kandidaten, Soldaten) or "daten*" (matches Datenschutz, a legal job).
+- **Part-time student jobs:** a title needs a student word; "studienbegleitend" counts. Plain "Teilzeit", "Aushilfe" or "Minijob" don't: in the data those were regular staff jobs ("Senior Data Architect, part-time"). The Agency is also searched for "Studentenjob", "Studentische Hilfskraft", "Studierende" and "Bachelorarbeit", which is how part-time jobs for students are often listed there. Job descriptions aren't read: most sources list titles only, and opening every job would multiply requests.
 - **A company's own name is not a field word:** "sap" is a field word, so every SAP title used to pass. `Filters.own_name` removes the name from the title before the field check.
 - **Agency search words** (`tags`) count as a field match only when neither title nor occupation is in `avoid`.
 - **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").

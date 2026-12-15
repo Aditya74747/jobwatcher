@@ -42,7 +42,7 @@ include = [
   "werkstud*", "studentisch*", "studierend*", "*student*",
   "*praktikum*", "praktika", "praktikant*", "praxissemester*", "ferialjob*", "ferialpraxis*",
   "abschlussarbeit*", "masterarbeit*", "bachelorarbeit*", "diplomarbeit*", "studienarbeit*", "semesterarbeit*",
-  "masterand*", "bachelorand*", "diplomand*", "hiwi", "*hilfskraft", "*hilfskrafte",
+  "masterand*", "bachelorand*", "diplomand*", "hiwi", "studienbegleit*", "*hilfskraft", "*hilfskrafte",
   # English
   "working student*", "intern", "interns", "internship*", "*thesis", "theses",
   "placement student*", "industrial placement*", "placement year", "year in industry",
@@ -109,7 +109,7 @@ field = [
   "statistik*", "algorithm*", "automation engineer*",
   # the same in other European languages ("ia" is AI in French, Spanish, Italian, Portuguese)
   "ia", "intelligence artificielle", "intelligenza artificiale", "inteligencia artificial",
-  "sztuczn* inteligencj*", "kunstmatige intelligentie", "apprentissage automatique",
+  "sztuczna inteligencja", "sztucznej inteligencji", "sztuczna inteligencje", "kunstmatige intelligentie", "apprentissage automatique",
   "informatique", "informatica", "informatico", "informatyk*", "informatiker*",
   "donnees", "dati", "datos", "dados", "gegevens", "logiciel*", "developpeur*", "sviluppat*",
   "desarrollador*", "programador*", "programmeur*", "ontwikkelaar*", "programist*",
@@ -118,6 +118,21 @@ field = [
   "c++", "c#", "linux", "kubernetes", "api", "apis", "saas", "digital twin", "process mining",
   "dashboard*", "user experience", "chatbot*", "agentic", "prompt engineering", "test automation",
   "testautomatis*", "data-driven", "datengetrieben*", "virtual reality", "augmented reality",
+  # German AI words with their grammatical endings ("mit Künstlicher Intelligenz", "maschinellen Lernens")
+  "kunstliche intelligenz", "kunstlicher intelligenz", "kunstlichen intelligenz", "maschinelles lernen", "maschinellen lernens", "maschinelle lernen", "maschinellem lernen", "*sprachmodell*", "large language model*", "neuronale netz*", "neuronalen netz*", "neuronaler netz*",
+  "bildverarbeitung*", "multi agent*", "ki agent*", "applied scien*",
+  # data inside German compound words. Listed one by one, not "*daten": that would also match
+  # Kandidaten (recruiting) and Soldaten, and "daten*" would match Datenschutz (legal).
+  "datenbank*", "datenmodell*", "datenmanagement*", "datenverwaltung*", "datenpflege*", "datenbedarf*",
+  "datenplattform*", "datenstrategie*", "datenarchitektur*", "datenintegration*", "datenverarbeitung*",
+  "datenmigration*", "datenerfassung*", "datenaufbereitung*", "datenvisualisierung*", "datenmodellierung*",
+  "datenpipeline*", "datenstrom*", "datensatz*", "datensatze*",
+  "stammdaten*", "geodaten*", "produktdaten*", "sensordaten*", "bilddaten*", "bewegungsdaten*", "sachdaten*",
+  "messdaten*", "fahrzeugdaten*", "forschungsdaten*", "kundendaten*", "finanzdaten*", "betriebsdaten*",
+  "maschinendaten*", "prozessdaten*", "testdaten*", "versuchsdaten*", "erprobungsdaten*", "qualitatsdaten*",
+  "rohdaten*", "metadaten*", "echtzeitdaten*", "energiedaten*", "auftragsdaten*", "materialdaten*",
+  "logistikdaten*", "verkehrsdaten*", "umweltdaten*", "klimadaten*", "satellitendaten*", "geschaftsdaten*",
+  "wirkungsgraddaten*", "qualifikationsdaten*", "patientendaten*", "gesundheitsdaten*", "massendaten*",
 ]
 # Broader tech words: they make a job count for `only_field` (a digital marketing or simulation job
 # has technology in it), but unlike `field` words they don't rescue a job in an `avoid` field, so
@@ -2798,7 +2813,9 @@ type = "arbeitsagentur"
 only_field = true
 published_days = 1
 search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit", "Working Student", "Internship",
-          "Werkstudent KI", "Werkstudent Data", "Praktikum KI", "Praktikum Data"]
+          "Werkstudent KI", "Werkstudent Data", "Praktikum KI", "Praktikum Data",
+          # part-time jobs meant for students are often listed under these words instead
+          "Studentenjob", "Studentische Hilfskraft", "Studierende", "Bachelorarbeit"]
 
 [[company]]
 name = "Slack"
@@ -4307,7 +4324,7 @@ type = "smartrecruiters"
 company = "ATUAuto-Teile-Unger"
 
 [[company]]
-name = "Bertelsmann-Jobs"
+name = "Bertelsmann (international)"
 type = "smartrecruiters"
 company = "Bertelsmann-Jobs"
 
@@ -4422,7 +4439,7 @@ type = "smartrecruiters"
 company = "RheinGroup"
 
 [[company]]
-name = "Dein Einstieg bei der ]init[ AG"
+name = "]init[ AG"
 type = "personio"
 account = "init-ag"
 domain = "jobs.personio.com"
@@ -4599,11 +4616,6 @@ type = "greenhouse"
 board = "feverup"
 
 [[company]]
-name = "HR Dpt."
-type = "smartrecruiters"
-company = "HRDpt"
-
-[[company]]
 name = "Anton Paar"
 type = "smartrecruiters"
 company = "AntonPaar1"
@@ -4699,7 +4711,7 @@ type = "smartrecruiters"
 company = "rexel1"
 
 [[company]]
-name = "sungrow-emea"
+name = "Sungrow EMEA"
 type = "personio"
 account = "sungrow-emea"
 domain = "jobs.personio.com"
@@ -4838,7 +4850,7 @@ account = "gambit"
 domain = "jobs.personio.com"
 
 [[company]]
-name = "AccorHotel"
+name = "Accor Hotels"
 type = "smartrecruiters"
 company = "AccorHotel"
 

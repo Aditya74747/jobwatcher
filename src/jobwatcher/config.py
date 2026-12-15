@@ -64,6 +64,8 @@ def keyword_regex(keywords: list[str]) -> re.Pattern[str] | None:
         core = k.strip("*")
         if not core:
             continue
+        if "*" in core:
+            raise ConfigError(f'Keyword "{k}": * works only at the start or end of a keyword, not inside it')
         body = r"[\s\-_/]+".join(re.escape(w) for w in re.split(r"[\s\-_/]+", core) if w)
         # Word boundaries apply only where the keyword itself starts/ends with a letter or digit,
         # so ", de" still matches the end of "Regensburg, BY, DE".
