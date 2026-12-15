@@ -25,6 +25,7 @@ PLATFORMS = {
     "smartrecruiters": "company",
     "recruitee": "account",
     "join": "company",
+    "teamtailor": "url",      # read as an RSS feed: https://NAME.teamtailor.com/jobs.rss
 }
 # Workable is left out: it rate-limits quickly (a day-long pause after a few hundred guesses).
 # Companies on Workable can still be added one by one with `jobwatcher add`.
@@ -44,7 +45,13 @@ class Hit:
     students: int
 
     def line(self) -> str:
+        if self.platform == "teamtailor":
+            return f"{self.name} | {_teamtailor_feed(self.slug)} | rss"
         return f"{self.name} | {self.slug} | {self.platform}"
+
+
+def _teamtailor_feed(slug: str) -> str:
+    return f"https://{slug}.teamtailor.com/jobs.rss"
 
 
 def slugs(name: str, platform: str) -> list[str]:
@@ -71,9 +78,12 @@ def slugs(name: str, platform: str) -> list[str]:
 
 
 def _try(name: str, platform: str, slug: str, filters: Filters, germany: Filters) -> Hit | None:
-    options: dict = {PLATFORMS[platform]: slug}
+    if platform == "teamtailor":
+        kind, options = "rss", {"url": _teamtailor_feed(slug)}
+    else:
+        kind, options = platform, {PLATFORMS[platform]: slug}
     try:
-        jobs: list[Job] = fetch_jobs(Company(name, platform, options, filters))
+        jobs: list[Job] = fetch_jobs(Company(name, kind, options, filters))
     except Exception:  # noqa: BLE001 - most guesses simply do not exist
         return None
     if not jobs:

@@ -488,7 +488,7 @@ def rss(c: Company) -> list[Job]:
     else:
         # `more_urls`: further feeds of the same network, read one after another; a job on several
         # of them (same id) counts once. A feed that fails is skipped while others still work.
-        urls = [template] + _as_list(c.options.get("more_urls"))
+        urls = [template] + [u for u in _as_list(c.options.get("more_urls")) if u]
     jobs: dict[str, Job] = {}
     errors = []
     for url in urls:

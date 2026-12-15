@@ -4082,3 +4082,48 @@ url = "https://gafsgi.wd5.myworkdayjobs.com/BMIDE"
 name = "Clarios"
 type = "workday"
 url = "https://clarios.wd5.myworkdayjobs.com/clarioscareers"
+
+[[company]]
+name = "Alexander Thamm"
+type = "personio"
+account = "alexander-thamm-gmbh"
+
+[[company]]
+name = "Careship"
+type = "join"
+company = "careship"
+
+[[company]]
+name = "Comma Soft"
+type = "personio"
+account = "comma-soft"
+
+[[company]]
+name = "Fincompare"
+type = "join"
+company = "fincompare"
+
+[[company]]
+name = "Jameda"
+type = "ashby"
+board = "jameda"
+
+[[company]]
+name = "Phoenix Contact"
+type = "greenhouse"
+board = "phoenixcontact"
+
+[[company]]
+name = "Smartbroker"
+type = "personio"
+account = "smartbroker"
+
+[[company]]
+name = "Bayer"
+type = "workday"
+url = "https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site"
+
+[[company]]
+name = "TeamViewer"
+type = "rss"
+url = "https://teamviewer.teamtailor.com/jobs.rss"

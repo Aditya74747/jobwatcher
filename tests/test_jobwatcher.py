@@ -1539,3 +1539,19 @@ def test_a_network_of_portals_shows_each_vacancy_once(monkeypatch):
     assert jobs[0].employer == "Acme GmbH"
     plain = Company(name="Uni", type="rss", filters=Filters(), options={"url": "https://a.example/f.atom"})
     assert sources.rss(plain)[0].employer == ""                                 # a department isn't an employer
+
+
+def test_teamtailor_boards_are_found_as_feeds():
+    from jobwatcher.discover import PLATFORMS, Hit, slugs
+    assert "teamtailor" in PLATFORMS and slugs("Too Good To Go", "teamtailor")[0] == "toogoodtogo"
+    assert Hit("Acme", "teamtailor", "acme", 3, 3, 1).line() == "Acme | https://acme.teamtailor.com/jobs.rss | rss"
+
+
+def test_a_single_feed_needs_no_more_urls(monkeypatch):
+    asked = []
+    def fake(url, **kw):
+        asked.append(url)
+        return b'<rss><channel><item><title>Werkstudent Data</title><link>https://x/1</link></item></channel></rss>'
+    monkeypatch.setattr(sources, "request", fake)
+    jobs = sources.rss(Company(name="One", type="rss", filters=Filters(), options={"url": "https://x/jobs.rss"}))
+    assert asked == ["https://x/jobs.rss"] and [j.url for j in jobs] == ["https://x/1"]
