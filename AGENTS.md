@@ -111,6 +111,9 @@ A round lasts as long as its **longest single-site queue**, because each site ge
   - `field` lists the wanted tech, software, AI and data words.
   - `only_field = true` is set **globally** (owner's choice, 2026-12-15): companies of every sector are watched, but alerts come only for tech/software/AI/data student jobs, including non-tech jobs whose title mentions AI or data. A company can set `only_field = false` to get all its student jobs. `only_field` requires a `field` word. The listed occupation counts only when the title is generic, because the Agency's occupation labels can be wrong (a warehouse job was labelled "Informatik").
 - **No cybersecurity** (owner's choice): cyber…, …security…, IT-/Informations-/Cybersicherheit, pentest, SOC, SIEM and ISMS are in `exclude`, so they're dropped even when the title also mentions data or AI.
+- **No HR / People & Culture** (owner's choice, 2026-12-15): "people and culture" and "people development" are in `exclude` (always dropped). General HR words (hr, recruiting, personalentwicklung…) are in `avoid`, so they're kept only when the title itself names data, AI or software ("HR Analytics").
+- **A company's own name is not a field word:** "sap" is a field word, so every SAP title used to pass. `Filters.own_name` removes the name from the title before the field check.
+- **Agency search words** (`tags`) count as a field match only when neither title nor occupation is in `avoid`.
 - **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").
 - **Locations:**
   - Countries, codes and big cities in Europe. The UK is deliberately out (not EU), and a job with no location is kept.

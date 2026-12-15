@@ -74,6 +74,8 @@ exclude = [
   "cyber*", "*security*", "it-sicherheit*", "informationssicherheit*", "cybersicherheit*",
   "datensicherheit*", "netzwerksicherheit*", "pentest*", "penetration test*", "soc", "siem", "isms",
   "incident response",
+  # no People & Culture jobs (owner's choice), whatever else the title says
+  "people and culture", "people & culture", "people culture", "people development",
 ]
 # Fields of work that are NOT wanted: a job whose title mentions one of these is dropped, unless its
 # title also mentions a `field` word below (e.g. "Datenanalyse in der Produktion" is kept).
@@ -83,6 +85,11 @@ avoid = [
   "assembly", "elektrotechnik*", "electrical*", "elektrik*", "elektroniker*", "elektronik*",
   "electronics", "schaltschrank*", "instandhaltung*", "werkzeug*", "cnc", "schweiss*",
   "verfahrenstechnik*", "fahrzeugtechnik*", "antriebstechnik*", "hardware*", "hochspannung*",
+  "karosserie*",
+  # HR (owner's choice); kept only when the title itself names data, AI or software ("HR Analytics")
+  "hr", "human resources", "personalwesen", "personalentwicklung*", "personalabteilung*",
+  "personalmanagement*", "personalmarketing*", "personalreferent*", "recruiting*", "recruitment*", "recruiter*",
+  "talent acquisition", "talent management", "employer branding", "learning and development",
 ]
 # Alerts only for jobs in the wanted fields below (tech, software, AI, data), from every source and
 # every sector: a non-tech job counts when its title mentions AI or data. Set false (here or for one

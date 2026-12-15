@@ -658,7 +658,7 @@ def test_company_without_location_rule_is_not_rejected(monkeypatch):
 # --- the real config.toml: multilingual student titles and European locations -----------
 
 STUDENT_TITLES = [
-    "Werkstudent:in Data (m/w/d)", "Werkstudierende HR", "Pflichtpraktikum Marketing", "Praktikant*in Controlling",
+    "Werkstudent:in Data (m/w/d)", "Werkstudierende Einkauf", "Pflichtpraktikum Marketing", "Praktikant*in Controlling",
     "Ferialpraktikum Technik", "Diplomarbeit: Batteriealterung", "Semesterarbeit Robotik",
     "Studentische Hilfskraft (HiWi)", "Masterthesis AI", "Bachelor Thesis", "Working Student Sales",
     "Summer Intern 2027", "Internship – Finance", "Stage de fin d'études - Data",
@@ -666,7 +666,7 @@ STUDENT_TITLES = [
     "Stagista Ufficio Acquisti", "Tesi di laurea in ingegneria", "Prácticas en Finanzas", "Becario/a IT",
     "Estágio em Engenharia", "Afstudeerstage Data Science", "Stagiair Marketing", "Stażysta ds. finansów",
     "Praktyki letnie", "Exjobb: Machine Learning", "Examensarbete inom AI", "Studentermedhjælper til IT",
-    "Harjoittelija, talous", "Diplomityö: robotiikka", "Gyakornok - HR", "Summer Analyst Program",
+    "Harjoittelija, talous", "Diplomityö: robotiikka", "Gyakornok - Marketing", "Summer Analyst Program",
     "Industrial Placement Year 2027", "Student Assistant", "Thesis student",
 ]
 NOT_STUDENT_TITLES = [
@@ -1301,3 +1301,21 @@ def test_us_job_without_location_is_not_alerted(tmp_path, monkeypatch):
     [(company, sent)] = rec.sent
     assert [(j.id, j.location) for j in sent] == [("3", "Dortmund - Germany"), ("4", "")]   # US dropped, unknown kept
     store.close()
+
+
+def test_hr_jobs_and_company_names_do_not_pass_as_tech(monkeypatch):
+    monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "test")
+    cfg = load(Path(__file__).parent.parent / "config.toml")
+    by_name = {c.name: c.filters for c in cfg.companies}
+    sap, agency, conti = by_name["SAP"], by_name["Jobbörse Arbeitsagentur"], by_name["Continental"]
+    def ok(f, title, **extra):
+        return f.matches(Job("x", title, "u", "Berlin, Germany", **extra))
+    assert not ok(conti, "Mandatory Internship – People and Culture Development / Learning Team")
+    assert not ok(conti, "Werkstudent People & Culture Data Analytics")
+    assert not ok(conti, "Werkstudent HR (m/w/d)") and ok(conti, "Praktikum HR Analytics")
+    assert not ok(sap, "SAP iXp Intern - People & Culture Local Services")
+    assert not ok(sap, "SAP iXp Intern - Marketing") and ok(sap, "SAP iXp Intern - Software Development")
+    assert ok(conti, "Werkstudent SAP Basis")                      # SAP is a field word everywhere else
+    assert not ok(agency, "Werkstudent Karosserieentwicklung", tags="Werkstudent KI")
+    assert not ok(agency, "Werkstudent Entwicklung", tags="Werkstudent KI", category="Ingenieur/in - Fahrzeugtechnik")
+    assert ok(agency, "Werkstudent Vertrieb", tags="Werkstudent KI", category="Kaufmann/-frau")

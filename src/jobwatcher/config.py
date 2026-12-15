@@ -99,6 +99,8 @@ class Filters:
     field: list[str] = field(default_factory=list)
     # When true, a job must mention a `field` word (used for job boards of all employers).
     only_field: bool = False
+    # The company's own name is not a field word: "SAP iXp Intern - Marketing" at SAP is marketing.
+    own_name: str = ""
 
     def __post_init__(self) -> None:
         self._include = keyword_regex(self.include)
@@ -115,9 +117,13 @@ class Filters:
         if not self._field:
             return False
         title = fold(job.title)
+        if self.own_name:
+            title = re.sub(rf"(?<!\w){re.escape(fold(self.own_name))}(?!\w)", " ", title)
         if self._field.search(title):
             return True
-        if job.tags and self._field.search(fold(job.tags)):
+        # Found by a field search ("Werkstudent KI"), unless title or occupation is an unwanted field.
+        unwanted = self._avoid and (self._avoid.search(title) or self._avoid.search(fold(job.category)))
+        if job.tags and not unwanted and self._field.search(fold(job.tags)):
             return True
         return bool(job.category and _is_generic(title, self._include) and self._field.search(fold(job.category)))
 
@@ -220,6 +226,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         avoid=_str_list(table["avoid"], f"{where}.avoid") if "avoid" in table else fallback.avoid,
         field=_str_list(table["field"], f"{where}.field") if "field" in table else fallback.field,
         only_field=bool(table["only_field"]) if "only_field" in table else fallback.only_field,
+        own_name=str(table.get("name") or ""),
     )
 
 
