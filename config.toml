@@ -2150,3 +2150,43 @@ site = "matchgroup"
 name = "Keyrock"
 type = "ashby"
 board = "Keyrock"
+
+[[company]]
+name = "Maki People"
+type = "ashby"
+board = "maki"
+
+[[company]]
+name = "Peec AI"
+type = "ashby"
+board = "peec"
+
+[[company]]
+name = "LIQID"
+type = "ashby"
+board = "liqid-lig"
+
+[[company]]
+name = "Kijimea"
+type = "ashby"
+board = "kijimea"
+
+[[company]]
+name = "8returns"
+type = "ashby"
+board = "8returns"
+
+[[company]]
+name = "Omaze"
+type = "ashby"
+board = "omaze"
+
+[[company]]
+name = "Pennylane"
+type = "ashby"
+board = "pennylane"
+
+[[company]]
+name = "Sorare"
+type = "ashby"
+board = "sorare"
