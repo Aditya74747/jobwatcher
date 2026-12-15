@@ -76,6 +76,10 @@ def keyword_regex(keywords: list[str]) -> re.Pattern[str] | None:
 def _is_generic(title: str, student_words: re.Pattern[str] | None) -> bool:
     """True for titles like "Werkstudent (m/w/d)" that name no field at all."""
     rest = re.sub(r"\([^)]*\)|\b[mwdfx]\s*/\s*[mwdfx](\s*/\s*[mwdfx])?\b", " ", title)
+    # Working hours say nothing about the field: "Studentische Beschäftigung mit 40 Monatsstunden".
+    rest = re.sub(r"\b(mit|bis zu|ca|pro|je)?\s*\d+\s*(monats|wochen)?(stunden|std|h)\b\.?(\s*(pro|im|/)\s*(monat|woche))?"
+                  r"|\b(teilzeit|vollzeit|befristet|unbefristet)\b"
+                  r"|\b(beschaftigung|assistant|assistenz|mitarbeit\w*|kraft|stelle|stellen|position|job)\b", " ", rest)
     if student_words:
         rest = student_words.sub(" ", rest)
     return len(re.sub(r"[^a-z]", "", rest)) < 4

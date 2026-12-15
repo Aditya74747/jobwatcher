@@ -1487,3 +1487,33 @@ def test_alerts_say_kind_field_place_and_freshness_at_a_glance():
     assert "🏠 remote/hybrid" in msg
     title, msg = describe("Sanofi", Job("4", "Stage 6 mois - Data Scientist IA générative", "u", "Lyon"), now=now)
     assert title.startswith("🧪 Internship") and "🤖 AI · 📊 Data" in msg and "⏳ 6 mois" in msg
+
+
+def test_university_atom_feed_judged_by_department_when_the_title_is_generic():
+    feed = b'''<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>tag:jobs.example.edu,2023:Vacancy/1</id>
+    <published>2026-12-09T10:00:00+01:00</published>
+    <link rel="alternate" type="text/html" href="https://jobs.example.edu/en/job-postings/1"/>
+    <title>Studentische Besch\xc3\xa4ftigung mit 40
+      Monatsstunden</title>
+    <summary type="html">&lt;p&gt;Unterst\xc3\xbctzung bei Machine-Learning-Experimenten&lt;/p&gt;</summary>
+    <author><name>Fakult\xc3\xa4t IV - Elektrotechnik und Informatik, Institut f\xc3\xbcr Softwaretechnik</name></author>
+  </entry>
+  <entry>
+    <id>tag:jobs.example.edu,2023:Vacancy/2</id>
+    <link rel="alternate" href="https://jobs.example.edu/en/job-postings/2"/>
+    <title>Studentische Besch\xc3\xa4ftigung mit 80 Monatsstunden</title>
+    <summary type="html">Betreuung von Versuchen zur Leistungselektronik</summary>
+    <author><name>Fakult\xc3\xa4t IV - Elektrotechnik und Informatik, FG Leistungselektronik</name></author>
+  </entry>
+</feed>'''
+    ml, power = sources.rss_jobs(feed)
+    assert (ml.id, ml.url, ml.title) == ("tag:jobs.example.edu,2023:Vacancy/1", "https://jobs.example.edu/en/job-postings/1",
+                                         "Studentische Beschäftigung mit 40 Monatsstunden")
+    assert ml.category.startswith("Institut für Softwaretechnik – Unterstützung bei Machine-Learning")
+    filters = Filters(include=["studentische*", "werkstudent*"], field=["machine learning", "*software*", "informatik"],
+                      avoid=["elektrotechnik", "leistungselektronik"], only_field=True)
+    assert filters.matches(ml)
+    assert not filters.matches(power)       # the faculty name "…und Informatik" alone doesn't count

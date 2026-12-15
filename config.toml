@@ -3778,3 +3778,251 @@ account = "welotec"
 name = "Westfalia Immobilienverwaltung GmbH"
 type = "personio"
 account = "westfalia-immobilienverwaltung-gmbh"
+
+[[company]]
+name = "RWTH Aachen University"
+type = "html"
+url = "https://www.rwth-aachen.de/cms/root/Die-RWTH/Arbeiten-an-der-RWTH/~buym/Stellenangebote/"
+link_pattern = "/go/id/kbag/file/V\\d+/"
+careers_url = "https://www.rwth-aachen.de/cms/root/Die-RWTH/Arbeiten-an-der-RWTH/~buym/Stellenangebote/"
+
+[[company]]
+name = "TU Berlin"
+type = "rss"
+url = "https://www.jobs.tu-berlin.de/en/job-postings.atom"
+careers_url = "https://www.jobs.tu-berlin.de/en/job-postings"
+
+[[company]]
+name = "Alan"
+type = "ashby"
+board = "alan"
+
+[[company]]
+name = "ANYbotics"
+type = "lever"
+site = "anybotics"
+
+[[company]]
+name = "Anyline"
+type = "personio"
+account = "anyline-gmbh"
+
+[[company]]
+name = "Apify"
+type = "ashby"
+board = "apify"
+
+[[company]]
+name = "Bitmovin"
+type = "greenhouse"
+board = "bitmovin"
+
+[[company]]
+name = "BlaBlaCar"
+type = "lever"
+site = "blablacar"
+
+[[company]]
+name = "Brainly"
+type = "ashby"
+board = "brainly"
+
+[[company]]
+name = "Bynder"
+type = "ashby"
+board = "bynder"
+
+[[company]]
+name = "Cabify"
+type = "greenhouse"
+board = "cabify"
+
+[[company]]
+name = "Chargepoint"
+type = "greenhouse"
+board = "chargepoint"
+
+[[company]]
+name = "Climeworks"
+type = "recruitee"
+account = "climeworks"
+
+[[company]]
+name = "Cognite"
+type = "greenhouse"
+board = "cognite"
+
+[[company]]
+name = "Docplanner"
+type = "ashby"
+board = "docplanner"
+
+[[company]]
+name = "Doctorly"
+type = "personio"
+account = "doctorly"
+
+[[company]]
+name = "Doctrine"
+type = "lever"
+site = "doctrine"
+
+[[company]]
+name = "Dust"
+type = "ashby"
+board = "dust"
+
+[[company]]
+name = "Epidemic Sound"
+type = "ashby"
+board = "epidemic-sound"
+
+[[company]]
+name = "Frontify"
+type = "ashby"
+board = "frontify"
+
+[[company]]
+name = "H Company"
+type = "ashby"
+board = "hcompany"
+
+[[company]]
+name = "Instagrid"
+type = "recruitee"
+account = "instagrid"
+
+[[company]]
+name = "Ivalua"
+type = "greenhouse"
+board = "ivalua"
+
+[[company]]
+name = "Jobandtalent"
+type = "lever"
+site = "jobandtalent"
+
+[[company]]
+name = "Ledger"
+type = "ashby"
+board = "ledger"
+
+[[company]]
+name = "Lunar"
+type = "ashby"
+board = "lunar"
+
+[[company]]
+name = "Marvel Fusion"
+type = "greenhouse"
+board = "marvelfusion"
+
+[[company]]
+name = "Mentimeter"
+type = "greenhouse"
+board = "mentimeter"
+
+[[company]]
+name = "Mirakl"
+type = "greenhouse"
+board = "mirakl"
+
+[[company]]
+name = "Nabla"
+type = "ashby"
+board = "nabla"
+
+[[company]]
+name = "Nexthink"
+type = "smartrecruiters"
+company = "Nexthink"
+
+[[company]]
+name = "Oura"
+type = "greenhouse"
+board = "oura"
+
+[[company]]
+name = "Photoroom"
+type = "ashby"
+board = "photoroom"
+
+[[company]]
+name = "Planet A Foods"
+type = "personio"
+account = "planetafoods"
+
+[[company]]
+name = "Planet Labs"
+type = "greenhouse"
+board = "planetlabs"
+
+[[company]]
+name = "Poolside"
+type = "ashby"
+board = "poolside"
+
+[[company]]
+name = "Proxima Fusion"
+type = "ashby"
+board = "proxima-fusion"
+
+[[company]]
+name = "Qualtrics"
+type = "greenhouse"
+board = "qualtrics"
+
+[[company]]
+name = "Rohlik"
+type = "ashby"
+board = "rohlik"
+
+[[company]]
+name = "Satispay"
+type = "ashby"
+board = "satispay"
+
+[[company]]
+name = "Shift Technology"
+type = "greenhouse"
+board = "shifttechnology"
+
+[[company]]
+name = "Smartly.io"
+type = "greenhouse"
+board = "smartlyio"
+
+[[company]]
+name = "Smava"
+type = "join"
+company = "smava"
+
+[[company]]
+name = "Statista"
+type = "ashby"
+board = "statista"
+
+[[company]]
+name = "Swile"
+type = "lever"
+site = "swile"
+
+[[company]]
+name = "Truecaller"
+type = "greenhouse"
+board = "truecaller"
+
+[[company]]
+name = "Trustly"
+type = "ashby"
+board = "trustly"
+
+[[company]]
+name = "Vestiaire Collective"
+type = "lever"
+site = "vestiairecollective"
+
+[[company]]
+name = "Wallapop"
+type = "greenhouse"
+board = "wallapop"

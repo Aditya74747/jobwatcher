@@ -441,6 +441,32 @@ def rss_jobs(xml: bytes) -> list[Job]:
                     places.append(_join(part.get("city") or part.get("name"), part.get("country")))
             location = "; ".join(dict.fromkeys(p for p in places[:3] if p))
         jobs.append(Job(id=guid, title=title, url=link, location=location, posted=text("pubDate")))
+    return jobs + atom_jobs(root)
+
+
+_ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+def atom_jobs(root: ElementTree.Element) -> list[Job]:
+    """Entries of an Atom feed (e.g. TU Berlin). Universities often give student jobs a generic
+    title ("Studentische Beschäftigung mit 40 Monatsstunden"), so the department (author) and the
+    task summary become the job's category, which the field filter reads when a title is generic."""
+    jobs = []
+    for entry in root.iter(f"{_ATOM}entry"):
+        def text(path: str, entry=entry) -> str:
+            el = entry.find(path)
+            return re.sub(r"\s+", " ", el.text or "").strip() if el is not None else ""
+        link = next((el.get("href", "") for el in entry.findall(f"{_ATOM}link")
+                     if el.get("rel", "alternate") == "alternate"), "")
+        if not link:
+            continue
+        summary = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_lib.unescape(text(f"{_ATOM}summary")))).strip()
+        # The faculty ("Fakultät IV - Elektrotechnik und Informatik,") is too broad to say the field;
+        # the institute, chair and tasks after it are specific.
+        unit = re.sub(r"^(Fakult\w*|Faculty)\s+[IVXLC\d]+\s*[-–:]\s*[^,–]+[,–]\s*", "", text(f"{_ATOM}author/{_ATOM}name"))
+        category = " – ".join(x for x in (unit, summary[:400]) if x)
+        jobs.append(Job(id=text(f"{_ATOM}id") or link, title=text(f"{_ATOM}title"), url=link,
+                        posted=text(f"{_ATOM}published"), category=category))
     return jobs
 
 

@@ -38,7 +38,7 @@ Two goals rank above everything else:
 | `alert_text.py` | What each alert says, made to be read in two seconds by someone applying in a sprint: title `<kind emoji> <kind> · <employer>` (🎓 Thesis, 🔬 HiWi, 🧪 Internship, 💼 Werkstudent, 📌 other), then the job title, field (🤖 AI · 📊 Data · 💻 Software), 📍 place · 🏠 remote · 🕒 age, 🗓 start · ⏳ duration, 👥 openings, ⚠️ mandatory internship, ↻ recent repost. No "New job" wording (owner's choice) |
 | `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
 
-Tests: `uv run pytest` (about 110 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
+Tests: `uv run pytest` (about 112 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
 
 ## Data files
 
@@ -72,6 +72,8 @@ Tests: `uv run pytest` (about 110 tests, no network). Lint: `uvx ruff check src 
     - **Not built:** umantis (no locations), coveto (its sites answer 401). **rexx:** its robots.txt disallows scripted clients, so don't read it unless the owner decides otherwise. BITE refuses with 403.
 12. **Big commercial job boards** (StepStone, Indeed, LinkedIn, XING, Glassdoor): their terms forbid automated reading, so don't scrape them, not even for company names.
 13. **Sites that refuse or can't be read** (Bayer 403, Airbus and IBM bot checks, Microsoft 429, Telekom) are left alone. List them in `CAREER-SITES.md`.
+
+14. **Universities (HiWi jobs):** each runs its own site, so set them up one by one. Look for a feed first: TU Berlin's portal has an Atom feed (`type = "rss"`, `https://www.jobs.tu-berlin.de/en/job-postings.atom`). For Atom entries the reader puts the department (without the broad faculty name) and the task summary into the job's category, because student job titles there are generic ("Studentische Beschäftigung mit 40 Monatsstunden"); the field filter reads the category when the title is generic, and working hours and filler words ("Beschäftigung", "assistant") don't make a title specific. RWTH works as `type = "html"` with `link_pattern = "/go/id/kbag/file/V\\d+/"`; its HiWi titles name the topic. Probed on 2026-12-15 without luck: about 70 university and institute domains have no known job system; TU Dresden and LMU load their lists by script; Stellenwerk (student job board) answers 403, so leave it alone.
 
 A searched board (SmartRecruiters, RSS, Phenom, Eightfold, Workday) with no student jobs today still passes `add-many` and `verify` if the board itself is real. A plain HTML search page with 0 results fails, because there 0 can mean a wrong `link_pattern`.
 
@@ -147,7 +149,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 
 **As of 2026-12-15 (evening):**
 
-- **Companies:** 691 watched (2026-12-15, 18:45), including BMW, VW, Mercedes, Porsche, BASF and other big employers added through RSS and Beesite. Earlier: The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
+- **Companies:** 740 watched (2026-12-15, 20:30), including tech and AI scale-ups across Europe (Alan, Doctrine, Ledger, Proxima Fusion, Nexthink…), RWTH and TU Berlin, including BMW, VW, Mercedes, Porsche, BASF and other big employers added through RSS and Beesite. Earlier: The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
 - **SAP** is watched via `embedded` (75 student jobs in Europe at check time).
 - **Workday batch:** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis, Brenntag, Volvo, John Deere, P&G, AstraZeneca and Swiss Re. It was being added through the 5 s Workday lane when this was written; check `config.toml` for which made it.
 - **Harvests:** employer names from Agency postings over 90 days. Tech/AI/data postings gave 650 employers, all sectors with 3+ postings gave 438. They ran through `discover`, the careers-page probe and JOIN discovery. Many Mittelstand misses use rexx, coveto (asks for a login, 401) or umantis. A bug in `discover` guessed "storch-and" for "Storch GmbH & Co. KG" until 2026-12-15; those names and 1,560 employers never tried are being searched again.
