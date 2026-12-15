@@ -933,3 +933,40 @@ def test_board_without_student_jobs_today_is_accepted(monkeypatch):
     assert "found 0 jobs" in report.verify_company(c, Filters()).problem
     html = Company("H", "html", {"url": "https://h/{search}", "search": ["x"]}, Filters())
     assert "found 0 jobs" in report.verify_company(html, Filters()).problem   # html stays strict
+
+
+def test_embedded_json_jobs(monkeypatch):
+    import json as _j
+    def page(items):   # like Next.js flight data: JSON inside an escaped string
+        inner = _j.dumps({"jobs": items}).replace('"', '\\"')
+        return f'<script>self.__next_f.push([1,"{inner}"])</script>'
+    p1 = [{"id": "1", "title": "Working Student A", "url": "/en/jobs/1/a/", "locations": "Walldorf, Germany"},
+          {"id": "2", "title": "Intern B", "url": "/en/jobs/2/b/", "locations": "Austin, TX"}]
+    p2 = [{"id": "3", "title": "Werkstudent C", "url": "/en/jobs/3/c/", "locations": ["Berlin, Germany", "Remote"]}]
+    fetched = []
+    def fake(url):
+        fetched.append(url)
+        return page(p1) if "page=" not in url else page(p2) if url.endswith("page=2") else page([])
+    monkeypatch.setattr(sources, "get_text", fake)
+    jobs = sources.fetch_jobs(company("embedded", url="https://jobs.x.com/en/jobs/?search={search}",
+                                      page_param="page", search=["working student"]))
+    assert fetched == ["https://jobs.x.com/en/jobs/?search=working%20student",
+                       "https://jobs.x.com/en/jobs/?search=working%20student&page=2",
+                       "https://jobs.x.com/en/jobs/?search=working%20student&page=3"]
+    assert [(j.id, j.url, j.location) for j in jobs] == [
+        ("1", "https://jobs.x.com/en/jobs/1/a/", "Walldorf, Germany"),
+        ("2", "https://jobs.x.com/en/jobs/2/b/", "Austin, TX"),
+        ("3", "https://jobs.x.com/en/jobs/3/c/", "Berlin, Germany; Remote")]
+
+
+def test_verify_reports_broken_careers_page(monkeypatch):
+    from jobwatcher import report
+    c = Company("Acme", "greenhouse", {"board": "acme"}, Filters())
+    monkeypatch.setattr(report, "fetch_jobs", lambda c: [Job("1", "Werkstudent", "https://job/1", "Berlin")])
+    def fake_request(url, timeout=30):
+        if "job-boards.greenhouse.io" in url:
+            raise sources.FetchError(f"HTTP 404 from {url}")
+        return b"ok"
+    monkeypatch.setattr(report, "request", fake_request)
+    v = report.verify_company(c, Filters())
+    assert "careers page does not open: HTTP 404" in v.problem

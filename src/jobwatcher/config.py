@@ -16,9 +16,9 @@ from .models import Job
 
 DEFAULT_CONFIG = "config.toml"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
-                "personio", "recruitee", "eightfold", "phenom", "rss", "html")
+                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "html")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
-SEARCHABLE = ("workday", "smartrecruiters", "html", "eightfold", "phenom", "rss")
+SEARCHABLE = ("workday", "smartrecruiters", "html", "eightfold", "phenom", "rss", "embedded")
 
 
 class ConfigError(Exception):

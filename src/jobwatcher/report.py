@@ -96,6 +96,13 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
             tried.append(job.url)
         else:
             v.problem = f"job links do not open: {v.link_note} ({', '.join(tried)})"
+            return v
+        # The careers page people open from COMPANIES.md must work too.
+        page = careers_link(company)
+        if page and page not in tried and page != v.link:
+            page_ok, page_note = check_link(page)
+            if not page_ok:
+                v.problem = f"careers page does not open: {page_note} ({page})"
     return v
 
 

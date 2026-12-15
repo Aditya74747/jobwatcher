@@ -12,7 +12,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 
 | Company | Careers page | Checked | Notes |
 |---|---|---|---|
-| SAP | https://jobs.sap.com/search/?q=Working+Student&locationsearch=Germany | opens | Many working-student jobs in Walldorf, Berlin, Munich |
 | BMW Group | https://www.bmwgroup.jobs/de/de/jobs.html | timed out (try in browser) | Job pages at https://jobs.bmwgroup.com/ |
 | Mercedes-Benz | https://jobs.mercedes-benz.com/ | opens | Filter "Students" |
 | Volkswagen Group (Audi, Porsche, Cariad, MAN) | https://jobs.volkswagen-group.com/ | opens | |

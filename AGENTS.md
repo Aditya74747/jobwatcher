@@ -27,7 +27,7 @@ Two goals rank above everything else:
 |---|---|
 | `cli.py` | All commands: `init add add-many remove detect discover verify companies-md check watch list export status test-notify` |
 | `config.py` | Loads `config.toml`; `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
-| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, html |
+| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, html |
 | `detect.py` | Works out the platform from a careers URL or page |
 | `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
 | `report.py` | `verify_company` (jobs load, jobs in Europe, a job link opens), run summary Markdown, `COMPANIES.md` |
@@ -56,7 +56,10 @@ Tests: `uv run pytest` (about 70 tests, no network). Lint: `uvx ruff check src t
 4. **Eightfold** (`pcsx-data` on the page): needs `domain` and a `location` **list of countries**. "Europe" returns nothing.
 5. **Phenom** (`/global/en/search-results`): the URL is the site base, e.g. `https://careers.x.com/global/en`.
 6. **Plain or Avature search pages:** `type = "html"`, URL with `{search}`, and a `link_pattern` regex for job links. If the site is global and gives no locations, set `search = [...]` to European-only words (Werkstudent, Praktikum, Stage, Stagiaire, Tirocinio, Prácticas, Abschlussarbeit…).
-7. **JavaScript-only sites** (SAP, BMW, Mercedes, VW, Porsche, Telekom, Lidl, Bayer, DB…) can't be read. List them in `CAREER-SITES.md`.
+7. **Sites whose page carries its job list as JSON** (e.g. SAP's Next.js site): `type = "embedded"`, URL with `{search}`, `page_param = "page"`, `max_pages`. The reader finds a `"jobs":[...]` list anywhere in the page, including escaped flight data, and reads id, title, url and location. Use `json_key` if the list has another name (Zalando's is `data`). To find candidates, fetch a search page once and look for such lists.
+8. **JavaScript-only sites** (SAP, BMW, Mercedes, VW, Porsche, Telekom, Lidl, Bayer, DB…) can't be read. List them in `CAREER-SITES.md`.
+
+A searched board (SmartRecruiters, RSS, Phenom, Eightfold, Workday) with no student jobs today still passes `add-many` and `verify` if the board itself is real. A plain HTML search page with 0 results fails, because there 0 can mean a wrong `link_pattern`.
 
 Company names must be unique; a duplicate makes the config invalid. `add`, `add-many` and `remove` handle this, using a write lock. Don't hand-append blocks while an `add-many` is running.
 
@@ -79,6 +82,7 @@ Company names must be unique; a duplicate makes the config invalid. `add`, `add-
 - **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").
 - **Locations:**
   - Countries, codes and big cities in Europe. The UK is deliberately out (not EU), and a job with no location is kept.
+  - `outside` lists clearly non-European places (USA, India, China, the UK, US state codes, big US and Asian cities). A location that matches neither list, such as a small German town like "Weiterstadt" or "Schönaich", is **kept**. Missing a job is worse than one stray alert. This rule found Synapticon's 7 student jobs, which the old rule had hidden.
   - US/Brazil look-alikes are left out: Porto, Athens, Naples, Hanover, Florence, Braga, and `", de"` (Delaware). German "City, BY, DE" forms are listed explicitly instead.
   - `tests/test_jobwatcher.py::test_real_config_filters` checks the real config against about 80 example titles and locations. Run it after editing filters.
 
@@ -95,14 +99,20 @@ Company names must be unique; a duplicate makes the config invalid. `add`, `add-
 
 ## Status and next steps (keep this section current)
 
-**As of 2026-12-15:**
+**As of 2026-12-15 (evening):**
 
-- **Companies:** about 250 watched and growing; see `COMPANIES.md`.
-- **Pending: Workday batch.** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis and Brenntag are waiting for Workday's rate limit to cool down. Add them a few at a time.
-- **Pending: research.** The "new companies" searches (tech/start-ups, engineering/Mittelstand, business/Europe) should continue, one small agent at a time, to save tokens.
-- **Ideas:**
-  - Avature RSS for Rohde & Schwarz returned nothing.
-  - Telefónica, KPMG and Douglas work via RSS.
-  - Schwarz/Lidl RSS returned nothing.
-  - Siemens Energy moved to `jobs.omterra.com`; this needs a new source.
-  - E.ON's search URL now 404s; check whether it needs a new source.
+- **Companies:** about 400 watched. The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
+- **SAP** is watched via `embedded` (75 student jobs in Europe at check time).
+- **Workday batch:** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis, Brenntag, Volvo, John Deere, P&G, AstraZeneca and Swiss Re. It was being added through the 5 s Workday lane when this was written; check `config.toml` for which made it.
+- **Open leads** from a probe of JavaScript-only sites:
+  - Zalando: an embedded `data` list with offices; better than its current HTML source.
+  - Fresenius: a public API at `api.careers.fresenius.com/job-search`.
+  - Bertelsmann: the SuccessFactors host `jobsearch.createyourowncareer.com`; try RSS.
+  - Deutsche Telekom: `careers.telekom.com/en/jobs?search=`.
+  - Siemens Energy: moved to the Avature site `jobs.omterra.com`.
+  - Beiersdorf: job links appear on `/career/jobs`.
+  - Lidl: has a student-jobs page.
+  - Deutsche Bahn: `db.jobs/service/search/...`.
+  - Miele, Amprion and 50Hertz: a Typesense API that needs a key from the page; probably skip.
+- **No data in the page:** Mercedes, Porsche, Commerzbank, dm, Lufthansa, Airbus, Amazon and Daimler Truck. They stay manual in `CAREER-SITES.md`.
+- **GitHub schedule:** had not fired for hours. The self-starting chain (last workflow step) needs one manual "Run workflow" to begin. Check the run list via the public API.

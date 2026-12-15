@@ -2190,3 +2190,16 @@ board = "pennylane"
 name = "Sorare"
 type = "ashby"
 board = "sorare"
+
+[[company]]
+name = "SAP"
+type = "embedded"
+url = "https://jobs.sap.com/en/jobs/?search={search}"
+page_param = "page"
+max_pages = "8"
+search = ["working student", "Werkstudent", "intern", "internship", "thesis", "Praktikum", "Abschlussarbeit"]
+
+[[company]]
+name = "Carl Zeiss"
+type = "workday"
+url = "https://zeissgroup.wd3.myworkdayjobs.com/External"

@@ -31,6 +31,8 @@ Most companies host their careers page on a hiring platform, and that platform a
 | Workday         | Deutsche Bank, DATEV, Accenture        | `type = "workday"`, `url = "https://NAME.wd3.myworkdayjobs.com/Site"` |
 | Eightfold       | Infineon, Vodafone                     | `type = "eightfold"`, `url`, `domain`, `location = "Germany"` |
 | Phenom          | DHL, Merck, Siemens Healthineers, PwC  | `type = "phenom"`, `url = "https://careers.NAME.com/global/en"` |
+| RSS feeds       | SuccessFactors sites: Schaeffler, Claas, KPMG, Hensoldt | `type = "rss"`, `url = "https://HOST/services/rss/job/?keywords=({search})"` |
+| Embedded JSON   | SAP                                    | `type = "embedded"`, `url` with `{search}`, `page_param = "page"` |
 | Search pages    | Siemens (Avature), Fraunhofer (SuccessFactors) | `type = "html"`, `url` containing `{search}`, `link_pattern` |
 | Any other page  |                                        | `type = "html"`, `url` (reads job links from the page) |
 

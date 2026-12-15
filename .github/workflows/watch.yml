@@ -23,7 +23,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 45   # check (max 25) + waiting until the next run is due (max 15)
+    timeout-minutes: 60   # check (max 25) + daily health check (max 20) + waiting for the next run (max 15)
     steps:
       - name: Note the start time
         run: echo "RUN_STARTED=$(date +%s)" >> "$GITHUB_ENV"
@@ -35,6 +35,8 @@ jobs:
           if git fetch --quiet --depth=1 origin state 2>/dev/null \
              && git show FETCH_HEAD:jobwatcher.db > /tmp/jobwatcher.db 2>/dev/null; then
             mv /tmp/jobwatcher.db jobwatcher.db
+            git show FETCH_HEAD:health-date.txt > health-date.txt 2>/dev/null || rm -f health-date.txt
+            git show FETCH_HEAD:HEALTH.md > HEALTH.md 2>/dev/null || rm -f HEALTH.md
             echo "Loaded $(du -h jobwatcher.db | cut -f1) of saved state."
           else
             echo "No saved state yet: this run records today's jobs without alerts."
@@ -48,6 +50,23 @@ jobs:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
         run: uv run --frozen jobwatcher check --summary last-run.md
 
+      # Once a day: check every company end to end (jobs load, jobs in Europe, a job link and the
+      # careers page open) and keep the result as HEALTH.md on the state branch, so a link that
+      # breaks (a company moved its job site) is noticed within a day.
+      - name: Daily health check of every company
+        if: always()
+        timeout-minutes: 20
+        env:
+          JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
+        run: |
+          today=$(date -u +%F)
+          if [ "$(cat health-date.txt 2>/dev/null)" = "$today" ]; then
+            echo "Health check already done today."; exit 0
+          fi
+          uv run --frozen jobwatcher companies-md --verify --out HEALTH.md || true
+          echo "$today" > health-date.txt
+          head -n 8 HEALTH.md >> "$GITHUB_STEP_SUMMARY" || true
+
       - name: Save the jobs seen
         if: always()
         run: |
@@ -55,6 +74,7 @@ jobs:
           dir="$(mktemp -d)"
           cp jobwatcher.db "$dir/"
           if [ -f last-run.md ]; then cp last-run.md "$dir/README.md"; fi   # the report shows on the branch page
+          for f in HEALTH.md health-date.txt; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
           cd "$dir"
           git init --quiet --initial-branch=state
           git add -A

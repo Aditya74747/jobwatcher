@@ -440,6 +440,77 @@ def rss(c: Company) -> list[Job]:
     return jobs
 
 
+# --- Job lists embedded as JSON in a page (e.g. SAP's Next.js careers site) ----------
+
+_ID_KEYS = ("id", "jobId", "jobID", "reqId", "requisitionId", "slug")
+_TITLE_KEYS = ("title", "name", "jobTitle")
+_URL_KEYS = ("url", "absoluteUrl", "jobUrl", "applyUrl", "link", "path")
+_LOCATION_KEYS = ("locations", "location", "city", "locationsText", "place")
+
+
+def embedded_jobs(page_html: str, key: str = "jobs") -> list[dict]:
+    """The first JSON list named `key` whose items are objects, from anywhere in a page
+    (also inside escaped strings such as Next.js flight data)."""
+    for text in (page_html, page_html.replace('\\"', '"').replace("\\\\", "\\")):
+        for m in re.finditer(rf'"{re.escape(key)}"\s*:\s*\[', text):   # with or without spaces
+            try:
+                value, _ = json.JSONDecoder().raw_decode(text, m.end() - 1)
+            except ValueError:
+                continue
+            if isinstance(value, list) and value and isinstance(value[0], dict):
+                return value
+    return []
+
+
+def _first(obj: dict, keys: tuple[str, ...]) -> object:
+    for k in keys:
+        if obj.get(k) not in (None, "", []):
+            return obj[k]
+    return ""
+
+
+def _place(value: object) -> str:
+    if isinstance(value, list):
+        return "; ".join(_place(v) for v in value[:3] if v)
+    if isinstance(value, dict):
+        return _join(value.get("name") or value.get("city"), value.get("country"))
+    return str(value or "")
+
+
+def embedded(c: Company) -> list[Job]:
+    """A page that carries its job list as JSON. {search} in the URL is replaced by each search
+    term; `page_param` (e.g. "page") is added to step through result pages until one is empty."""
+    template = c.require("url")
+    key = str(c.options.get("json_key") or "jobs")
+    page_param = c.options.get("page_param")
+    max_pages = int(c.options.get("max_pages") or 10)
+    terms = [t for t in _search_terms(c) if t] if "{search}" in template else [""]
+    jobs: list[Job] = []
+    for term in terms:
+        url = template.replace("{search}", quote(term))
+        seen_first: set[str] = set()
+        for page in range(1, (max_pages if page_param else 1) + 1):
+            page_url = url if page == 1 else f"{url}{'&' if '?' in url else '?'}{page_param}={page}"
+            items = embedded_jobs(get_text(page_url), key)
+            ids = {str(_first(j, _ID_KEYS)) for j in items}
+            if not items or ids <= seen_first:   # empty, or the site repeats its last page
+                break
+            seen_first = ids
+            for j in items:
+                link = str(_first(j, _URL_KEYS))
+                job_id = str(_first(j, _ID_KEYS) or link)
+                if not job_id:
+                    continue
+                jobs.append(Job(
+                    id=job_id,
+                    title=str(_first(j, _TITLE_KEYS)).strip(),
+                    url=urljoin(page_url, link) if link else page_url,
+                    location=_place(_first(j, _LOCATION_KEYS)),
+                    posted=str(j.get("displayDate") or j.get("postedDate") or j.get("datePosted") or ""),
+                ))
+    return jobs
+
+
 # --- Any other page: collect links that look like job postings ------------
 
 DEFAULT_LINK_PATTERN = (
@@ -526,5 +597,6 @@ READERS = {
     "eightfold": eightfold,
     "phenom": phenom,
     "rss": rss,
+    "embedded": embedded,
     "html": html,
 }
