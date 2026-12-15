@@ -4198,3 +4198,100 @@ type = "html"
 url = "https://jobportal.uni-koeln.de/?max=100&sort=bewerbungsfrist"
 link_pattern = "/ausschreibung/renderFile/\\d+"
 careers_url = "https://jobportal.uni-koeln.de/"
+
+[[company]]
+name = "Ferrari"
+type = "rss"
+url = "https://jobs.ferrari.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Nemetschek"
+type = "rss"
+url = "https://careers.nemetschek.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Nestlé"
+type = "rss"
+url = "https://jobdetails.nestle.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Novo Nordisk"
+type = "rss"
+url = "https://careers.novonordisk.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Schindler"
+type = "rss"
+url = "https://job.schindler.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Stada"
+type = "rss"
+url = "https://jobs.stada.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Vestas"
+type = "rss"
+url = "https://careers.vestas.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Volvo Cars"
+type = "rss"
+url = "https://jobs.volvocars.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Vonovia"
+type = "rss"
+url = "https://jobs.vonovia.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "CD PROJEKT RED"
+type = "smartrecruiters"
+company = "CDPROJEKTRED"
+
+[[company]]
+name = "H&M Group"
+type = "smartrecruiters"
+company = "HMGroup"
+
+[[company]]
+name = "Ericsson"
+type = "eightfold"
+url = "https://jobs.ericsson.com"
+domain = "ericsson.com"
+location = "Germany"
+
+[[company]]
+name = "Prosus"
+type = "ashby"
+board = "prosus"
+
+[[company]]
+name = "Gen Digital"
+type = "ashby"
+board = "gen-digital"
+
+[[company]]
+name = "Red Bull"
+type = "smartrecruiters"
+company = "RedBull"
+
+[[company]]
+name = "Thales Norway"
+type = "rss"
+url = "https://thales.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "LVMH Parfums & Kosmetik"
+type = "recruitee"
+account = "lvmh"
+
+[[company]]
+name = "Swisscom (Netherlands)"
+type = "recruitee"
+account = "swisscom"
+
+[[company]]
+name = "Symrise (France)"
+type = "join"
+company = "symrise"
