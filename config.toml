@@ -2246,3 +2246,15 @@ url = "https://brenntag.wd3.myworkdayjobs.com/brenntag_jobs"
 name = "AstraZeneca"
 type = "workday"
 url = "https://astrazeneca.wd3.myworkdayjobs.com/Careers"
+
+[[company]]
+name = "Deutsche Bahn"
+type = "html"
+url = "https://db.jobs/service/search/de-de/5441588?qli=true&query={search}&sort=pubExternalDate_tdt"
+link_pattern = "/de-de/Suche/[^?]+\\?jobId=\\d+"
+search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit", "Thesis"]
+
+[[company]]
+name = "Bertelsmann"
+type = "rss"
+url = "https://jobsearch.createyourowncareer.com/services/rss/job/?keywords=({search})"

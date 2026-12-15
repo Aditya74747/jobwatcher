@@ -20,8 +20,9 @@ from .models import Job
 
 log = logging.getLogger(__name__)
 
-# Up to this many new jobs at one company get one alert each; more are grouped.
-SEPARATE_ALERTS_UP_TO = 3
+# Up to this many different new jobs at one company get one notification each (each with its own
+# link); any beyond that come in one extra notification that lists each job with its link.
+MAX_SEPARATE = 10
 
 
 def _line(job: Job) -> str:
@@ -36,21 +37,35 @@ class Notifier:
 
 
 class PushStyle(Notifier):
-    """Channels that show short pop-ups: one per job, or one summary for many."""
+    """Channels that show short pop-ups: one notification (with its own link) per job.
+
+    Identical openings (same title and place, e.g. six "alternance" posts in Aramon) become one
+    notification saying how many there are. Past MAX_SEPARATE different jobs in one round, the
+    rest arrive in one more notification that still lists every job with its own link.
+    """
 
     def send(self, company: str, jobs: list[Job]) -> None:
-        if len(jobs) <= SEPARATE_ALERTS_UP_TO:
-            for job in jobs:
+        groups: dict[tuple[str, str], list[Job]] = {}
+        for job in jobs:
+            groups.setdefault((job.title.strip().casefold(), job.location.strip().casefold()), []).append(job)
+        ordered = list(groups.values())
+        for same in ordered[:MAX_SEPARATE]:
+            job = same[0]
+            if len(same) == 1:
                 self.push(f"New job at {company}", _line(job), job.url)
-        else:
-            shown = jobs[:8]
-            lines = [f"• {_line(j)}" for j in shown]
-            if len(jobs) > len(shown):
-                lines.append(f"…and {len(jobs) - len(shown)} more")
-            self.push(f"{len(jobs)} new jobs at {company}", "\n".join(lines), jobs[0].url)
+            else:
+                self.push(f"{len(same)} openings at {company}", f"{_line(job)}\n{len(same)} openings", job.url)
+        rest = ordered[MAX_SEPARATE:]
+        if rest:
+            self.push_list(f"{sum(len(g) for g in rest)} more new jobs at {company}", [g[0] for g in rest])
 
     def push(self, title: str, message: str, url: str) -> None:
         raise NotImplementedError
+
+    def push_list(self, title: str, jobs: list[Job]) -> None:
+        """One notification listing several jobs, each with its own link."""
+        lines = [f"• {_line(j)}\n  {j.url}" for j in jobs]
+        self.push(title, "\n".join(lines), jobs[0].url)
 
 
 class Desktop(PushStyle):
@@ -129,6 +144,15 @@ class Ntfy(PushStyle):
             payload["click"] = url
             payload["actions"] = [{"action": "view", "label": "Open job", "url": url}]
         post_json(self.server, payload, headers=headers)
+
+    def push_list(self, title: str, jobs: list[Job]) -> None:
+        def md(text: str) -> str:
+            return text.replace("[", "(").replace("]", ")")
+        lines = [f"- [{md(j.title)}]({j.url})" + (f" ({md(j.location)})" if j.location else "") for j in jobs]
+        headers = {"Authorization": f"Bearer {self.token}"} if self.token else None
+        post_json(self.server, {"topic": self.topic, "title": title, "message": "\n".join(lines),
+                                "markdown": True, "priority": self.priority, "tags": ["briefcase"],
+                                "click": jobs[0].url}, headers=headers)
 
 
 class Telegram(Notifier):

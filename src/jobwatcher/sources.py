@@ -549,6 +549,10 @@ class _LinkCollector(HTMLParser):
             self._href = None
 
 
+_LINK_LOCATION = re.compile(r"\s+(?:Location|Standort|Ort|Lieu)\s*:\s*(.+?)(?:\s+(?:Category|Kategorie|Bereich|Job ID)\s*:.*)?$",
+                            re.IGNORECASE)
+
+
 def html_links(page_url: str, html: str, pattern: str | None) -> list[Job]:
     regex = re.compile(pattern or DEFAULT_LINK_PATTERN, re.IGNORECASE)
     collector = _LinkCollector()
@@ -564,8 +568,13 @@ def html_links(page_url: str, html: str, pattern: str | None) -> list[Job]:
         if not regex.search(absolute):
             continue
         title = text or absolute.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
+        location = ""
+        m = _LINK_LOCATION.search(title)
+        if m:   # "Intern X Location: Ghent, Belgium Category: R&D" -> title + location
+            location = m.group(1).strip()
+            title = title[:m.start()].strip()
         if absolute not in jobs or (text and not jobs[absolute].title):
-            jobs[absolute] = Job(id=absolute, title=title[:200], url=absolute)
+            jobs[absolute] = Job(id=absolute, title=title[:200], url=absolute, location=location)
     return list(jobs.values())
 
 

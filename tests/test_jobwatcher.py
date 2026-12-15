@@ -1055,3 +1055,59 @@ def test_workflow_file_is_strictly_valid():
     steps = data["jobs"]["check"]["steps"]
     names = [s.get("name") for s in steps]
     assert "Check the pause switch" in names and "Start the next run (fallback while the schedule is not firing)" in names
+
+
+# --- alerts: one notification per job, each with its own link ------------------------------
+
+class Pushes:
+    def __init__(self):
+        from jobwatcher.notify import PushStyle
+
+        class Rec(PushStyle):
+            name = "rec"
+            def __init__(inner):
+                inner.sent = []
+            def push(inner, title, message, url):
+                inner.sent.append((title, message, url))
+        self.channel = Rec()
+
+
+def test_each_job_gets_its_own_notification_and_link():
+    ch = Pushes().channel
+    sanofi = [Job("a", "Data Visualization Intern", "https://s/a", "Ghent, Belgium"),
+              Job("b", "stage 6 mois automatisation", "https://s/b", "Marcy-l'Étoile, France")] + \
+             [Job(f"c{i}", "alternance 12 mois support production", f"https://s/c{i}", "Aramon, France") for i in range(6)]
+    ch.send("Sanofi", sanofi)
+    assert [(t, u) for t, _, u in ch.sent] == [
+        ("New job at Sanofi", "https://s/a"),
+        ("New job at Sanofi", "https://s/b"),
+        ("6 openings at Sanofi", "https://s/c0")]          # identical openings: one notification
+    assert "6 openings" in ch.sent[2][1]
+
+
+def test_more_than_ten_jobs_still_list_every_link():
+    ch = Pushes().channel
+    jobs = [Job(str(i), f"Werkstudent {i}", f"https://j/{i}", "Berlin") for i in range(13)]
+    ch.send("Acme", jobs)
+    assert len(ch.sent) == 11                                  # 10 separate + 1 list
+    assert [u for _, _, u in ch.sent[:10]] == [f"https://j/{i}" for i in range(10)]
+    title, message, _ = ch.sent[10]
+    assert title == "3 more new jobs at Acme"
+    assert all(f"https://j/{i}" in message for i in (10, 11, 12))
+
+
+def test_ntfy_list_is_markdown_with_a_link_per_job(monkeypatch):
+    from jobwatcher import notify
+    sent = []
+    monkeypatch.setattr(notify, "post_json", lambda url, payload, headers=None: sent.append(payload))
+    n = notify.Ntfy({"topic": "t"})
+    n.push_list("2 more", [Job("1", "Intern [AI]", "https://j/1", "Berlin"), Job("2", "Thesis", "https://j/2")])
+    assert sent[0]["markdown"] is True
+    assert sent[0]["message"] == "- [Intern (AI)](https://j/1) (Berlin)\n- [Thesis](https://j/2)"
+
+
+def test_link_text_location_becomes_the_location():
+    page = ('<a href="/en/job/aramon/alt/2649/1">alternance 12 mois support Location: Aramon, France '
+            'Category: Production</a>')
+    [job] = sources.html_links("https://jobs.sanofi.com/en/search-jobs/x/2649/1", page, r"/job/")
+    assert (job.title, job.location) == ("alternance 12 mois support", "Aramon, France")
