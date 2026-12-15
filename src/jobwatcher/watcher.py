@@ -141,7 +141,7 @@ MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow"}
 def repost_age_days(store: Store, company: Company, job: Job, skip_ids: set[str],
                     now: datetime | None = None) -> int | None:
     """Days since the first copy of this job went up, if it is a repost; None if it is not."""
-    if company.type in MANY_EMPLOYERS:
+    if company.type in MANY_EMPLOYERS or company.options.get("many_employers"):
         return None
     dates = [d for posted, seen in store.earlier_copies(company.name, job, skip_ids)
              for d in (_date(posted), _date(seen)) if d is not None]

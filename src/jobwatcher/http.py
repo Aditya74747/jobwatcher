@@ -121,6 +121,27 @@ SHARED_LANES = {
     ".onlyfy.jobs": ("onlyfy", None),
     ".teamtailor.com": ("teamtailor", None),
     ".app.beesite.de": ("beesite", None),
+    # Stellenticket: one server behind about 20 university job portals; parallel requests to
+    # several of them earned HTTP 429 on 2026-12-15. One lane, 5 s apart.
+    "stellenticket.de": ("stellenticket", 5.0),
+    "dresden-concept-jobs.de": ("stellenticket", 5.0),
+    "jobs.berlin-university-alliance.de": ("stellenticket", 5.0),
+    "jobs.tu-berlin.de": ("stellenticket", 5.0),
+    "stellenticket.bht-berlin.de": ("stellenticket", 5.0),
+    "stellenticket.eah-jena.de": ("stellenticket", 5.0),
+    "stellenticket.europa-uni.de": ("stellenticket", 5.0),
+    "stellenticket.fu-berlin.de": ("stellenticket", 5.0),
+    "stellenticket.hawk.de": ("stellenticket", 5.0),
+    "stellenticket.htw-berlin.de": ("stellenticket", 5.0),
+    "stellenticket.htwk-leipzig.de": ("stellenticket", 5.0),
+    "stellenticket.hwr-berlin.de": ("stellenticket", 5.0),
+    "stellenticket.ostfalia.de": ("stellenticket", 5.0),
+    "stellenticket.th-brandenburg.de": ("stellenticket", 5.0),
+    "stellenticket.tu-berlin.de": ("stellenticket", 5.0),
+    "stellenticket.tu-braunschweig.de": ("stellenticket", 5.0),
+    "stellenticket.udk-berlin.de": ("stellenticket", 5.0),
+    "stellenticket.uni-hannover.de": ("stellenticket", 5.0),
+    "gopraktikum.hwr-berlin.de": ("stellenticket", 5.0),
 }
 
 

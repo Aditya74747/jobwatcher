@@ -1510,10 +1510,32 @@ def test_university_atom_feed_judged_by_department_when_the_title_is_generic():
   </entry>
 </feed>'''
     ml, power = sources.rss_jobs(feed)
-    assert (ml.id, ml.url, ml.title) == ("tag:jobs.example.edu,2023:Vacancy/1", "https://jobs.example.edu/en/job-postings/1",
+    assert (ml.id, ml.url, ml.title) == ("Vacancy/1", "https://jobs.example.edu/en/job-postings/1",
                                          "Studentische Beschäftigung mit 40 Monatsstunden")
     assert ml.category.startswith("Institut für Softwaretechnik – Unterstützung bei Machine-Learning")
     filters = Filters(include=["studentische*", "werkstudent*"], field=["machine learning", "*software*", "informatik"],
                       avoid=["elektrotechnik", "leistungselektronik"], only_field=True)
     assert filters.matches(ml)
     assert not filters.matches(power)       # the faculty name "…und Informatik" alone doesn't count
+
+
+def test_a_network_of_portals_shows_each_vacancy_once(monkeypatch):
+    def feed(host, *ids):
+        entries = "".join(
+            f'<entry><id>tag:{host},2023:Vacancy/{i}</id><link rel="alternate" href="https://{host}/en/job-postings/{i}"/>'
+            f'<title>Werkstudent Data {i}</title><author><name>Acme GmbH</name></author></entry>' for i in ids)
+        return f'<feed xmlns="http://www.w3.org/2005/Atom">{entries}</feed>'.encode()
+    pages = {"https://a.example/f.atom": feed("a.example", 1, 2), "https://b.example/f.atom": feed("b.example", 2, 3)}
+    def fake(url, **kw):
+        if url not in pages:
+            raise sources.FetchError("HTTP 404")
+        return pages[url]
+    monkeypatch.setattr(sources, "request", fake)
+    company = Company(name="Net", type="rss", filters=Filters(), options={
+        "url": "https://a.example/f.atom", "more_urls": ["https://gone.example/f.atom", "https://b.example/f.atom"],
+        "many_employers": True})
+    jobs = sources.rss(company)
+    assert [j.id for j in jobs] == ["Vacancy/1", "Vacancy/2", "Vacancy/3"]      # 2 is on both portals
+    assert jobs[0].employer == "Acme GmbH"
+    plain = Company(name="Uni", type="rss", filters=Filters(), options={"url": "https://a.example/f.atom"})
+    assert sources.rss(plain)[0].employer == ""                                 # a department isn't an employer

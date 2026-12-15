@@ -10,6 +10,7 @@ from __future__ import annotations
 import html as html_lib
 import json
 import re
+from dataclasses import replace
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from urllib.parse import quote, urlencode, urljoin, urlparse
@@ -440,7 +441,11 @@ def rss_jobs(xml: bytes) -> list[Job]:
                     part = {ch.tag.rsplit("}", 1)[-1]: (ch.text or "").strip() for ch in el}
                     places.append(_join(part.get("city") or part.get("name"), part.get("country")))
             location = "; ".join(dict.fromkeys(p for p in places[:3] if p))
-        jobs.append(Job(id=guid, title=title, url=link, location=location, posted=text("pubDate")))
+        # The description (often the department, e.g. "Fachbereich Informatik") is the category,
+        # which the field filter reads only when the title is generic ("Studentische Hilfskraft").
+        about = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_lib.unescape(text("description")))).strip()
+        jobs.append(Job(id=guid, title=title, url=link, location=location, posted=text("pubDate"),
+                        category=about[:400]))
     return jobs + atom_jobs(root)
 
 
@@ -465,8 +470,12 @@ def atom_jobs(root: ElementTree.Element) -> list[Job]:
         # the institute, chair and tasks after it are specific.
         unit = re.sub(r"^(Fakult\w*|Faculty)\s+[IVXLC\d]+\s*[-–:]\s*[^,–]+[,–]\s*", "", text(f"{_ATOM}author/{_ATOM}name"))
         category = " – ".join(x for x in (unit, summary[:400]) if x)
-        jobs.append(Job(id=text(f"{_ATOM}id") or link, title=text(f"{_ATOM}title"), url=link,
-                        posted=text(f"{_ATOM}published"), category=category))
+        # Portals sharing one system (Stellenticket) show the same vacancy under their own host.
+        ident = text(f"{_ATOM}id") or link
+        vacancy = re.search(r"Vacancy/(\d+)$", ident)
+        jobs.append(Job(id=f"Vacancy/{vacancy.group(1)}" if vacancy else ident, title=text(f"{_ATOM}title"),
+                        url=link, posted=text(f"{_ATOM}published"), category=category,
+                        employer=text(f"{_ATOM}author/{_ATOM}name")))
     return jobs
 
 
@@ -477,11 +486,26 @@ def rss(c: Company) -> list[Job]:
     if "{search}" in template:
         urls = [template.replace("{search}", quote(t)) for t in _search_terms(c) if t]
     else:
-        urls = [template]
-    jobs: list[Job] = []
+        # `more_urls`: further feeds of the same network, read one after another; a job on several
+        # of them (same id) counts once. A feed that fails is skipped while others still work.
+        urls = [template] + _as_list(c.options.get("more_urls"))
+    jobs: dict[str, Job] = {}
+    errors = []
     for url in urls:
-        jobs += rss_jobs(request(url))
-    return jobs
+        try:
+            found = rss_jobs(request(url))
+        except FetchError as e:
+            if len(urls) == 1 or "429" in str(e):
+                raise
+            errors.append(e)
+            continue
+        for job in found:
+            jobs.setdefault(job.id, job)
+    if errors and not jobs:
+        raise errors[0]
+    # Only boards of many employers (`many_employers = true`) name the employer in alerts.
+    many = bool(c.options.get("many_employers"))
+    return [j if many else replace(j, employer="") for j in jobs.values()]
 
 
 # --- Job lists embedded as JSON in a page (e.g. SAP's Next.js careers site) ----------

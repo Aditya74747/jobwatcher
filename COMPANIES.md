@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-15 18:44 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-15 19:09 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -110,6 +110,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Blackwave | personio | [blackwave.jobs.personio.de](https://blackwave.jobs.personio.de) |  |
 | Blickfeld | personio | [blickfeld.jobs.personio.de](https://blickfeld.jobs.personio.de) |  |
 | Bloomwell Group | greenhouse | [job-boards.greenhouse.io/bloomwell](https://job-boards.greenhouse.io/bloomwell) |  |
+| BMI Group Deutschland | workday | [gafsgi.wd5.myworkdayjobs.com/BMIDE](https://gafsgi.wd5.myworkdayjobs.com/BMIDE) |  |
 | BMW Group | rss | [jobs.bmwgroup.com/search/?q=Werkstudent](https://jobs.bmwgroup.com/search/?q=Werkstudent) |  |
 | Bolt | personio | [bolt.jobs.personio.de](https://bolt.jobs.personio.de) |  |
 | Bonial | recruitee | [bonial.recruitee.com](https://bonial.recruitee.com) |  |
@@ -147,6 +148,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Cisco | phenom | [careers.cisco.com/global/en/search-results?keywords=Werkstud](https://careers.cisco.com/global/en/search-results?keywords=Werkstudent) |  |
 | Claas | rss | [recruiting.claas.com/search/?q=Werkstudent](https://recruiting.claas.com/search/?q=Werkstudent) |  |
 | CLAR AI | ashby | [jobs.ashbyhq.com/clar](https://jobs.ashbyhq.com/clar) |  |
+| Clarios | workday | [clarios.wd5.myworkdayjobs.com/clarioscareers](https://clarios.wd5.myworkdayjobs.com/clarioscareers) |  |
 | Clark | personio | [clark.jobs.personio.de](https://clark.jobs.personio.de) |  |
 | Clera | ashby | [jobs.ashbyhq.com/clera](https://jobs.ashbyhq.com/clera) |  |
 | ClickHouse | ashby | [jobs.ashbyhq.com/clickhouse](https://jobs.ashbyhq.com/clickhouse) |  |
@@ -290,6 +292,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Glasfaser Plus | personio | [glasfaser-plus-gmbh.jobs.personio.de](https://glasfaser-plus-gmbh.jobs.personio.de) |  |
 | Glow25 | ashby | [jobs.ashbyhq.com/glow25](https://jobs.ashbyhq.com/glow25) |  |
 | GoCardless | greenhouse | [job-boards.greenhouse.io/gocardless](https://job-boards.greenhouse.io/gocardless) |  |
+| GOLDBECK | workday | [goldbeck.wd103.myworkdayjobs.com/goldbeck-jobs](https://goldbeck.wd103.myworkdayjobs.com/goldbeck-jobs) |  |
 | Gostudent | greenhouse | [www.gostudent.org/de-de/karriere](https://www.gostudent.org/de-de/karriere) |  |
 | Grafana Labs | greenhouse | [job-boards.greenhouse.io/grafanalabs](https://job-boards.greenhouse.io/grafanalabs) |  |
 | Gridx | personio | [gridx.jobs.personio.de](https://gridx.jobs.personio.de) |  |
@@ -305,6 +308,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Hanover Communications | greenhouse | [job-boards.greenhouse.io/hanover](https://job-boards.greenhouse.io/hanover) |  |
 | Harmattan AI | ashby | [jobs.ashbyhq.com/harmattan-ai](https://jobs.ashbyhq.com/harmattan-ai) |  |
 | Harvey | ashby | [jobs.ashbyhq.com/harvey](https://jobs.ashbyhq.com/harvey) |  |
+| Hasso-Plattner-Institut | html | [jobs.plattnerfoundation.org/HPI/search/](https://jobs.plattnerfoundation.org/HPI/search/) |  |
 | Haufe Group | smartrecruiters | [jobs.smartrecruiters.com/HaufeGroup](https://jobs.smartrecruiters.com/HaufeGroup) |  |
 | HDI | join | [join.com/companies/hdi](https://join.com/companies/hdi) |  |
 | Heetch | lever | [jobs.lever.co/heetch](https://jobs.lever.co/heetch) |  |
@@ -514,6 +518,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | plancraft | ashby | [jobs.ashbyhq.com/plancraft](https://jobs.ashbyhq.com/plancraft) |  |
 | Planet A Foods | personio | [planetafoods.jobs.personio.de](https://planetafoods.jobs.personio.de) |  |
 | Planet Labs | greenhouse | [job-boards.greenhouse.io/planetlabs](https://job-boards.greenhouse.io/planetlabs) |  |
+| Plansee Group | workday | [myhr.wd3.myworkdayjobs.com/PlanseeGroup_Career](https://myhr.wd3.myworkdayjobs.com/PlanseeGroup_Career) |  |
 | PlantaCorp | join | [join.com/companies/plantacorp](https://join.com/companies/plantacorp) |  |
 | Pleil | personio | [pleil-gmbh.jobs.personio.de](https://pleil-gmbh.jobs.personio.de) |  |
 | Pleo | ashby | [jobs.ashbyhq.com/pleo](https://jobs.ashbyhq.com/pleo) |  |
@@ -551,6 +556,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Refurbed | greenhouse | [job-boards.greenhouse.io/refurbed](https://job-boards.greenhouse.io/refurbed) |  |
 | REMBE | personio | [rembe-gmbh-safety-control.jobs.personio.com](https://rembe-gmbh-safety-control.jobs.personio.com) |  |
 | Remberg | ashby | [jobs.ashbyhq.com/remberg](https://jobs.ashbyhq.com/remberg) |  |
+| Rentschler Biopharma | workday | [rentschler.wd3.myworkdayjobs.com/Rentschler_Career](https://rentschler.wd3.myworkdayjobs.com/Rentschler_Career) |  |
 | Replit | ashby | [jobs.ashbyhq.com/replit](https://jobs.ashbyhq.com/replit) |  |
 | Resend | ashby | [jobs.ashbyhq.com/resend](https://jobs.ashbyhq.com/resend) |  |
 | RevenueCat | ashby | [jobs.ashbyhq.com/revenuecat](https://jobs.ashbyhq.com/revenuecat) |  |
@@ -625,6 +631,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Starburst | greenhouse | [job-boards.greenhouse.io/starburst](https://job-boards.greenhouse.io/starburst) |  |
 | Statista | ashby | [jobs.ashbyhq.com/statista](https://jobs.ashbyhq.com/statista) |  |
 | Statkraft | smartrecruiters | [jobs.smartrecruiters.com/Statkraft1](https://jobs.smartrecruiters.com/Statkraft1) |  |
+| Stellenticket (university job portals) | rss | [stellenticket.tu-berlin.de/en/job-postings](https://stellenticket.tu-berlin.de/en/job-postings) |  |
 | Steuerbot | ashby | [jobs.ashbyhq.com/steuerbot](https://jobs.ashbyhq.com/steuerbot) |  |
 | Storyblok | greenhouse | [job-boards.greenhouse.io/storyblok](https://job-boards.greenhouse.io/storyblok) |  |
 | Strato | greenhouse | [job-boards.greenhouse.io/strato](https://job-boards.greenhouse.io/strato) |  |
@@ -673,7 +680,6 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Truecaller | greenhouse | [job-boards.greenhouse.io/truecaller](https://job-boards.greenhouse.io/truecaller) |  |
 | Trustly | ashby | [jobs.ashbyhq.com/trustly](https://jobs.ashbyhq.com/trustly) |  |
 | Trustpilot | greenhouse | [job-boards.greenhouse.io/trustpilot](https://job-boards.greenhouse.io/trustpilot) |  |
-| TU Berlin | rss | [www.jobs.tu-berlin.de/en/job-postings](https://www.jobs.tu-berlin.de/en/job-postings) |  |
 | Twaice | personio | [twaice.jobs.personio.de](https://twaice.jobs.personio.de) |  |
 | twilio | greenhouse | [job-boards.greenhouse.io/twilio](https://job-boards.greenhouse.io/twilio) |  |
 | Typeform | greenhouse | [job-boards.greenhouse.io/typeform](https://job-boards.greenhouse.io/typeform) |  |
@@ -684,6 +690,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Uniper | rss | [jobs.uniper.energy/search/?q=Werkstudent](https://jobs.uniper.energy/search/?q=Werkstudent) |  |
 | unity | join | [join.com/companies/unity](https://join.com/companies/unity) |  |
 | univention | personio | [univention.jobs.personio.de](https://univention.jobs.personio.de) |  |
+| Universität Tübingen | rss | [www.uni-tuebingen.de/universitaet/karriere/freie-stellen/](https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/) |  |
 | Upvest | ashby | [jobs.ashbyhq.com/upvest](https://jobs.ashbyhq.com/upvest) |  |
 | Valeo | workday | [valeo.wd3.myworkdayjobs.com/en-EN/valeo_jobs](https://valeo.wd3.myworkdayjobs.com/en-EN/valeo_jobs) |  |
 | Valtech | greenhouse | [job-boards.greenhouse.io/valtech](https://job-boards.greenhouse.io/valtech) |  |

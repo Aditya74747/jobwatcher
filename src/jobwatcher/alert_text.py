@@ -46,7 +46,30 @@ _START = re.compile(
     r"|(?:ab|from|start(?:ing)?(?: in)?|starting|beginn)\s+(?:\w+\s+)?20\d\d"
     r"|(?:jan|feb|mar|marz|apr|may|mai|jun|jul|aug|sep|oct|okt|nov|dec|dez)\w*\.?\s+20\d\d"
     r"|(?:q[1-4])\s*20\d\d")
-_DURATION = re.compile(r"(?<!\w)(\d{1,2})\s*(?:-\s*\d{1,2}\s*)?(monat\w*|months?|mois|mesi|meses|miesi\w*)(?!\w)")
+_DURATION = re.compile(r"(?<!\w)(\d{1,2})\s*(?:-\s*\d{1,2}\s*)?(monate?n?|months?|mois|mesi|meses|miesi\w*)(?!\w)")
+
+
+# University job portals: the poster is a department, so the heading names the university instead.
+UNIVERSITIES = {"tu-berlin": "TU Berlin", "fu-berlin": "FU Berlin", "htw-berlin": "HTW Berlin",
+                "bht-berlin": "BHT Berlin", "berlin-university-alliance": "Berlin University Alliance",
+                "europa-uni": "Viadrina Frankfurt (Oder)", "uni-hannover": "Leibniz Uni Hannover",
+                "tu-braunschweig": "TU Braunschweig", "ostfalia": "Ostfalia", "hawk": "HAWK",
+                "hwr-berlin": "HWR Berlin", "udk-berlin": "UdK Berlin", "th-brandenburg": "TH Brandenburg",
+                "htwk-leipzig": "HTWK Leipzig", "eah-jena": "EAH Jena"}
+_DEPARTMENT = re.compile(r"^(fakult\w*|faculty|institut\w*|lehrstuhl|fachgebiet|fg |chair|zentrum|zentrale|"
+                         r"abteilung|department|universit\w*|hochschul\w*|zuv\b|stabsstelle|referat|dezernat)", re.I)
+
+
+def _university(url: str) -> str:
+    host = re.sub(r"^https?://([^/]+).*", r"\1", url)
+    return next((name for key, name in UNIVERSITIES.items() if key in host), "")
+
+
+def _unit(department: str) -> str:
+    """The most specific part of "Fakultät IV - …, Institut für … – FG Datenbanksysteme": the chair."""
+    parts = [p.strip() for p in re.split(r"\s[–-]\s|,\s", department) if p.strip()]
+    specific = [p for p in parts if not re.match(r"(fakult|faculty)", p, re.I)]
+    return (specific or parts or [department])[-1][:80]
 
 
 def _find(table: list[tuple[str, str, str]], text: str) -> list[tuple[str, str]]:
@@ -88,13 +111,19 @@ def describe(company: str, job: Job, openings: int = 1, now: datetime | None = N
     kinds = _find(KINDS, text)
     if len(kinds) > 1 and kinds[0][1] == "Thesis":
         kinds = kinds[:1]                      # "Praktikum mit Abschlussarbeit" is a thesis
+    university = _university(job.url)
+    department = job.employer if university and _DEPARTMENT.match(job.employer or "") else ""
+    if department and (not kinds or kinds[0][1] == "Werkstudent"):
+        kinds = [("🔬", "HiWi")]               # a student job at a university department
     emoji = kinds[0][0] if kinds else "📌"
     kind = " / ".join(label for _, label in kinds[:2]) or "Student job"
-    employer = job.employer or company
+    employer = university if department else (job.employer or company)
     title = f"{emoji} {kind} · {employer}"
 
     # "Copy of" is left by some job systems when a job is posted again; it says nothing to you.
     lines = [re.sub(r"^\s*(copy of|kopie von)\s+", "", job.title, flags=re.I)]
+    if department:
+        lines.append(f"🏛 {_unit(department)}")
     fields = _find(FIELDS, text + " " + fold(job.category))
     if fields:
         lines.append(" · ".join(f"{e} {label}" for e, label in fields))
@@ -125,6 +154,6 @@ def describe(company: str, job: Job, openings: int = 1, now: datetime | None = N
         lines.append("⚠️ Mandatory internship: usually only if your degree requires one")
     if job.note:
         lines.append(job.note)
-    if job.employer:
+    if job.employer and not department:
         lines.append(f"via {company}")
     return title, "\n".join(lines)

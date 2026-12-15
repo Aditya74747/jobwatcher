@@ -3787,12 +3787,6 @@ link_pattern = "/go/id/kbag/file/V\\d+/"
 careers_url = "https://www.rwth-aachen.de/cms/root/Die-RWTH/Arbeiten-an-der-RWTH/~buym/Stellenangebote/"
 
 [[company]]
-name = "TU Berlin"
-type = "rss"
-url = "https://www.jobs.tu-berlin.de/en/job-postings.atom"
-careers_url = "https://www.jobs.tu-berlin.de/en/job-postings"
-
-[[company]]
 name = "Alan"
 type = "ashby"
 board = "alan"
@@ -4026,3 +4020,65 @@ site = "vestiairecollective"
 name = "Wallapop"
 type = "greenhouse"
 board = "wallapop"
+
+[[company]]
+name = "Rentschler Biopharma"
+type = "workday"
+url = "https://rentschler.wd3.myworkdayjobs.com/Rentschler_Career"
+
+[[company]]
+name = "Universität Tübingen"
+type = "rss"
+url = "https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/feed.xml"
+careers_url = "https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/"
+
+[[company]]
+name = "Hasso-Plattner-Institut"
+type = "html"
+url = "https://jobs.plattnerfoundation.org/HPI/search/?q={search}"
+link_pattern = "/HPI/job/"
+search = ["Werkstudent", "Hilfskraft", "Praktikum", "Student", "Intern", "Thesis", "Masterarbeit"]
+careers_url = "https://jobs.plattnerfoundation.org/HPI/search/"
+
+[[company]]
+name = "Plansee Group"
+type = "workday"
+url = "https://myhr.wd3.myworkdayjobs.com/PlanseeGroup_Career"
+
+[[company]]
+# Stellenticket: one job system behind about 20 university portals (TU Berlin, FU, HTW, BHT,
+# Hannover, Braunschweig, Viadrina, HAWK, Ostfalia...). Universities and employers post HiWi and
+# student jobs there. One server, so one lane at 5 s and a check every 30 minutes.
+name = "Stellenticket (university job portals)"
+type = "rss"
+url = "https://jobs.tu-berlin.de/en/job-postings.atom"
+more_urls = [
+    "https://stellenticket.tu-berlin.de/en/job-postings.atom",
+    "https://stellenticket.fu-berlin.de/en/job-postings.atom",
+    "https://stellenticket.htw-berlin.de/en/job-postings.atom",
+    "https://stellenticket.bht-berlin.de/en/job-postings.atom",
+    "https://jobs.berlin-university-alliance.de/en/job-postings.atom",
+    "https://stellenticket.europa-uni.de/en/job-postings.atom",
+    "https://stellenticket.uni-hannover.de/en/job-postings.atom",
+    "https://stellenticket.tu-braunschweig.de/en/job-postings.atom",
+    "https://stellenticket.ostfalia.de/en/job-postings.atom",
+    "https://stellenticket.hawk.de/en/job-postings.atom",
+]
+many_employers = true
+check_every_minutes = 30
+careers_url = "https://stellenticket.tu-berlin.de/en/job-postings"
+
+[[company]]
+name = "GOLDBECK"
+type = "workday"
+url = "https://goldbeck.wd103.myworkdayjobs.com/goldbeck-jobs"
+
+[[company]]
+name = "BMI Group Deutschland"
+type = "workday"
+url = "https://gafsgi.wd5.myworkdayjobs.com/BMIDE"
+
+[[company]]
+name = "Clarios"
+type = "workday"
+url = "https://clarios.wd5.myworkdayjobs.com/clarioscareers"
