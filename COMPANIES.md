@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-15 19:23 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-15 19:43 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -195,6 +195,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | DeepL | ashby | [jobs.ashbyhq.com/deepl](https://jobs.ashbyhq.com/deepl) |  |
 | Deepset | ashby | [jobs.ashbyhq.com/deepsetai](https://jobs.ashbyhq.com/deepsetai) |  |
 | Deepslate | ashby | [jobs.ashbyhq.com/deepslate](https://jobs.ashbyhq.com/deepslate) |  |
+| Deezer | rss | [deezer.teamtailor.com/jobs.rss](https://deezer.teamtailor.com/jobs.rss) |  |
 | DekaBank | rss | [karriere.deka.de/search/?q=Werkstudent](https://karriere.deka.de/search/?q=Werkstudent) |  |
 | Deliveroo | greenhouse | [job-boards.greenhouse.io/deliveroo](https://job-boards.greenhouse.io/deliveroo) |  |
 | Delivery Hero | smartrecruiters | [jobs.smartrecruiters.com/DeliveryHero](https://jobs.smartrecruiters.com/DeliveryHero) |  |
@@ -214,6 +215,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Doctolib | ashby | [jobs.ashbyhq.com/doctolib](https://jobs.ashbyhq.com/doctolib) |  |
 | Doctorly | personio | [doctorly.jobs.personio.de](https://doctorly.jobs.personio.de) |  |
 | Doctrine | lever | [jobs.lever.co/doctrine](https://jobs.lever.co/doctrine) |  |
+| Doodle | rss | [doodle.teamtailor.com/jobs.rss](https://doodle.teamtailor.com/jobs.rss) |  |
 | Douglas | rss | [jobs.douglas.group/search/?q=Werkstudent](https://jobs.douglas.group/search/?q=Werkstudent) |  |
 | dpa | personio | [dpa.jobs.personio.de](https://dpa.jobs.personio.de) |  |
 | DPD | recruitee | [dpd.recruitee.com](https://dpd.recruitee.com) |  |
@@ -499,6 +501,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Optimizely | smartrecruiters | [jobs.smartrecruiters.com/Optimizely](https://jobs.smartrecruiters.com/Optimizely) |  |
 | Ostrom | ashby | [jobs.ashbyhq.com/ostrom](https://jobs.ashbyhq.com/ostrom) |  |
 | OTTO FUCHS | smartrecruiters | [jobs.smartrecruiters.com/OTTOFUCHSKG](https://jobs.smartrecruiters.com/OTTOFUCHSKG) |  |
+| Ottobock | rss | [ottobock.teamtailor.com/jobs.rss](https://ottobock.teamtailor.com/jobs.rss) |  |
 | Ottonova | personio | [ottonova.jobs.personio.de](https://ottonova.jobs.personio.de) |  |
 | Oura | greenhouse | [job-boards.greenhouse.io/oura](https://job-boards.greenhouse.io/oura) |  |
 | Outsight | lever | [jobs.lever.co/outsight](https://jobs.lever.co/outsight) |  |
@@ -509,6 +512,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Palantir | lever | [jobs.lever.co/palantir](https://jobs.lever.co/palantir) |  |
 | Parloa | ashby | [jobs.ashbyhq.com/parloa](https://jobs.ashbyhq.com/parloa) |  |
 | payever | smartrecruiters | [jobs.smartrecruiters.com/Payever](https://jobs.smartrecruiters.com/Payever) |  |
+| PayFit | rss | [payfit.teamtailor.com/jobs.rss](https://payfit.teamtailor.com/jobs.rss) |  |
 | Peec AI | ashby | [jobs.ashbyhq.com/peec](https://jobs.ashbyhq.com/peec) |  |
 | Pennylane | ashby | [jobs.ashbyhq.com/pennylane](https://jobs.ashbyhq.com/pennylane) |  |
 | Penta | personio | [penta.jobs.personio.de](https://penta.jobs.personio.de) |  |
@@ -662,6 +666,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | TechniData IT AG | softgarden | [technidata-it.softgarden.io/de/vacancies](https://technidata-it.softgarden.io/de/vacancies) |  |
 | Telefonica Germany | rss | [jobs.telefonica.com/search/?q=Werkstudent](https://jobs.telefonica.com/search/?q=Werkstudent) |  |
 | temicon | recruitee | [temicongmbh.recruitee.com](https://temicongmbh.recruitee.com) |  |
+| Templafy | rss | [templafy.teamtailor.com/jobs.rss](https://templafy.teamtailor.com/jobs.rss) |  |
 | TenneT | html | [careers.tennet.eu/en_US/careers/SearchJobs/Werkstudent](https://careers.tennet.eu/en_US/careers/SearchJobs/Werkstudent) |  |
 | The Brattle Group | greenhouse | [job-boards.greenhouse.io/thebrattlegroup](https://job-boards.greenhouse.io/thebrattlegroup) |  |
 | The Exploration Company | ashby | [jobs.ashbyhq.com/the-exploration-company](https://jobs.ashbyhq.com/the-exploration-company) |  |
@@ -671,6 +676,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Thomann | personio | [thomann.jobs.personio.de](https://thomann.jobs.personio.de) |  |
 | Thoughtworks | ashby | [jobs.ashbyhq.com/thoughtworks](https://jobs.ashbyhq.com/thoughtworks) |  |
 | thyssenkrupp Steel | workday | [steeleurope.wd3.myworkdayjobs.com/Job_Board](https://steeleurope.wd3.myworkdayjobs.com/Job_Board) |  |
+| Tibber | rss | [tibber.teamtailor.com/jobs.rss](https://tibber.teamtailor.com/jobs.rss) |  |
 | tide | greenhouse | [job-boards.greenhouse.io/tide](https://job-boards.greenhouse.io/tide) |  |
 | Tines | greenhouse | [job-boards.greenhouse.io/tines](https://job-boards.greenhouse.io/tines) |  |
 | Tink | personio | [tink-gmbh.jobs.personio.de](https://tink-gmbh.jobs.personio.de) |  |

@@ -4127,3 +4127,33 @@ url = "https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site"
 name = "TeamViewer"
 type = "rss"
 url = "https://teamviewer.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Deezer"
+type = "rss"
+url = "https://deezer.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Doodle"
+type = "rss"
+url = "https://doodle.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Ottobock"
+type = "rss"
+url = "https://ottobock.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "PayFit"
+type = "rss"
+url = "https://payfit.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Templafy"
+type = "rss"
+url = "https://templafy.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Tibber"
+type = "rss"
+url = "https://tibber.teamtailor.com/jobs.rss"
