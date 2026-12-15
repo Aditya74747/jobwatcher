@@ -114,6 +114,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 - **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").
 - **Locations:**
   - Countries, codes and big cities in Europe. The UK is deliberately out (not EU), and a job with no location is kept.
+  - **Jobs listed without a location** (search pages such as Siemens/Avature, Fraunhofer, Leibniz): before alerting, a new matching job's own page is opened once and its location read, from schema.org `JobPosting` data or a visible "Location(s)/Standort/Arbeitsort/Einsatzort" label (scripts ignored). The location rule then applies, so a Siemens internship in "Costa Mesa - California - United States of America" (owner's report, 2026-12-15) is dropped. If the page names no place, the job is kept.
   - `outside` lists clearly non-European places (USA, India, China, the UK, US state codes, big US and Asian cities). A location that matches neither list, such as a small German town like "Weiterstadt" or "Schönaich", is **kept**. Missing a job is worse than one stray alert. This rule found Synapticon's 7 student jobs, which the old rule had hidden.
   - US/Brazil look-alikes are left out: Porto, Athens, Naples, Hanover, Florence, Braga, and `", de"` (Delaware). German "City, BY, DE" forms are listed explicitly instead.
   - `tests/test_jobwatcher.py::test_real_config_filters` checks the real config against about 80 example titles and locations. Run it after editing filters.

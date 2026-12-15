@@ -7,6 +7,7 @@ reliable than scraping the page, and shows a posting as soon as it goes live.
 
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 from datetime import datetime, timezone
@@ -630,6 +631,47 @@ def arbeitnow(c: Company) -> list[Job]:
         if not (data.get("links") or {}).get("next"):
             break
     return jobs
+
+
+# --- Location of a single job, read from its own page (for sources that list none) ---------
+
+_LOCATION_LABEL = re.compile(
+    r"\b(?:Location\(s\)|Locations?|Job location|Standorte?|Arbeitsort|Einsatzort|Dienstort|Lieu)\s*:?\s*"
+    r"([^<>|\n]{3,120}?)(?=\s{2,}|\s(?:Job ID|Job Family|Company|Organization|Unternehmen|Bereich|Department)\b|$)",
+    re.IGNORECASE)
+
+
+def page_location(url: str) -> str:
+    """Where a job is, read from its own page: schema.org JobPosting data, else a "Location:" label."""
+    page = get_text(url)
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            data = json.loads(block.strip())
+        except ValueError:
+            continue
+        for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
+            if not isinstance(item, dict) or "JobPosting" not in str(item.get("@type")):
+                continue
+            places = item.get("jobLocation") or []
+            places = places if isinstance(places, list) else [places]
+            found = []
+            for pl in places:
+                addr = (pl or {}).get("address") or {} if isinstance(pl, dict) else {}
+                if isinstance(addr, dict):
+                    country = addr.get("addressCountry")
+                    country = country.get("name") if isinstance(country, dict) else country
+                    found.append(_join(addr.get("addressLocality"), addr.get("addressRegion"), country))
+            if any(found):
+                return "; ".join(f for f in found if f)
+    # Visible text only: scripts and styles often contain words like "location".
+    visible = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
+    visible = html_lib.unescape(re.sub(r"<[^>]+>", "  ", visible))
+    for m in _LOCATION_LABEL.finditer(visible):
+        value = re.sub(r"\s+", " ", m.group(1)).strip(" -,:")
+        if re.search(r"[=;{}()]|https?:", value):   # code or a link, not a place
+            continue
+        return value
+    return ""
 
 
 # --- Any other page: collect links that look like job postings ------------

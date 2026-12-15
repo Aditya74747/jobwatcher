@@ -6,13 +6,13 @@ import logging
 import random
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from . import http
 from .config import Company, Config
 from .models import Job
 from .notify import Notifier, send_all
-from .sources import fetch_jobs
+from .sources import fetch_jobs, page_location
 from .store import Store
 
 log = logging.getLogger(__name__)
@@ -87,6 +87,19 @@ def is_due(company: Company, cfg: Config, last_checked: float | None, now: float
     return now - last_checked >= (every - cfg.interval_minutes / 2) * 60
 
 
+def _with_page_location(job: Job) -> Job:
+    """A new job with no location (some career sites list none) gets the one stated on its own page,
+    so a job in the US is not sent as if it might be in Europe. One request, only for new matching jobs;
+    if the page states no location, the job is kept."""
+    if job.location or not job.url:
+        return job
+    try:
+        location = page_location(job.url)
+    except Exception:  # noqa: BLE001 - keep the job when its page cannot be read
+        return job
+    return replace(job, location=location) if location else job
+
+
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                backoff: Backoff | None = None, force_all: bool = False) -> CheckResult:
     result = CheckResult()
@@ -151,6 +164,7 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                     continue
 
             matching = [j for j in new if company.filters.matches(j)]
+            matching = [j for j in (_with_page_location(j) for j in matching) if company.filters.location_ok(j.location)]
             skipped = len(new) - len(matching)
             if matching:
                 result.alerted[company.name] = matching

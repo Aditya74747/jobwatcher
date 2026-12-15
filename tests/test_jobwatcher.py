@@ -1267,3 +1267,37 @@ def test_join_reader(monkeypatch):
     assert (job.url, job.location) == ("https://join.com/companies/acme/171-werkstudent-data", "Berlin, Germany")
     from jobwatcher import detect
     assert detect.from_url("https://join.com/companies/acme/171-werkstudent-data").options() == {"company": "acme"}
+
+
+# --- location read from the job's own page when the source lists none ----------------------------
+
+def test_page_location_from_label_json_ld_and_not_scripts(monkeypatch):
+    pages = {
+        "https://a/1": '<script>var x = self.location;</script><div>Location(s) Costa Mesa - California - United States of America</div>',
+        "https://b/2": '<script type="application/ld+json">{"@type": "JobPosting", "jobLocation": {"@type": "Place", '
+                       '"address": {"addressLocality": "Berlin", "addressCountry": "DE"}}}</script>',
+        "https://c/3": '<script>location = "x";</script><p>No place mentioned</p>',
+    }
+    monkeypatch.setattr(sources, "get_text", lambda url: pages[url])
+    assert sources.page_location("https://a/1") == "Costa Mesa - California - United States of America"
+    assert sources.page_location("https://b/2") == "Berlin, DE"
+    assert sources.page_location("https://c/3") == ""
+
+
+def test_us_job_without_location_is_not_alerted(tmp_path, monkeypatch):
+    cfg = load(write_config(tmp_path))
+    cfg.companies[0].filters = Filters(locations=["germany", "berlin"], outside=["united states", "usa"])
+    store = Store(cfg.database)
+    rec = Recorder()
+    listing = [Job("1", "Engineer", "u1")]
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: list(listing))
+    check_once(cfg, store, [rec])                        # first check: silent
+    listing += [Job("2", "Werkstudent A", "https://jobs/us"), Job("3", "Werkstudent B", "https://jobs/de"),
+                Job("4", "Werkstudent C", "https://jobs/unknown")]
+    places = {"https://jobs/us": "Costa Mesa - California - United States of America",
+              "https://jobs/de": "Dortmund - Germany", "https://jobs/unknown": ""}
+    monkeypatch.setattr("jobwatcher.watcher.page_location", lambda url: places[url])
+    check_once(cfg, store, [rec])
+    [(company, sent)] = rec.sent
+    assert [(j.id, j.location) for j in sent] == [("3", "Dortmund - Germany"), ("4", "")]   # US dropped, unknown kept
+    store.close()
