@@ -59,8 +59,10 @@ Tests: `uv run pytest` (about 70 tests, no network). Lint: `uvx ruff check src t
 7. **Sites whose page carries its job list as JSON** (e.g. SAP's Next.js site): `type = "embedded"`, URL with `{search}`, `page_param = "page"`, `max_pages`. The reader finds a `"jobs":[...]` list anywhere in the page, including escaped flight data, and reads id, title, url and location. Use `json_key` if the list has another name (Zalando's is `data`). To find candidates, fetch a search page once and look for such lists.
 8. **Federal Employment Agency (Bundesagentur für Arbeit) Jobbörse:** `type = "arbeitsagentur"`, a single source for jobs of all employers in Germany. It uses the public search API (`rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs`, header `X-API-Key: jobboerse-jobsuche`, results under `ergebnisliste`; v4 paths now answer 403). It's searched per word for jobs published in the last `published_days`, without temp agencies or private recruiters. `only_field = true` keeps only tech/software/AI/data jobs (about 57 of 611 student jobs a day). The employer name is shown in alerts.
 9. **Arbeitnow:** `type = "arbeitnow"`, a free public job API (Germany-focused, all companies, newest first, updated hourly). Its terms ask not to abuse it: read the newest 2 pages, every 60 minutes. Alerts link to the job on Arbeitnow, which credits the site as its terms ask.
-10. **Big commercial job boards** (StepStone, Indeed, LinkedIn, XING, Glassdoor): their terms forbid automated reading, so don't scrape them, not even for company names.
-11. **JavaScript-only sites** (SAP, BMW, Mercedes, VW, Porsche, Telekom, Lidl, Bayer, DB…) can't be read. List them in `CAREER-SITES.md`.
+10. **JOIN** (`join.com/companies/NAME`, common at German start-ups and SMEs): `type = "join"`, `company = "NAME"`. The page embeds an `items` list; job links are `join.com/companies/NAME/<idParam>`. `discover --platforms join` tries names on JOIN only.
+11. **Not supported yet:** softgarden (the page builds its list in the browser), d.vinci, rexx and onlyfy. These are common in the German Mittelstand and the next readers to build, which needs example customers first.
+12. **Big commercial job boards** (StepStone, Indeed, LinkedIn, XING, Glassdoor): their terms forbid automated reading, so don't scrape them, not even for company names.
+13. **JavaScript-only sites** (SAP, BMW, Mercedes, VW, Porsche, Telekom, Lidl, Bayer, DB…) can't be read. List them in `CAREER-SITES.md`.
 
 A searched board (SmartRecruiters, RSS, Phenom, Eightfold, Workday) with no student jobs today still passes `add-many` and `verify` if the board itself is real. A plain HTML search page with 0 results fails, because there 0 can mean a wrong `link_pattern`.
 
@@ -132,6 +134,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 - **Companies:** about 400 watched. The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
 - **SAP** is watched via `embedded` (75 student jobs in Europe at check time).
 - **Workday batch:** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis, Brenntag, Volvo, John Deere, P&G, AstraZeneca and Swiss Re. It was being added through the 5 s Workday lane when this was written; check `config.toml` for which made it.
+- **Harvests:** employer names from Agency postings over 90 days. Tech/AI/data postings gave 650 employers, all sectors with 3+ postings gave 438. They ran through `discover`, the careers-page probe and JOIN discovery. Most Mittelstand misses use softgarden, d.vinci, rexx or onlyfy.
 - **Open leads** from a probe of JavaScript-only sites:
   - Zalando: an embedded `data` list with offices; better than its current HTML source.
   - Fresenius: a public API at `api.careers.fresenius.com/job-search`.
