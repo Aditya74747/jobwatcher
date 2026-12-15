@@ -571,6 +571,36 @@ def arbeitsagentur(c: Company) -> list[Job]:
     return jobs
 
 
+# --- JOIN (join.com): common at German start-ups and small companies ----------------------
+
+def join(c: Company) -> list[Job]:
+    """A company's JOIN board, https://join.com/companies/NAME: the page embeds its job list."""
+    slug = c.require("company")
+    base = f"https://join.com/companies/{quote(slug)}"
+    jobs: list[Job] = []
+    seen: set[str] = set()
+    for page in range(1, 11):
+        items = embedded_jobs(get_text(base if page == 1 else f"{base}?page={page}"), "items")
+        ids = {str(j.get("id")) for j in items}
+        if not items or ids <= seen:      # empty, or the same jobs again: no more pages
+            break
+        seen |= ids
+        for j in items:
+            if not j.get("id") or not j.get("title"):
+                continue
+            city = j.get("city") or {}
+            location = _join(city.get("cityName"), city.get("countryName")) if isinstance(city, dict) else str(city)
+            if "remote" in str(j.get("workplaceType") or j.get("remoteType") or "").lower():
+                location = _join(location, "Remote")
+            jobs.append(Job(
+                id=str(j["id"]),
+                title=str(j["title"]).strip(),
+                url=f"{base}/{j.get('idParam') or j['id']}",
+                location=location,
+            ))
+    return jobs
+
+
 # --- Arbeitnow: free public job API, Germany-focused, newest first, updated hourly -------------
 
 def arbeitnow(c: Company) -> list[Job]:
@@ -700,5 +730,6 @@ READERS = {
     "embedded": embedded,
     "arbeitsagentur": arbeitsagentur,
     "arbeitnow": arbeitnow,
+    "join": join,
     "html": html,
 }

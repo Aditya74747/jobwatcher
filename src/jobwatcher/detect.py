@@ -36,6 +36,7 @@ _PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
     ("smartrecruiters", "company", re.compile(r"(?:careers|jobs)\.smartrecruiters\.com/([A-Za-z0-9_-]+)")),
     ("personio", "account", re.compile(r"([a-z0-9][a-z0-9-]*)\.jobs\.personio\.(de|com)")),
     ("recruitee", "account", re.compile(r"([a-z0-9][a-z0-9-]*)\.recruitee\.com")),
+    ("join", "company", re.compile(r"join\.com/companies/([a-z0-9][a-z0-9-]*)")),
     ("workday", "url", re.compile(r"https?://[A-Za-z0-9-]+\.wd\d+\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?[A-Za-z0-9_-]+")),
 ]
 

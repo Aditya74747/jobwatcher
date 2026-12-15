@@ -16,7 +16,7 @@ from .models import Job
 
 DEFAULT_CONFIG = "config.toml"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
-                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "html")
+                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "join", "html")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).

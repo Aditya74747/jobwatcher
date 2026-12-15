@@ -24,6 +24,7 @@ PLATFORMS = {
     "personio": "account",
     "smartrecruiters": "company",
     "recruitee": "account",
+    "join": "company",
 }
 # Workable is left out: it rate-limits quickly (a day-long pause after a few hundred guesses).
 # Companies on Workable can still be added one by one with `jobwatcher add`.
@@ -58,6 +59,8 @@ def slugs(name: str, platform: str) -> list[str]:
     if platform == "smartrecruiters":
         camel = "".join(w[:1].upper() + w[1:] for w in words)
         out = [camel, camel + "GmbH", camel + "AG"]
+    elif platform == "join":
+        out = [hyphen, joined]
     elif platform == "personio":
         out = [joined, hyphen, f"{hyphen}-gmbh"]
     else:
@@ -81,7 +84,8 @@ def _try(name: str, platform: str, slug: str, filters: Filters, germany: Filters
                sum(1 for j in jobs if filters.matches(j)))
 
 
-def discover(names: list[str], filters: Filters, progress=print, on_hit=None) -> list[Hit]:
+def discover(names: list[str], filters: Filters, progress=print, on_hit=None,
+             platforms: list[str] | None = None) -> list[Hit]:
     germany = Filters(locations=filters.locations, outside=filters.outside)
     found: dict[str, Hit] = {}
 
@@ -100,9 +104,10 @@ def discover(names: list[str], filters: Filters, progress=print, on_hit=None) ->
         return hits
 
     # One worker per platform: platforms run side by side, each one's requests stay spaced.
-    with ThreadPoolExecutor(max_workers=len(PLATFORMS)) as pool:
-        results = dict(zip(PLATFORMS, pool.map(run_platform, PLATFORMS), strict=True))
-    for platform in PLATFORMS:           # keep the first platform per company, in PLATFORMS order
+    chosen = [p for p in PLATFORMS if not platforms or p in platforms]
+    with ThreadPoolExecutor(max_workers=len(chosen)) as pool:
+        results = dict(zip(chosen, pool.map(run_platform, chosen), strict=True))
+    for platform in chosen:           # keep the first platform per company, in PLATFORMS order
         for hit in results[platform]:
             found.setdefault(hit.name.lower(), hit)
     return list(found.values())

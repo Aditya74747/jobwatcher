@@ -1245,3 +1245,21 @@ def test_arbeitnow_reader(monkeypatch):
     [job] = sources.fetch_jobs(company("arbeitnow"))
     assert pages == ["https://www.arbeitnow.com/api/job-board-api?page=1"]   # stops when there is no next page
     assert (job.employer, job.location) == ("Acme GmbH", "Berlin, Remote") and job.posted.startswith("2026")
+
+
+def test_join_reader(monkeypatch):
+    import json as _j
+    def page(items):
+        return f'<script>self.__next_f.push([1,{_j.dumps(_j.dumps({"items": items}))}])</script>'
+    p1 = [{"id": 1, "title": "Werkstudent Data (m/w/d)", "idParam": "171-werkstudent-data",
+           "city": {"cityName": "Berlin", "countryName": "Germany"}, "workplaceType": "HYBRID"}]
+    fetched = []
+    def fake(url):
+        fetched.append(url)
+        return page(p1)          # the same jobs on page 2 means there are no more pages
+    monkeypatch.setattr(sources, "get_text", fake)
+    [job] = sources.fetch_jobs(company("join", company="acme"))
+    assert fetched == ["https://join.com/companies/acme", "https://join.com/companies/acme?page=2"]
+    assert (job.url, job.location) == ("https://join.com/companies/acme/171-werkstudent-data", "Berlin, Germany")
+    from jobwatcher import detect
+    assert detect.from_url("https://join.com/companies/acme/171-werkstudent-data").options() == {"company": "acme"}

@@ -91,7 +91,7 @@ def _preview(company: Company) -> list[Job]:
 
 _SETTING_FOR_TYPE = {"greenhouse": "board", "lever": "site", "ashby": "board", "smartrecruiters": "company",
                      "workable": "account", "workday": "url", "personio": "account", "recruitee": "account",
-                     "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "arbeitnow": "max_pages", "html": "url"}
+                     "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "arbeitnow": "max_pages", "join": "company", "html": "url"}
 
 
 def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, str], Detected | None]:
@@ -296,7 +296,8 @@ def cmd_discover(args: argparse.Namespace) -> int:
         if name and name.lower() not in have and name not in names:
             names.append(name)
     from .discover import PLATFORMS
-    print(f"Trying {len(names)} companies on {len(PLATFORMS)} platforms. This can take a while.", flush=True)
+    n = len(args.platforms.split(",")) if args.platforms else len(PLATFORMS)
+    print(f"Trying {len(names)} companies on {n} platforms. This can take a while.", flush=True)
     found_log = Path(args.out).with_suffix(".progress.txt")
     found_log.write_text("", encoding="utf-8")
 
@@ -304,7 +305,8 @@ def cmd_discover(args: argparse.Namespace) -> int:
         with found_log.open("a", encoding="utf-8") as f:
             f.write(hit.line() + "\n")
 
-    hits = discover(names, cfg.filters, progress=lambda m: print(m, flush=True), on_hit=save)
+    hits = discover(names, cfg.filters, progress=lambda m: print(m, flush=True), on_hit=save,
+                    platforms=args.platforms.split(",") if args.platforms else None)
     hits.sort(key=lambda h: h.name.lower())
     Path(args.out).write_text("".join(h.line() + "\n" for h in hits), encoding="utf-8")
     print(f"\nFound {len(hits)} of {len(names)} companies with jobs in Europe; written to {args.out}.")
@@ -605,6 +607,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("file")
     s.add_argument("--out", default="discovered.txt", help="where to write the boards found (add-many format)")
     s.add_argument("--gap", type=float, help="seconds between requests to one platform (default: request_gap_seconds)")
+    s.add_argument("--platforms", help="only these platforms, comma separated (e.g. join,personio)")
     s.set_defaults(func=cmd_discover)
 
     s = sub.add_parser("companies-md", help="write COMPANIES.md listing every company and its careers page")
