@@ -18,7 +18,7 @@ max_parallel = 24
 # stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
 # Workday refuses GitHub's shared servers ("too many requests") almost every time, so it is
 # only tried every 4 hours: one request per attempt, and alerts still come if it gets through.
-check_every_minutes = { workday = 240, eightfold = 60, phenom = 30, embedded = 30 }
+check_every_minutes = { workday = 240, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30 }
 
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the
@@ -3073,3 +3073,325 @@ company = "revoic"
 name = "SALZ Automation"
 type = "join"
 company = "salz-automation"
+
+[[company]]
+name = "BMW Group"
+type = "rss"
+url = "https://jobs.bmwgroup.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Volkswagen Group"
+type = "rss"
+url = "https://jobs.volkswagen-group.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Traton"
+type = "rss"
+url = "https://jobs.traton.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Deutsche Börse"
+type = "rss"
+url = "https://career.deutsche-boerse.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "BASF"
+type = "rss"
+url = "https://basf.jobs/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "DLR"
+type = "rss"
+url = "https://jobs.dlr.de/services/rss/job/?keywords=({search})"
+search = ["Student", "Werkstudent", "Praktikum", "Masterarbeit", "Thesis"]
+
+[[company]]
+name = "Knorr-Bremse"
+type = "rss"
+url = "https://careers.knorr-bremse.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Mercedes-Benz"
+type = "beesite"
+url = "https://jobs.api.mercedes-benz.com/search"
+codes = ["19", "25"]
+careers_url = "https://jobs.mercedes-benz.com"
+
+[[company]]
+name = "Porsche"
+type = "beesite"
+url = "https://porsche-beesite-production-gjb.app.beesite.de/search/"
+codes = ["5", "4", "6"]
+careers_url = "https://jobs.porsche.com"
+
+[[company]]
+name = "Commerzbank"
+type = "beesite"
+url = "https://api-jobs.commerzbank.com/search/"
+codes = ["3", "19"]
+careers_url = "https://jobs.commerzbank.com"
+
+[[company]]
+name = "Lufthansa Group"
+type = "beesite"
+url = "https://api-apply.lufthansagroup.careers/search/"
+codes = ["5", "6", "11"]
+careers_url = "https://apply.lufthansagroup.careers"
+
+[[company]]
+name = "Daimler Truck"
+type = "beesite"
+url = "https://global-jobboard-api-jobsearch.daimlertruck.com/search/"
+codes = ["1686", "1688", "1695"]
+careers_url = "https://jobsearch.daimlertruck.com"
+
+[[company]]
+name = "KfW"
+type = "beesite"
+url = "https://kfw-beesite-production-gjb.app.beesite.de/search/"
+codes = ["11", "5"]
+careers_url = "https://jobs.kfw.de"
+
+[[company]]
+name = "DekaBank"
+type = "rss"
+url = "https://karriere.deka.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Union Investment"
+type = "beesite"
+url = "https://jobapi.union-investment.de/search/"
+codes = "4"
+careers_url = "https://jobs.union-investment.de"
+
+[[company]]
+name = "Schwarz Digits"
+type = "embedded"
+url = "https://schwarz-digits.de/api/v1/job/search"
+payload = "{\"term\":\"{search}\",\"page\":1,\"perPage\":100,\"includeAllLanguages\":true,\"filters\":{}}"
+search = ["Werkstudent", "Praktikum", "Abschlussarbeit"]
+careers_url = "https://schwarz-digits.de/jobsearch"
+
+[[company]]
+name = "Kaufland"
+type = "embedded"
+url = "https://jobs.kaufland.de/api/v1/search?term={search}&general=%7B%22page%22%3A1%2C%22resultsPerPage%22%3A10%2C%22sortField%22%3A%22%22%2C%22sortOrder%22%3A%22asc%22%7D"
+search = ["Werkstudent", "Praktikum"]
+careers_url = "https://jobs.kaufland.de"
+
+[[company]]
+name = "EOS Group"
+type = "softgarden"
+url = "https://jobs.eos-karriere.de"
+
+[[company]]
+name = "B. Braun"
+type = "rss"
+url = "https://jobs.bbraun.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "KOMSA"
+type = "softgarden"
+url = "https://karriere.komsa.com"
+
+[[company]]
+name = "BK International"
+type = "softgarden"
+url = "https://karriere.bk-international.com"
+
+[[company]]
+name = "R.A.T.H."
+type = "softgarden"
+url = "https://rath-gruppe.career.softgarden.de"
+
+[[company]]
+name = "G+H Group"
+type = "softgarden"
+url = "https://guh-group.softgarden.io"
+
+[[company]]
+name = "KIND"
+type = "softgarden"
+url = "https://kind.softgarden.io"
+
+[[company]]
+name = "Voith"
+type = "rss"
+url = "https://jobs.voith.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Lokschuppen Marburg"
+type = "softgarden"
+url = "https://lokschuppen-marburg.softgarden.io"
+
+[[company]]
+name = "Wacker Chemie"
+type = "rss"
+url = "https://jobs.wacker.com/services/rss/category/?catid=4153801"
+
+[[company]]
+name = "Max Planck Society"
+type = "rss"
+url = "https://www.mpg.de/feeds/stellenangebote.rss"
+
+[[company]]
+name = "Contigo Energie"
+type = "softgarden"
+url = "https://contigo-energie.softgarden.io"
+
+[[company]]
+name = "DPG Deutsche Elektro Prüfgesellschaft"
+type = "softgarden"
+url = "https://dpg-gruppe.career.softgarden.de"
+
+[[company]]
+name = "Omterra (Siemens Energy)"
+type = "html"
+url = "https://jobs.omterra.com/en_US/jobs/SearchJobsStudents/?folderRecordsPerPage=20&folderOffset={search}"
+link_pattern = "/FolderDetail/"
+search = ["0", "20"]
+
+[[company]]
+name = "Lafim-Diakonie"
+type = "softgarden"
+url = "https://lafim.softgarden.io"
+
+[[company]]
+name = "AVP Automobilgruppe"
+type = "softgarden"
+url = "https://offenestellen-avp-autoland.career.softgarden.de"
+
+[[company]]
+name = "SPRINTIS"
+type = "softgarden"
+url = "https://sprintis.softgarden.io"
+
+[[company]]
+name = "VINCI Facilities Deutschland"
+type = "softgarden"
+url = "https://vinci.softgarden.io"
+
+[[company]]
+name = "B.O.C."
+type = "dvinci"
+url = "https://boc.dvinci-hr.com"
+
+[[company]]
+name = "TenneT"
+type = "html"
+url = "https://careers.tennet.eu/en_US/careers/SearchJobs/{search}"
+link_pattern = "/JobDetail\\?"
+
+[[company]]
+name = "Schwäbisch Hall"
+type = "dvinci"
+url = "https://schwaebisch-hall.dvinci-hr.com"
+
+[[company]]
+name = "KIT"
+type = "html"
+url = "https://jobs.pse.kit.edu/de/jobs"
+link_pattern = "/jobs/\\d+/"
+
+[[company]]
+name = "DKFZ"
+type = "html"
+url = "https://jobs.dkfz.de/de/jobs"
+link_pattern = "/jobs/\\d+/"
+
+[[company]]
+name = "Vulkan Group"
+type = "dvinci"
+url = "https://vulkan.dvinci-hr.com"
+
+[[company]]
+name = "Krones"
+type = "html"
+url = "https://jobs.krones.group/de/jobs"
+link_pattern = "/jobs/\\d+/"
+
+[[company]]
+name = "MVV Energie"
+type = "dvinci"
+url = "https://www.zukunft-mit-energie.de"
+
+[[company]]
+name = "Miele"
+type = "html"
+url = "https://karriere.miele.de/search"
+link_pattern = "offer-redirect"
+
+[[company]]
+name = "50Hertz"
+type = "html"
+url = "https://career.50hertz.com/search"
+link_pattern = "offer-redirect"
+
+[[company]]
+name = "Amprion"
+type = "html"
+url = "https://jobs.amprion.net/search"
+link_pattern = "offer-redirect"
+
+[[company]]
+name = "Ebner Stolz (RSM)"
+type = "dvinci"
+url = "https://ebnerstolz.dvinci-hr.com"
+
+[[company]]
+name = "Apple"
+type = "html"
+url = "https://jobs.apple.com/de-de/search?location=germany-DEU&search={search}"
+link_pattern = "/details/\\d+"
+search = ["student", "intern", "Werkstudent", "Praktikum"]
+
+[[company]]
+name = "Ravensburger"
+type = "dvinci"
+url = "https://ravensburger.dvinci-easy.com"
+
+[[company]]
+name = "GWH Wohnungsgesellschaft"
+type = "onlyfy"
+url = "https://gwh.onlyfy.jobs"
+
+[[company]]
+name = "Helmholtz Association"
+type = "embedded"
+url = "https://www.helmholtz.de/api/v1/jobs/?search[q]={search}"
+json_key = "results"
+search = ["Werkstudent", "Student", "Praktikum", "Masterarbeit", "Hilfskraft"]
+
+[[company]]
+name = "Henkel"
+type = "embedded"
+url = "https://www.henkel.de/ajax/collection/de/2165240-2165240/queryresults/asJson?startIndex={search}&loadCount=20"
+json_key = "results"
+search = ["0", "20", "40", "60", "80"]
+
+[[company]]
+name = "Stadtwerke Düsseldorf AG"
+type = "rss"
+url = "https://jobs.swd-ag.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "NextPharma GmbH"
+type = "rss"
+url = "https://careers.nextpharma.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Lidl"
+type = "embedded"
+url = "https://jobs.lidl.de/api/v1/search?term={search}&general=%7B%22page%22%3A1%2C%22resultsPerPage%22%3A10%2C%22sortField%22%3A%22%22%2C%22sortOrder%22%3A%22asc%22%7D"
+search = ["Werkstudent", "Praktikum"]
+careers_url = "https://jobs.lidl.de"
+
+[[company]]
+name = "VDM Metals GmbH"
+type = "rss"
+url = "https://jobs.vdm-metals.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "MAN Truck & Bus"
+type = "rss"
+url = "https://jobs.man.eu/services/rss/job/?keywords=({search})"

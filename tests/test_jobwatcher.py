@@ -1280,7 +1280,7 @@ def test_page_location_from_label_json_ld_and_not_scripts(monkeypatch):
     }
     monkeypatch.setattr(sources, "get_text", lambda url: pages[url])
     assert sources.page_location("https://a/1") == "Costa Mesa - California - United States of America"
-    assert sources.page_location("https://b/2") == "Berlin, DE"
+    assert sources.page_location("https://b/2") == "Berlin, Germany"
     assert sources.page_location("https://c/3") == ""
 
 
@@ -1319,3 +1319,105 @@ def test_hr_jobs_and_company_names_do_not_pass_as_tech(monkeypatch):
     assert not ok(agency, "Werkstudent Karosserieentwicklung", tags="Werkstudent KI")
     assert not ok(agency, "Werkstudent Entwicklung", tags="Werkstudent KI", category="Ingenieur/in - Fahrzeugtechnik")
     assert ok(agency, "Werkstudent Vertrieb", tags="Werkstudent KI", category="Kaufmann/-frau")
+
+
+def _company(kind, **options):
+    return Company(name="X", type=kind, options=options, filters=Filters())
+
+
+def test_softgarden_reads_both_site_kinds(monkeypatch):
+    row = ('<div class="matchContainer"><div class="matchElement matchHeadline"></div>'
+           '<div class="matchElement" id="job_id_7"><a href="../job/7/Dev-?x=1&amp;l=de" target="_blank">Werkstudent R&amp;D</a>'
+           '<span class="location-view-item">Burgwedel,</span><span class="location-view-item">Hamburg</span></div>'
+           '<div class="matchElement" id="job_id_8"><a href="../job/8/B?l=de">Koch</a></div></div>')
+    monkeypatch.setattr(sources, "get_text", lambda url: row)
+    jobs = sources.softgarden(_company("softgarden", url="https://kind.softgarden.io"))
+    assert [(j.id, j.title, j.url, j.location) for j in jobs] == [
+        ("7", "Werkstudent R&D", "https://kind.softgarden.io/job/7", "Burgwedel; Hamburg"),
+        ("8", "Koch", "https://kind.softgarden.io/job/8", "")]
+    feed = {"dataFeedElement": [{"item": {"title": "Praktikum IT", "url": "https://k.de/jobs/55/Praktikum/",
+            "datePosted": "2026-12-01", "jobLocation": {"address": {"addressLocality": "Hartmannsdorf", "addressCountry": "DE"}}}}]}
+    monkeypatch.setattr(sources, "get_json", lambda url: feed)
+    job = sources.softgarden(_company("softgarden", url="https://k.de"))[0]
+    assert (job.id, job.location) == ("55", "Hartmannsdorf, Germany")
+    monkeypatch.setattr(sources, "get_text", lambda url: "<html>moved</html>")
+    with pytest.raises(sources.FetchError):
+        sources.softgarden(_company("softgarden", url="https://kind.softgarden.io"))
+
+
+def test_dvinci_onlyfy_and_beesite_readers(monkeypatch):
+    monkeypatch.setattr(sources, "get_json", lambda url: [{"id": 6, "position": "Werkstudent IT",
+        "jobPublicationURL": "https://b.dvinci-hr.com/de/jobs/6/x",
+        "jobOpening": {"locations": [{"name": "Kiel", "country": {"name": "Deutschland"}}], "responsibleUser": {"email": "a@b.c"}}}])
+    job = sources.dvinci(_company("dvinci", url="https://b.dvinci-hr.com"))[0]
+    assert (job.title, job.location) == ("Werkstudent IT", "Kiel, Deutschland") and "a@b.c" not in repr(job)
+
+    page = ('"jobsData\\":{\\"data\\":[{\\"id\\":1,\\"title\\":\\"Werkstudent\\",\\"cityName\\":\\"Kassel\\",'
+            '\\"jobAdUrl\\":\\"https://g.onlyfy.jobs/job/a\\"}]')
+    page = '{\\"data\\":[{\\"other\\":1}]}' + page
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    job = sources.onlyfy(_company("onlyfy", url="https://g.onlyfy.jobs"))[0]
+    assert (job.id, job.location, job.url) == ("1", "Kassel", "https://g.onlyfy.jobs/job/a")
+
+    asked = []
+    def search(url):
+        asked.append(url)
+        one = {"ID": "1", "PositionID": "MER1", "PositionTitle": "Werkstudent KI", "PositionURI": "https://m/1",
+               "PositionLocation": [{"CityName": "Stuttgart", "CountryName": "Deutschland"}], "PublicationStartDate": "2026-12-15"}
+        n = 100 if len(asked) == 1 else 1
+        return {"SearchResult": {"SearchResultCountAll": 101, "SearchResultItems": [{"MatchedObjectDescriptor": one}] * n}}
+    monkeypatch.setattr(sources, "get_json", search)
+    jobs = sources.fetch_jobs(_company("beesite", url="https://api/search", codes=["19", "25"]))
+    assert len(jobs) == 1 and jobs[0].location == "Stuttgart, Deutschland" and len(asked) == 2
+
+
+def test_teamtailor_feed_has_locations():
+    xml = (b'<rss xmlns:tt="https://teamtailor.com/locations"><channel><item><title>Intern</title><link>https://a/1</link>'
+           b'<guid>g</guid><tt:locations><tt:location><tt:name>HQ</tt:name><tt:city>Stockholm</tt:city>'
+           b'<tt:country>Sweden</tt:country></tt:location></tt:locations></item></channel></rss>')
+    assert sources.rss_jobs(xml)[0].location == "Stockholm, Sweden"
+
+
+def test_embedded_can_post_a_search(monkeypatch):
+    sent = []
+    def fake(url, payload=None, **kw):
+        sent.append(payload)
+        return b'{"jobs":[{"id":"GT1","title":"Werkstudent IT","url":"/job/GT1","location":"Heilbronn"}]}'
+    monkeypatch.setattr(sources, "request", fake)
+    job = sources.embedded(_company("embedded", url="https://s.de/api", payload='{"term":"{search}","page":1}', search=["Werkstudent"]))[0]
+    assert sent == [{"term": "Werkstudent", "page": 1}] and job.url == "https://s.de/job/GT1"
+
+
+def test_detects_german_job_systems():
+    assert detect.from_url("https://kind.softgarden.io/de/vacancies").options() == {"url": "https://kind.softgarden.io"}
+    assert detect.from_url("https://rath-gruppe.career.softgarden.de/").options() == {"url": "https://rath-gruppe.career.softgarden.de"}
+    assert detect.from_url("https://boc.dvinci-hr.com/de/jobs").type == "dvinci"
+    assert detect.from_url("https://gwh.onlyfy.jobs/de").type == "onlyfy"
+    assert detect.from_url("https://acme.teamtailor.com/jobs").options() == {"url": "https://acme.teamtailor.com/jobs.rss"}
+    assert detect.from_url("https://app.softgarden.io/login") is None
+
+
+def test_old_jobs_sliding_into_a_capped_list_are_not_new():
+    from datetime import datetime, timezone
+    from jobwatcher.watcher import is_old_posting
+    now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+    feed, board = _company("rss", url="u"), _company("greenhouse", board="b")
+    def job(posted):
+        return Job("1", "Werkstudent", "u", posted=posted)
+    assert is_old_posting(feed, job("Mon, 02 Nov 2026 02:00:00 GMT"), now)
+    assert is_old_posting(feed, job("2026-10-01"), now) and is_old_posting(feed, job("2026-10-01T10:00:00.000Z"), now)
+    assert not is_old_posting(feed, job("Mon, 14 Dec 2026 02:00:00 GMT"), now)
+    assert not is_old_posting(feed, job(""), now) and not is_old_posting(feed, job("Posted today"), now)
+    assert not is_old_posting(board, job("2026-10-01"), now)   # whole board is read: unseen means new
+
+
+def test_place_prefers_city_and_spells_out_the_country():
+    assert sources._place({"name": "Lager Anzing, Gewerbepark 1", "city": "Anzing", "country": "DE"}) == "Anzing, Germany"
+    assert sources._place([{"name": "Berlin"}, {"city": "Paris", "country": "France"}]) == "Berlin; Paris, France"
+
+
+def test_feed_with_a_bare_ampersand_is_still_read():
+    xml = (b"<rss><channel><item><title>No jobs at MAN Truck & Bus</title><link>x</link><guid>0</guid></item>"
+           b"<item><title>R&amp;D Intern (Munich, DE, 80992)</title><link>https://a/1?x=1&amp;y=2</link><guid>1</guid></item></channel></rss>")
+    (job,) = sources.rss_jobs(xml)
+    assert (job.title, job.location, job.url) == ("R&D Intern", "Munich, Germany", "https://a/1?x=1&y=2")

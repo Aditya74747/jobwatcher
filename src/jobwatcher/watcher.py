@@ -7,6 +7,8 @@ import random
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field, replace
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 
 from . import http
 from .config import Company, Config
@@ -100,6 +102,28 @@ def _with_page_location(job: Job) -> Job:
     return replace(job, location=location) if location else job
 
 
+# These sources show only the newest jobs (20 per word in a SuccessFactors feed, 300 on SmartRecruiters).
+# When a job closes, an older one moves up into view: never seen by us, but not new.
+CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded"}
+OLD_JOB_DAYS = 21
+
+
+def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> bool:
+    """True if a capped source itself dates this job weeks back. Unknown dates count as new."""
+    if company.type not in CAPPED_TYPES or not job.posted:
+        return False
+    try:
+        posted = datetime.fromisoformat(job.posted)
+    except ValueError:
+        try:
+            posted = parsedate_to_datetime(job.posted)
+        except (TypeError, ValueError):
+            return False
+    if posted.tzinfo is None:
+        posted = posted.replace(tzinfo=timezone.utc)
+    return (now or datetime.now(timezone.utc)) - posted > timedelta(days=OLD_JOB_DAYS)
+
+
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                backoff: Backoff | None = None, force_all: bool = False) -> CheckResult:
     result = CheckResult()
@@ -163,7 +187,7 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                              company.name, what, len(jobs))
                     continue
 
-            matching = [j for j in new if company.filters.matches(j)]
+            matching = [j for j in new if company.filters.matches(j) and not is_old_posting(company, j)]
             matching = [j for j in (_with_page_location(j) for j in matching) if company.filters.location_ok(j.location)]
             skipped = len(new) - len(matching)
             if matching:

@@ -28,7 +28,7 @@ Two goals rank above everything else:
 |---|---|
 | `cli.py` | All commands: `init add add-many remove detect discover verify companies-md check watch list export status test-notify` |
 | `config.py` | Loads `config.toml`; `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
-| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, html |
+| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, join, softgarden, dvinci, onlyfy, beesite, html |
 | `detect.py` | Works out the platform from a careers URL or page |
 | `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
 | `report.py` | `verify_company` (jobs load, jobs in Europe, a job link opens), run summary Markdown, `COMPANIES.md` |
@@ -61,9 +61,16 @@ Tests: `uv run pytest` (about 70 tests, no network). Lint: `uvx ruff check src t
 8. **Federal Employment Agency (Bundesagentur für Arbeit) Jobbörse:** `type = "arbeitsagentur"`, a single source for jobs of all employers in Germany. It uses the public search API (`rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs`, header `X-API-Key: jobboerse-jobsuche`, results under `ergebnisliste`; v4 paths now answer 403). It's searched per word for jobs published in the last `published_days`, without temp agencies or private recruiters. `only_field = true` keeps only tech/software/AI/data jobs (about 57 of 611 student jobs a day). The employer name is shown in alerts.
 9. **Arbeitnow:** `type = "arbeitnow"`, a free public job API (Germany-focused, all companies, newest first, updated hourly). Its terms ask not to abuse it: read the newest 2 pages, every 60 minutes. Alerts link to the job on Arbeitnow, which credits the site as its terms ask.
 10. **JOIN** (`join.com/companies/NAME`, common at German start-ups and SMEs): `type = "join"`, `company = "NAME"`. The page embeds an `items` list; job links are `join.com/companies/NAME/<idParam>`. `discover --platforms join` tries names on JOIN only.
-11. **Not supported yet:** softgarden (the page builds its list in the browser), d.vinci, rexx and onlyfy. These are common in the German Mittelstand and the next readers to build, which needs example customers first.
+11. **German job systems:** `detect` and `add-many` recognise them from the address or page.
+    - **softgarden:** `type = "softgarden"`, `url = "https://HOST"`. Newer sites publish `/jobs.feed.json`; `NAME.softgarden.io` sites use the list page `/de/vacancies`. Sign in a page: `pcw-cdn.softgarden.de`.
+    - **d.vinci:** `type = "dvinci"`, `url = "https://NAME.dvinci-hr.com"`. One file of up to 7 MB, so checked hourly. It also holds recruiters' contact data: never store or print it.
+    - **onlyfy:** `type = "onlyfy"`, `url = "https://NAME.onlyfy.jobs"`, newest 50 jobs, hourly.
+    - **Beesite** (Mercedes, Porsche, Commerzbank, Lufthansa, Daimler Truck, KfW, Union Investment): `type = "beesite"`, `url` = the search API, `codes` = the employer's own career-level codes for student jobs (find them in the site's filter), `careers_url`.
+    - **Teamtailor:** `type = "rss"` with `https://NAME.teamtailor.com/jobs.rss`.
+    - **Job search APIs that need a POST** (Schwarz Digits): `type = "embedded"` with `payload = '{"term":"{search}",...}'`.
+    - **Not built:** umantis (no locations), coveto (common, not examined yet). **rexx:** its robots.txt disallows scripted clients, so don't read it unless the owner decides otherwise. BITE refuses with 403.
 12. **Big commercial job boards** (StepStone, Indeed, LinkedIn, XING, Glassdoor): their terms forbid automated reading, so don't scrape them, not even for company names.
-13. **JavaScript-only sites** (SAP, BMW, Mercedes, VW, Porsche, Telekom, Lidl, Bayer, DB…) can't be read. List them in `CAREER-SITES.md`.
+13. **Sites that refuse or can't be read** (Bayer 403, Airbus and IBM bot checks, Microsoft 429, Telekom) are left alone. List them in `CAREER-SITES.md`.
 
 A searched board (SmartRecruiters, RSS, Phenom, Eightfold, Workday) with no student jobs today still passes `add-many` and `verify` if the board itself is real. A plain HTML search page with 0 results fails, because there 0 can mean a wrong `link_pattern`.
 
@@ -78,6 +85,7 @@ Company names must be unique; a duplicate makes the config invalid. `add`, `add-
 - **One 429 is enough:** any "too many requests" makes the run stop contacting that site (every company on it) for the rest of the run, with no retries. The backoff then rests the companies. Only 502/503/504 (temporary server trouble) are retried. Infineon refused 8 requests on 2026-12-15 before this rule, so Eightfold now uses 5 search words and runs every 60 minutes.
 - **Failing companies are rested:** they're skipped for 1, 3, 7, then up to 12 rounds (state in the DB).
 - **Settings changes don't spam:** when a company's settings fingerprint changes (other board, search words, countries), its next check records the jobs now visible without alerting. Keep this, or a settings change will flood the owner's phone.
+- **Old jobs aren't new:** capped sources (RSS, SmartRecruiters, Eightfold, onlyfy, Beesite, embedded) show only their newest jobs, so a closed job lets an older one slide into view. `is_old_posting` drops jobs such a source dates more than 21 days back.
 - **Load report:** each run's report lists requests per site and any 403/429. Check it after changes, on the `state` branch README.
 
 ## Speed: what makes a round slow (keep rounds well under 10 minutes)
@@ -137,20 +145,10 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 
 **As of 2026-12-15 (evening):**
 
-- **Companies:** about 400 watched. The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
+- **Companies:** 616 watched (2026-12-15, 16:30), including BMW, VW, Mercedes, Porsche, BASF and other big employers added through RSS and Beesite. Earlier: The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
 - **SAP** is watched via `embedded` (75 student jobs in Europe at check time).
 - **Workday batch:** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis, Brenntag, Volvo, John Deere, P&G, AstraZeneca and Swiss Re. It was being added through the 5 s Workday lane when this was written; check `config.toml` for which made it.
-- **Harvests:** employer names from Agency postings over 90 days. Tech/AI/data postings gave 650 employers, all sectors with 3+ postings gave 438. They ran through `discover`, the careers-page probe and JOIN discovery. Most Mittelstand misses use softgarden, d.vinci, rexx or onlyfy.
-- **Open leads** from a probe of JavaScript-only sites:
-  - Zalando: an embedded `data` list with offices; better than its current HTML source.
-  - Fresenius: a public API at `api.careers.fresenius.com/job-search`.
-  - Bertelsmann: the SuccessFactors host `jobsearch.createyourowncareer.com`; try RSS.
-  - Deutsche Telekom: `careers.telekom.com/en/jobs?search=`.
-  - Siemens Energy: moved to the Avature site `jobs.omterra.com`.
-  - Beiersdorf: job links appear on `/career/jobs`.
-  - Lidl: has a student-jobs page.
-  - Deutsche Bahn: `db.jobs/service/search/...`.
-  - Miele, Amprion and 50Hertz: a Typesense API that needs a key from the page; probably skip.
-- **No data in the page:** Mercedes, Porsche, Commerzbank, dm, Lufthansa, Airbus, Amazon and Daimler Truck. They stay manual in `CAREER-SITES.md`.
-- **GitHub schedule:** had not fired for hours. The self-starting chain (last workflow step) needs one manual "Run workflow" to begin. Check the run list via the public API.
+- **Harvests:** employer names from Agency postings over 90 days. Tech/AI/data postings gave 650 employers, all sectors with 3+ postings gave 438. They ran through `discover`, the careers-page probe and JOIN discovery. Many Mittelstand misses use rexx, coveto or umantis.
+- **Open leads:** Fresenius (hex-encoded search), Beiersdorf and Rohde & Schwarz (HTML, no locations), Dürr (Oracle), dm (sitemap), E.ON, Google, Liebherr, DESY. Boehringer's RSS works, but its job pages load a bot check, so it's left out.
+- **Runs:** cron-job.org starts them every 15 minutes (`USE_EXTERNAL_CRON = true`), shown on GitHub as started by the owner's account. The self-starting chain ended with run 22.
 - **Pause switch:** create a file named `PAUSED` in the repository root to stop all runs (no checks, no next run); delete it and click "Run workflow" to resume.

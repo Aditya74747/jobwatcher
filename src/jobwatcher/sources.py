@@ -411,6 +411,8 @@ _RSS_PLACE = re.compile(r"\s*\(([^()]*?),\s*([A-Z]{2})(?:,\s*[^()]*)?\)\s*$")
 
 
 def rss_jobs(xml: bytes) -> list[Job]:
+    # SuccessFactors' "no jobs" feed leaves the & in a company name ("MAN Truck & Bus") unescaped.
+    xml = re.sub(rb"&(?!#?\w+;)", b"&amp;", xml)
     try:
         root = ElementTree.fromstring(xml)
     except ElementTree.ParseError as e:
@@ -431,6 +433,13 @@ def rss_jobs(xml: bytes) -> list[Job]:
             country = _COUNTRY_CODES.get(code) or ("Germany" if code in _GERMAN_STATES else code)
             location = f"{city}, {country}"
             title = title[:m.start()].strip()
+        if not location:   # Teamtailor: <tt:location><tt:city>..</tt:city><tt:country>..</tt:country>
+            places = []
+            for el in item.iter():
+                if isinstance(el.tag, str) and el.tag.endswith("}location"):
+                    part = {ch.tag.rsplit("}", 1)[-1]: (ch.text or "").strip() for ch in el}
+                    places.append(_join(part.get("city") or part.get("name"), part.get("country")))
+            location = "; ".join(dict.fromkeys(p for p in places[:3] if p))
         jobs.append(Job(id=guid, title=title, url=link, location=location, posted=text("pubDate")))
     return jobs
 
@@ -453,20 +462,21 @@ def rss(c: Company) -> list[Job]:
 
 _ID_KEYS = ("id", "jobId", "jobID", "reqId", "requisitionId", "slug")
 _TITLE_KEYS = ("title", "name", "jobTitle")
-_URL_KEYS = ("url", "absoluteUrl", "jobUrl", "applyUrl", "link", "path")
+_URL_KEYS = ("url", "absoluteUrl", "jobUrl", "jobDetailUrl", "applyUrl", "link", "path")
 _LOCATION_KEYS = ("locations", "location", "city", "locationsText", "place")
 
 
-def embedded_jobs(page_html: str, key: str = "jobs") -> list[dict]:
+def embedded_jobs(page_html: str, key: str = "jobs", need: str = "") -> list[dict]:
     """The first JSON list named `key` whose items are objects, from anywhere in a page
-    (also inside escaped strings such as Next.js flight data)."""
+    (also inside escaped strings such as Next.js flight data). With `need`, only a list whose
+    first item has that field counts."""
     for text in (page_html, page_html.replace('\\"', '"').replace("\\\\", "\\")):
         for m in re.finditer(rf'"{re.escape(key)}"\s*:\s*\[', text):   # with or without spaces
             try:
                 value, _ = json.JSONDecoder().raw_decode(text, m.end() - 1)
             except ValueError:
                 continue
-            if isinstance(value, list) and value and isinstance(value[0], dict):
+            if isinstance(value, list) and value and isinstance(value[0], dict) and (not need or need in value[0]):
                 return value
     return []
 
@@ -482,25 +492,30 @@ def _place(value: object) -> str:
     if isinstance(value, list):
         return "; ".join(_place(v) for v in value[:3] if v)
     if isinstance(value, dict):
-        return _join(value.get("name") or value.get("city"), value.get("country"))
+        country = value.get("country")
+        return _join(value.get("city") or value.get("name"), _COUNTRY_CODES.get(str(country), country))
     return str(value or "")
 
 
 def embedded(c: Company) -> list[Job]:
     """A page that carries its job list as JSON. {search} in the URL is replaced by each search
-    term; `page_param` (e.g. "page") is added to step through result pages until one is empty."""
+    term; `page_param` (e.g. "page") is added to step through result pages until one is empty.
+    With `payload` (JSON text, {search} replaced too) the request is a POST, for job search APIs."""
     template = c.require("url")
     key = str(c.options.get("json_key") or "jobs")
     page_param = c.options.get("page_param")
     max_pages = int(c.options.get("max_pages") or 10)
-    terms = [t for t in _search_terms(c) if t] if "{search}" in template else [""]
+    payload = str(c.options.get("payload") or "")
+    terms = [t for t in _search_terms(c) if t] if "{search}" in template + payload else [""]
     jobs: list[Job] = []
     for term in terms:
         url = template.replace("{search}", quote(term))
         seen_first: set[str] = set()
         for page in range(1, (max_pages if page_param else 1) + 1):
             page_url = url if page == 1 else f"{url}{'&' if '?' in url else '?'}{page_param}={page}"
-            items = embedded_jobs(get_text(page_url), key)
+            body = json.loads(payload.replace("{search}", json.dumps(term)[1:-1])) if payload else None
+            items = embedded_jobs(request(page_url, payload=body).decode("utf-8", "replace") if body
+                                  else get_text(page_url), key)
             ids = {str(_first(j, _ID_KEYS)) for j in items}
             if not items or ids <= seen_first:   # empty, or the site repeats its last page
                 break
@@ -602,6 +617,153 @@ def join(c: Company) -> list[Job]:
     return jobs
 
 
+# --- softgarden: very common in the German Mittelstand -----------------------------------
+
+_SOFTGARDEN_ROW = re.compile(
+    r'class="matchElement"\s+id="job_id_(\d+)"(.*?)(?=class="matchElement"|\Z)', re.S)
+
+
+def softgarden_list(page: str, base: str) -> list[Job]:
+    """Jobs in the older softgarden list page, https://NAME.softgarden.io/de/vacancies."""
+    jobs = []
+    for job_id, row in _SOFTGARDEN_ROW.findall(page):
+        title = re.search(rf'href="[^"]*/job/{job_id}/[^"]*"[^>]*>(.*?)</a>', row, re.S)
+        if not title:
+            continue
+        places = [html_lib.unescape(p).strip(" ,\n\t\r") for p in re.findall(r'class="location-view-item">([^<]*)', row)]
+        jobs.append(Job(
+            id=job_id,
+            title=" ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", title.group(1))).split()),
+            url=f"{base}/job/{job_id}",
+            location="; ".join(dict.fromkeys(p for p in places if p)),
+        ))
+    return jobs
+
+
+def softgarden_feed(data: dict) -> list[Job]:
+    """Jobs in the schema.org feed of newer softgarden career sites, https://HOST/jobs.feed.json."""
+    jobs = []
+    for entry in data.get("dataFeedElement") or []:
+        j = entry.get("item") or {}
+        link = str(j.get("url") or j.get("@id") or "").split("#")[0]
+        number = re.search(r"/jobs?/(\d+)", link)
+        if not link or not j.get("title"):
+            continue
+        jobs.append(Job(
+            id=number.group(1) if number else link,
+            title=html_lib.unescape(str(j["title"])).strip(),
+            url=link,
+            location=posting_location(j),
+            posted=str(j.get("datePosted") or ""),
+        ))
+    return jobs
+
+
+def softgarden(c: Company) -> list[Job]:
+    """`url` is the career site: https://NAME.softgarden.io, or any site with a /jobs.feed.json."""
+    base = c.require("url").rstrip("/")
+    if urlparse(base).netloc.endswith(".softgarden.io"):
+        page = get_text(f"{base}/de/vacancies")
+        if "matchContainer" not in page and "matchElement" not in page:
+            raise FetchError(f"{base}/de/vacancies is not a softgarden job list (has the site moved?)")
+        return softgarden_list(page, base)
+    data = get_json(f"{base}/jobs.feed.json")
+    if not isinstance(data, dict) or "dataFeedElement" not in data:
+        raise FetchError(f"{base}/jobs.feed.json is not a softgarden job feed")
+    return softgarden_feed(data)
+
+
+# --- d.vinci ------------------------------------------------------------------------------
+
+def dvinci(c: Company) -> list[Job]:
+    """`url` is the career site, e.g. https://NAME.dvinci-hr.com. The list is a few MB and also holds
+    recruiters' contact details: only the job's own fields are kept."""
+    base = c.require("url").rstrip("/")
+    data = get_json(f"{base}/jobPublication/list.json")
+    if not isinstance(data, list):
+        raise FetchError(f"{base}/jobPublication/list.json is not a d.vinci job list")
+    jobs = []
+    for j in data:
+        opening = j.get("jobOpening") or {}
+        places = [_join(p.get("name"), (p.get("country") or {}).get("name"))
+                  for p in opening.get("locations") or [] if isinstance(p, dict)]
+        if not j.get("id") or not j.get("jobPublicationURL"):
+            continue
+        jobs.append(Job(
+            id=str(j["id"]),
+            title=str(j.get("position") or j.get("pageTitle") or "").strip(),
+            url=str(j["jobPublicationURL"]),
+            location="; ".join(places[:3]) or str(opening.get("location") or ""),
+            posted=str(j.get("startDate") or ""),
+        ))
+    return jobs
+
+
+# --- onlyfy (formerly Prescreen) -------------------------------------------------------------
+
+ONLYFY_PAGES = 5   # 10 jobs per page, newest first
+
+
+def onlyfy(c: Company) -> list[Job]:
+    """`url` is https://NAME.onlyfy.jobs; each page embeds its ten jobs as JSON."""
+    base = c.require("url").rstrip("/")
+    jobs: list[Job] = []
+    seen: set[str] = set()
+    for page in range(1, int(c.options.get("max_pages") or ONLYFY_PAGES) + 1):
+        text = get_text(f"{base}/de?page={page}")
+        if page == 1 and "jobsData" not in text:
+            raise FetchError(f"{base} has no onlyfy job list (has the site moved?)")
+        items = [j for j in embedded_jobs(text, "data", need="jobAdUrl") if j.get("id")]
+        ids = {str(j["id"]) for j in items}
+        if not items or ids <= seen:
+            break
+        seen |= ids
+        jobs += [Job(id=str(j["id"]), title=str(j.get("title") or "").strip(), url=str(j["jobAdUrl"]),
+                     location=str(j.get("cityName") or ""), posted=str(j.get("publishedAt") or ""))
+                 for j in items if j.get("jobAdUrl")]
+        if len(items) < 10:
+            break
+    return jobs
+
+
+# --- Beesite "Global Jobboard" (Mercedes-Benz, Porsche, Commerzbank, Lufthansa, KfW, ...) --------
+
+BEESITE_FIELDS = ["ID", "PositionID", "PositionTitle", "PositionURI", "PositionLocation.CountryName",
+                  "PositionLocation.CityName", "PublicationStartDate"]
+
+
+def beesite(c: Company) -> list[Job]:
+    """`url` is the site's public search address; `codes` are its career-level codes for student jobs
+    (they differ per employer). Newest first, 100 per request."""
+    base = c.require("url")
+    codes = [x for x in _as_list(c.options.get("codes")) if x]
+    criteria = [{"CriterionName": "CareerLevel.Code", "CriterionValue": codes}] if codes else []
+    size, jobs = 100, []
+    for page in range(int(c.options.get("max_pages") or 5)):
+        query = {"LanguageCode": "DE",
+                 "SearchParameters": {"FirstItem": page * size + 1, "CountItem": size,
+                                      "Sort": [{"Criterion": "PublicationStartDate", "Direction": "DESC"}],
+                                      "MatchedObjectDescriptor": BEESITE_FIELDS},
+                 "SearchCriteria": criteria}
+        result = get_json(f"{base}?data={quote(json.dumps(query))}").get("SearchResult") or {}
+        items = result.get("SearchResultItems") or []
+        for item in items:
+            j = item.get("MatchedObjectDescriptor") or {}
+            if not j.get("PositionURI"):
+                continue
+            places = [_join(p.get("CityName"), p.get("CountryName")) for p in j.get("PositionLocation") or []]
+            jobs.append(Job(
+                id=str(j.get("PositionID") or j.get("ID")),   # Mercedes posts one job under several IDs
+                title=str(j.get("PositionTitle") or "").strip(),
+                url=str(j["PositionURI"]),
+                location="; ".join(dict.fromkeys(p for p in places[:3] if p)),
+                posted=str(j.get("PublicationStartDate") or ""),
+            ))
+        if len(items) < size or (page + 1) * size >= int(result.get("SearchResultCountAll") or 0):
+            break
+    return jobs
+
+
 # --- Arbeitnow: free public job API, Germany-focused, newest first, updated hourly -------------
 
 def arbeitnow(c: Company) -> list[Job]:
@@ -641,6 +803,20 @@ _LOCATION_LABEL = re.compile(
     re.IGNORECASE)
 
 
+def posting_location(item: dict) -> str:
+    """The places in a schema.org JobPosting."""
+    places = item.get("jobLocation") or []
+    found = []
+    for pl in places if isinstance(places, list) else [places]:
+        addr = pl.get("address") if isinstance(pl, dict) else None
+        if isinstance(addr, dict):
+            country = addr.get("addressCountry")
+            country = country.get("name") if isinstance(country, dict) else country
+            country = _COUNTRY_CODES.get(str(country), country)
+            found.append(_join(addr.get("addressLocality"), addr.get("addressRegion"), country))
+    return "; ".join(dict.fromkeys(f for f in found if f))
+
+
 def page_location(url: str) -> str:
     """Where a job is, read from its own page: schema.org JobPosting data, else a "Location:" label."""
     page = get_text(url)
@@ -652,17 +828,9 @@ def page_location(url: str) -> str:
         for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
             if not isinstance(item, dict) or "JobPosting" not in str(item.get("@type")):
                 continue
-            places = item.get("jobLocation") or []
-            places = places if isinstance(places, list) else [places]
-            found = []
-            for pl in places:
-                addr = (pl or {}).get("address") or {} if isinstance(pl, dict) else {}
-                if isinstance(addr, dict):
-                    country = addr.get("addressCountry")
-                    country = country.get("name") if isinstance(country, dict) else country
-                    found.append(_join(addr.get("addressLocality"), addr.get("addressRegion"), country))
-            if any(found):
-                return "; ".join(f for f in found if f)
+            found = posting_location(item)
+            if found:
+                return found
     # Visible text only: scripts and styles often contain words like "location".
     visible = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
     visible = html_lib.unescape(re.sub(r"<[^>]+>", "  ", visible))
@@ -773,5 +941,9 @@ READERS = {
     "arbeitsagentur": arbeitsagentur,
     "arbeitnow": arbeitnow,
     "join": join,
+    "softgarden": softgarden,
+    "dvinci": dvinci,
+    "onlyfy": onlyfy,
+    "beesite": beesite,
     "html": html,
 }

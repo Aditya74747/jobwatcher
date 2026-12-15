@@ -12,55 +12,30 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 
 | Company | Careers page | Checked | Notes |
 |---|---|---|---|
-| BMW Group | https://www.bmwgroup.jobs/de/de/jobs.html | timed out (try in browser) | Job pages at https://jobs.bmwgroup.com/ |
-| Mercedes-Benz | https://jobs.mercedes-benz.com/ | opens | Filter "Students" |
-| Volkswagen Group (Audi, Porsche, Cariad, MAN) | https://jobs.volkswagen-group.com/ | opens | |
-| Porsche | https://jobs.porsche.com/ | opens | |
-| Daimler Truck | https://www.daimlertruck.com/en/career | | Oracle job system |
-| MAN Truck & Bus / Traton | https://jobs.man.eu/search/ | | Also https://jobs.traton.com/search/ |
 | Deutsche Telekom | https://www.telekom.com/en/careers/jobsearch | opens | |
-| BASF | https://www.basf.com/global/de/careers/jobs | opens | |
 | Bayer | https://career.bayer.com/de/jobs | blocks bots | |
 | Boehringer Ingelheim | https://jobs.boehringer-ingelheim.com/ | | Its feed lists mostly US jobs; search "Working Student" in the browser |
-| Henkel | https://www.henkel.de/karriere/jobs-und-bewerbung | opens | |
 | Fresenius (Kabi, FMC, Helios) | https://karriere.fresenius.de/ | opens | Also https://jobs.freseniusmedicalcare.com/ |
-| B. Braun | https://jobs.bbraun.com/ | | |
 | Sartorius | https://www.sartorius.com/en/company/careers | | |
-| Wacker Chemie | https://jobs.wacker.com/go/Students/4153801/ | | Students page |
-| Siemens Energy (now Omterra) | https://jobs.omterra.com/ | | Moved recently |
 | E.ON | https://jobs.eon.com/ | opens | |
 | Vattenfall | https://careers.vattenfall.com/de/de/ | | Page shows the newest ~10 jobs |
-| TenneT | https://careers.tennet.eu/careers/SearchJobs/Werkstudent | | Also https://karriere.tennet.eu/students |
-| 50Hertz | https://career.50hertz.com/ | | |
-| Amprion | https://jobs.amprion.net/ | | |
 | Ørsted | https://orsted.com/en/careers/vacancies-list | | German student jobs exist (Norden-Norddeich) |
 | Airbus | https://www.airbus.com/en/careers | opens | Hamburg, Bremen, Munich/Taufkirchen, Toulouse |
-| Lufthansa Group | https://www.lufthansagroup.careers/ | opens | |
 | Deutsche Bahn | https://db.jobs/ | opens | |
-| Knorr-Bremse | https://www.knorr-bremse.com/de/karriere/ | | |
-| Voith | https://jobs.voith.com/search/ | | |
 | Liebherr | https://www.liebherr.com/de-de/karriere/studierende-3364244 | | Students page |
 | Freudenberg | https://jobs.freudenberg.com/freudenberg/ | blocks bots | |
 | STIHL | https://career.stihl.com | | |
 | BSH Hausgeräte | https://www.bsh-group.com/careers | | |
-| Miele | https://karriere.miele.de/search | | |
 | Jungheinrich | https://www.jungheinrich.com/karriere | | |
 | Dürr | https://durr.com/en/career/students | | |
-| Krones | https://www.krones.com/en/career/jobs/jobs-germany/ | | |
 | Rohde & Schwarz | https://jobs.rohde-schwarz.com/de_DE/careers/SearchJobs/Werkstudent | | |
 | Trumpf | https://www.trumpf.com/de_DE/karriere/ | blocks bots | |
 | Dräger | https://www.draeger.com/de_de/Careers | blocks bots | |
 | Symrise | https://www.symrise.com/your-career/search-and-apply/ | blocks bots | |
-| Commerzbank | https://jobs.commerzbank.com/ | opens | |
-| Deutsche Börse | https://careers.deutsche-boerse.com/students | | Possibly https://career.deutsche-boerse.com/search/?q=Working+Student |
-| KfW | https://www.kfw.de/karriere | | |
 | Talanx / HDI | https://careers.hdi.group/ | | |
-| Union Investment | https://www.union-investment.de/karriere | | |
-| DekaBank | https://www.deka.de/deka-gruppe/karriere | | |
 | McKinsey | https://www.mckinsey.com/careers/search-jobs | blocks bots | German site https://karriere.mckinsey.de |
 | Roland Berger | https://www.rolandberger.com/en/Join/All-Jobs/ | | |
 | Otto Group | https://www.ottogroup.com/de/karriere | opens | |
-| Lidl / Schwarz / Kaufland | https://jobs.lidl.de/ | opens | Also https://schwarz.jobs.schwarz/ |
 | dm | https://www.dm-jobs.com/ | opens | |
 | Puma | https://about.puma.com/en/careers/job-openings | opens | |
 | Beiersdorf | https://www.beiersdorf.com/career/jobs | | |
@@ -75,7 +50,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Amazon | https://www.amazon.jobs/en/locations/germany | opens | Also "Student programs" filter |
 | Google | https://www.google.com/about/careers/applications/jobs/results/?location=Germany | opens | Add `&employment_type=INTERN` |
 | Microsoft | https://jobs.careers.microsoft.com/global/en/search?lc=Germany | opens | Filter "Internship" |
-| Apple | https://jobs.apple.com/de-de/search?location=germany-DEU | opens | "Students" team |
 | IBM | https://www.ibm.com/careers/search | opens | Filter country Germany, "Internship" |
 
 ## Research institutes (many HiWi and thesis jobs)
@@ -83,10 +57,7 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Organisation | Careers page | Checked | Notes |
 |---|---|---|---|
 | Fraunhofer | watched automatically | | See COMPANIES.md |
-| Max Planck Society | https://www.mpg.de/stellenboerse | opens | Job list loads with JavaScript; filter "Studentische Hilfskräfte" |
-| Helmholtz Association | https://www.helmholtz.de/karriere/ | opens | Covers DLR, KIT, DESY, Jülich and more |
 | Forschungszentrum Jülich | https://www.fz-juelich.de/de/karriere/stellenangebote | opens | |
-| DLR | https://www.dlr.de/de/karriere | opens | |
 
 ## Other places to look
 

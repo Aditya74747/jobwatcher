@@ -24,6 +24,10 @@ class Detected:
 # Path words that are never a company's board name.
 _RESERVED = {"www", "app", "embed", "js", "api", "v1", "v0", "v3", "jobs", "job_board", "posting-api", "static", "assets", "careers", "oauth"}
 
+# Servers of the platforms themselves, not a customer's career site.
+_PLATFORM_HOSTS = {"www", "app", "api", "certificate", "matomo", "static", "static-app", "cdn", "assets", "help",
+                   "support", "career", "scripts", "images", "tracking", "docs", "status", "media", "login"}
+
 _PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
     ("greenhouse", "board", re.compile(r"greenhouse\.io/embed/job_board(?:/js)?\?(?:[^\"'\s<>]*&(?:amp;)?)?for=([A-Za-z0-9_-]+)")),
     ("greenhouse", "board", re.compile(r"boards-api\.greenhouse\.io/v1/boards/([A-Za-z0-9_-]+)")),
@@ -37,6 +41,10 @@ _PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
     ("personio", "account", re.compile(r"([a-z0-9][a-z0-9-]*)\.jobs\.personio\.(de|com)")),
     ("recruitee", "account", re.compile(r"([a-z0-9][a-z0-9-]*)\.recruitee\.com")),
     ("join", "company", re.compile(r"join\.com/companies/([a-z0-9][a-z0-9-]*)")),
+    ("softgarden", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.(?:softgarden\.io|career\.softgarden\.de))")),
+    ("dvinci", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.dvinci-(?:hr|easy)\.com)")),
+    ("onlyfy", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.onlyfy\.jobs)")),
+    ("rss", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.teamtailor\.com)")),
     ("workday", "url", re.compile(r"https?://[A-Za-z0-9-]+\.wd\d+\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?[A-Za-z0-9_-]+")),
 ]
 
@@ -57,6 +65,10 @@ def _scan(text: str) -> list[Detected]:
             else:
                 value = m.group(1)
             value = unquote(value).rstrip(".")
+            if kind in ("softgarden", "dvinci", "onlyfy", "rss"):   # the setting is the site's address
+                if value.split(".")[0] in _PLATFORM_HOSTS:
+                    continue
+                value = f"https://{value}" + ("/jobs.rss" if kind == "rss" else "")
             if kind != "workday" and value.lower() in _RESERVED:
                 continue
             found.append(Detected(kind, key, value, extra))
@@ -92,6 +104,8 @@ def _detect_platform_page(url: str, page: str) -> Detected | None:
     """Career sites that are themselves an Eightfold or Phenom site."""
     parsed = urlparse(url)
     origin = f"{parsed.scheme}://{parsed.netloc}"
+    if re.search(r"pcw-(?:font)?cdn\.softgarden\.de", page):   # a career site built with softgarden
+        return Detected("softgarden", "url", origin)
     if "pcsx-data" in page:
         m = re.search(_Q + r"domain" + _Q + r"\s*:\s*" + _Q + r"([a-z0-9.\-]+)", page)
         if m:

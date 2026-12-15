@@ -114,6 +114,13 @@ SHARED_LANES = {
     ".jobs.personio.de": ("personio", None),
     ".jobs.personio.com": ("personio", None),
     ".recruitee.com": ("recruitee", None),
+    ".softgarden.io": ("softgarden", None),
+    ".career.softgarden.de": ("softgarden", None),
+    ".dvinci-hr.com": ("dvinci", None),
+    ".dvinci-easy.com": ("dvinci", None),
+    ".onlyfy.jobs": ("onlyfy", None),
+    ".teamtailor.com": ("teamtailor", None),
+    ".app.beesite.de": ("beesite", None),
 }
 
 
