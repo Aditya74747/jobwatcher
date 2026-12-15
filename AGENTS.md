@@ -147,7 +147,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 
 **As of 2026-12-15 (evening):**
 
-- **Companies:** 643 watched (2026-12-15, 16:30), including BMW, VW, Mercedes, Porsche, BASF and other big employers added through RSS and Beesite. Earlier: The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
+- **Companies:** 691 watched (2026-12-15, 18:45), including BMW, VW, Mercedes, Porsche, BASF and other big employers added through RSS and Beesite. Earlier: The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
 - **SAP** is watched via `embedded` (75 student jobs in Europe at check time).
 - **Workday batch:** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis, Brenntag, Volvo, John Deere, P&G, AstraZeneca and Swiss Re. It was being added through the 5 s Workday lane when this was written; check `config.toml` for which made it.
 - **Harvests:** employer names from Agency postings over 90 days. Tech/AI/data postings gave 650 employers, all sectors with 3+ postings gave 438. They ran through `discover`, the careers-page probe and JOIN discovery. Many Mittelstand misses use rexx, coveto (asks for a login, 401) or umantis. A bug in `discover` guessed "storch-and" for "Storch GmbH & Co. KG" until 2026-12-15; those names and 1,560 employers never tried are being searched again.

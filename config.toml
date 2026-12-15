@@ -3538,3 +3538,243 @@ url = "https://meravis.softgarden.io"
 name = "Physikalisch-Technische Bundesanstalt (PTB)"
 type = "softgarden"
 url = "https://ptbjobs.softgarden.io"
+
+[[company]]
+name = "ACP Holding Deutschland GmbH"
+type = "greenhouse"
+board = "acp"
+
+[[company]]
+name = "ADJUVARIS Partnerschaft mbB"
+type = "personio"
+account = "adjuvaris-partnerschaft-mbb"
+
+[[company]]
+name = "adorsys GmbH & Co. KG"
+type = "personio"
+account = "adorsys"
+
+[[company]]
+name = "AHW GmbH"
+type = "personio"
+account = "ahw"
+
+[[company]]
+name = "ANOVA GmbH"
+type = "join"
+company = "anova"
+
+[[company]]
+name = "Aramark Deutschland"
+type = "smartrecruiters"
+company = "Aramark"
+
+[[company]]
+name = "ARNOWA GmbH"
+type = "personio"
+account = "arnowa-gmbh"
+
+[[company]]
+name = "bitop AG"
+type = "personio"
+account = "bitop"
+
+[[company]]
+name = "Borgel Elementbau GmbH"
+type = "personio"
+account = "borgel-elementbau-gmbh"
+
+[[company]]
+name = "CheckCars24"
+type = "personio"
+account = "checkcars24"
+
+[[company]]
+name = "coepto GmbH"
+type = "personio"
+account = "coepto-gmbh"
+
+[[company]]
+name = "die Bayerische"
+type = "recruitee"
+account = "diebayerische"
+
+[[company]]
+name = "Dr. Born - Dr. Ermel GmbH"
+type = "personio"
+account = "dr-born-dr-ermel-gmbh"
+
+[[company]]
+name = "enercitySolution GmbH"
+type = "personio"
+account = "enercitysolution-gmbh"
+
+[[company]]
+name = "eRC System"
+type = "personio"
+account = "ercsystem"
+
+[[company]]
+name = "FORUM Berufsbildung"
+type = "personio"
+account = "forum-berufsbildung"
+
+[[company]]
+name = "fruitcore robotics GmbH"
+type = "personio"
+account = "fruitcore-robotics-gmbh"
+
+[[company]]
+name = "GFK Ingenieure GmbH"
+type = "personio"
+account = "gfk-ingenieure-gmbh"
+
+[[company]]
+name = "gsm GmbH"
+type = "personio"
+account = "gsm"
+
+[[company]]
+name = "HafenCity Hamburg GmbH"
+type = "personio"
+account = "hafencity-hamburg"
+
+[[company]]
+name = "HolidayPirates Group"
+type = "personio"
+account = "holidaypirates"
+
+[[company]]
+name = "HSE"
+type = "recruitee"
+account = "hse"
+
+[[company]]
+name = "Injoy GmbH"
+type = "personio"
+account = "injoy"
+
+[[company]]
+name = "InterLog Management GmbH"
+type = "personio"
+account = "interlog-management-gmbh"
+
+[[company]]
+name = "Konzepthaus Consulting GmbH"
+type = "personio"
+account = "konzepthaus-consulting-gmbh"
+
+[[company]]
+name = "Lekkerland SE"
+type = "join"
+company = "lekkerland"
+
+[[company]]
+name = "LESORA GmbH"
+type = "personio"
+account = "lesora"
+
+[[company]]
+name = "Manthey Racing GmbH"
+type = "personio"
+account = "manthey-racing-gmbh"
+
+[[company]]
+name = "medermis clinics GmbH"
+type = "personio"
+account = "medermis-clinics-gmbh"
+
+[[company]]
+name = "meinphysio+ GmbH"
+type = "personio"
+account = "meinphysio-gmbh"
+
+[[company]]
+name = "Motel One"
+type = "smartrecruiters"
+company = "MotelOne"
+
+[[company]]
+name = "Neusehland"
+type = "personio"
+account = "neusehland"
+
+[[company]]
+name = "Pflegix"
+type = "personio"
+account = "pflegix"
+
+[[company]]
+name = "Plan International Deutschland e.V."
+type = "personio"
+account = "plan-international"
+
+[[company]]
+name = "QAware"
+type = "personio"
+account = "qaware"
+
+[[company]]
+name = "RWT"
+type = "personio"
+account = "rwt"
+
+[[company]]
+name = "Schuster Maschinenbau GmbH"
+type = "join"
+company = "schuster-maschinenbau"
+
+[[company]]
+name = "the nu company GmbH"
+type = "personio"
+account = "the-nu-company-gmbh"
+
+[[company]]
+name = "Tractebel GmbH"
+type = "personio"
+account = "tractebel"
+
+[[company]]
+name = "trendtours"
+type = "personio"
+account = "trendtours"
+
+[[company]]
+name = "TriMeXa GmbH"
+type = "personio"
+account = "trimexa"
+
+[[company]]
+name = "Vantis"
+type = "personio"
+account = "vantis"
+
+[[company]]
+name = "Ventomaxx GmbH"
+type = "personio"
+account = "ventomaxx"
+
+[[company]]
+name = "W. Spitzner Arzneimittelfabrik GmbH"
+type = "personio"
+account = "w-spitzner-arzneimittelfabrik-gmbh"
+
+[[company]]
+name = "Walki GmbH"
+type = "recruitee"
+account = "walki"
+
+[[company]]
+name = "WATR Germany GmbH"
+type = "personio"
+account = "watr"
+
+[[company]]
+name = "Welotec GmbH"
+type = "personio"
+account = "welotec"
+
+[[company]]
+name = "Westfalia Immobilienverwaltung GmbH"
+type = "personio"
+account = "westfalia-immobilienverwaltung-gmbh"
