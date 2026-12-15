@@ -96,9 +96,8 @@ jobs:
           git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
 
       - name: Keep the schedule switched on
-        if: env.PAUSED != '1'
         # GitHub turns off schedules in repositories with no activity for 60 days.
-        if: always()
+        if: always() && env.PAUSED != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/watch.yml/enable" || true
