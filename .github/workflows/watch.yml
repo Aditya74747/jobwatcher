@@ -10,7 +10,7 @@ on:
   schedule:
     # Every 15 minutes, at odd minutes: GitHub delays or drops runs set for busy times like :00 and :15.
     - cron: "7,22,37,52 * * * *"
-  workflow_dispatch:          # lets you start a check by hand from the Actions tab
+  workflow_dispatch:          # started by hand (Actions tab), by the previous run, or by an outside cron service
 
 permissions:
   contents: write   # to save jobwatcher.db on the state branch
@@ -107,8 +107,11 @@ jobs:
       # new repository): each run starts the next one 15 minutes after it began. It steps aside as
       # soon as scheduled runs appear, and never queues a second run, so the load on career sites
       # stays at one round per 15 minutes. To stop everything: Actions > jobwatcher > Disable workflow.
+      # Skipped when an outside service (e.g. cron-job.org) starts a run every 15 minutes:
+      # set the repository variable USE_EXTERNAL_CRON = true (Settings > Secrets and variables >
+      # Actions > Variables). Runs then end right after their check instead of waiting here.
       - name: Start the next run (fallback while the schedule is not firing)
-        if: always() && env.PAUSED != '1'
+        if: always() && env.PAUSED != '1' && vars.USE_EXTERNAL_CRON != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

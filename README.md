@@ -131,6 +131,7 @@ The list of jobs already seen is saved after every run in `jobwatcher.db`, on a 
 
 Good to know:
 
+- **Runs without waiting (optional):** let cron-job.org start a run every 15 minutes so runs end right after their check; see [CRON-SETUP.md](CRON-SETUP.md).
 - **Runs start themselves.** If GitHub's schedule doesn't fire, which happens on new repositories, each run starts the next one 15 minutes after it began. Start the chain once with **Run workflow**. It steps aside when scheduled runs appear and never queues a second run. To stop everything, use Actions → jobwatcher → Disable workflow.
 - **Timing.** GitHub starts scheduled runs late when it's busy, sometimes by 10 to 30 minutes, so alerts can be a little slower than on your PC.
 - **Only one place should send alerts.** Once the cloud works, turn off the PC task with `scripts\uninstall-autostart.ps1`, or you'll get every phone alert twice.
