@@ -562,7 +562,7 @@ def test_verify_company_checks_germany_and_link(monkeypatch):
     germany = Filters(locations=["germany", "berlin"])
     c = Company("Acme", "lever", {"site": "a"}, Filters(include=["werkstud*"], locations=["germany", "berlin"]))
     monkeypatch.setattr(report, "fetch_jobs", lambda c: [Job("1", "Engineer", "u1", "Paris, France")])
-    assert "none of its 1 jobs is in Germany" in report.verify_company(c, germany).problem
+    assert "none of its 1 jobs is in Europe" in report.verify_company(c, germany).problem
 
     jobs = [Job("1", "Engineer", "u1", "Berlin, Germany"), Job("2", "Werkstudent IT", "u2", "Berlin")]
     monkeypatch.setattr(report, "fetch_jobs", lambda c: jobs)
@@ -862,3 +862,74 @@ def test_site_asking_for_long_pause_is_left_alone(monkeypatch):
     assert len(calls) == 1 and slept == []          # asked once, no waiting, no second request
     assert http.paused_sites() == ["apply.workable.com"]
     http.reset_stats()
+
+
+def test_rss_feed(monkeypatch):
+    feed = b"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>
+      <item><title><![CDATA[Werkstudent Analytics (m/w/d) (Berlin, DE, 10557)]]></title>
+        <link>https://jobs.k.de/job/Berlin-Werkstudent/123/</link><guid>https://jobs.k.de/job/Berlin-Werkstudent/123/</guid>
+        <pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate></item>
+      <item><title>Praktikum Audit (Wien, AT)</title><link>https://jobs.k.de/job/x/124/</link></item>
+    </channel></rss>"""
+    empty = b"<rss><channel><item><title>No jobs currently available</title><link>https://x</link><guid>0</guid></item></channel></rss>"
+    urls = []
+    def fake(url):
+        urls.append(url)
+        return feed if "Werkstudent" in url else empty
+    monkeypatch.setattr(sources, "request", fake)
+    jobs = sources.fetch_jobs(company("rss", url="https://jobs.k.de/services/rss/job/?keywords=({search})",
+                                      search=["Werkstudent", "Working Student"]))
+    assert urls == ["https://jobs.k.de/services/rss/job/?keywords=(Werkstudent)",
+                    "https://jobs.k.de/services/rss/job/?keywords=(Working%20Student)"]
+    assert [(j.title, j.location) for j in jobs] == [("Werkstudent Analytics (m/w/d)", "Berlin, Germany"),
+                                                     ("Praktikum Audit", "Wien, Austria")]
+    from jobwatcher.report import careers_link
+    c = company("rss", url="https://jobs.k.de/services/rss/job/?keywords=({search})")
+    assert careers_link(c) == "https://jobs.k.de/search/?q=Werkstudent"
+
+
+def test_rss_german_state_codes():
+    xml = b"""<rss><channel>
+      <item><title>Werkstudent A (Schierling, BY)</title><link>https://x/1</link></item>
+      <item><title>Intern B (Shanghai, SH)</title><link>https://x/2</link></item>
+      <item><title>Intern C (Kearney, NE)</title><link>https://x/3</link></item></channel></rss>"""
+    assert [j.location for j in sources.rss_jobs(xml)] == ["Schierling, Germany", "Shanghai, SH", "Kearney, NE"]
+
+
+def test_append_company_never_duplicates(tmp_path):
+    from jobwatcher.cli import _append_company
+    path = write_config(tmp_path)
+    assert _append_company(path, "Beta", "lever", {"site": "beta"})
+    assert not _append_company(path, "beta", "lever", {"site": "beta"})   # same name, any case: skipped
+    assert [c.name for c in load(path).companies] == ["Acme", "Beta"]
+
+
+def test_unknown_small_towns_are_kept(monkeypatch):
+    monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "test")
+    f = load(Path(__file__).parent.parent / "config.toml").filters
+    for town in ["Weiterstadt", "Schönaich", "Lohr am Main", "Neubiberg / Remote", "Bietigheim-Bissingen"]:
+        assert f.matches(Job("x", "Werkstudent", "u", town)), town
+    for place in ["Gurgaon, HR, India", "Toronto, ON", "Austin, TX", "Remote - US", "Shenzhen"]:
+        assert not f.matches(Job("x", "Werkstudent", "u", place)), place
+
+
+def test_outside_list_only_applies_when_set():
+    strict = Filters(locations=["germany"])
+    lenient = Filters(locations=["germany"], outside=["usa"])
+    town = Job("x", "x", "u", "Weiterstadt")
+    assert not strict.matches(town) and lenient.matches(town)
+    assert not lenient.matches(Job("x", "x", "u", "Denver, USA"))
+    assert lenient.matches(Job("x", "x", "u", "Berlin, Germany; Denver, USA"))   # Europe wins
+
+
+def test_board_without_student_jobs_today_is_accepted(monkeypatch):
+    from jobwatcher import report
+    c = Company("Acme", "smartrecruiters", {"company": "Acme", "search": ["Werkstudent"]}, Filters())
+    monkeypatch.setattr(report, "fetch_jobs", lambda c: [])
+    monkeypatch.setattr(report, "get_json", lambda url: {"totalFound": 12})
+    v = report.verify_company(c, Filters(locations=["germany"]))
+    assert v.ok and "no student jobs" in v.link_note
+    monkeypatch.setattr(report, "get_json", lambda url: {"totalFound": 0})   # unknown id: still rejected
+    assert "found 0 jobs" in report.verify_company(c, Filters()).problem
+    html = Company("H", "html", {"url": "https://h/{search}", "search": ["x"]}, Filters())
+    assert "found 0 jobs" in report.verify_company(html, Filters()).problem   # html stays strict

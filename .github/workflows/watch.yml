@@ -8,7 +8,8 @@ name: jobwatcher
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # GitHub may start scheduled runs some minutes late when it is busy
+    # Every 15 minutes, at odd minutes: GitHub delays or drops runs set for busy times like :00 and :15.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:          # lets you start a check by hand from the Actions tab
 
 permissions:

@@ -94,7 +94,7 @@ locations = [
   "poland", "polska", "polen", ", pl", "pol", "czech*", "czechia", "cesko", "tschechien", ", cz", "cze",
   "slovakia", "slovensko", "slowakei", ", sk", "hungary", "magyarorszag", "ungarn", ", hu", "hun",
   "romania", "rumanien", ", ro", "rou", "bulgaria", "bulgarien", ", bg", "greece", "griechenland", ", gr",
-  "croatia", "hrvatska", "kroatien", ", hr", "slovenia", "slovenija", "slowenien", ", si",
+  "croatia", "hrvatska", "kroatien", "slovenia", "slovenija", "slowenien", ", si",
   "estonia", "eesti", "estland", ", ee", "latvia", "latvija", "lettland", ", lv",
   "lithuania", "lietuva", "litauen", ", lt", "malta", "cyprus", "zypern",
   # Rest of Europe: big cities (accents are ignored, so "zurich" also matches "Zürich").
@@ -117,6 +117,26 @@ locations = [
   "=remote", "=hybrid", "=remote / hybrid", "=hybrid / remote", "=home office", "=homeoffice",
 ]
 
+
+# Places that are clearly NOT wanted. A location matching none of the lists above or below
+# (for example a small German town such as "Weiterstadt") is KEPT: better one stray alert than a
+# missed job. ", de" here is Delaware: German "City, BY, DE" forms are matched as Germany above first.
+outside = [
+  "usa", "u.s.", "us", "united states", "america", "canada", "mexico", "brazil", "brasil", "argentina",
+  "chile", "colombia", "peru", "india", "china", "japan", "korea", "singapore", "malaysia", "thailand",
+  "vietnam", "indonesia", "philippines", "australia", "new zealand", "south africa", "egypt", "nigeria",
+  "kenya", "morocco", "israel", "turkey", "turkiye", "uae", "united arab emirates", "saudi*", "qatar",
+  "pakistan", "bangladesh", "sri lanka", "hong kong", "taiwan", "russia", "ukraine", "belarus",
+  "united kingdom", "uk", "england", "scotland", "wales", "northern ireland", "london", "manchester",
+  "edinburgh", "glasgow", "birmingham", "bristol", "cambridge", "oxford",
+  "new york", "san francisco", "boston", "seattle", "austin", "chicago", "los angeles", "denver",
+  "atlanta", "miami", "dallas", "houston", "washington", "toronto", "vancouver", "montreal",
+  "bangalore", "bengaluru", "hyderabad", "pune", "mumbai", "chennai", "gurgaon", "gurugram", "noida",
+  "delhi", "shanghai", "beijing", "shenzhen", "tokyo", "seoul", "sydney", "melbourne", "sao paulo",
+  "mexico city", "dubai", "tel aviv", "istanbul", "cairo", "manila", "jakarta", "kuala lumpur",
+  "=remote us", "=remote - us", "us remote", "remote us", "remote (us)", "north america", "latam", "apac",
+  ", al", ", ak", ", az", ", ar", ", ca", ", co", ", ct", ", fl", ", ga", ", hi", ", id", ", il", ", in", ", ia", ", ks", ", ky", ", la", ", me", ", md", ", ma", ", mi", ", mn", ", ms", ", mo", ", mt", ", ne", ", nv", ", nh", ", nj", ", nm", ", ny", ", nc", ", nd", ", oh", ", ok", ", or", ", pa", ", ri", ", sc", ", sd", ", tn", ", tx", ", ut", ", vt", ", va", ", wa", ", wv", ", wi", ", wy", ", dc", ", de", ", on", ", bc", ", ab", ", qc", ", nsw", ", vic", ", qld",
+]
 
 [notify.desktop]
 enabled = true
@@ -214,12 +234,6 @@ url = "https://datev.wd3.myworkdayjobs.com/de-DE/Datev_Careers"
 name = "thyssenkrupp Steel"
 type = "workday"
 url = "https://steeleurope.wd3.myworkdayjobs.com/Job_Board"
-
-[[company]]
-name = "ZF"
-type = "html"
-url = "https://jobs.zf.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+/?$"
 
 [[company]]
 name = "Rewe Group"
@@ -463,12 +477,6 @@ type = "personio"
 account = "magazino"
 
 [[company]]
-name = "adidas"
-type = "html"
-url = "https://jobs.adidas-group.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+"
-
-[[company]]
 name = "MTU Aero Engines"
 type = "html"
 url = "https://www.mtu.de/careers/online-job-market/"
@@ -664,3 +672,1306 @@ board = "babbel"
 name = "Gostudent"
 type = "greenhouse"
 board = "gostudent"
+
+[[company]]
+name = "Continental"
+type = "smartrecruiters"
+company = "Continental"
+
+[[company]]
+name = "Kion"
+type = "recruitee"
+account = "kion"
+
+[[company]]
+name = "Scout24"
+type = "greenhouse"
+board = "scout24"
+
+[[company]]
+name = "IONOS"
+type = "greenhouse"
+board = "ionos"
+
+[[company]]
+name = "RTL"
+type = "recruitee"
+account = "rtl"
+
+[[company]]
+name = "Flaconi"
+type = "greenhouse"
+board = "flaconi"
+
+[[company]]
+name = "Gerresheimer"
+type = "smartrecruiters"
+company = "Gerresheimer"
+
+[[company]]
+name = "Hellofresh"
+type = "greenhouse"
+board = "hellofresh"
+
+[[company]]
+name = "Redcare Pharmacy"
+type = "smartrecruiters"
+company = "RedcarePharmacy"
+
+[[company]]
+name = "Viessmann"
+type = "ashby"
+board = "viessmann"
+
+[[company]]
+name = "Westwing"
+type = "personio"
+account = "westwing"
+
+[[company]]
+name = "DPD"
+type = "recruitee"
+account = "dpd"
+
+[[company]]
+name = "The Exploration Company"
+type = "ashby"
+board = "the-exploration-company"
+
+[[company]]
+name = "Bauer"
+type = "recruitee"
+account = "bauer"
+
+[[company]]
+name = "Verivox"
+type = "personio"
+account = "verivox"
+
+[[company]]
+name = "Capgemini Germany"
+type = "greenhouse"
+board = "capgeminideutschlandgmbh"
+
+[[company]]
+name = "About You"
+type = "smartrecruiters"
+company = "AboutYouGmbH"
+
+[[company]]
+name = "Axel Springer"
+type = "smartrecruiters"
+company = "AxelSpringerNewsMediaNational"
+
+[[company]]
+name = "Webasto"
+type = "personio"
+account = "webasto"
+
+[[company]]
+name = "Adyen"
+type = "greenhouse"
+board = "adyen"
+
+[[company]]
+name = "DZ Bank"
+type = "html"
+url = "https://jobs.dzbank.de/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+
+[[company]]
+name = "Aumovio"
+type = "smartrecruiters"
+company = "Aumovio"
+
+[[company]]
+name = "Bitpanda"
+type = "greenhouse"
+board = "bitpanda"
+
+[[company]]
+name = "Munich Re"
+type = "html"
+url = "https://careerstore.munichre.com/search/?q={search}&locationsearch=Germany&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+
+[[company]]
+name = "Mollie"
+type = "ashby"
+board = "mollie"
+
+[[company]]
+name = "Billie"
+type = "ashby"
+board = "billie"
+
+[[company]]
+name = "Doctolib"
+type = "ashby"
+board = "doctolib"
+
+[[company]]
+name = "Avi Medical"
+type = "greenhouse"
+board = "avimedical"
+
+[[company]]
+name = "Nelly"
+type = "ashby"
+board = "nelly"
+
+[[company]]
+name = "ESMC"
+type = "personio"
+account = "esmc"
+
+[[company]]
+name = "adesso"
+type = "recruitee"
+account = "adesso"
+
+[[company]]
+name = "Capco"
+type = "greenhouse"
+board = "capco"
+
+[[company]]
+name = "Thoughtworks"
+type = "ashby"
+board = "thoughtworks"
+
+[[company]]
+name = "Valtech"
+type = "greenhouse"
+board = "valtech"
+
+[[company]]
+name = "Bearingpoint"
+type = "greenhouse"
+board = "bearingpoint"
+
+[[company]]
+name = "inovex"
+type = "recruitee"
+account = "inovex"
+
+[[company]]
+name = "Ampere"
+type = "recruitee"
+account = "ampere"
+
+[[company]]
+name = "Snowflake"
+type = "ashby"
+board = "snowflake"
+
+[[company]]
+name = "Figma"
+type = "greenhouse"
+board = "figma"
+
+[[company]]
+name = "Intercom"
+type = "greenhouse"
+board = "intercom"
+
+[[company]]
+name = "Algolia"
+type = "greenhouse"
+board = "algolia"
+
+[[company]]
+name = "Snyk"
+type = "ashby"
+board = "snyk"
+
+[[company]]
+name = "Mozilla"
+type = "greenhouse"
+board = "mozilla"
+
+[[company]]
+name = "ERGO"
+type = "html"
+url = "https://careers.munichre.com/en/search-jobs/{search}"
+link_pattern = "/job/[^/]+/[^/]+/\\d+/\\d+"
+
+[[company]]
+name = "Cloudflare"
+type = "greenhouse"
+board = "cloudflare"
+
+[[company]]
+name = "Anthropic"
+type = "greenhouse"
+board = "anthropic"
+
+[[company]]
+name = "Cohere"
+type = "ashby"
+board = "cohere"
+
+[[company]]
+name = "Wolt"
+type = "greenhouse"
+board = "wolt"
+
+[[company]]
+name = "Free Now"
+type = "greenhouse"
+board = "freenow"
+
+[[company]]
+name = "Netlight"
+type = "lever"
+site = "netlight"
+
+[[company]]
+name = "Holidu"
+type = "ashby"
+board = "holidu"
+
+[[company]]
+name = "Aleph Alpha"
+type = "ashby"
+board = "alephalpha"
+
+[[company]]
+name = "Black Forest Labs"
+type = "ashby"
+board = "black-forest-labs"
+
+[[company]]
+name = "Flink"
+type = "ashby"
+board = "flink"
+
+[[company]]
+name = "Immoscout24"
+type = "greenhouse"
+board = "immoscout24"
+
+[[company]]
+name = "Immowelt"
+type = "ashby"
+board = "immowelt"
+
+[[company]]
+name = "Housinganywhere"
+type = "greenhouse"
+board = "housinganywhere"
+
+[[company]]
+name = "Hannover Re"
+type = "html"
+url = "https://jobs.hannover-re.com/search/?q={search}&locationsearch=Germany&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+
+[[company]]
+name = "Ratepay"
+type = "personio"
+account = "ratepay"
+
+[[company]]
+name = "Pleo"
+type = "ashby"
+board = "pleo"
+
+[[company]]
+name = "Lemon Markets"
+type = "ashby"
+board = "lemon-markets"
+
+[[company]]
+name = "Kapten & Son"
+type = "recruitee"
+account = "kaptenandson"
+
+[[company]]
+name = "Too Good To Go"
+type = "ashby"
+board = "toogoodtogo"
+
+[[company]]
+name = "Rebuy"
+type = "recruitee"
+account = "rebuy"
+
+[[company]]
+name = "Back Market"
+type = "ashby"
+board = "backmarket"
+
+[[company]]
+name = "Refurbed"
+type = "greenhouse"
+board = "refurbed"
+
+[[company]]
+name = "Bunq"
+type = "recruitee"
+account = "bunq"
+
+[[company]]
+name = "Kertos"
+type = "ashby"
+board = "kertos"
+
+[[company]]
+name = "Typeform"
+type = "greenhouse"
+board = "typeform"
+
+[[company]]
+name = "Storyblok"
+type = "greenhouse"
+board = "storyblok"
+
+[[company]]
+name = "Prisma"
+type = "recruitee"
+account = "prisma"
+
+[[company]]
+name = "Grafana Labs"
+type = "greenhouse"
+board = "grafanalabs"
+
+[[company]]
+name = "New Relic"
+type = "greenhouse"
+board = "newrelic"
+
+[[company]]
+name = "Anydesk"
+type = "greenhouse"
+board = "anydesk"
+
+[[company]]
+name = "Strato"
+type = "greenhouse"
+board = "strato"
+
+[[company]]
+name = "1Password"
+type = "ashby"
+board = "1password"
+
+[[company]]
+name = "EY Germany"
+type = "html"
+url = "https://careers.ey.com/ey/search/?q={search}&locationsearch=Germany&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/ey/job/[^/]+/\\d+"
+
+[[company]]
+name = "AppLovin"
+type = "greenhouse"
+board = "applovin"
+
+[[company]]
+name = "Arize AI"
+type = "greenhouse"
+board = "arizeai"
+
+[[company]]
+name = "Asana"
+type = "greenhouse"
+board = "asana"
+
+[[company]]
+name = "AssemblyAI"
+type = "greenhouse"
+board = "assemblyai"
+
+[[company]]
+name = "BoWatt"
+type = "ashby"
+board = "bowatt"
+
+[[company]]
+name = "Braze"
+type = "greenhouse"
+board = "braze"
+
+[[company]]
+name = "Bonial"
+type = "recruitee"
+account = "bonial"
+
+[[company]]
+name = "Finn"
+type = "lever"
+site = "finn"
+
+[[company]]
+name = "Buffer"
+type = "ashby"
+board = "buffer"
+
+[[company]]
+name = "CarOnSale"
+type = "greenhouse"
+board = "caronsale"
+
+[[company]]
+name = "Camunda"
+type = "ashby"
+board = "camunda"
+
+[[company]]
+name = "Causa Prima"
+type = "ashby"
+board = "causaprima"
+
+[[company]]
+name = "ClickHouse"
+type = "ashby"
+board = "clickhouse"
+
+[[company]]
+name = "CuspAI"
+type = "ashby"
+board = "cuspai"
+
+[[company]]
+name = "Dataiku"
+type = "greenhouse"
+board = "dataiku"
+
+[[company]]
+name = "Deloitte Germany"
+type = "html"
+url = "https://job.deloitte.com/search?search={search}"
+link_pattern = "/job-[^/\"]+_\\d+"
+
+[[company]]
+name = "Wise"
+type = "smartrecruiters"
+company = "Wise"
+
+[[company]]
+name = "DataSnipper"
+type = "ashby"
+board = "datasnipper"
+
+[[company]]
+name = "Deepslate"
+type = "ashby"
+board = "deepslate"
+
+[[company]]
+name = "Agicap"
+type = "lever"
+site = "agicap"
+
+[[company]]
+name = "Dropbox"
+type = "greenhouse"
+board = "dropbox"
+
+[[company]]
+name = "ElevenLabs"
+type = "ashby"
+board = "elevenlabs"
+
+[[company]]
+name = "Fastly"
+type = "greenhouse"
+board = "fastly"
+
+[[company]]
+name = "Finto"
+type = "ashby"
+board = "finto"
+
+[[company]]
+name = "Fivetran"
+type = "greenhouse"
+board = "fivetran"
+
+[[company]]
+name = "Harmattan AI"
+type = "ashby"
+board = "harmattan-ai"
+
+[[company]]
+name = "Harvey"
+type = "ashby"
+board = "harvey"
+
+[[company]]
+name = "Enviria"
+type = "personio"
+account = "enviria"
+
+[[company]]
+name = "Infisical"
+type = "ashby"
+board = "infisical"
+
+[[company]]
+name = "BCG"
+type = "phenom"
+url = "https://careers.bcg.com/global/en"
+
+[[company]]
+name = "Hugo Boss"
+type = "phenom"
+url = "https://careers.hugoboss.com/global/en"
+
+[[company]]
+name = "MediaMarktSaturn"
+type = "html"
+url = "https://careers.mediamarktsaturn.com/MediaMarktSaturn/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/MediaMarktSaturn/job/[^/]+/\\d+"
+search = "Werkstudent"
+
+[[company]]
+name = "ProSiebenSat.1"
+type = "html"
+url = "https://jobs.prosiebensat1.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+search = "Werkstudent"
+
+[[company]]
+name = "Aldi Süd"
+type = "html"
+url = "https://jobs.aldi-sued.de/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+
+[[company]]
+name = "Zalando"
+type = "html"
+url = "https://jobs.zalando.com/en/jobs?search={search}"
+link_pattern = "/en/jobs/\\d+"
+search = "Werkstudent"
+
+[[company]]
+name = "KPMG Germany"
+type = "rss"
+url = "https://jobs.kpmg.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Telefonica Germany"
+type = "rss"
+url = "https://jobs.telefonica.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Douglas"
+type = "rss"
+url = "https://jobs.douglas.group/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "JetBrains"
+type = "greenhouse"
+board = "jetbrains"
+
+[[company]]
+name = "ZF"
+type = "rss"
+url = "https://jobs.zf.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "adidas"
+type = "rss"
+url = "https://jobs.adidas-group.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Schaeffler"
+type = "rss"
+url = "https://jobs.schaeffler.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "freiheit.com technologies"
+type = "lever"
+site = "freiheit-2"
+
+[[company]]
+name = "Taktile"
+type = "ashby"
+board = "taktile"
+
+[[company]]
+name = "JustWatch"
+type = "lever"
+site = "justwatch"
+
+[[company]]
+name = "Wooga"
+type = "greenhouse"
+board = "wooga"
+
+[[company]]
+name = "Clera"
+type = "ashby"
+board = "clera"
+
+[[company]]
+name = "Channable"
+type = "recruitee"
+account = "channable"
+
+[[company]]
+name = "Packmatic"
+type = "lever"
+site = "Packmatic"
+
+[[company]]
+name = "Scandit"
+type = "greenhouse"
+board = "scandit"
+
+[[company]]
+name = "Malt"
+type = "lever"
+site = "malt"
+
+[[company]]
+name = "Prewave"
+type = "personio"
+account = "prewave"
+
+[[company]]
+name = "Mahle"
+type = "rss"
+url = "https://careers.mahle.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Kickmaker"
+type = "lever"
+site = "kickmaker"
+
+[[company]]
+name = "Proton"
+type = "greenhouse"
+board = "proton"
+
+[[company]]
+name = "Heetch"
+type = "lever"
+site = "heetch"
+
+[[company]]
+name = "Envelio"
+type = "personio"
+account = "envelio"
+
+[[company]]
+name = "Beamy"
+type = "lever"
+site = "Beamy"
+
+[[company]]
+name = "Alice & Bob"
+type = "lever"
+site = "alice-bob"
+
+[[company]]
+name = "Tines"
+type = "greenhouse"
+board = "tines"
+
+[[company]]
+name = "Qwitto"
+type = "personio"
+account = "qwitto-gmbh"
+
+[[company]]
+name = "TomTom"
+type = "lever"
+site = "tomtom"
+region = "eu"
+
+[[company]]
+name = "Veriff"
+type = "greenhouse"
+board = "veriff"
+
+[[company]]
+name = "Outsight"
+type = "lever"
+site = "outsight"
+
+[[company]]
+name = "Trustpilot"
+type = "greenhouse"
+board = "trustpilot"
+
+[[company]]
+name = "Fairmat"
+type = "lever"
+site = "Fairmat"
+
+[[company]]
+name = "KUKA"
+type = "rss"
+url = "https://jobs.kuka.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Hensoldt"
+type = "rss"
+url = "https://jobs.hensoldt.net/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Claas"
+type = "rss"
+url = "https://recruiting.claas.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "RobCo"
+type = "ashby"
+board = "robco"
+
+[[company]]
+name = "Auterion"
+type = "greenhouse"
+board = "auterion"
+
+[[company]]
+name = "Mynaric"
+type = "personio"
+account = "mynaric"
+
+[[company]]
+name = "Formlabs"
+type = "greenhouse"
+board = "formlabs"
+
+[[company]]
+name = "idealworks"
+type = "personio"
+account = "idealworks"
+
+[[company]]
+name = "Semron"
+type = "personio"
+account = "semron"
+
+[[company]]
+name = "Kipu Quantum"
+type = "personio"
+account = "kipu-quantum"
+
+[[company]]
+name = "tozero"
+type = "personio"
+account = "tozero"
+
+[[company]]
+name = "Rheinmetall"
+type = "html"
+url = "https://www.rheinmetall.com/de/karriere/aktuelle-stellenangebote?9dc11c304b4c06c2f71c48cc6574e7e5term={search}"
+link_pattern = "/job/[^/]+/\\d+"
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+
+[[company]]
+name = "Exolaunch"
+type = "personio"
+account = "exolaunch"
+
+[[company]]
+name = "BigRep"
+type = "personio"
+account = "bigrep"
+
+[[company]]
+name = "Diehl"
+type = "html"
+url = "https://new.diehl.com/career/de/jobs-bewerbung/stellenboerse?q={search}"
+link_pattern = "/stellenboerse/vacancies/[^/?#]+$"
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+
+[[company]]
+name = "Lanxess"
+type = "phenom"
+url = "https://career.lanxess.com/us/en"
+
+[[company]]
+name = "Synapticon"
+type = "personio"
+account = "synapticon"
+
+[[company]]
+name = "Wingcopter"
+type = "personio"
+account = "wingcopter"
+
+[[company]]
+name = "Dcubed"
+type = "personio"
+account = "dcubed"
+
+[[company]]
+name = "Isomorphic Labs"
+type = "greenhouse"
+board = "isomorphiclabs"
+
+[[company]]
+name = "Junction"
+type = "ashby"
+board = "junction"
+
+[[company]]
+name = "Kong"
+type = "ashby"
+board = "kong"
+
+[[company]]
+name = "Kuro"
+type = "ashby"
+board = "kuro"
+
+[[company]]
+name = "Lovable"
+type = "greenhouse"
+board = "lovable"
+
+[[company]]
+name = "Legora"
+type = "ashby"
+board = "legora"
+
+[[company]]
+name = "Thermondo"
+type = "personio"
+account = "thermondo"
+
+[[company]]
+name = "Cloover"
+type = "personio"
+account = "cloover"
+
+[[company]]
+name = "MicroAGI"
+type = "ashby"
+board = "microagi"
+
+[[company]]
+name = "Reev"
+type = "personio"
+account = "reev"
+
+[[company]]
+name = "Monzo"
+type = "greenhouse"
+board = "monzo"
+
+[[company]]
+name = "Nebius"
+type = "greenhouse"
+board = "nebius"
+
+[[company]]
+name = "Neo4j"
+type = "greenhouse"
+board = "neo4j"
+
+[[company]]
+name = "Ionity"
+type = "personio"
+account = "ionity-gmbh"
+
+[[company]]
+name = "Nord Security"
+type = "ashby"
+board = "nord-security"
+
+[[company]]
+name = "Okta"
+type = "greenhouse"
+board = "okta"
+
+[[company]]
+name = "Owkin"
+type = "ashby"
+board = "owkin"
+
+[[company]]
+name = "Pinterest"
+type = "greenhouse"
+board = "pinterest"
+
+[[company]]
+name = "Amazon"
+type = "personio"
+account = "amazon"
+
+[[company]]
+name = "plancraft"
+type = "ashby"
+board = "plancraft"
+
+[[company]]
+name = "Qualio"
+type = "greenhouse"
+board = "qualio"
+
+[[company]]
+name = "AbbVie"
+type = "smartrecruiters"
+company = "AbbVie"
+
+[[company]]
+name = "Ramp"
+type = "greenhouse"
+board = "ramp"
+
+[[company]]
+name = "Reddit"
+type = "greenhouse"
+board = "reddit"
+
+[[company]]
+name = "Redis"
+type = "ashby"
+board = "redis"
+
+[[company]]
+name = "Replit"
+type = "ashby"
+board = "replit"
+
+[[company]]
+name = "Resend"
+type = "ashby"
+board = "resend"
+
+[[company]]
+name = "Robinhood"
+type = "greenhouse"
+board = "robinhood"
+
+[[company]]
+name = "Rubrik"
+type = "greenhouse"
+board = "rubrik"
+
+[[company]]
+name = "Siemens Healthineers"
+type = "phenom"
+url = "https://careers.siemens-healthineers.com/global/en"
+
+[[company]]
+name = "Brainlab"
+type = "smartrecruiters"
+company = "Brainlab"
+
+[[company]]
+name = "Sardine"
+type = "ashby"
+board = "sardine"
+
+[[company]]
+name = "Starburst"
+type = "greenhouse"
+board = "starburst"
+
+[[company]]
+name = "Synthesia"
+type = "ashby"
+board = "synthesia"
+
+[[company]]
+name = "Contentsquare"
+type = "lever"
+site = "contentsquare"
+
+[[company]]
+name = "Brevo"
+type = "lever"
+site = "brevo"
+
+[[company]]
+name = "Roland Berger"
+type = "smartrecruiters"
+company = "RolandBerger"
+
+[[company]]
+name = "Bolt"
+type = "personio"
+account = "bolt"
+
+[[company]]
+name = "Franka Robotics"
+type = "personio"
+account = "franka-robotics"
+
+[[company]]
+name = "Filevine"
+type = "lever"
+site = "filevine"
+
+[[company]]
+name = "Vattenfall"
+type = "smartrecruiters"
+company = "Vattenfall"
+
+[[company]]
+name = "Penta"
+type = "personio"
+account = "penta"
+
+[[company]]
+name = "InnoCraft"
+type = "lever"
+site = "innocraft"
+
+[[company]]
+name = "Roche"
+type = "phenom"
+url = "https://careers.roche.com/global/en"
+
+[[company]]
+name = "Metabase"
+type = "lever"
+site = "metabase"
+
+[[company]]
+name = "Workist"
+type = "personio"
+account = "workist-gmbh"
+
+[[company]]
+name = "Sanofi"
+type = "html"
+url = "https://jobs.sanofi.com/en/search-jobs/{search}/2649/1"
+link_pattern = "/job/[^/]+/[^/]+/2649/\\d+"
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+
+[[company]]
+name = "BayWa"
+type = "smartrecruiters"
+company = "BayWaAG"
+
+[[company]]
+name = "Pigment"
+type = "lever"
+site = "pigment"
+
+[[company]]
+name = "Holy"
+type = "personio"
+account = "holy"
+
+[[company]]
+name = "Heraeus"
+type = "html"
+url = "https://jobs.heraeus.com/en/search-jobs/{search}/3105/1"
+link_pattern = "/job/[^/]+/[^/]+/3105/\\d+"
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+
+[[company]]
+name = "Ankerkraut"
+type = "personio"
+account = "ankerkraut"
+
+[[company]]
+name = "Snocks"
+type = "personio"
+account = "snocks"
+
+[[company]]
+name = "Armedangels"
+type = "personio"
+account = "armedangels"
+
+[[company]]
+name = "Saviynt"
+type = "lever"
+site = "saviynt"
+
+[[company]]
+name = "SonarSource"
+type = "lever"
+site = "sonarsource"
+
+[[company]]
+name = "Bonify"
+type = "personio"
+account = "bonify"
+
+[[company]]
+name = "Tink"
+type = "personio"
+account = "tink-gmbh"
+
+[[company]]
+name = "Pickware"
+type = "personio"
+account = "pickware"
+
+[[company]]
+name = "Schott"
+type = "rss"
+url = "https://join.schott.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Canva"
+type = "smartrecruiters"
+company = "Canva"
+
+[[company]]
+name = "Driveblocks"
+type = "personio"
+account = "driveblocks"
+
+[[company]]
+name = "Fuchs"
+type = "rss"
+url = "https://jobs.fuchs.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Neon"
+type = "personio"
+account = "neon"
+
+[[company]]
+name = "Uniper"
+type = "rss"
+url = "https://jobs.uniper.energy/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "ServiceNow"
+type = "smartrecruiters"
+company = "ServiceNow"
+
+[[company]]
+name = "Omio"
+type = "smartrecruiters"
+company = "Omio"
+
+[[company]]
+name = "KNIME"
+type = "personio"
+account = "knime"
+
+[[company]]
+name = "METYCLE"
+type = "personio"
+account = "metycle"
+
+[[company]]
+name = "EnBW"
+type = "phenom"
+url = "https://careers.enbw.com/de/de"
+
+[[company]]
+name = "Reverion"
+type = "personio"
+account = "reverion"
+
+[[company]]
+name = "Seven Senders"
+type = "smartrecruiters"
+company = "SevenSenders"
+
+[[company]]
+name = "RWE"
+type = "rss"
+url = "https://jobs.rwe.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Enercon"
+type = "rss"
+url = "https://career.enercon.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Home24"
+type = "smartrecruiters"
+company = "Home24"
+
+[[company]]
+name = "Statkraft"
+type = "smartrecruiters"
+company = "Statkraft1"
+
+[[company]]
+name = "Kaia Health"
+type = "smartrecruiters"
+company = "KaiaHealth"
+
+[[company]]
+name = "BioNTech"
+type = "rss"
+url = "https://jobs.biontech.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Sennder"
+type = "smartrecruiters"
+company = "SennderGmbH"
+
+[[company]]
+name = "Picnic"
+type = "smartrecruiters"
+company = "Picnic"
+
+[[company]]
+name = "Festo"
+type = "html"
+url = "https://jobs.festo.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+
+[[company]]
+name = "Kärcher"
+type = "html"
+url = "https://careers.kaercher.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+
+[[company]]
+name = "Nordex"
+type = "html"
+url = "https://jobs.nordex-online.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+
+[[company]]
+name = "Wavestone"
+type = "smartrecruiters"
+company = "Wavestone1"
+
+[[company]]
+name = "Talan"
+type = "smartrecruiters"
+company = "Talan"
+
+[[company]]
+name = "Clifford Chance"
+type = "smartrecruiters"
+company = "CliffordChance"
+
+[[company]]
+name = "JDE Peet's"
+type = "smartrecruiters"
+company = "JACOBSDOUWEEGBERTS"
+
+[[company]]
+name = "Drees & Sommer"
+type = "smartrecruiters"
+company = "DreesSommerSE"
+
+[[company]]
+name = "Finance active"
+type = "smartrecruiters"
+company = "Financeactive"
+
+[[company]]
+name = "Rituals"
+type = "smartrecruiters"
+company = "Rituals1"
+
+[[company]]
+name = "Eurofins"
+type = "smartrecruiters"
+company = "Eurofins"
+
+[[company]]
+name = "BESIX"
+type = "smartrecruiters"
+company = "BESIX"
+
+[[company]]
+name = "Max Mara Fashion Group"
+type = "smartrecruiters"
+company = "MaxMaraFashionGroup"

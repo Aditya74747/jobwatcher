@@ -6,7 +6,9 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from .config import Company, Filters
-from .http import FetchError, request
+from urllib.parse import quote
+
+from .http import FetchError, get_json, request
 from .http import paused_sites
 from .http import stats as http_stats
 from .sources import fetch_jobs
@@ -18,7 +20,7 @@ class Verified:
     jobs: int = 0
     in_germany: int = 0       # jobs whose location matches the location filter
     with_location: int = 0    # jobs that state a location at all
-    matching: int = 0         # jobs that pass all filters (student jobs in Germany)
+    matching: int = 0         # jobs that pass all filters (student jobs in Europe)
     link: str = ""            # the job link that was opened
     link_note: str = ""       # what happened when it was opened
     problem: str = ""         # empty when everything is fine
@@ -42,6 +44,21 @@ def check_link(url: str) -> tuple[bool, str]:
         return True, f"could not be opened automatically ({text.split(' from ')[0]})"
 
 
+# Platforms searched only for student words: an empty result can simply mean no student job
+# is open today. For these, 0 results is fine if the board itself is real.
+_SEARCHED_PLATFORMS = ("smartrecruiters", "rss", "phenom", "eightfold", "workday")
+
+
+def _board_answers_without_jobs(company: Company) -> bool:
+    if company.type not in _SEARCHED_PLATFORMS or not company.options.get("search"):
+        return False
+    if company.type == "smartrecruiters":   # an unknown company id also answers, with 0 postings
+        data = get_json(f"https://api.smartrecruiters.com/v1/companies/{quote(company.require('company'))}"
+                        "/postings?limit=1")
+        return int(data.get("totalFound") or 0) > 0
+    return True   # the feed/site answered with a valid, empty result (errors raise before this)
+
+
 def verify_company(company: Company, germany: Filters, open_link: bool = True,
                    require_germany: bool = True) -> Verified:
     v = Verified(company.name)
@@ -52,10 +69,13 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
         return v
     v.jobs = len(jobs)
     if not jobs:
-        v.problem = "found 0 jobs (wrong board name, or the site has moved)"
+        if _board_answers_without_jobs(company):
+            v.link_note = "board works; no student jobs listed right now"
+        else:
+            v.problem = "found 0 jobs (wrong board name, or the site has moved)"
         return v
-    if company.filters.locations != germany.locations:
-        germany = Filters(locations=company.filters.locations)   # the company's own location rule
+    if (company.filters.locations, company.filters.outside) != (germany.locations, germany.outside):
+        germany = Filters(locations=company.filters.locations, outside=company.filters.outside)
     v.with_location = sum(1 for j in jobs if j.location)
     v.in_germany = sum(1 for j in jobs if j.location and germany.matches(j))
     matching = [j for j in jobs if company.filters.matches(j)]
@@ -63,7 +83,7 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
     if matching:
         v.sample = matching[0].title
     if require_germany and germany.locations and v.with_location and not v.in_germany:
-        v.problem = f"none of its {v.jobs} jobs is in Germany"
+        v.problem = f"none of its {v.jobs} jobs is in Europe (per the location filter)"
         return v
     if open_link:
         # A feed can still list a job that closed minutes ago, so one dead link is not enough.
@@ -87,7 +107,7 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         f"## jobwatcher check, {when}",
         "",
         f"- Companies: {companies}, of which {len(result.failed)} failed and {len(result.skipped)} are resting after errors",
-        f"- New student jobs in Germany: **{new}**",
+        f"- New student jobs in Europe: **{new}**",
     ]
     if interval_note:
         lines.append(f"- {interval_note}")
@@ -145,7 +165,10 @@ def careers_link(company: Company) -> str:
         return f"{str(o['url']).rstrip('/')}/careers"
     if t == "phenom":
         return f"{str(o['url']).rstrip('/')}/search-results?keywords=Werkstudent"
-    return str(o.get("url", "")).replace("{search}", "Werkstudent")
+    url = str(o.get("url", ""))
+    if t == "rss" and "/services/rss/" in url:   # the feed's own search page
+        return url.split("/services/rss/")[0] + "/search/?q=Werkstudent"
+    return url.replace("{search}", "Werkstudent")
 
 
 def companies_markdown(companies: list[Company], verified: dict[str, Verified] | None = None) -> str:

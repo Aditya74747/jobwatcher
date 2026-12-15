@@ -1,0 +1,107 @@
+# AGENTS.md: context for AI agents working on jobwatcher
+
+Read this before changing anything. Keep it current: when you learn something non-obvious or change how things work, update this file in the same commit.
+
+## What this project is for
+
+The owner is a master's student living in Germany who is looking for **student jobs**: Werkstudent / working student, internship / Praktikum, thesis / Abschlussarbeit, HiWi, and the same in other European languages. Jobs can be in **Germany or elsewhere in the EU/EEA plus Switzerland**. The tool checks company career sites every 15 minutes and sends a phone alert (ntfy) the moment a matching job appears, so the owner can apply early.
+
+Two goals rank above everything else:
+
+1. **Never get blocked by a site.** Be a slow, well-behaved visitor (see "Politeness rules").
+2. **Never miss or spam.** Alerts go out only for genuinely new, matching jobs. A flood of old jobs is a bug.
+
+## How it runs
+
+- **Production: GitHub Actions** in this public repository ([.github/workflows/watch.yml](.github/workflows/watch.yml)). It runs at minutes 7, 22, 37 and 52 of every hour (GitHub delays runs set for busy minutes), with `uv run jobwatcher check --summary last-run.md`.
+  - **Alert target:** the ntfy topic comes from the repository secret `JOBWATCHER_NTFY_TOPIC`. It is private: never write it into any file in the repository.
+  - **State:** the seen-jobs database `jobwatcher.db` lives on the **`state` branch**: one commit, force-pushed after every run. Each run's report is saved there as `README.md`, so it's readable without logging in.
+  - **Run status, without login:** `https://api.github.com/repos/<owner>/jobwatcher/actions/runs`.
+- **Locally (Windows):** `uv run jobwatcher ...`. On the owner's PC the env var `JOBWATCHER_NTFY_TOPIC` is set at user level. In a fresh shell, export it or commands fail with "Environment variable ... is not set". The old local scheduled task was removed so phone alerts aren't doubled. `scripts/install-autostart.ps1` would bring it back, but don't run it alongside the cloud.
+- **Python 3.13 with uv.** The only runtime dependency is `truststore`, so Python verifies certificates the Windows/OS way; plain Python rejects Mercedes, VW and Allianz.
+
+## Code map (`src/jobwatcher/`)
+
+| File | What it does |
+|---|---|
+| `cli.py` | All commands: `init add add-many remove detect discover verify companies-md check watch list export status test-notify` |
+| `config.py` | Loads `config.toml`; `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
+| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, html |
+| `detect.py` | Works out the platform from a careers URL or page |
+| `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
+| `report.py` | `verify_company` (jobs load, jobs in Europe, a job link opens), run summary Markdown, `COMPANIES.md` |
+| `watcher.py` | `check_once` (parallel fetch, save, alert), `Backoff` (persisted per company), `watch` loop |
+| `store.py` | SQLite: `jobs`, `companies` (with settings fingerprint), `backoff` |
+| `http.py` | All network access: rate-limit lanes, retries, Retry-After, pause on long 429, request stats |
+| `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email |
+
+Tests: `uv run pytest` (about 70 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
+
+## Data files
+
+| File | Purpose | Edit by hand? |
+|---|---|---|
+| `config.toml` | **Source of truth**: settings, filters, alert channels, every watched `[[company]]` | Yes, but prefer `add` / `add-many` / `remove` |
+| `COMPANIES.md` | Generated list of watched companies with careers links and live counts | No: `uv run jobwatcher companies-md --verify` |
+| `CAREER-SITES.md` | Hand-kept list of career sites that can't be read automatically, for the owner to check by hand | Yes |
+| `companies-germany.txt` | Hand-verified sources in `add-many` format (`Name \| value \| type \| key=value`; columns separated by space-pipe-space; `search=a;b;c` gives a list) | Yes |
+| `company-names-germany.txt` | Plain company names for `discover` | Yes |
+
+## How to add companies
+
+1. **Platform with a public JSON feed:** Greenhouse, Lever, Ashby, Personio, Recruitee or SmartRecruiters. Run `discover` on names, then `add-many` on its output. `add-many` adds a company only if it has jobs in Europe and one of its job links opens (it tries up to 3).
+2. **Workday** (`*.myworkdayjobs.com/Site`): the reader asks Workday's own country filter for European countries only. All Workday sites share one rate limit, so add Workday companies a few at a time.
+3. **SuccessFactors** career sites (`/search/?q=`, job links like `/job/<title>/<id>/`): use their **RSS feed** `https://HOST/services/rss/job/?keywords=({search})` with `type = "rss"`. The feed puts the location in the title ("City, DE"), which the reader turns into "City, Germany". Prefer RSS over the HTML search page, because HTML has no locations and global companies would alert on jobs in Asia or the Americas.
+4. **Eightfold** (`pcsx-data` on the page): needs `domain` and a `location` **list of countries**. "Europe" returns nothing.
+5. **Phenom** (`/global/en/search-results`): the URL is the site base, e.g. `https://careers.x.com/global/en`.
+6. **Plain or Avature search pages:** `type = "html"`, URL with `{search}`, and a `link_pattern` regex for job links. If the site is global and gives no locations, set `search = [...]` to European-only words (Werkstudent, Praktikum, Stage, Stagiaire, Tirocinio, Prácticas, Abschlussarbeit…).
+7. **JavaScript-only sites** (SAP, BMW, Mercedes, VW, Porsche, Telekom, Lidl, Bayer, DB…) can't be read. List them in `CAREER-SITES.md`.
+
+Company names must be unique; a duplicate makes the config invalid. `add`, `add-many` and `remove` handle this, using a write lock. Don't hand-append blocks while an `add-many` is running.
+
+## Politeness rules (learned the hard way: keep them)
+
+- **Per-site gap:** at most one request every 2 s (`request_gap_seconds`) per site.
+- **Shared lanes:** all Workday sites share one lane at 5 s, because Workday rate-limits per client across tenants. Personio and Recruitee subdomains also share a lane each.
+- **Workday 429s:** Workday answered 429 after about 100 requests in a few minutes, and two companies stayed limited for hours. The Workday reader therefore filters by country on Workday's side and caps each search word at 10 pages.
+- **Workable:** a few hundred guesses earned a **23-hour ban** (429 with `Retry-After: 83853`). `discover` no longer tries Workable.
+- **Long pauses are obeyed:** a 429 asking for more than 60 s makes the run stop contacting that site entirely. Never retry-loop a 403 or 429.
+- **Failing companies are rested:** they're skipped for 1, 3, 7, then up to 12 rounds (state in the DB).
+- **Settings changes don't spam:** when a company's settings fingerprint changes (other board, search words, countries), its next check records the jobs now visible without alerting. Keep this, or a settings change will flood the owner's phone.
+- **Load report:** each run's report lists requests per site and any 403/429. Check it after changes, on the `state` branch README.
+
+## Matching (filters in `config.toml`)
+
+- **Accents ignored:** title, location and keywords all go through `fold()`, so "München" = "munchen" and "Stażysta" = "stazysta".
+- **Keywords:** whole words; a `*` at either end allows more letters there; `=remote` matches the whole text exactly.
+- **Include** covers German, English, French, Italian, Spanish/Portuguese, Dutch, Polish/Czech, Nordic, Hungarian and Romanian student words.
+- **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").
+- **Locations:**
+  - Countries, codes and big cities in Europe. The UK is deliberately out (not EU), and a job with no location is kept.
+  - US/Brazil look-alikes are left out: Porto, Athens, Naples, Hanover, Florence, Braga, and `", de"` (Delaware). German "City, BY, DE" forms are listed explicitly instead.
+  - `tests/test_jobwatcher.py::test_real_config_filters` checks the real config against about 80 example titles and locations. Run it after editing filters.
+
+## Privacy
+
+- **Personal data:** the repository is public. Never commit the ntfy topic, the owner's email addresses, the database, `current-student-jobs.csv` or logs; `.gitignore` covers the files.
+- **Commit identity:** commits use the owner's GitHub "noreply" address, set in the repository's local git config.
+- **Before committing:** search the staged files (`git grep --cached`) for the ntfy topic and the owner's email addresses, and make sure nothing turns up. Don't write those values into any file to do so; take them from the environment or ask the owner.
+
+## Windows gotchas
+
+- **Unicode:** print with `PYTHONIOENCODING=utf-8`, or Unicode job titles crash the console (the tool itself reconfigures stdout).
+- **Shells:** Git Bash and PowerShell need different syntax. Paths like `/tmp` are not `C:/tmp`.
+
+## Status and next steps (keep this section current)
+
+**As of 2026-12-15:**
+
+- **Companies:** about 250 watched and growing; see `COMPANIES.md`.
+- **Pending: Workday batch.** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis and Brenntag are waiting for Workday's rate limit to cool down. Add them a few at a time.
+- **Pending: research.** The "new companies" searches (tech/start-ups, engineering/Mittelstand, business/Europe) should continue, one small agent at a time, to save tokens.
+- **Ideas:**
+  - Avature RSS for Rohde & Schwarz returned nothing.
+  - Telefónica, KPMG and Douglas work via RSS.
+  - Schwarz/Lidl RSS returned nothing.
+  - Siemens Energy moved to `jobs.omterra.com`; this needs a new source.
+  - E.ON's search URL now 404s; check whether it needs a new source.

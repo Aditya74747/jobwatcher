@@ -9,6 +9,7 @@ import logging.handlers
 import os
 import re
 import sys
+import time
 from datetime import datetime
 from importlib import resources
 from pathlib import Path
@@ -90,7 +91,7 @@ def _preview(company: Company) -> list[Job]:
 
 _SETTING_FOR_TYPE = {"greenhouse": "board", "lever": "site", "ashby": "board", "smartrecruiters": "company",
                      "workable": "account", "workday": "url", "personio": "account", "recruitee": "account",
-                     "eightfold": "url", "phenom": "url", "html": "url"}
+                     "eightfold": "url", "phenom": "url", "rss": "url", "html": "url"}
 
 
 def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, str], Detected | None]:
@@ -110,6 +111,34 @@ def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, s
     return "html", {"url": url}, None
 
 
+def _names_in(path: Path) -> set[str]:
+    return {n.lower() for n in (tomllib_name(line) for line in path.read_text(encoding="utf-8").splitlines()) if n}
+
+
+def _append_company(path: Path, name: str, kind: str, options: dict) -> bool:
+    """Append a [[company]] block unless that name is already in the file.
+
+    Holds a lock while it re-reads and writes, so two runs of add/add-many at the same
+    time cannot both add the same company (a duplicate name makes the config invalid).
+    """
+    lock_path = path.with_suffix(".write.lock")
+    for _ in range(100):
+        lock = _single_instance(lock_path)
+        if lock is not None:
+            break
+        time.sleep(0.1)
+    else:
+        raise ConfigError(f"{lock_path} stayed locked; is another add-many stuck?")
+    try:
+        if name.lower() in _names_in(path):
+            return False
+        with path.open("a", encoding="utf-8") as f:
+            f.write(_company_block(name, kind, options))
+        return True
+    finally:
+        lock.close()
+
+
 def cmd_add_many(args: argparse.Namespace) -> int:
     """Add many companies from a text file, checking each one first.
 
@@ -121,7 +150,7 @@ def cmd_add_many(args: argparse.Namespace) -> int:
     cfg = load(path)
     http.set_min_gap(cfg.request_gap_seconds)
     existing = {c.name.lower() for c in cfg.companies}
-    germany = Filters(locations=cfg.filters.locations)
+    germany = Filters(locations=cfg.filters.locations, outside=cfg.filters.outside)
 
     added, failed = 0, []
     lines = Path(args.file).read_text(encoding="utf-8").splitlines()
@@ -138,7 +167,10 @@ def cmd_add_many(args: argparse.Namespace) -> int:
         if name.lower() in existing:
             continue
         forced = parts[2] if len(parts) > 2 and parts[2] in SOURCE_TYPES else None
-        extras = dict(p.split("=", 1) for p in parts[2:] if "=" in p)
+        extras: dict = dict(p.split("=", 1) for p in parts[2:] if "=" in p)
+        for key, value in extras.items():
+            if ";" in value:   # "search=Werkstudent;Praktikum" -> a list
+                extras[key] = [v.strip() for v in value.split(";") if v.strip()]
         try:
             if forced:
                 kind, options = forced, {_SETTING_FOR_TYPE[forced]: target}
@@ -164,11 +196,12 @@ def cmd_add_many(args: argparse.Namespace) -> int:
             failed.append((name, f"{kind}: {v.problem}"))
             print(f"  FAIL  {name}: {kind}: {v.problem}")
             continue
-        with path.open("a", encoding="utf-8") as f:
-            f.write(_company_block(name, kind, options))
+        if not _append_company(path, name, kind, options):
+            existing.add(name.lower())   # another run added it in the meantime
+            continue
         existing.add(name.lower())
         added += 1
-        print(f"  OK    {name}: {kind}, {v.jobs} job(s), {v.in_germany} in Germany, "
+        print(f"  OK    {name}: {kind}, {v.jobs} job(s), {v.in_germany} in Europe, "
               f"{v.matching} student job(s) now")
 
     print(f"\nAdded {added} compan{'y' if added == 1 else 'ies'}; {len(failed)} could not be added.")
@@ -220,11 +253,17 @@ def tomllib_name(line: str) -> str | None:
 
 def cmd_remove(args: argparse.Namespace) -> int:
     path = config_path(args.config)
-    load(path)  # make sure the file is valid first
-    text, removed = remove_companies(path.read_text(encoding="utf-8"), set(args.names))
+    # No validity check first: removing is also how to repair a file with a duplicate name.
+    # The result is validated below, and the original is restored if it is not valid.
+    original = path.read_text(encoding="utf-8")
+    text, removed = remove_companies(original, set(args.names))
     missing = {n for n in args.names if n.lower() not in {r.lower() for r in removed}}
     path.write_text(text, encoding="utf-8")
-    load(path)
+    try:
+        load(path)
+    except ConfigError:
+        path.write_text(original, encoding="utf-8")
+        raise
     for name in sorted(removed):
         print(f"Removed {name}")
     for name in sorted(missing):
@@ -233,7 +272,7 @@ def cmd_remove(args: argparse.Namespace) -> int:
 
 
 def cmd_discover(args: argparse.Namespace) -> int:
-    """Try company names on the hiring platforms; write the boards with jobs in Germany."""
+    """Try company names on the hiring platforms; write the boards with jobs in Europe."""
     from .discover import discover
     cfg = load(config_path(args.config))
     http.set_min_gap(args.gap if args.gap is not None else cfg.request_gap_seconds)
@@ -255,7 +294,7 @@ def cmd_discover(args: argparse.Namespace) -> int:
     hits = discover(names, cfg.filters, progress=lambda m: print(m, flush=True), on_hit=save)
     hits.sort(key=lambda h: h.name.lower())
     Path(args.out).write_text("".join(h.line() + "\n" for h in hits), encoding="utf-8")
-    print(f"\nFound {len(hits)} of {len(names)} companies with jobs in Germany; written to {args.out}.")
+    print(f"\nFound {len(hits)} of {len(names)} companies with jobs in Europe; written to {args.out}.")
     print(f"Add them with:  jobwatcher add-many {args.out}")
     return 0
 
@@ -268,7 +307,7 @@ def cmd_companies_md(args: argparse.Namespace) -> int:
     verified = None
     if args.verify:
         http.set_min_gap(cfg.request_gap_seconds)
-        germany = Filters(locations=cfg.filters.locations)
+        germany = Filters(locations=cfg.filters.locations, outside=cfg.filters.outside)
         enabled = [c for c in cfg.companies if c.enabled]
         with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
             verified = {v.name: v for v in pool.map(lambda c: verify_company(c, germany), enabled)}
@@ -281,11 +320,11 @@ def cmd_companies_md(args: argparse.Namespace) -> int:
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
-    """Check every company: its jobs load, it has jobs in Germany, and a job link opens."""
+    """Check every company: its jobs load, it has jobs in Europe, and a job link opens."""
     from concurrent.futures import ThreadPoolExecutor
     cfg = load(config_path(args.config))
     http.set_min_gap(cfg.request_gap_seconds)
-    germany = Filters(locations=cfg.filters.locations)
+    germany = Filters(locations=cfg.filters.locations, outside=cfg.filters.outside)
     companies = [c for c in cfg.companies if c.enabled and (not args.company or c.name.lower() == args.company.lower())]
     with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
         results = list(pool.map(lambda c: verify_company(c, germany, open_link=not args.no_link_check), companies))
@@ -295,11 +334,11 @@ def cmd_verify(args: argparse.Namespace) -> int:
         total_matching += v.matching
         state = "OK  " if v.ok else "FAIL"
         detail = v.problem if not v.ok else (
-            f"{v.jobs} jobs, {v.in_germany} in Germany, {v.matching} student jobs now"
+            f"{v.jobs} jobs, {v.in_germany} in Europe, {v.matching} student jobs now"
             + (f"; link {v.link_note}" if v.link_note else ""))
         print(f"{state}  {v.name:<26} {detail}")
     print(f"\n{len(results) - len(problems)} of {len(results)} companies OK; "
-          f"{total_matching} student jobs in Germany open right now.")
+          f"{total_matching} student jobs in Europe open right now.")
     if problems:
         print("Problems: " + ", ".join(v.name for v in problems))
     return 1 if problems else 0
@@ -337,8 +376,9 @@ def cmd_add(args: argparse.Namespace) -> int:
         print("  Nothing was added. If you know the platform, pass --type and the board name.")
         return 1
 
-    with path.open("a", encoding="utf-8") as f:
-        f.write(_company_block(name, kind, options))
+    if not _append_company(path, name, kind, options):
+        print(f'A company named "{name}" was added to {path} meanwhile; nothing changed.')
+        return 1
     print(f'Added "{name}" to {path}.')
     return 0
 
@@ -517,7 +557,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("add-many", help="add many companies from a text file (Name | URL per line)")
     s.add_argument("file")
     s.add_argument("--report", help="write the companies that could not be added to this file")
-    s.add_argument("--any-location", action="store_true", help="also add companies with no jobs in Germany")
+    s.add_argument("--any-location", action="store_true", help="also add companies with no jobs in Europe")
     s.add_argument("--no-link-check", action="store_true", help="do not open a job link to confirm it works")
     s.set_defaults(func=cmd_add_many)
 
@@ -544,7 +584,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--verify", action="store_true", help="also check each company now and include live counts")
     s.set_defaults(func=cmd_companies_md)
 
-    s = sub.add_parser("verify", help="test every company: jobs load, jobs in Germany, a job link opens")
+    s = sub.add_parser("verify", help="test every company: jobs load, jobs in Europe, a job link opens")
     s.add_argument("--company", help="only this company")
     s.add_argument("--no-link-check", action="store_true", help="do not open a job link per company")
     s.set_defaults(func=cmd_verify)

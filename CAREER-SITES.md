@@ -8,47 +8,66 @@ Links checked on 2026-12-15. "Opens" means the page loaded. "Blocks bots" means 
 
 ## Large employers not watched automatically
 
+These build their job lists with JavaScript, block automated visits, or use a system jobwatcher can't read yet.
+
 | Company | Careers page | Checked | Notes |
 |---|---|---|---|
-| SAP | https://jobs.sap.com/search/?q=Working+Student&locationsearch=Germany | opens | Many working-student jobs in Walldorf, Berlin and Munich |
-| BMW Group | https://www.bmwgroup.jobs/de/de/jobs.html | timed out (try in browser) | Job pages live on https://jobs.bmwgroup.com/ (opens) |
+| SAP | https://jobs.sap.com/search/?q=Working+Student&locationsearch=Germany | opens | Many working-student jobs in Walldorf, Berlin, Munich |
+| BMW Group | https://www.bmwgroup.jobs/de/de/jobs.html | timed out (try in browser) | Job pages at https://jobs.bmwgroup.com/ |
 | Mercedes-Benz | https://jobs.mercedes-benz.com/ | opens | Filter "Students" |
-| Volkswagen Group (incl. Audi, Porsche, MAN, Cariad) | https://jobs.volkswagen-group.com/ | opens | Audi's own careers page is gone (404); Audi jobs are listed here |
+| Volkswagen Group (Audi, Porsche, Cariad, MAN) | https://jobs.volkswagen-group.com/ | opens | |
 | Porsche | https://jobs.porsche.com/ | opens | |
+| Daimler Truck | https://www.daimlertruck.com/en/career | | Oracle job system |
+| MAN Truck & Bus / Traton | https://jobs.man.eu/search/ | | Also https://jobs.traton.com/search/ |
 | Deutsche Telekom | https://www.telekom.com/en/careers/jobsearch | opens | |
 | BASF | https://www.basf.com/global/de/careers/jobs | opens | |
 | Bayer | https://career.bayer.com/de/jobs | blocks bots | |
-| Siemens Energy | https://jobs.siemens-energy.com/ | opens | |
-| Siemens Healthineers | https://jobs.siemens-healthineers.com/ | opens | |
-| Continental | https://jobs.continental.com/ | opens | |
-| Schaeffler | https://www.schaeffler.com/de/karriere/stellenangebote/ | blocks bots | |
+| Boehringer Ingelheim | https://jobs.boehringer-ingelheim.com/ | | Its feed lists mostly US jobs; search "Working Student" in the browser |
+| Henkel | https://www.henkel.de/karriere/jobs-und-bewerbung | opens | |
+| Fresenius (Kabi, FMC, Helios) | https://karriere.fresenius.de/ | opens | Also https://jobs.freseniusmedicalcare.com/ |
+| B. Braun | https://jobs.bbraun.com/ | | |
+| Sartorius | https://www.sartorius.com/en/company/careers | | |
+| Wacker Chemie | https://jobs.wacker.com/go/Students/4153801/ | | Students page |
+| Siemens Energy (now Omterra) | https://jobs.omterra.com/ | | Moved recently |
+| E.ON | https://jobs.eon.com/ | opens | |
+| Vattenfall | https://careers.vattenfall.com/de/de/ | | Page shows the newest ~10 jobs |
+| TenneT | https://careers.tennet.eu/careers/SearchJobs/Werkstudent | | Also https://karriere.tennet.eu/students |
+| 50Hertz | https://career.50hertz.com/ | | |
+| Amprion | https://jobs.amprion.net/ | | |
+| Ørsted | https://orsted.com/en/careers/vacancies-list | | German student jobs exist (Norden-Norddeich) |
 | Airbus | https://www.airbus.com/en/careers | opens | Hamburg, Bremen, Munich/Taufkirchen, Toulouse |
 | Lufthansa Group | https://www.lufthansagroup.careers/ | opens | |
 | Deutsche Bahn | https://db.jobs/ | opens | |
-| Commerzbank | https://jobs.commerzbank.com/ | opens | |
-| Munich Re | https://www.munichre.com/de/karriere.html | opens | |
-| Zalando | https://jobs.zalando.com/ | opens | |
-| Lidl | https://jobs.lidl.de/ | opens | |
-| Henkel | https://www.henkel.de/karriere/jobs-und-bewerbung | opens | |
-| Beiersdorf | https://www.beiersdorf.de/karriere | opens | |
-| Evonik | https://careers.evonik.com/en/careers/jobs.html | opens | Page shows only the newest 10 jobs |
-| Puma | https://about.puma.com/en/careers/job-openings | opens | |
-| Zeiss | https://www.zeiss.com/career/de/home.html | opens | |
-| RWE | https://www.rwe.com/karriere/ | opens | |
-| EnBW | https://www.enbw.com/karriere/ | opens | |
-| Fresenius | https://karriere.fresenius.de/ | opens | |
-| DZ Bank | https://karriere.dzbank.de/ | opens | |
-| dm | https://www.dm-jobs.com/ | opens | |
-| Telefónica Germany | https://www.telefonica.de/karriere.html | opens | |
-| Otto Group | https://www.ottogroup.com/de/karriere | opens | |
+| Knorr-Bremse | https://www.knorr-bremse.com/de/karriere/ | | |
+| Voith | https://jobs.voith.com/search/ | | |
+| Liebherr | https://www.liebherr.com/de-de/karriere/studierende-3364244 | | Students page |
+| Freudenberg | https://jobs.freudenberg.com/freudenberg/ | blocks bots | |
+| STIHL | https://career.stihl.com | | |
+| BSH Hausgeräte | https://www.bsh-group.com/careers | | |
+| Miele | https://karriere.miele.de/search | | |
+| Jungheinrich | https://www.jungheinrich.com/karriere | | |
+| Dürr | https://durr.com/en/career/students | | |
+| Krones | https://www.krones.com/en/career/jobs/jobs-germany/ | | |
+| Rohde & Schwarz | https://jobs.rohde-schwarz.com/de_DE/careers/SearchJobs/Werkstudent | | |
 | Trumpf | https://www.trumpf.com/de_DE/karriere/ | blocks bots | |
-| Festo | https://www.festo.com/de/de/e/ueber-festo/karriere-id_5210/ | blocks bots | |
 | Dräger | https://www.draeger.com/de_de/Careers | blocks bots | |
-| KPMG Germany | https://kpmg.com/de/de/home/karriere.html | opens | |
-| Deloitte Germany | https://www2.deloitte.com/de/de/careers.html | opens | |
-| EY Germany | https://www.ey.com/de_de/careers | opens | |
-| McKinsey | https://www.mckinsey.com/careers/search-jobs | blocks bots | |
-| BCG | https://careers.bcg.com/ | opens | |
+| Symrise | https://www.symrise.com/your-career/search-and-apply/ | blocks bots | |
+| Commerzbank | https://jobs.commerzbank.com/ | opens | |
+| Deutsche Börse | https://careers.deutsche-boerse.com/students | | Possibly https://career.deutsche-boerse.com/search/?q=Working+Student |
+| KfW | https://www.kfw.de/karriere | | |
+| Talanx / HDI | https://careers.hdi.group/ | | |
+| Union Investment | https://www.union-investment.de/karriere | | |
+| DekaBank | https://www.deka.de/deka-gruppe/karriere | | |
+| McKinsey | https://www.mckinsey.com/careers/search-jobs | blocks bots | German site https://karriere.mckinsey.de |
+| Roland Berger | https://www.rolandberger.com/en/Join/All-Jobs/ | | |
+| Otto Group | https://www.ottogroup.com/de/karriere | opens | |
+| Lidl / Schwarz / Kaufland | https://jobs.lidl.de/ | opens | Also https://schwarz.jobs.schwarz/ |
+| dm | https://www.dm-jobs.com/ | opens | |
+| Puma | https://about.puma.com/en/careers/job-openings | opens | |
+| Beiersdorf | https://www.beiersdorf.com/career/jobs | | |
+| Bertelsmann / RTL | https://createyourowncareer.com/students | | |
+| 1&1 | https://www.1und1.net/karriere | | |
+| Evonik, Zeiss, Covestro, Kion, GEA, Qiagen, Novartis, Brenntag | | | Workday boards found; to be added once Workday's rate limit has cooled down |
 
 ## Big international companies: Germany-filtered pages
 

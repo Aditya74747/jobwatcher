@@ -82,7 +82,7 @@ def _try(name: str, platform: str, slug: str, filters: Filters, germany: Filters
 
 
 def discover(names: list[str], filters: Filters, progress=print, on_hit=None) -> list[Hit]:
-    germany = Filters(locations=filters.locations)
+    germany = Filters(locations=filters.locations, outside=filters.outside)
     found: dict[str, Hit] = {}
 
     def run_platform(platform: str) -> list[Hit]:
@@ -94,7 +94,7 @@ def discover(names: list[str], filters: Filters, progress=print, on_hit=None) ->
                     if on_hit:
                         on_hit(hit)
                     progress(f"  found {name}: {platform} '{slug}', {hit.jobs} jobs, "
-                             f"{hit.in_germany} in Germany, {hit.students} student jobs now")
+                             f"{hit.in_germany} in Europe, {hit.students} student jobs now")
                     hits.append(hit)
                     break
         return hits

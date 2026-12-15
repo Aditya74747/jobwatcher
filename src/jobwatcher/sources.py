@@ -383,6 +383,63 @@ def phenom(c: Company) -> list[Job]:
     return jobs
 
 
+# --- RSS feeds (SuccessFactors career sites that build their pages with JavaScript) ---
+
+_COUNTRY_CODES = {
+    "DE": "Germany", "AT": "Austria", "CH": "Switzerland", "NL": "Netherlands", "BE": "Belgium",
+    "LU": "Luxembourg", "FR": "France", "IT": "Italy", "ES": "Spain", "PT": "Portugal", "IE": "Ireland",
+    "DK": "Denmark", "SE": "Sweden", "NO": "Norway", "FI": "Finland", "PL": "Poland", "CZ": "Czechia",
+    "SK": "Slovakia", "HU": "Hungary", "RO": "Romania", "BG": "Bulgaria", "GR": "Greece", "HR": "Croatia",
+    "SI": "Slovenia", "EE": "Estonia", "LV": "Latvia", "LT": "Lithuania", "GB": "United Kingdom",
+    "US": "United States", "IN": "India", "CN": "China",
+}
+# German federal-state codes that some German employers' feeds give instead of a country.
+# Left out because the same code also means a Chinese province or another country:
+# SH (Shanghai), HE (Hebei), HB (Hubei), SN (Shaanxi), BE (Belgium).
+_GERMAN_STATES = {"BW", "BY", "BB", "HH", "MV", "NI", "NW", "RP", "SL", "ST", "TH"}
+# "Werkstudent Analytics (m/w/d) (Berlin, DE, 10557)": the last bracket holds city, country code, postcode.
+_RSS_PLACE = re.compile(r"\s*\(([^()]*?),\s*([A-Z]{2})(?:,\s*[^()]*)?\)\s*$")
+
+
+def rss_jobs(xml: bytes) -> list[Job]:
+    try:
+        root = ElementTree.fromstring(xml)
+    except ElementTree.ParseError as e:
+        raise FetchError("feed is not valid RSS") from e
+    jobs = []
+    for item in root.iter("item"):
+        def text(tag: str, item=item) -> str:
+            el = item.find(tag)
+            return (el.text or "").strip() if el is not None and el.text else ""
+        link, title = text("link"), text("title")
+        guid = text("guid") or link
+        if not link or guid == "0":   # "No jobs currently available" placeholder
+            continue
+        location = ""
+        m = _RSS_PLACE.search(title)
+        if m:
+            city, code = m.group(1).strip(), m.group(2)
+            country = _COUNTRY_CODES.get(code) or ("Germany" if code in _GERMAN_STATES else code)
+            location = f"{city}, {country}"
+            title = title[:m.start()].strip()
+        jobs.append(Job(id=guid, title=title, url=link, location=location, posted=text("pubDate")))
+    return jobs
+
+
+def rss(c: Company) -> list[Job]:
+    """An RSS job feed. {search} in the URL is replaced by each search term, e.g.
+    https://jobs.example.com/services/rss/job/?keywords=({search})"""
+    template = c.require("url")
+    if "{search}" in template:
+        urls = [template.replace("{search}", quote(t)) for t in _search_terms(c) if t]
+    else:
+        urls = [template]
+    jobs: list[Job] = []
+    for url in urls:
+        jobs += rss_jobs(request(url))
+    return jobs
+
+
 # --- Any other page: collect links that look like job postings ------------
 
 DEFAULT_LINK_PATTERN = (
@@ -468,5 +525,6 @@ READERS = {
     "recruitee": recruitee,
     "eightfold": eightfold,
     "phenom": phenom,
+    "rss": rss,
     "html": html,
 }

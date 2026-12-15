@@ -16,9 +16,9 @@ from .models import Job
 
 DEFAULT_CONFIG = "config.toml"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
-                "personio", "recruitee", "eightfold", "phenom", "html")
+                "personio", "recruitee", "eightfold", "phenom", "rss", "html")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
-SEARCHABLE = ("workday", "smartrecruiters", "html", "eightfold", "phenom")
+SEARCHABLE = ("workday", "smartrecruiters", "html", "eightfold", "phenom", "rss")
 
 
 class ConfigError(Exception):
@@ -77,11 +77,27 @@ class Filters:
     include: list[str] = field(default_factory=list)
     exclude: list[str] = field(default_factory=list)
     locations: list[str] = field(default_factory=list)
+    # Places that are clearly NOT wanted (e.g. "usa", "india", "london"). When this list is set,
+    # a location that matches neither list (a small town such as "Weiterstadt") is kept rather
+    # than dropped: missing a job is worse than one stray alert.
+    outside: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self._include = keyword_regex(self.include)
         self._exclude = keyword_regex(self.exclude)
         self._locations = keyword_regex(self.locations)
+        self._outside = keyword_regex(self.outside)
+
+    def location_ok(self, location: str) -> bool:
+        """True if a job at this location is wanted. An empty location is always kept."""
+        if not self._locations or not location:
+            return True
+        place = fold(location)
+        if self._locations.search(place):
+            return True
+        if self._outside:
+            return not self._outside.search(place)
+        return False
 
     def matches(self, job: Job) -> bool:
         title = fold(job.title)
@@ -89,10 +105,7 @@ class Filters:
             return False
         if self._exclude and self._exclude.search(title):
             return False
-        # A job with no location listed is kept, so nothing is missed.
-        if self._locations and job.location and not self._locations.search(fold(job.location)):
-            return False
-        return True
+        return self.location_ok(job.location)
 
 
 @dataclass
@@ -109,6 +122,7 @@ class Company:
         what = {"type": self.type, "options": self.options}
         if self.type == "workday":  # Workday searches only the countries the location filter allows
             what["locations"] = self.filters.locations
+            what["outside"] = self.filters.outside
         return hashlib.sha256(json.dumps(what, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
     def require(self, key: str) -> str:
@@ -162,6 +176,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         include=_str_list(table["include"], f"{where}.include") if "include" in table else fallback.include,
         exclude=_str_list(table["exclude"], f"{where}.exclude") if "exclude" in table else fallback.exclude,
         locations=_str_list(table["locations"], f"{where}.locations") if "locations" in table else fallback.locations,
+        outside=_str_list(table["outside"], f"{where}.outside") if "outside" in table else fallback.outside,
     )
 
 
@@ -192,7 +207,7 @@ def load(path: Path) -> Config:
                 f'Company "{name}" has type "{kind}"; use one of: {", ".join(SOURCE_TYPES)}'
             )
         options = {k: v for k, v in raw.items()
-                   if k not in ("name", "type", "enabled", "include", "exclude", "locations")}
+                   if k not in ("name", "type", "enabled", "include", "exclude", "locations", "outside")}
         if kind in SEARCHABLE and "search" not in options and search_terms:
             options["search"] = search_terms
         companies.append(Company(

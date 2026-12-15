@@ -16,3 +16,4 @@ wheels/
 # Personal output and runtime files
 current-student-jobs.csv
 config.lock
+config.write.lock
