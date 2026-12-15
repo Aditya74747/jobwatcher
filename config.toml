@@ -3007,3 +3007,58 @@ account = "randstad"
 name = "ValueNet Group"
 type = "personio"
 account = "valuenet-group"
+
+[[company]]
+name = "360 Consulting"
+type = "join"
+company = "360-consulting"
+
+[[company]]
+name = "actago"
+type = "join"
+company = "actago"
+
+[[company]]
+name = "AUTO1 Group"
+type = "join"
+company = "auto1"
+
+[[company]]
+name = "DATAGROUP"
+type = "join"
+company = "datagroup"
+
+[[company]]
+name = "EXCO"
+type = "join"
+company = "exco"
+
+[[company]]
+name = "HDI"
+type = "join"
+company = "hdi"
+
+[[company]]
+name = "InnoSenT"
+type = "join"
+company = "innosent"
+
+[[company]]
+name = "Modern Drive Technology"
+type = "join"
+company = "moderndrivetechnology"
+
+[[company]]
+name = "PlantaCorp"
+type = "join"
+company = "plantacorp"
+
+[[company]]
+name = "REVOIC"
+type = "join"
+company = "revoic"
+
+[[company]]
+name = "SALZ Automation"
+type = "join"
+company = "salz-automation"
