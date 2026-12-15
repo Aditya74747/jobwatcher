@@ -3395,3 +3395,146 @@ url = "https://jobs.vdm-metals.com/services/rss/job/?keywords=({search})"
 name = "MAN Truck & Bus"
 type = "rss"
 url = "https://jobs.man.eu/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Fresenius"
+type = "embedded"
+url = "https://karriere.fresenius.de/job-suche?encodedParameters={search}"
+json_key = "jobAds"
+search = ["7b226c616e6775616765223a2264652d4445222c226c696d6974223a32302c226f6666736574223a302c227465726d5f696473223a5b2239636465376536322d393137362d353364332d386165632d393138393766653736396361222c2262663664643434302d396262392d356663342d623238642d373138396638623536613539225d2c22696e636c7564655f7465726d5f636f756e7473223a747275657d", "7b226c616e6775616765223a2264652d4445222c226c696d6974223a32302c226f6666736574223a32302c227465726d5f696473223a5b2239636465376536322d393137362d353364332d386165632d393138393766653736396361222c2262663664643434302d396262392d356663342d623238642d373138396638623536613539225d2c22696e636c7564655f7465726d5f636f756e7473223a747275657d", "7b226c616e6775616765223a2264652d4445222c226c696d6974223a32302c226f6666736574223a34302c227465726d5f696473223a5b2239636465376536322d393137362d353364332d386165632d393138393766653736396361222c2262663664643434302d396262392d356663342d623238642d373138396638623536613539225d2c22696e636c7564655f7465726d5f636f756e7473223a747275657d"]
+careers_url = "https://karriere.fresenius.de/job-suche"
+
+[[company]]
+name = "Beiersdorf"
+type = "html"
+url = "https://www.beiersdorf.com/career/your-application/job-search?query={search}"
+link_pattern = "/career/jobs/[0-9a-f]{20}"
+search = ["Werkstudent", "Working Student", "Praktikum", "Internship", "Thesis"]
+
+[[company]]
+name = "Rohde & Schwarz"
+type = "html"
+url = "https://jobs.rohde-schwarz.com/en_US/careers/SearchJobs/{search}"
+link_pattern = "/JobDetail/"
+
+[[company]]
+name = "Segeberger Kliniken GmbH"
+type = "softgarden"
+url = "https://segebergerkliniken12.softgarden.io"
+
+[[company]]
+name = "Med 360° SE"
+type = "softgarden"
+url = "https://karriere.med360grad.de"
+
+[[company]]
+name = "Klinikum Bayreuth GmbH"
+type = "softgarden"
+url = "https://klinikum-bayreuth.softgarden.io"
+
+[[company]]
+name = "Familienbäckerei Kistenpfennig GmbH & Co. KG"
+type = "softgarden"
+url = "https://karriere.kistenpfennig.net"
+
+[[company]]
+name = "Wall GmbH Unternehmenszentrale"
+type = "softgarden"
+url = "https://wallgmbh.softgarden.io"
+
+[[company]]
+name = "TechniData IT AG"
+type = "softgarden"
+url = "https://technidata-it.softgarden.io"
+
+[[company]]
+name = "Augsburger Lehmbaugruppe GmbH"
+type = "softgarden"
+url = "https://lehmbau.softgarden.io"
+
+[[company]]
+name = "pme Familienservice GmbH Zentrale"
+type = "softgarden"
+url = "https://familienservice.softgarden.io"
+
+[[company]]
+name = "Benefit Holding GmbH"
+type = "softgarden"
+url = "https://benefit-fitness.softgarden.io"
+
+[[company]]
+name = "3U Telecom GmbH"
+type = "softgarden"
+url = "https://3ujobs.softgarden.io"
+
+[[company]]
+name = "Deutsche Windtechnik KG"
+type = "softgarden"
+url = "https://jobs.deutsche-windtechnik.com"
+
+[[company]]
+name = "Kliniken Landkreis Heidenheim gGmbH"
+type = "softgarden"
+url = "https://kliniken-heidenheim.softgarden.io"
+
+[[company]]
+name = "GRN Gesundheitszentren Rhein-Neckar gGmbH Zentrale Geschäftsführung"
+type = "softgarden"
+url = "https://grnjobs.softgarden.io"
+
+[[company]]
+name = "Berghof Membrane Technology GmbH"
+type = "softgarden"
+url = "https://berghof.softgarden.io"
+
+[[company]]
+name = "Würzburger Versorgungs- und Verkehrs-GmbH"
+type = "softgarden"
+url = "https://wvv.career.softgarden.de"
+
+[[company]]
+name = "HOERBIGER Deutschland Holding GmbH"
+type = "rss"
+url = "https://careers.hoerbiger.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "exyte Management GmbH"
+type = "phenom"
+url = "https://careers.exyte.net/global/en"
+
+[[company]]
+name = "Bilendo"
+type = "personio"
+account = "bilendogmbh"
+
+[[company]]
+name = "Dlubal Software"
+type = "personio"
+account = "dlubal"
+
+[[company]]
+name = "easy2cool"
+type = "personio"
+account = "easy2cool-gmbh"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Anqa IT Security"
+type = "personio"
+account = "anqa-itsecurity-de"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Krankenhaus Waldfriede"
+type = "personio"
+account = "krankenhaus-waldfriede"
+
+[[company]]
+name = "meravis"
+type = "softgarden"
+url = "https://meravis.softgarden.io"
+
+[[company]]
+name = "Physikalisch-Technische Bundesanstalt (PTB)"
+type = "softgarden"
+url = "https://ptbjobs.softgarden.io"

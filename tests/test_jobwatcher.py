@@ -1421,3 +1421,12 @@ def test_feed_with_a_bare_ampersand_is_still_read():
            b"<item><title>R&amp;D Intern (Munich, DE, 80992)</title><link>https://a/1?x=1&amp;y=2</link><guid>1</guid></item></channel></rss>")
     (job,) = sources.rss_jobs(xml)
     assert (job.title, job.location, job.url) == ("R&D Intern", "Munich, Germany", "https://a/1?x=1&y=2")
+
+
+def test_board_name_guesses_ignore_the_legal_form():
+    from jobwatcher.discover import slugs
+    assert slugs("Otto Boge GmbH & Co. KG", "recruitee") == ["ottoboge", "otto-boge"]
+    assert slugs("DEPRAG Schulz GmbH u. Co. KG", "join") == ["deprag-schulz", "depragschulz"]
+    assert slugs("VEOLO UG (haftungsbeschränkt)", "join") == ["veolo"]
+    assert slugs("Weber & Sohn GmbH", "join") == ["weber-and-sohn", "weberandsohn"]
+    assert slugs("Waldfriede e. V.", "join") == ["waldfriede"]

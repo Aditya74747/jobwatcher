@@ -28,7 +28,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | BSH Hausgeräte | https://www.bsh-group.com/careers | | |
 | Jungheinrich | https://www.jungheinrich.com/karriere | | |
 | Dürr | https://durr.com/en/career/students | | |
-| Rohde & Schwarz | https://jobs.rohde-schwarz.com/de_DE/careers/SearchJobs/Werkstudent | | |
 | Trumpf | https://www.trumpf.com/de_DE/karriere/ | blocks bots | |
 | Dräger | https://www.draeger.com/de_de/Careers | blocks bots | |
 | Symrise | https://www.symrise.com/your-career/search-and-apply/ | blocks bots | |
@@ -38,7 +37,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Otto Group | https://www.ottogroup.com/de/karriere | opens | |
 | dm | https://www.dm-jobs.com/ | opens | |
 | Puma | https://about.puma.com/en/careers/job-openings | opens | |
-| Beiersdorf | https://www.beiersdorf.com/career/jobs | | |
 | Bertelsmann / RTL | https://createyourowncareer.com/students | | |
 | 1&1 | https://www.1und1.net/karriere | | |
 | Evonik, Zeiss, Covestro, Kion, GEA, Qiagen, Novartis, Brenntag | | | Workday boards found; to be added once Workday's rate limit has cooled down |

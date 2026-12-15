@@ -29,7 +29,9 @@ PLATFORMS = {
 # Workable is left out: it rate-limits quickly (a day-long pause after a few hundred guesses).
 # Companies on Workable can still be added one by one with `jobwatcher add`.
 
-_LEGAL = r"\b(gmbh|ag|se|kgaa|kg|co|inc|ltd|group|gruppe|holding|deutschland|germany)\b"
+# "GmbH & Co. KG" goes as a whole, before & becomes "and"; otherwise "Boge GmbH & Co. KG" gives "boge-and".
+_LEGAL_PAIR = r"\b(gmbh|ag|se|ug|mbh)?\s*(&|\+|und|u\.)\s*co\b\.?(\s*(kgaa|kg|ohg)\b)?|\(haftungsbeschr\w*\)|\be\.\s?[vg]\."
+_LEGAL = r"\b(gmbh|ggmbh|mbh|ag|se|ug|ohg|kgaa|kg|co|inc|ltd|group|gruppe|holding|deutschland|germany)\b"
 
 
 @dataclass
@@ -47,7 +49,7 @@ class Hit:
 
 def slugs(name: str, platform: str) -> list[str]:
     """Likely board names for a company on a platform."""
-    plain = unicodedata.normalize("NFKD", name.replace("ß", "ss").replace("&", " and "))
+    plain = unicodedata.normalize("NFKD", re.sub(_LEGAL_PAIR, " ", name, flags=re.I).replace("ß", "ss").replace("&", " and "))
     plain = "".join(ch for ch in plain if not unicodedata.combining(ch))
     words = re.sub(_LEGAL, " ", plain, flags=re.I).split()
     words = [re.sub(r"[^A-Za-z0-9]", "", w) for w in words]

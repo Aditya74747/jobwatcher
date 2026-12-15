@@ -68,7 +68,7 @@ Tests: `uv run pytest` (about 70 tests, no network). Lint: `uvx ruff check src t
     - **Beesite** (Mercedes, Porsche, Commerzbank, Lufthansa, Daimler Truck, KfW, Union Investment): `type = "beesite"`, `url` = the search API, `codes` = the employer's own career-level codes for student jobs (find them in the site's filter), `careers_url`.
     - **Teamtailor:** `type = "rss"` with `https://NAME.teamtailor.com/jobs.rss`.
     - **Job search APIs that need a POST** (Schwarz Digits): `type = "embedded"` with `payload = '{"term":"{search}",...}'`.
-    - **Not built:** umantis (no locations), coveto (common, not examined yet). **rexx:** its robots.txt disallows scripted clients, so don't read it unless the owner decides otherwise. BITE refuses with 403.
+    - **Not built:** umantis (no locations), coveto (its sites answer 401). **rexx:** its robots.txt disallows scripted clients, so don't read it unless the owner decides otherwise. BITE refuses with 403.
 12. **Big commercial job boards** (StepStone, Indeed, LinkedIn, XING, Glassdoor): their terms forbid automated reading, so don't scrape them, not even for company names.
 13. **Sites that refuse or can't be read** (Bayer 403, Airbus and IBM bot checks, Microsoft 429, Telekom) are left alone. List them in `CAREER-SITES.md`.
 
@@ -145,10 +145,10 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 
 **As of 2026-12-15 (evening):**
 
-- **Companies:** 616 watched (2026-12-15, 16:30), including BMW, VW, Mercedes, Porsche, BASF and other big employers added through RSS and Beesite. Earlier: The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
+- **Companies:** 643 watched (2026-12-15, 16:30), including BMW, VW, Mercedes, Porsche, BASF and other big employers added through RSS and Beesite. Earlier: The last full `verify` passed 342 of 344 (two were temporary timeouts), with 2,911 student jobs in Europe open. See `COMPANIES.md` and regenerate it with `companies-md --verify`.
 - **SAP** is watched via `embedded` (75 student jobs in Europe at check time).
 - **Workday batch:** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis, Brenntag, Volvo, John Deere, P&G, AstraZeneca and Swiss Re. It was being added through the 5 s Workday lane when this was written; check `config.toml` for which made it.
-- **Harvests:** employer names from Agency postings over 90 days. Tech/AI/data postings gave 650 employers, all sectors with 3+ postings gave 438. They ran through `discover`, the careers-page probe and JOIN discovery. Many Mittelstand misses use rexx, coveto or umantis.
+- **Harvests:** employer names from Agency postings over 90 days. Tech/AI/data postings gave 650 employers, all sectors with 3+ postings gave 438. They ran through `discover`, the careers-page probe and JOIN discovery. Many Mittelstand misses use rexx, coveto (asks for a login, 401) or umantis. A bug in `discover` guessed "storch-and" for "Storch GmbH & Co. KG" until 2026-12-15; those names and 1,560 employers never tried are being searched again.
 - **Open leads:** Fresenius (hex-encoded search), Beiersdorf and Rohde & Schwarz (HTML, no locations), Dürr (Oracle), dm (sitemap), E.ON, Google, Liebherr, DESY. Boehringer's RSS works, but its job pages load a bot check, so it's left out.
 - **Runs:** cron-job.org starts them every 15 minutes (`USE_EXTERNAL_CRON = true`), shown on GitHub as started by the owner's account. The self-starting chain ended with run 22.
 - **Pause switch:** create a file named `PAUSED` in the repository root to stop all runs (no checks, no next run); delete it and click "Run workflow" to resume.
