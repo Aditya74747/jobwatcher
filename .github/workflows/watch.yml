@@ -30,7 +30,17 @@ jobs:
 
       - uses: actions/checkout@v4
 
+      # Pause switch: while a file named PAUSED exists in the repository, runs do nothing at all
+      # (no checks, no re-enabling, no next run). Delete the file and click "Run workflow" to resume.
+      - name: Check the pause switch
+        run: |
+          if [ -f PAUSED ]; then
+            echo "PAUSED=1" >> "$GITHUB_ENV"
+            echo "Paused: the PAUSED file exists. Delete it and click Run workflow to resume." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Load the jobs already seen
+        if: env.PAUSED != '1'
         run: |
           if git fetch --quiet --depth=1 origin state 2>/dev/null \
              && git show FETCH_HEAD:jobwatcher.db > /tmp/jobwatcher.db 2>/dev/null; then
@@ -43,8 +53,10 @@ jobs:
           fi
 
       - uses: astral-sh/setup-uv@v6
+        if: env.PAUSED != '1'
 
       - name: Check career pages
+        if: env.PAUSED != '1'
         timeout-minutes: 25   # a round takes ~5-10 min; this cap makes sure the steps below always run
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
@@ -54,7 +66,7 @@ jobs:
       # careers page open) and keep the result as HEALTH.md on the state branch, so a link that
       # breaks (a company moved its job site) is noticed within a day.
       - name: Daily health check of every company
-        if: always()
+        if: always() && env.PAUSED != '1'
         timeout-minutes: 20
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
@@ -68,7 +80,7 @@ jobs:
           head -n 8 HEALTH.md >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Save the jobs seen
-        if: always()
+        if: always() && env.PAUSED != '1'
         run: |
           [ -s jobwatcher.db ] || exit 0
           dir="$(mktemp -d)"
@@ -84,6 +96,7 @@ jobs:
           git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
 
       - name: Keep the schedule switched on
+        if: env.PAUSED != '1'
         # GitHub turns off schedules in repositories with no activity for 60 days.
         if: always()
         env:
@@ -95,7 +108,7 @@ jobs:
       # soon as scheduled runs appear, and never queues a second run, so the load on career sites
       # stays at one round per 15 minutes. To stop everything: Actions > jobwatcher > Disable workflow.
       - name: Start the next run (fallback while the schedule is not firing)
-        if: always()
+        if: always() && env.PAUSED != '1'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
