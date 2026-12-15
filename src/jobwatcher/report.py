@@ -106,6 +106,34 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
     return v
 
 
+def quick_verify(company: Company, saved: list, problems: dict[str, str]) -> Verified:
+    """Light daily health check: use the jobs the last check saved (`saved`: rows from
+    Store.recent) instead of downloading them again. Opens the newest saved job link and the
+    careers page (at most 2-4 requests)."""
+    v = Verified(company.name)
+    if company.name in problems:
+        v.problem = problems[company.name]
+        return v
+    v.jobs = len(saved)
+    if saved:
+        tried = []
+        for _, _, job in saved:
+            ok, v.link_note = check_link(job.url)
+            v.link = job.url
+            if ok:
+                break
+            tried.append(job.url)
+        else:
+            v.problem = f"job links do not open: {v.link_note} ({', '.join(tried)})"
+            return v
+    page = careers_link(company)
+    if page and page != v.link:
+        page_ok, page_note = check_link(page)
+        if not page_ok:
+            v.problem = f"careers page does not open: {page_note} ({page})"
+    return v
+
+
 def run_summary(result, companies: int, interval_note: str = "") -> str:
     """Markdown report of one check round (shown on the GitHub Actions run page)."""
     when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -133,6 +161,8 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
             lines.append(f"| {company} | {err.replace('|', '/')} |")
     if result.skipped:
         lines += ["", f"Resting this round: {', '.join(sorted(result.skipped))}"]
+    if getattr(result, "not_due", None):
+        lines += ["", f"Checked less often (heavy sites), not due this round: {len(result.not_due)} companies"]
     requests, refusals = http_stats()
     if requests:
         busiest = sorted(requests.items(), key=lambda kv: -kv[1])[:8]

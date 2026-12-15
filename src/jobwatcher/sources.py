@@ -115,13 +115,19 @@ def _search_terms(c: Company) -> list[str]:
     return [s] if isinstance(s, str) else [str(t) for t in s]
 
 
+SMARTRECRUITERS_PAGES = 3   # newest 300 postings per board: about 3 days of Bosch, more for others
+
+
 def smartrecruiters(c: Company) -> list[Job]:
     company_id = c.require("company")
+    # SmartRecruiters lists postings newest first, so the newest pages are enough to catch every new
+    # job each round: Bosch (5,000+ jobs, ~100 new a day) took 51 requests per round to download whole.
+    max_pages = int(c.options.get("max_pages") or SMARTRECRUITERS_PAGES)
     jobs: list[Job] = []
     for country, term in [(co.lower(), t) for co in _as_list(c.options.get("country"))
                           for t in _search_terms(c)]:
         offset, limit = 0, 100
-        for _ in range(MAX_PAGES):
+        for _ in range(max_pages):
             params = {"limit": limit, "offset": offset}
             if term:
                 params["q"] = term
@@ -319,7 +325,7 @@ def eightfold(c: Company) -> list[Job]:
     base = c.require("url").rstrip("/")
     domain = c.require("domain")
     # Results come newest first (sort_by=timestamp), so a few pages per search catch every new job.
-    max_pages = int(c.options.get("max_pages") or 3)
+    max_pages = int(c.options.get("max_pages") or 2)
     jobs: list[Job] = []
     # Eightfold searches one place at a time ("Europe" finds nothing), so location may be a list of countries.
     for location, term in [(loc, t) for loc in _as_list(c.options.get("location")) for t in _search_terms(c)]:

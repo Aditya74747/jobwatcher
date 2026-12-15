@@ -970,3 +970,67 @@ def test_verify_reports_broken_careers_page(monkeypatch):
     monkeypatch.setattr(report, "request", fake_request)
     v = report.verify_company(c, Filters())
     assert "careers page does not open: HTTP 404" in v.problem
+
+
+# --- efficiency: heavy platforms checked less often, light health check -------------------
+
+def test_heavy_platforms_are_checked_less_often(tmp_path, monkeypatch):
+    from jobwatcher.watcher import is_due
+    path = tmp_path / "c.toml"
+    path.write_text('[settings]\ninterval_minutes = 15\ncheck_every_minutes = { workday = 60 }\n'
+                    '[[company]]\nname = "W"\ntype = "workday"\nurl = "https://w.wd3.myworkdayjobs.com/Ext"\n'
+                    '[[company]]\nname = "G"\ntype = "greenhouse"\nboard = "g"\n', encoding="utf-8")
+    cfg = load(path)
+    w, g = cfg.companies
+    now = 100_000.0
+    assert is_due(w, cfg, None, now)                    # never checked: due
+    assert not is_due(w, cfg, now - 20 * 60, now)       # 20 min ago: not due yet
+    assert is_due(w, cfg, now - 55 * 60, now)           # ~an hour ago (half-round slack): due
+    assert is_due(g, cfg, now - 60, now)                # normal platforms: every round
+
+
+def test_check_skips_companies_not_due(tmp_path, monkeypatch):
+    path = write_config(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace("[filters]", "check_every_minutes = { greenhouse = 60 }\n[filters]"),
+                    encoding="utf-8")
+    cfg = load(path)
+    store = Store(cfg.database)
+    calls = []
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: calls.append(c.name) or [Job("1", "x", "u")])
+    check_once(cfg, store, [])
+    check_once(cfg, store, [])                    # right after: an hourly company is not due
+    assert calls == ["Acme"] or len(calls) == 1
+    check_once(cfg, store, [], force_all=True)    # --all checks it anyway
+    assert len(calls) == 2
+    store.close()
+
+
+def test_quick_health_check_uses_saved_links(monkeypatch):
+    from jobwatcher import report
+    opened = []
+    monkeypatch.setattr(report, "request", lambda url, timeout=30: opened.append(url) or b"ok")
+    c = Company("Acme", "greenhouse", {"board": "acme"}, Filters())
+    saved = [("2026-12-15", "Acme", Job("1", "Werkstudent", "https://job/1"))]
+    v = report.quick_verify(c, saved, {})
+    assert v.ok and opened == ["https://job/1", "https://job-boards.greenhouse.io/acme"]
+    failing = report.quick_verify(c, saved, {"Acme": "last checks failed (3x in a row)"})
+    assert "3x in a row" in failing.problem and len(opened) == 2   # no requests for a known failure
+
+
+def test_smartrecruiters_reads_only_newest_pages(monkeypatch):
+    offsets = []
+    def fake(url):
+        offsets.append(int(url.split("offset=")[1].split("&")[0]))
+        return {"totalFound": 5000, "content": [{"id": f"{offsets[-1]}-{i}", "name": "x", "location": {}} for i in range(100)]}
+    monkeypatch.setattr(sources, "get_json", fake)
+    jobs = sources.fetch_jobs(company("smartrecruiters", company="BoschGroup"))
+    assert offsets == [0, 100, 200] and len(jobs) == 300
+
+
+def test_search_terms_by_platform(tmp_path):
+    path = tmp_path / "c.toml"
+    path.write_text('[settings]\nsearch_terms = ["A", "B", "C"]\nsearch_terms_by_type = { workday = ["A"] }\n'
+                    '[[company]]\nname = "W"\ntype = "workday"\nurl = "https://w.wd3.myworkdayjobs.com/Ext"\n'
+                    '[[company]]\nname = "P"\ntype = "phenom"\nurl = "https://p.com/global/en"\n', encoding="utf-8")
+    w, p = load(path).companies
+    assert w.options["search"] == ["A"] and p.options["search"] == ["A", "B", "C"]

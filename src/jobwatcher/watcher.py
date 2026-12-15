@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 
 from . import http
-from .config import Config
+from .config import Company, Config
 from .models import Job
 from .notify import Notifier, send_all
 from .sources import fetch_jobs
@@ -26,6 +26,7 @@ class CheckResult:
     failed: dict[str, str] = field(default_factory=dict)
     baselined: dict[str, int] = field(default_factory=dict)
     skipped: list[str] = field(default_factory=list)
+    not_due: list[str] = field(default_factory=list)   # heavy platforms waiting for their next slot
 
 
 class Backoff:
@@ -69,8 +70,25 @@ class Backoff:
             self._save(name)
 
 
+def check_every_minutes(company: Company, cfg: Config) -> float:
+    """How often this company is checked: per company, else per platform, else every round."""
+    value = company.options.get("check_every_minutes") or cfg.check_every.get(company.type) or 0
+    return max(float(value), cfg.interval_minutes)
+
+
+def is_due(company: Company, cfg: Config, last_checked: float | None, now: float) -> bool:
+    """Heavy, search-based platforms (Workday, Eightfold, Phenom...) are checked every 30-60 minutes
+    instead of every round. Student jobs stay open for weeks, so this costs nothing in practice,
+    and it keeps every round short and light on those sites."""
+    every = check_every_minutes(company, cfg)
+    if every <= cfg.interval_minutes or last_checked is None:
+        return True
+    # Half a round of slack, so a run that starts a little early still counts.
+    return now - last_checked >= (every - cfg.interval_minutes / 2) * 60
+
+
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
-               backoff: Backoff | None = None) -> CheckResult:
+               backoff: Backoff | None = None, force_all: bool = False) -> CheckResult:
     result = CheckResult()
     http.set_min_gap(cfg.request_gap_seconds)
     companies = [c for c in cfg.companies if c.enabled]
@@ -80,9 +98,16 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
     if backoff:
         result.skipped = [c.name for c in companies if not backoff.due(c.name)]
         companies = [c for c in companies if c.name not in result.skipped]
+    if not force_all:
+        last = store.last_checked()
+        now = time.time()
+        due = [c for c in companies if is_due(c, cfg, last.get(c.name), now)]
+        result.not_due = [c.name for c in companies if c not in due]
+        companies = due
     if not companies:
         return result
 
+    last_seen = store.last_checked()
     # Shuffle so no site is always first in line; fetch in parallel, save and alert one at a time.
     random.shuffle(companies)
     with ThreadPoolExecutor(max_workers=min(cfg.max_parallel, len(companies))) as pool:
@@ -102,6 +127,12 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                 continue
             if backoff:
                 backoff.succeeded(company.name)
+            every = check_every_minutes(company, cfg)
+            checked_at = time.time()
+            if every > cfg.interval_minutes and company.name not in last_seen:
+                # First time: spread heavy companies over the rounds instead of all in the same one.
+                checked_at -= random.uniform(0, (every - cfg.interval_minutes) * 60)
+            store.mark_checked(company.name, checked_at)
 
             fingerprint = company.fingerprint()
             seen_before = store.is_baselined(company.name)

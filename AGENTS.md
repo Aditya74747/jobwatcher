@@ -74,6 +74,27 @@ Company names must be unique; a duplicate makes the config invalid. `add`, `add-
 - **Settings changes don't spam:** when a company's settings fingerprint changes (other board, search words, countries), its next check records the jobs now visible without alerting. Keep this, or a settings change will flood the owner's phone.
 - **Load report:** each run's report lists requests per site and any 403/429. Check it after changes, on the `state` branch README.
 
+## Speed: what makes a round slow (keep rounds well under 10 minutes)
+
+A round lasts as long as its **longest single-site queue**, because each site gets at most one request every 2 s (Workday: 5 s, shared by all Workday companies). The first full online run took 24 of its 25 minutes for these reasons, each now fixed:
+
+- **617 requests to SmartRecruiters,** one search per word per company, all in one queue. SmartRecruiters is now downloaded once per board (100 jobs per request) and filtered locally. Don't add it back to `SEARCHABLE`.
+- **Only 6 workers:** they sat waiting in the same queue while other sites idled. `max_parallel = 24`. More workers doesn't change per-site politeness.
+- **Heavy search-based platforms every round:** Workday, Eightfold, Phenom and embedded cost one request per search word (and page) per company. `check_every_minutes = { workday = 60, eightfold = 30, phenom = 30, embedded = 30 }` checks them less often, using last-check times in the `checked` table, staggered on first check so they don't all come due in the same round. `check --all` forces everything.
+- **Eightfold paging:** results are sorted newest first, so 2 pages per search are enough.
+- **The daily health check re-downloaded everything:** it now runs `companies-md --verify --quick`, which opens the newest *saved* job link and the careers page per company, in parallel.
+- **Every search word costs requests** on every searched site, every round. Keep `search_terms` short; the title filter catches other words in the results. Workday gets its own shorter list (`search_terms_by_type`).
+- **SmartRecruiters lists postings newest first,** so only the newest 3 pages (300 postings) are read per board. Bosch alone used to take 51 requests per round.
+- **Measured on 2026-12-15:**
+
+  | Round | Time | Requests | Refusals |
+  |---|---|---|---|
+  | Before the fixes | 24 min | 2,263 | 16 |
+  | Every heavy site due | 13.6 min | 1,743 | 0 |
+  | Normal round | **5.7 min** | 1,165 | 0 |
+
+  Measure again after big changes (see git history for the script idea: run `check_once` on a copy of the `state` DB with no notifiers).
+
 ## Matching (filters in `config.toml`)
 
 - **Accents ignored:** title, location and keywords all go through `fold()`, so "München" = "munchen" and "Stażysta" = "stazysta".
@@ -116,3 +137,4 @@ Company names must be unique; a duplicate makes the config invalid. `add`, `add-
   - Miele, Amprion and 50Hertz: a Typesense API that needs a key from the page; probably skip.
 - **No data in the page:** Mercedes, Porsche, Commerzbank, dm, Lufthansa, Airbus, Amazon and Daimler Truck. They stay manual in `CAREER-SITES.md`.
 - **GitHub schedule:** had not fired for hours. The self-starting chain (last workflow step) needs one manual "Run workflow" to begin. Check the run list via the public API.
+- **Paused:** runs are paused by the `PAUSED` file in the repository root, at the owner's request (overnight). Delete it, then click "Run workflow" to resume.

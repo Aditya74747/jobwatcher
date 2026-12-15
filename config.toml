@@ -11,13 +11,21 @@ database = "jobwatcher.db"
 notify_existing_on_first_run = false
 # Politeness: at least this many seconds between two requests to the same website.
 request_gap_seconds = 2
-# How many different websites are checked at the same time.
-max_parallel = 6
+# How many companies are checked at the same time. Politeness does not depend on this: each
+# website still gets at most one request every request_gap_seconds (Workday: 5 s for all of them).
+max_parallel = 24
+# Heavy, search-based platforms are checked less often than every round (minutes). Student jobs
+# stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
+check_every_minutes = { workday = 60, eightfold = 30, phenom = 30, embedded = 30 }
+
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the
 # list short; the multilingual title filter below still catches other words in the results.
 search_terms = ["Werkstudent", "Working Student", "Praktikum", "Internship", "Intern",
                 "Thesis", "Abschlussarbeit", "Masterarbeit", "Stage", "Prácticas", "Tirocinio"]
+# Workday filters by country on its side already and all Workday sites share one slow queue (5 s),
+# so it gets a shorter list.
+search_terms_by_type = { workday = ["Werkstudent", "Working Student", "Praktikum", "Intern", "Thesis", "Abschlussarbeit"] }
 
 
 # How matching works: whole words, upper/lower case and accents ignored ("munchen" = "München",

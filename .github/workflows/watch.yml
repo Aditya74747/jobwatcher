@@ -67,7 +67,7 @@ jobs:
       # breaks (a company moved its job site) is noticed within a day.
       - name: Daily health check of every company
         if: always() && env.PAUSED != '1'
-        timeout-minutes: 20
+        timeout-minutes: 15
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
         run: |
@@ -75,7 +75,8 @@ jobs:
           if [ "$(cat health-date.txt 2>/dev/null)" = "$today" ]; then
             echo "Health check already done today."; exit 0
           fi
-          uv run --frozen jobwatcher companies-md --verify --out HEALTH.md || true
+          # Light: opens the newest saved job link and the careers page of each company (no re-download).
+          uv run --frozen jobwatcher companies-md --verify --quick --out HEALTH.md || true
           echo "$today" > health-date.txt
           head -n 8 HEALTH.md >> "$GITHUB_STEP_SUMMARY" || true
 

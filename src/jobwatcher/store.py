@@ -24,6 +24,10 @@ CREATE TABLE IF NOT EXISTS companies (
     baselined_at  TEXT NOT NULL,
     fingerprint   TEXT
 );
+CREATE TABLE IF NOT EXISTS checked (
+    name  TEXT PRIMARY KEY,
+    at    REAL NOT NULL
+);
 CREATE TABLE IF NOT EXISTS backoff (
     name      TEXT PRIMARY KEY,
     failures  INTEGER NOT NULL,
@@ -106,6 +110,13 @@ class Store:
                                 (name, failures, wait))
             else:
                 self.db.execute("DELETE FROM backoff WHERE name = ?", (name,))
+
+    def last_checked(self) -> dict[str, float]:
+        return dict(self.db.execute("SELECT name, at FROM checked"))
+
+    def mark_checked(self, name: str, at: float) -> None:
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO checked (name, at) VALUES (?, ?)", (name, at))
 
     def counts(self) -> dict[str, int]:
         return dict(self.db.execute("SELECT company, COUNT(*) FROM jobs GROUP BY company"))

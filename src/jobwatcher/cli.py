@@ -309,8 +309,22 @@ def cmd_companies_md(args: argparse.Namespace) -> int:
         http.set_min_gap(cfg.request_gap_seconds)
         germany = Filters(locations=cfg.filters.locations, outside=cfg.filters.outside)
         enabled = [c for c in cfg.companies if c.enabled]
-        with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
-            verified = {v.name: v for v in pool.map(lambda c: verify_company(c, germany), enabled)}
+        if args.quick:
+            # Use the jobs saved by the last check; report companies whose last check failed.
+            from .report import quick_verify
+            store = Store(cfg.database)
+            try:   # read everything first: the database must not be shared between threads
+                problems = {name: f"last checks failed ({n}x in a row)"
+                            for name, n in store.load_backoff()[0].items()}
+                saved = {c.name: store.recent(3, c.name) for c in enabled}
+            finally:
+                store.close()
+            with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
+                verified = {v.name: v for v in pool.map(
+                    lambda c: quick_verify(c, saved[c.name], problems), enabled)}
+        else:
+            with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
+                verified = {v.name: v for v in pool.map(lambda c: verify_company(c, germany), enabled)}
     Path(args.out).write_text(companies_markdown(cfg.companies, verified), encoding="utf-8")
     print(f"Wrote {args.out} ({len(cfg.companies)} companies)")
     if verified:
@@ -393,7 +407,7 @@ def _open(args: argparse.Namespace):
 def cmd_check(args: argparse.Namespace) -> int:
     cfg, store, notifiers = _open(args)
     try:
-        result = check_once(cfg, store, notifiers, Backoff(store))
+        result = check_once(cfg, store, notifiers, Backoff(store), force_all=args.all)
     finally:
         store.close()
     total = sum(len(v) for v in result.alerted.values())
@@ -571,6 +585,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("check", help="check every company once (good for Task Scheduler)")
     s.add_argument("--summary", help="also write a Markdown report of this round to this file")
+    s.add_argument("--all", action="store_true", help="check every company now, also heavy ones not yet due")
     s.set_defaults(func=cmd_check)
 
     s = sub.add_parser("discover", help="find the job boards of many companies by name (one name per line)")
@@ -582,6 +597,8 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("companies-md", help="write COMPANIES.md listing every company and its careers page")
     s.add_argument("--out", default="COMPANIES.md")
     s.add_argument("--verify", action="store_true", help="also check each company now and include live counts")
+    s.add_argument("--quick", action="store_true",
+                   help="with --verify: use the jobs the last check saved; only open the links (light)")
     s.set_defaults(func=cmd_companies_md)
 
     s = sub.add_parser("verify", help="test every company: jobs load, jobs in Europe, a job link opens")

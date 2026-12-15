@@ -121,7 +121,8 @@ class Company:
     def fingerprint(self) -> str:
         """Short id of what is fetched for this company. When it changes (other board, search words,
         countries), the next check records the jobs it now sees without alerting, like a first check."""
-        what = {"type": self.type, "options": self.options}
+        what = {"type": self.type,
+                "options": {k: v for k, v in self.options.items() if k != "check_every_minutes"}}
         if self.type == "workday":  # Workday searches only the countries the location filter allows
             what["locations"] = self.filters.locations
             what["outside"] = self.filters.outside
@@ -142,6 +143,8 @@ class Config:
     notify_existing_on_first_run: bool
     request_gap_seconds: float
     max_parallel: int
+    # Platform type -> minutes between checks, for heavy search-based platforms (default: every round)
+    check_every: dict[str, float]
     search_terms: list[str]
     filters: Filters
     notify: dict[str, dict[str, Any]]
@@ -193,6 +196,9 @@ def load(path: Path) -> Config:
     settings = data.get("settings", {})
     global_filters = _filters(data.get("filters", {}), Filters(), "filters")
     search_terms = _str_list(settings.get("search_terms"), "settings.search_terms")
+    # Optional shorter word lists for some platforms, e.g. Workday (one slow shared queue).
+    terms_by_type = {str(k): _str_list(v, f"settings.search_terms_by_type.{k}")
+                     for k, v in (settings.get("search_terms_by_type") or {}).items()}
 
     companies: list[Company] = []
     seen_names: set[str] = set()
@@ -210,8 +216,8 @@ def load(path: Path) -> Config:
             )
         options = {k: v for k, v in raw.items()
                    if k not in ("name", "type", "enabled", "include", "exclude", "locations", "outside")}
-        if kind in SEARCHABLE and "search" not in options and search_terms:
-            options["search"] = search_terms
+        if kind in SEARCHABLE and "search" not in options and (terms_by_type.get(kind) or search_terms):
+            options["search"] = terms_by_type.get(kind) or search_terms
         companies.append(Company(
             name=name,
             type=kind,
@@ -230,7 +236,8 @@ def load(path: Path) -> Config:
         database=db,
         notify_existing_on_first_run=bool(settings.get("notify_existing_on_first_run", False)),
         request_gap_seconds=max(0.5, float(settings.get("request_gap_seconds", 2))),
-        max_parallel=min(16, max(1, int(settings.get("max_parallel", 6)))),
+        max_parallel=min(32, max(1, int(settings.get("max_parallel", 24)))),
+        check_every={str(k): float(v) for k, v in (settings.get("check_every_minutes") or {}).items()},
         search_terms=search_terms,
         filters=global_filters,
         notify=data.get("notify", {}),
