@@ -318,11 +318,13 @@ def workday(c: Company) -> list[Job]:
 def eightfold(c: Company) -> list[Job]:
     base = c.require("url").rstrip("/")
     domain = c.require("domain")
+    # Results come newest first (sort_by=timestamp), so a few pages per search catch every new job.
+    max_pages = int(c.options.get("max_pages") or 3)
     jobs: list[Job] = []
     # Eightfold searches one place at a time ("Europe" finds nothing), so location may be a list of countries.
     for location, term in [(loc, t) for loc in _as_list(c.options.get("location")) for t in _search_terms(c)]:
         start = 0
-        for _ in range(MAX_PAGES):
+        for _ in range(max_pages):
             params = {"domain": domain, "query": term, "start": start, "sort_by": "timestamp"}
             if location:
                 params["location"] = location
