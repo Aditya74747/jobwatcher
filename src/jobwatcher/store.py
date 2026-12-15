@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS jobs (
 );
 CREATE TABLE IF NOT EXISTS companies (
     name          TEXT PRIMARY KEY,
-    baselined_at  TEXT NOT NULL
+    baselined_at  TEXT NOT NULL,
+    fingerprint   TEXT
 );
 CREATE TABLE IF NOT EXISTS backoff (
     name      TEXT PRIMARY KEY,
@@ -40,18 +41,29 @@ class Store:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
         self.db.executescript(_SCHEMA)
+        # Databases from older versions lack the settings fingerprint; add it (NULL = unknown settings).
+        columns = {row[1] for row in self.db.execute("PRAGMA table_info(companies)")}
+        if "fingerprint" not in columns:
+            with self.db:
+                self.db.execute("ALTER TABLE companies ADD COLUMN fingerprint TEXT")
 
     def close(self) -> None:
         self.db.close()
 
-    def is_baselined(self, company: str) -> bool:
-        row = self.db.execute("SELECT 1 FROM companies WHERE name = ?", (company,)).fetchone()
-        return row is not None
+    def is_baselined(self, company: str, fingerprint: str | None = None) -> bool:
+        """True if this company was checked before with the same settings (fingerprint)."""
+        row = self.db.execute("SELECT fingerprint FROM companies WHERE name = ?", (company,)).fetchone()
+        if row is None:
+            return False
+        return fingerprint is None or row[0] == fingerprint
 
-    def mark_baselined(self, company: str) -> None:
+    def mark_baselined(self, company: str, fingerprint: str | None = None) -> None:
         with self.db:
             self.db.execute(
-                "INSERT OR IGNORE INTO companies (name, baselined_at) VALUES (?, ?)", (company, _now())
+                "INSERT INTO companies (name, baselined_at, fingerprint) VALUES (?, ?, ?) "
+                "ON CONFLICT(name) DO UPDATE SET baselined_at = excluded.baselined_at, "
+                "fingerprint = excluded.fingerprint",
+                (company, _now(), fingerprint),
             )
 
     def record(self, company: str, jobs: list[Job]) -> list[Job]:

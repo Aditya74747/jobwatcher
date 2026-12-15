@@ -236,19 +236,47 @@ def cmd_discover(args: argparse.Namespace) -> int:
     """Try company names on the hiring platforms; write the boards with jobs in Germany."""
     from .discover import discover
     cfg = load(config_path(args.config))
-    http.set_min_gap(cfg.request_gap_seconds)
+    http.set_min_gap(args.gap if args.gap is not None else cfg.request_gap_seconds)
     have = {c.name.lower() for c in cfg.companies}
     names = []
     for raw in Path(args.file).read_text(encoding="utf-8").splitlines():
         name = raw.split("#", 1)[0].strip()
         if name and name.lower() not in have and name not in names:
             names.append(name)
-    print(f"Trying {len(names)} companies on {7} platforms. This can take a while.")
-    hits = discover(names, cfg.filters)
+    from .discover import PLATFORMS
+    print(f"Trying {len(names)} companies on {len(PLATFORMS)} platforms. This can take a while.", flush=True)
+    found_log = Path(args.out).with_suffix(".progress.txt")
+    found_log.write_text("", encoding="utf-8")
+
+    def save(hit) -> None:  # written as found, so a long run is never lost
+        with found_log.open("a", encoding="utf-8") as f:
+            f.write(hit.line() + "\n")
+
+    hits = discover(names, cfg.filters, progress=lambda m: print(m, flush=True), on_hit=save)
     hits.sort(key=lambda h: h.name.lower())
     Path(args.out).write_text("".join(h.line() + "\n" for h in hits), encoding="utf-8")
     print(f"\nFound {len(hits)} of {len(names)} companies with jobs in Germany; written to {args.out}.")
     print(f"Add them with:  jobwatcher add-many {args.out}")
+    return 0
+
+
+def cmd_companies_md(args: argparse.Namespace) -> int:
+    """Write COMPANIES.md: every watched company with its careers link (and live counts with --verify)."""
+    from concurrent.futures import ThreadPoolExecutor
+    from .report import companies_markdown
+    cfg = load(config_path(args.config))
+    verified = None
+    if args.verify:
+        http.set_min_gap(cfg.request_gap_seconds)
+        germany = Filters(locations=cfg.filters.locations)
+        enabled = [c for c in cfg.companies if c.enabled]
+        with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
+            verified = {v.name: v for v in pool.map(lambda c: verify_company(c, germany), enabled)}
+    Path(args.out).write_text(companies_markdown(cfg.companies, verified), encoding="utf-8")
+    print(f"Wrote {args.out} ({len(cfg.companies)} companies)")
+    if verified:
+        bad = [v.name for v in verified.values() if not v.ok]
+        print(f"{len(verified) - len(bad)} OK" + (f"; problems: {', '.join(sorted(bad))}" if bad else ""))
     return 0
 
 
@@ -508,7 +536,13 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("discover", help="find the job boards of many companies by name (one name per line)")
     s.add_argument("file")
     s.add_argument("--out", default="discovered.txt", help="where to write the boards found (add-many format)")
+    s.add_argument("--gap", type=float, help="seconds between requests to one platform (default: request_gap_seconds)")
     s.set_defaults(func=cmd_discover)
+
+    s = sub.add_parser("companies-md", help="write COMPANIES.md listing every company and its careers page")
+    s.add_argument("--out", default="COMPANIES.md")
+    s.add_argument("--verify", action="store_true", help="also check each company now and include live counts")
+    s.set_defaults(func=cmd_companies_md)
 
     s = sub.add_parser("verify", help="test every company: jobs load, jobs in Germany, a job link opens")
     s.add_argument("--company", help="only this company")

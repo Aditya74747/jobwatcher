@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 from urllib.parse import quote, urlencode, urljoin, urlparse
 from xml.etree import ElementTree
 
-from .config import Company, ConfigError
+from .config import Company, ConfigError, Filters
 from .http import FetchError, get_json, get_text, post_json, request
 from .models import Job
 
@@ -100,6 +100,13 @@ def ashby(c: Company) -> list[Job]:
 
 # --- SmartRecruiters ------------------------------------------------------
 
+def _as_list(value: object) -> list[str]:
+    """A setting that may be one value or a list; [""] when unset (meaning: no restriction)."""
+    if not value:
+        return [""]
+    return [str(value)] if isinstance(value, str) else [str(v) for v in value]
+
+
 def _search_terms(c: Company) -> list[str]:
     """Search words to send to the platform; [""] means fetch everything."""
     s = c.options.get("search")
@@ -110,9 +117,9 @@ def _search_terms(c: Company) -> list[str]:
 
 def smartrecruiters(c: Company) -> list[Job]:
     company_id = c.require("company")
-    country = str(c.options.get("country", "")).lower()
     jobs: list[Job] = []
-    for term in _search_terms(c):
+    for country, term in [(co.lower(), t) for co in _as_list(c.options.get("country"))
+                          for t in _search_terms(c)]:
         offset, limit = 0, 100
         for _ in range(MAX_PAGES):
             params = {"limit": limit, "offset": offset}
@@ -152,22 +159,23 @@ def personio(c: Company) -> list[Job]:
     except ElementTree.ParseError as e:
         raise FetchError(f"{base}/xml did not return a job list") from e
     jobs = []
+    def text(pos: ElementTree.Element, tag: str) -> str:
+        el = pos.find(tag)
+        return (el.text or "").strip() if el is not None and el.text else ""
+
     for pos in root.iter("position"):
-        def text(tag: str) -> str:
-            el = pos.find(tag)
-            return (el.text or "").strip() if el is not None and el.text else ""
-        job_id = text("id")
+        job_id = text(pos, "id")
         if not job_id:
             continue
-        offices = [text("office")] + [
+        offices = [text(pos, "office")] + [
             (o.text or "").strip() for o in pos.findall("additionalOffices/office") if o.text
         ]
         jobs.append(Job(
             id=job_id,
-            title=text("name"),
+            title=text(pos, "name"),
             url=f"{base}/job/{job_id}",
             location=_join(*dict.fromkeys(o for o in offices if o)),
-            posted=text("createdAt"),
+            posted=text(pos, "createdAt"),
         ))
     return jobs
 
@@ -244,13 +252,44 @@ def workday_endpoint(careers_url: str) -> tuple[str, str, str]:
     return host, site, f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
 
 
+WORKDAY_MAX_PAGES = 10   # per search word: at most 200 results, so one site never gets a flood of requests
+
+
+def _workday_country_facet(facets: list[dict], wanted: Filters) -> tuple[str, list[str]] | None:
+    """Find Workday's country filter and the ids of the countries that pass the location filter."""
+    for f in facets:
+        values = f.get("values") or []
+        param = str(f.get("facetParameter") or "")
+        label = f"{param} {f.get('descriptor') or ''}".lower()
+        if "country" in label:
+            ids = [v["id"] for v in values
+                   if v.get("id") and wanted.matches(Job("", "", "", str(v.get("descriptor") or "")))]
+            if values and "id" in values[0]:
+                return param, ids
+        nested = [v for v in values if "facetParameter" in v]
+        found = _workday_country_facet(nested, wanted) if nested else None
+        if found:
+            return found
+    return None
+
+
 def workday(c: Company) -> list[Job]:
     host, site, api = workday_endpoint(c.require("url"))
+    applied: dict[str, list[str]] = {}
+    if c.filters.locations:
+        # One small request for the site's filters, so searches return only jobs in the wanted countries.
+        first = post_json(api, {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
+        facet = _workday_country_facet(first.get("facets") or [], Filters(locations=c.filters.locations))
+        if facet:
+            param, ids = facet
+            if not ids:
+                return []   # the company has no jobs in any wanted country right now
+            applied = {param: ids}
     jobs: list[Job] = []
     for term in _search_terms(c):
         offset, limit, total = 0, 20, None
-        for _ in range(MAX_PAGES):
-            data = post_json(api, {"appliedFacets": {}, "limit": limit, "offset": offset, "searchText": term})
+        for _ in range(WORKDAY_MAX_PAGES):
+            data = post_json(api, {"appliedFacets": applied, "limit": limit, "offset": offset, "searchText": term})
             page = data.get("jobPostings", [])
             if total is None:  # Workday only reports the total reliably on the first page
                 total = int(data.get("total", 0))
@@ -258,11 +297,14 @@ def workday(c: Company) -> list[Job]:
                 path = j.get("externalPath") or ""
                 if not path:
                     continue
+                location = j.get("locationsText") or ""
+                if re.fullmatch(r"\d+\s+\w+", location.strip()):
+                    location = ""   # "2 Locations": the places are not listed, so treat as unknown (kept)
                 jobs.append(Job(
                     id=path,
                     title=(j.get("title") or "").strip(),
                     url=f"https://{host}/{site}{path}",
-                    location=j.get("locationsText") or "",
+                    location=location,
                     posted=j.get("postedOn") or "",
                 ))
             offset += limit
@@ -276,9 +318,9 @@ def workday(c: Company) -> list[Job]:
 def eightfold(c: Company) -> list[Job]:
     base = c.require("url").rstrip("/")
     domain = c.require("domain")
-    location = str(c.options.get("location", ""))
     jobs: list[Job] = []
-    for term in _search_terms(c):
+    # Eightfold searches one place at a time ("Europe" finds nothing), so location may be a list of countries.
+    for location, term in [(loc, t) for loc in _as_list(c.options.get("location")) for t in _search_terms(c)]:
         start = 0
         for _ in range(MAX_PAGES):
             params = {"domain": domain, "query": term, "start": start, "sort_by": "timestamp"}

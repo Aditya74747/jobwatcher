@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import http.client
 import json
+import ssl
 import threading
 import time
 import urllib.error
@@ -49,15 +51,30 @@ def request(
         body = json.dumps(payload).encode("utf-8")
         hdrs.setdefault("Content-Type", "application/json")
     for attempt in range(len(RETRY_DELAYS) + 1):
-        _wait_turn(urllib.parse.urlparse(url).netloc)
+        host = urllib.parse.urlparse(url).netloc
+        lane = _lane(host)[0]
+        with _stats_lock:
+            paused = _paused_until.get(lane, 0.0) > time.monotonic()
+        if paused:
+            raise FetchError(f"{lane} asked for a pause earlier in this run; not contacting it ({url})")
+        _wait_turn(host)
+        _count(host)
         req = urllib.request.Request(url, data=body, headers=hdrs)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
         except urllib.error.HTTPError as e:
+            if e.code in (403, 429):
+                _count(host, refused=e.code)
+            wait = _retry_after(e)
+            if e.code == 429 and wait is not None and wait > MAX_RETRY_WAIT:
+                # The site asks for a long pause: send it nothing more in this run.
+                _pause_lane(host, wait)
+                raise FetchError(f"HTTP 429 from {url}: the site asks for a pause of {wait / 3600:.1f} h; "
+                                 "not contacting it again in this run") from e
             # Busy or rate-limited: wait as the site asks (within reason) and try again.
             if e.code in (429, 502, 503, 504) and attempt < len(RETRY_DELAYS):
-                time.sleep(_retry_after(e) or RETRY_DELAYS[attempt])
+                time.sleep(wait or RETRY_DELAYS[attempt])
                 continue
             hint = " (the site is limiting requests; a longer interval may help)" if e.code == 429 else ""
             raise FetchError(f"HTTP {e.code} from {url}{hint}") from e
@@ -65,6 +82,12 @@ def request(
             raise FetchError(f"Could not reach {url}: {e.reason}") from e
         except TimeoutError as e:
             raise FetchError(f"Timed out fetching {url}") from e
+        except (ConnectionError, http.client.HTTPException, ssl.SSLError, OSError) as e:
+            # The site dropped the connection mid-way (reset, closed early, broken TLS). Try once more.
+            if attempt == 0:
+                time.sleep(RETRY_DELAYS[0])
+                continue
+            raise FetchError(f"Connection to {url} failed: {e.__class__.__name__}: {e}") from e
     raise AssertionError("unreachable")
 
 
@@ -83,22 +106,84 @@ def set_min_gap(seconds: float) -> None:
     MIN_GAP = max(0.0, seconds)
 
 
+# Platforms where many companies' sites run on the same servers and share one rate limit:
+# their requests queue in one lane, and Workday (which answers 429 quickly) gets a longer gap.
+SHARED_LANES = {
+    ".myworkdayjobs.com": ("workday", 5.0),
+    ".jobs.personio.de": ("personio", None),
+    ".jobs.personio.com": ("personio", None),
+    ".recruitee.com": ("recruitee", None),
+}
+
+
+def _lane(host: str) -> tuple[str, float]:
+    """The queue a host's requests wait in, and the gap between them."""
+    for suffix, (lane, gap) in SHARED_LANES.items():
+        if host.endswith(suffix):
+            return lane, max(MIN_GAP, gap or 0.0)
+    return host, MIN_GAP
+
+
+_stats_lock = threading.Lock()
+_requests: dict[str, int] = {}
+_refusals: dict[str, dict[int, int]] = {}
+
+
+def stats() -> tuple[dict[str, int], dict[str, dict[int, int]]]:
+    """Requests sent per lane (site) so far, and refusals (HTTP 403/429) per lane."""
+    with _stats_lock:
+        return dict(_requests), {k: dict(v) for k, v in _refusals.items()}
+
+
+def reset_stats() -> None:
+    with _stats_lock:
+        _requests.clear()
+        _refusals.clear()
+        _paused_until.clear()
+
+
+def _count(host: str, refused: int | None = None) -> None:
+    lane = _lane(host)[0]
+    with _stats_lock:
+        if refused is None:
+            _requests[lane] = _requests.get(lane, 0) + 1
+        else:
+            per = _refusals.setdefault(lane, {})
+            per[refused] = per.get(refused, 0) + 1
+
+
 def _wait_turn(host: str) -> None:
+    lane, gap = _lane(host)
     with _registry_lock:
-        lock = _host_locks.setdefault(host, threading.Lock())
-    with lock:  # held while waiting, so requests to one host go strictly one after another
-        wait = _last_request.get(host, 0.0) + MIN_GAP - time.monotonic()
+        lock = _host_locks.setdefault(lane, threading.Lock())
+    with lock:  # held while waiting, so requests in one lane go strictly one after another
+        wait = _last_request.get(lane, 0.0) + gap - time.monotonic()
         if wait > 0:
             time.sleep(wait)
-        _last_request[host] = time.monotonic()
+        _last_request[lane] = time.monotonic()
+
+
+MAX_RETRY_WAIT = 60.0   # longer requested pauses are honoured by not asking again in this run
+_paused_until: dict[str, float] = {}
 
 
 def _retry_after(e: urllib.error.HTTPError) -> float | None:
     value = e.headers.get("Retry-After") if e.headers else None
     try:
-        return min(60.0, max(1.0, float(value))) if value else None
+        return max(1.0, float(value)) if value else None
     except ValueError:
         return None
+
+
+def _pause_lane(host: str, seconds: float) -> None:
+    with _stats_lock:
+        _paused_until[_lane(host)[0]] = time.monotonic() + seconds
+
+
+def paused_sites() -> list[str]:
+    now = time.monotonic()
+    with _stats_lock:
+        return sorted(lane for lane, until in _paused_until.items() if until > now)
 
 
 def get_json(url: str, **kw: Any) -> Any:

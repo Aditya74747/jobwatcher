@@ -7,7 +7,8 @@ from datetime import datetime, timezone
 
 from .config import Company, Filters
 from .http import FetchError, request
-from .models import Job
+from .http import paused_sites
+from .http import stats as http_stats
 from .sources import fetch_jobs
 
 
@@ -105,4 +106,77 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
             lines.append(f"| {company} | {err.replace('|', '/')} |")
     if result.skipped:
         lines += ["", f"Resting this round: {', '.join(sorted(result.skipped))}"]
+    requests, refusals = http_stats()
+    if requests:
+        busiest = sorted(requests.items(), key=lambda kv: -kv[1])[:8]
+        lines += ["", f"### Load: {sum(requests.values())} requests to {len(requests)} sites",
+                  "", "Busiest sites: " + ", ".join(f"{site} {n}" for site, n in busiest)]
+        if refusals:
+            lines.append("**Refused (site said slow down / no):** " + ", ".join(
+                f"{site} " + "/".join(f"{n}x HTTP {code}" for code, n in codes.items())
+                for site, codes in sorted(refusals.items())))
+        else:
+            lines.append("No site refused a request (no HTTP 403 or 429).")
+        if paused_sites():
+            lines.append("**Left alone for the rest of this run (asked for a long pause):** "
+                         + ", ".join(paused_sites()))
+    return "\n".join(lines) + "\n"
+
+
+def careers_link(company: Company) -> str:
+    """A page a person can open in a browser to see this company's jobs."""
+    o = company.options
+    t = company.type
+    if t == "greenhouse":
+        return f"https://job-boards.greenhouse.io/{o['board']}"
+    if t == "lever":
+        return f"https://jobs.{'eu.' if str(o.get('region', '')).lower() == 'eu' else ''}lever.co/{o['site']}"
+    if t == "ashby":
+        return f"https://jobs.ashbyhq.com/{o['board']}"
+    if t == "personio":
+        return f"https://{o['account']}.{o.get('domain') or 'jobs.personio.de'}"
+    if t == "recruitee":
+        return f"https://{o['account']}.recruitee.com"
+    if t == "workable":
+        return f"https://apply.workable.com/{o['account']}"
+    if t == "smartrecruiters":
+        return f"https://jobs.smartrecruiters.com/{o['company']}"
+    if t == "eightfold":
+        return f"{str(o['url']).rstrip('/')}/careers"
+    if t == "phenom":
+        return f"{str(o['url']).rstrip('/')}/search-results?keywords=Werkstudent"
+    return str(o.get("url", "")).replace("{search}", "Werkstudent")
+
+
+def companies_markdown(companies: list[Company], verified: dict[str, Verified] | None = None) -> str:
+    """COMPANIES.md: every watched company with a link to its careers page."""
+    when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    lines = [
+        "# Companies watched by jobwatcher",
+        "",
+        f"Generated from `config.toml` on {when} by `jobwatcher companies-md`. Do not edit by hand:",
+        "change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.",
+        "Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).",
+        "",
+    ]
+    if verified:
+        ok = sum(1 for v in verified.values() if v.ok)
+        students = sum(v.matching for v in verified.values())
+        lines += [f"**{ok} of {len(verified)} companies OK; {students} student jobs in Europe open at check time.**", "",
+                  "| Company | Platform | Careers page | Jobs listed | In Europe | Student jobs now | Check |",
+                  "|---|---|---|---:|---:|---:|---|"]
+    else:
+        lines += ["| Company | Platform | Careers page | Paused |", "|---|---|---|---|"]
+    for c in sorted(companies, key=lambda c: c.name.lower()):
+        link = careers_link(c)
+        page = f"[{link.split('://', 1)[-1][:60]}]({link})" if link else ""
+        if verified:
+            v = verified.get(c.name)
+            if v is None:
+                lines.append(f"| {c.name} | {c.type} | {page} |  |  |  | paused |")
+                continue
+            check = "OK" if v.ok else "PROBLEM: " + v.problem.replace("|", "/")[:120]
+            lines.append(f"| {c.name} | {c.type} | {page} | {v.jobs} | {v.in_germany} | {v.matching} | {check} |")
+        else:
+            lines.append(f"| {c.name} | {c.type} | {page} | {'yes' if not c.enabled else ''} |")
     return "\n".join(lines) + "\n"

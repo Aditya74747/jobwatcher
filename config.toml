@@ -15,42 +15,106 @@ request_gap_seconds = 2
 max_parallel = 6
 # Sent to sites that search on their side (Workday, SmartRecruiters, Eightfold, Phenom,
 # and search pages with {search} in the url). Fewer terms = fewer requests per round.
-search_terms = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Internship", "Intern",
-                "Thesis", "Abschlussarbeit", "Masterarbeit"]
+search_terms = ["Werkstudent", "Working Student", "Student", "Praktikum", "Praktikant", "Intern", "Internship",
+                "Thesis", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit",
+                "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
 
 
-# Whole words, upper/lower case ignored. A * allows more letters there:
+# How matching works: whole words, upper/lower case and accents ignored ("munchen" = "München",
+# "practicas" = "Prácticas", "stazysta" = "Stażysta"). A * allows more letters at that end:
 # "werkstud*" matches Werkstudent, Werkstudentin, Werkstudent:in, Werkstudierende.
+# "=remote" means the whole location is exactly "Remote" (not "Remote - US").
 [filters]
 include = [
-  "werkstud*", "working student*", "student*", "studentisch*", "studierend*",
-  "*praktikum*", "praktikant*", "praxissemester*",
-  "intern", "interns", "internship*",
-  "thesis", "*thesis", "abschlussarbeit*", "masterarbeit*", "bachelorarbeit*", "masterand*", "bachelorand*",
-  "hiwi", "*hilfskraft", "*hilfskräfte",
+  # German (Germany, Austria, Switzerland)
+  "werkstud*", "studentisch*", "studierend*", "*student*",
+  "*praktikum*", "praktika", "praktikant*", "praxissemester*", "ferialjob*", "ferialpraxis*",
+  "abschlussarbeit*", "masterarbeit*", "bachelorarbeit*", "diplomarbeit*", "studienarbeit*", "semesterarbeit*",
+  "masterand*", "bachelorand*", "diplomand*", "hiwi", "*hilfskraft", "*hilfskrafte",
+  # English
+  "working student*", "intern", "interns", "internship*", "*thesis", "theses",
+  "placement student*", "industrial placement*", "placement year", "year in industry",
+  "summer analyst*", "summer associate*", "graduate intern*",
+  # French (France, Belgium, Switzerland, Luxembourg)
+  "stage", "stages", "stagiaire*", "alternance*", "alternant*", "etudiant*", "fin d etudes",
+  # Italian
+  "tirocini*", "tirocinant*", "stagista*", "tesi",
+  # Spanish / Portuguese
+  "practicas", "practica", "becari*", "estudiante*", "estagio*", "estagiari*", "estudante*",
+  # Dutch / Flemish
+  "stagiair*", "afstudeer*", "*stage",
+  # Polish, Czech, Slovak
+  "staz*", "stazyst*", "stazist*", "praktyk*",
+  # Nordic
+  "praktik", "exjobb*", "examensarbete*", "speciale", "specialestuderende",
+  "studentermedhjaelper*", "studentmedhjaelper*", "studiejob*", "sommarjobb*", "sommerjobb*",
+  "masteroppgave*", "harjoittelija*", "harjoittelu*", "opinnaytetyo*", "diplomityo*", "kesatyo*",
+  # Hungarian, Romanian
+  "gyakornok*", "szakdolgozat*", "stagiu*",
 ]
 exclude = [
-  "schüler*", "duales studium", "dualer student*", "duale student*", "dual study*", "dual studies",
-  "ausbildung*", "auszubildend*", "azubi*", "student recruiter*",
+  # school-level and apprenticeship programmes, not for university students
+  "schuler*", "duales studium", "dual*", "ausbildung*", "auszubildend*", "azubi*", "lehrling*", "apprentice*",
+  # English phrases where "stage" or "student" is not about a student job
+  "early stage*", "late stage*", "growth stage*", "seed stage*", "clinical stage*", "multi stage*",
+  "stage manager*", "stage gate*", "student recruit*", "student success*",
 ]
-# The job's location must mention one of these (jobs with no location are kept).
+# Where the job is: Germany and the rest of the EU/EEA plus Switzerland (where students living in
+# Germany commonly look). Country names in English and the local language, codes and big cities.
+# The UK is left out (not in the EU); add "united kingdom", "london" etc. if you want it.
+# Jobs with no location are kept, so nothing is missed.
 locations = [
-  "germany", "deutschland", ", de", "deu", "remote germany", "germany remote",
-  # Only "Remote"/"Hybrid" with no country: German start-ups mean Germany; "Remote - US" stays out.
-  "=remote", "=hybrid", "=remote / hybrid", "=hybrid / remote", "=home office", "=homeoffice",
-  "berlin", "munich", "münchen", "muenchen", "hamburg", "frankfurt", "cologne", "köln", "koeln",
-  "stuttgart", "düsseldorf", "duesseldorf", "dusseldorf", "leipzig", "dresden", "hannover", "hanover",
-  "nuremberg", "nürnberg", "nuernberg", "erlangen", "fürth", "bremen", "essen", "dortmund", "duisburg",
+  # Germany
+  "germany", "deutschland", "deu", "remote germany", "germany remote",
+  # "City, BY, DE" style (state + DE); a bare ", DE" would also match Delaware, USA.
+  ", bw, de", ", by, de", ", be, de", ", bb, de", ", hb, de", ", hh, de", ", he, de", ", mv, de", ", ni, de", ", nw, de", ", rp, de", ", sl, de", ", sn, de", ", st, de", ", sh, de", ", th, de",
+  "berlin", "munich", "munchen", "muenchen", "hamburg", "frankfurt", "cologne", "koln", "koeln",
+  "stuttgart", "dusseldorf", "duesseldorf", "leipzig", "dresden", "hannover", 
+  "nuremberg", "nurnberg", "nuernberg", "erlangen", "furth", "bremen", "essen", "dortmund", "duisburg",
   "bochum", "bonn", "mannheim", "karlsruhe", "heidelberg", "freiburg", "augsburg", "regensburg",
-  "ingolstadt", "wolfsburg", "braunschweig", "aachen", "münster", "muenster", "bielefeld", "kiel",
-  "lübeck", "rostock", "magdeburg", "potsdam", "jena", "erfurt", "kassel", "darmstadt", "wiesbaden",
-  "mainz", "saarbrücken", "ulm", "würzburg", "wuerzburg", "neubiberg", "garching", "ottobrunn",
-  "taufkirchen", "unterschleißheim", "unterschleissheim", "sindelfingen", "böblingen", "boeblingen",
+  "ingolstadt", "wolfsburg", "braunschweig", "aachen", "munster", "muenster", "bielefeld", "kiel",
+  "lubeck", "rostock", "magdeburg", "potsdam", "jena", "erfurt", "kassel", "darmstadt", "wiesbaden",
+  "mainz", "saarbrucken", "ulm", "wurzburg", "wuerzburg", "neubiberg", "garching", "ottobrunn",
+  "taufkirchen", "unterschleissheim", "sindelfingen", "boblingen", "boeblingen",
   "walldorf", "leverkusen", "ludwigshafen", "gerlingen", "renningen", "abstatt", "herzogenaurach",
-  "oberkochen", "jena", "göttingen", "goettingen", "tübingen", "tuebingen", "konstanz", "friedrichshafen",
-  "paderborn", "osnabrück", "oldenburg", "chemnitz", "halle", "zwickau", "hildesheim", "wetzlar",
+  "oberkochen", "gottingen", "goettingen", "tubingen", "tuebingen", "konstanz", "friedrichshafen",
+  "paderborn", "osnabruck", "oldenburg", "chemnitz", "halle", "zwickau", "hildesheim", "wetzlar",
   "eschborn", "offenbach", "neckarsulm", "heilbronn", "schweinfurt", "bamberg", "bayreuth", "passau",
-  "landshut", "rosenheim", "dingolfing", "zuffenhausen", "weissach", "salzgitter", "emden", "kassel",
+  "landshut", "rosenheim", "dingolfing", "zuffenhausen", "weissach", "salzgitter", "emden",
+  # Rest of Europe: countries (English, local and German names) and codes
+  "europe", "european union", "eu", "remote europe", "europe remote",
+  "austria", "osterreich", "oesterreich", ", at", "aut",
+  "switzerland", "schweiz", "suisse", "svizzera", ", ch", "che", "liechtenstein",
+  "netherlands", "nederland", "niederlande", "holland", ", nl", "nld",
+  "belgium", "belgie", "belgique", "belgien", ", be", "bel", "luxembourg", "luxemburg", ", lu",
+  "france", "frankreich", ", fr", "fra", "italy", "italia", "italien", ", it", "ita",
+  "spain", "espana", "spanien", ", es", "esp", "portugal", ", pt", "prt", "ireland", "irland", ", ie", "irl",
+  "denmark", "danmark", "danemark", ", dk", "dnk", "sweden", "sverige", "schweden", ", se", "swe",
+  "norway", "norge", "norwegen", "finland", "suomi", "finnland", ", fi", "fin", "iceland", 
+  "poland", "polska", "polen", ", pl", "pol", "czech*", "czechia", "cesko", "tschechien", ", cz", "cze",
+  "slovakia", "slovensko", "slowakei", ", sk", "hungary", "magyarorszag", "ungarn", ", hu", "hun",
+  "romania", "rumanien", ", ro", "rou", "bulgaria", "bulgarien", ", bg", "greece", "griechenland", ", gr",
+  "croatia", "hrvatska", "kroatien", ", hr", "slovenia", "slovenija", "slowenien", ", si",
+  "estonia", "eesti", "estland", ", ee", "latvia", "latvija", "lettland", ", lv",
+  "lithuania", "lietuva", "litauen", ", lt", "malta", "cyprus", "zypern",
+  # Rest of Europe: big cities (accents are ignored, so "zurich" also matches "Zürich").
+  # Left out because a US/Brazil town has the same name: Porto, Braga, Athens, Florence, Naples, Hanover.
+  "vienna", "wien", "graz", "linz", "salzburg", "innsbruck", "klagenfurt", "villach",
+  "zurich", "geneva", "geneve", "genf", "basel", "bern", "lausanne", "zug", "lugano", "winterthur",
+  "amsterdam", "rotterdam", "eindhoven", "the hague", "den haag", "utrecht", "delft", "groningen",
+  "brussels", "bruxelles", "brussel", "antwerp", "antwerpen", "ghent", "gent", "leuven",
+  "paris", "lyon", "toulouse", "marseille", "sophia antipolis", "grenoble", "nantes", "bordeaux", "lille", "strasbourg",
+  "milan", "milano", "rome", "roma", "turin", "torino", "bologna", "firenze", "napoli",
+  "madrid", "barcelona", "valencia", "seville", "sevilla", "malaga", "bilbao",
+  "lisbon", "lisboa", "dublin", "cork", "galway",
+  "copenhagen", "kobenhavn", "aarhus", "stockholm", "gothenburg", "goteborg", "malmo", "lund",
+  "oslo", "bergen", "trondheim", "helsinki", "espoo", "tampere", "oulu",
+  "warsaw", "warszawa", "krakow", "wroclaw", "gdansk", "poznan", "lodz", "katowice",
+  "prague", "praha", "brno", "ostrava", "bratislava", "kosice", "budapest", "debrecen",
+  "bucharest", "bucuresti", "cluj*", "iasi", "timisoara", "sofia", "plovdiv", "thessaloniki",
+  "zagreb", "ljubljana", "tallinn", "tartu", "riga", "vilnius", "kaunas", "valletta", "nicosia", "limassol",
+  # "Remote"/"Hybrid" with no country: European employers usually mean their own country.
+  "=remote", "=hybrid", "=remote / hybrid", "=hybrid / remote", "=home office", "=homeoffice",
 ]
 
 
@@ -91,21 +155,22 @@ link_pattern = "/externaljobs/JobDetail/\\d+$"
 name = "Bosch"
 type = "smartrecruiters"
 company = "BoschGroup"
-country = "de"
 
 [[company]]
 name = "Infineon"
 type = "eightfold"
 url = "https://jobs.infineon.com"
 domain = "infineon.com"
-location = "Germany"
+# Eightfold searches one country at a time; Infineon's main European sites:
+location = ["Germany", "Austria", "Hungary", "Romania", "Portugal", "Netherlands"]
 
 [[company]]
 name = "Vodafone Germany"
 type = "eightfold"
 url = "https://jobs.vodafone.com"
 domain = "vodafone.com"
-location = "Germany"
+# Eightfold searches one country at a time; Vodafone's EU operating countries:
+location = ["Germany", "Italy", "Spain", "Portugal", "Ireland", "Czech Republic", "Hungary", "Romania", "Greece"]
 
 [[company]]
 name = "DHL Group"
@@ -132,13 +197,13 @@ link_pattern = "/job/[^/]+/\\d+/?$"
 name = "Deutsche Bank"
 type = "workday"
 url = "https://db.wd3.myworkdayjobs.com/DBWebsite"
-search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit"]
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
 
 [[company]]
 name = "Accenture"
 type = "workday"
 url = "https://accenture.wd103.myworkdayjobs.com/AccentureCareers"
-search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit"]
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
 
 [[company]]
 name = "DATEV"
@@ -171,19 +236,16 @@ url = "https://careers.allianz.com/global/en"
 name = "Delivery Hero"
 type = "smartrecruiters"
 company = "DeliveryHero"
-country = "de"
 
 [[company]]
 name = "Sixt"
 type = "smartrecruiters"
 company = "Sixt"
-country = "de"
 
 [[company]]
 name = "Ubisoft Blue Byte"
 type = "smartrecruiters"
 company = "Ubisoft2"
-country = "de"
 
 [[company]]
 name = "Celonis"

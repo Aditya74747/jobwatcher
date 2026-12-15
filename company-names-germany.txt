@@ -782,3 +782,160 @@ Hetzner
 Plusserver
 Stackit
 Open Telekom Cloud
+
+# Also tracked by jobwatcher.io (company directory, read 2026-12-15); checked by discover like the rest
+1Password
+ABB
+Abnormal Security
+Airtable
+ALTEN Germany
+Amadeus
+AMI - Advanced Machine Intelligence
+Applied Intuition
+AppLovin
+ArianeGroup
+Arize AI
+Arm
+Asana
+ASML
+AssemblyAI
+Attio
+Audi
+AutogenAI
+Bending Spoons
+Beyond Gravity
+Bonial
+BoWatt
+Box
+Braze
+Broadcom
+Buffer
+ByteDance
+Camunda
+CarOnSale
+Cast AI
+Causa Prima
+Circle
+ClickHouse
+Cloudera
+CompuGroup Medical
+Confluent
+CrowdStrike
+CuspAI
+Customer.io
+DataHub
+Dataiku
+DataSnipper
+Dedalus HealthCare
+Deepslate
+Dell
+DLR
+Docker
+DocuSign
+DoorDash
+Dropbox
+dSPACE
+DuckDuckGo
+ElevenLabs
+Epic Games
+Extreme Networks
+F13
+Fastly
+Filevine
+Finto
+Fivetran
+FKFS
+FlixBus
+Form3
+Forschungszentrum Jülich
+FORVIA HELLA
+Gartner
+GitHub
+Goodnotes
+Harmattan AI
+Harvey
+HashiCorp
+Hewlett Packard Enterprise
+Hightouch
+HyImpulse
+ifm electronic
+IFS
+IMEC
+Ineffable Intelligence
+Infisical
+InnoCraft
+Instacart
+Isomorphic Labs
+Jimdo
+Junction
+Kalepa
+KNIME
+Kong
+Kontext
+Kuro
+Legora
+Lenze
+Lovable
+Lyft
+Max-Planck-Gesellschaft
+Maze
+Metabase
+METYCLE
+MicroAGI
+Midea
+Monday.com
+Monzo
+msg Group
+Natter
+Nebius
+Neo4j
+netcup
+Nexperia
+Nord Security
+Nscale
+Nutanix
+Okta
+OllyGarden
+Open-Xchange
+OutSystems
+Owkin
+Palo Alto Networks
+Pepperl+Fuchs
+PhysicsX
+Pigment
+Pinterest
+plancraft
+PLD Space
+Poolside AI
+PSI Software
+Pulumi
+Qlik
+Qualio
+Quantum Machines
+Ramp
+Reddit
+Redis
+Replit
+Resend
+RevenueCat
+Reverion
+Rivian and Volkswagen Group Technologies
+Robinhood
+Rolls-Royce
+Rubrik
+Runway
+Sardine
+Saviynt
+Schneider Electric
+Schwarz Digits
+secunet
+SEMrush
+Slack
+Snap Inc.
+SonarSource
+SpaceX
+Sportradar
+Starburst
+STARK
+Sumsub
+Synthesia

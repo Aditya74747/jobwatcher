@@ -598,7 +598,7 @@ def test_discover_slugs():
     assert slugs("Würth Elektronik GmbH", "greenhouse") == ["wurthelektronik", "wurth-elektronik"]
     assert slugs("Rohde & Schwarz", "lever") == ["rohdeandschwarz", "rohde-and-schwarz"]
     assert slugs("Deutsche Börse", "smartrecruiters")[0] == "DeutscheBorse"
-    assert "trade-republic-gmbh" in slugs("Trade Republic", "personio")
+    assert slugs("Trade Republic", "personio") == ["traderepublic", "trade-republic", "trade-republic-gmbh"]
 
 
 def test_discover_keeps_boards_with_german_jobs(monkeypatch):
@@ -646,3 +646,219 @@ def test_company_without_location_rule_is_not_rejected(monkeypatch):
     monkeypatch.setattr(report, "fetch_jobs", lambda c: [Job("1", "Werkstudent", "u", "Cargo GmbH")])
     monkeypatch.setattr(report, "request", lambda url, timeout=30: b"ok")
     assert report.verify_company(c, Filters(locations=["germany"])).ok
+
+
+# --- the real config.toml: multilingual student titles and European locations -----------
+
+STUDENT_TITLES = [
+    "Werkstudent:in Data (m/w/d)", "Werkstudierende HR", "Pflichtpraktikum Marketing", "Praktikant*in Controlling",
+    "Ferialpraktikum Technik", "Diplomarbeit: Batteriealterung", "Semesterarbeit Robotik",
+    "Studentische Hilfskraft (HiWi)", "Masterthesis AI", "Bachelor Thesis", "Working Student Sales",
+    "Summer Intern 2027", "Internship – Finance", "Stage de fin d'études - Data",
+    "Stagiaire Contrôle de gestion (H/F)", "Alternance - Chargé de projet", "Job étudiant", "Tirocinio Marketing",
+    "Stagista Ufficio Acquisti", "Tesi di laurea in ingegneria", "Prácticas en Finanzas", "Becario/a IT",
+    "Estágio em Engenharia", "Afstudeerstage Data Science", "Stagiair Marketing", "Stażysta ds. finansów",
+    "Praktyki letnie", "Exjobb: Machine Learning", "Examensarbete inom AI", "Studentermedhjælper til IT",
+    "Harjoittelija, talous", "Diplomityö: robotiikka", "Gyakornok - HR", "Summer Analyst Program",
+    "Industrial Placement Year 2027", "Student Assistant", "Thesis student",
+]
+NOT_STUDENT_TITLES = [
+    "International Sales Manager", "Internal Auditor", "Duales Studium BWL", "Ausbildung Industriekaufmann",
+    "Schülerpraktikum", "Early Stage Investor", "Stage Manager", "Student Recruitment Manager",
+    "Senior Data Engineer", "Lehrling Elektrotechnik", "Apprentice Engineer", "Clinical Stage Lead",
+    "Dualer Student Informatik", "Specialist Finance",
+]
+EUROPE = ["München, Bayern", "Regensburg, BY, DE", "Berlin, DEU", "Wien, Österreich", "Zürich, Switzerland",
+          "Genève", "Amsterdam, Netherlands", "Paris, France", "Milano, Italia", "Madrid, Spain", "Kraków, Polska",
+          "Praha, Česko", "Stockholm, Sverige", "København", "Remote", "Remote - EU", "Europe",
+          "Lisboa, Portugal", "Bucharest, RO", "Porto, Portugal", "Athens, Greece", "Hannover"]
+NOT_EUROPE = ["Wilmington, DE", "Newark, DE, US", "Long Island, NY", "Porto Alegre, Brazil", "Athens, GA",
+              "Naples, FL", "Remote - US", "Bengaluru, India", "London, UK", "Hanover, NH", "New York, NY"]
+
+
+def test_real_config_filters(monkeypatch):
+    monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "test")
+    f = load(Path(__file__).parent.parent / "config.toml").filters
+    assert [t for t in STUDENT_TITLES if not f.matches(Job("x", t, "u"))] == []
+    assert [t for t in NOT_STUDENT_TITLES if f.matches(Job("x", t, "u"))] == []
+    assert [l for l in EUROPE if not f.matches(Job("x", "Werkstudent", "u", l))] == []
+    assert [l for l in NOT_EUROPE if f.matches(Job("x", "Werkstudent", "u", l))] == []
+
+
+def test_fold_accents():
+    from jobwatcher.config import fold
+    assert fold("München Prácticas Stażysta Ørsted Straße Œuvre Łódź") == "munchen practicas stazysta orsted strasse oeuvre lodz"
+
+
+def test_companies_markdown_links():
+    from jobwatcher.report import Verified, careers_link, companies_markdown
+    cs = [Company("Acme", "greenhouse", {"board": "acme"}, Filters()),
+          Company("Beta", "html", {"url": "https://b.com/search/?q={search}"}, Filters()),
+          Company("Gamma", "personio", {"account": "gamma", "domain": "jobs.personio.com"}, Filters()),
+          Company("Delta", "lever", {"site": "d", "region": "eu"}, Filters(), enabled=False)]
+    assert careers_link(cs[1]) == "https://b.com/search/?q=Werkstudent"
+    assert careers_link(cs[2]) == "https://gamma.jobs.personio.com"
+    assert careers_link(cs[3]) == "https://jobs.eu.lever.co/d"
+    md = companies_markdown(cs, {"Acme": Verified("Acme", jobs=5, in_germany=3, matching=1),
+                                 "Beta": Verified("Beta", problem="HTTP 404 | x")})
+    assert "| Acme | greenhouse | [job-boards.greenhouse.io/acme](https://job-boards.greenhouse.io/acme) | 5 | 3 | 1 | OK |" in md
+    assert "PROBLEM: HTTP 404 / x" in md and "| Delta | lever |" in md and "paused" in md
+
+
+def test_dropped_connection_becomes_fetch_error(monkeypatch):
+    from jobwatcher import http
+    calls = []
+    def reset(req, timeout):
+        calls.append(1)
+        raise ConnectionResetError(10054, "forcibly closed")
+    monkeypatch.setattr(http, "MIN_GAP", 0.0)
+    monkeypatch.setattr(http.urllib.request, "urlopen", reset)
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    with pytest.raises(http.FetchError, match="Connection to https://x failed: ConnectionResetError"):
+        http.request("https://x")
+    assert len(calls) == 2   # retried once
+
+
+def test_dropped_connection_retry_can_succeed(monkeypatch):
+    import io
+    from jobwatcher import http
+    calls = []
+    def flaky(req, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            raise http.http.client.RemoteDisconnected("closed")
+        return io.BytesIO(b"fine")
+    monkeypatch.setattr(http, "MIN_GAP", 0.0)
+    monkeypatch.setattr(http.urllib.request, "urlopen", flaky)
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    assert http.request("https://x") == b"fine"
+
+
+def test_workday_filters_by_country_on_the_site(monkeypatch):
+    calls = []
+    facets = [{"facetParameter": "jobFamilyGroup", "values": [{"descriptor": "Tech", "id": "t1", "count": 3}]},
+              {"facetParameter": "locationMainGroup", "values": [
+                  {"facetParameter": "locationCountry", "descriptor": "Country", "values": [
+                      {"descriptor": "Germany", "id": "de1", "count": 5},
+                      {"descriptor": "India", "id": "in1", "count": 9},
+                      {"descriptor": "Österreich", "id": "at1", "count": 2}]}]}]
+    def fake_post(url, payload):
+        calls.append(payload)
+        if payload["limit"] == 1:
+            return {"total": 16, "facets": facets, "jobPostings": []}
+        return {"total": 2, "jobPostings": [
+            {"title": "Werkstudent", "externalPath": "/job/1", "locationsText": "Berlin"},
+            {"title": "Praktikum", "externalPath": "/job/2", "locationsText": "2 Locations"}]}
+    monkeypatch.setattr(sources, "post_json", fake_post)
+    c = Company("W", "workday", {"url": "https://w.wd3.myworkdayjobs.com/Ext", "search": ["Werkstudent"]},
+                Filters(locations=["germany", "osterreich", "berlin"]))
+    jobs = sources.fetch_jobs(c)
+    assert calls[1]["appliedFacets"] == {"locationCountry": ["de1", "at1"]}
+    assert [j.location for j in jobs] == ["Berlin", ""]     # "2 Locations" becomes unknown, so it is kept
+
+
+def test_workday_without_wanted_countries_returns_nothing(monkeypatch):
+    facets = [{"facetParameter": "Country", "values": [{"descriptor": "India", "id": "in1", "count": 9}]}]
+    calls = []
+    def fake_post(url, payload):
+        calls.append(payload)
+        return {"total": 9, "facets": facets, "jobPostings": []}
+    monkeypatch.setattr(sources, "post_json", fake_post)
+    c = Company("W", "workday", {"url": "https://w.wd3.myworkdayjobs.com/Ext", "search": ["Intern"]},
+                Filters(locations=["germany"]))
+    assert sources.fetch_jobs(c) == [] and len(calls) == 1
+
+
+def test_workday_sites_share_one_slow_lane(monkeypatch):
+    from jobwatcher import http
+    clock = [100.0]
+    waits = []
+    monkeypatch.setattr(http, "MIN_GAP", 2.0)
+    monkeypatch.setattr(http, "_last_request", {})
+    monkeypatch.setattr(http.time, "monotonic", lambda: clock[0])
+    def fake_sleep(s):
+        waits.append(round(s, 2)); clock[0] += s
+    monkeypatch.setattr(http.time, "sleep", fake_sleep)
+    http._wait_turn("db.wd3.myworkdayjobs.com")
+    http._wait_turn("accenture.wd103.myworkdayjobs.com")   # another company, same Workday lane: waits 5 s
+    http._wait_turn("acme.jobs.personio.de")
+    http._wait_turn("beta.jobs.personio.de")                # shared Personio lane: waits 2 s
+    http._wait_turn("boards-api.greenhouse.io")              # its own lane: no wait
+    assert waits == [5.0, 2.0]
+
+
+def test_changed_settings_record_silently(tmp_path, monkeypatch):
+    cfg = load(write_config(tmp_path))
+    store = Store(cfg.database)
+    rec = Recorder()
+    listing = [Job("1", "Engineer", "u1")]
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: list(listing))
+    check_once(cfg, store, [rec])                       # first check: silent
+    cfg.companies[0].options["search"] = ["Werkstudent"]  # settings change, e.g. new search words
+    listing += [Job("2", "Werkstudent A", "u2"), Job("3", "Werkstudent B", "u3")]
+    result = check_once(cfg, store, [rec])
+    assert rec.sent == [] and result.baselined == {"Acme": 3}   # no flood of "new" jobs
+    listing.append(Job("4", "Werkstudent C", "u4"))
+    check_once(cfg, store, [rec])
+    assert rec.sent == [("Acme", [Job("4", "Werkstudent C", "u4")])]   # alerts resume
+    store.close()
+
+
+def test_old_database_is_upgraded(tmp_path):
+    import sqlite3
+    db = tmp_path / "old.db"
+    con = sqlite3.connect(db)
+    con.executescript("CREATE TABLE companies (name TEXT PRIMARY KEY, baselined_at TEXT NOT NULL);"
+                      "INSERT INTO companies VALUES ('Acme', '2026-12-14');")
+    con.commit(); con.close()
+    store = Store(db)
+    assert store.is_baselined("Acme") and not store.is_baselined("Acme", "abc")   # unknown settings: re-record once
+    store.mark_baselined("Acme", "abc")
+    assert store.is_baselined("Acme", "abc")
+    store.close()
+
+
+def test_request_stats_count_per_site_and_refusals(monkeypatch):
+    import io
+    import urllib.error
+    from jobwatcher import http
+    from jobwatcher.report import run_summary
+    from jobwatcher.watcher import CheckResult
+    monkeypatch.setattr(http, "MIN_GAP", 0.0)
+    monkeypatch.setattr(http, "SHARED_LANES", {".myworkdayjobs.com": ("workday", 0.0)})
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    http.reset_stats()
+    def fake(req, timeout):
+        if "blocked" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
+        return io.BytesIO(b"{}")
+    monkeypatch.setattr(http.urllib.request, "urlopen", fake)
+    http.get_json("https://a.myworkdayjobs.com/x"); http.get_json("https://b.myworkdayjobs.com/x")
+    with pytest.raises(http.FetchError):
+        http.get_json("https://blocked.example/x")
+    requests, refusals = http.stats()
+    assert requests == {"workday": 2, "blocked.example": 1} and refusals == {"blocked.example": {403: 1}}
+    md = run_summary(CheckResult(), 1)
+    assert "3 requests to 2 sites" in md and "blocked.example 1x HTTP 403" in md
+    http.reset_stats()
+
+
+def test_site_asking_for_long_pause_is_left_alone(monkeypatch):
+    import urllib.error
+    from jobwatcher import http
+    calls = []
+    def limited(req, timeout):
+        calls.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {"Retry-After": "83853"}, None)
+    monkeypatch.setattr(http, "MIN_GAP", 0.0)
+    monkeypatch.setattr(http.urllib.request, "urlopen", limited)
+    slept = []
+    monkeypatch.setattr(http.time, "sleep", slept.append)
+    http.reset_stats()
+    with pytest.raises(http.FetchError, match="pause of 23.3 h"):
+        http.get_json("https://apply.workable.com/api/a")
+    with pytest.raises(http.FetchError, match="asked for a pause earlier"):
+        http.get_json("https://apply.workable.com/api/b")
+    assert len(calls) == 1 and slept == []          # asked once, no waiting, no second request
+    assert http.paused_sites() == ["apply.workable.com"]
+    http.reset_stats()

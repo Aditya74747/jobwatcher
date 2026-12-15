@@ -103,15 +103,18 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
             if backoff:
                 backoff.succeeded(company.name)
 
-            first_run = not store.is_baselined(company.name)
+            fingerprint = company.fingerprint()
+            seen_before = store.is_baselined(company.name)
+            first_run = not store.is_baselined(company.name, fingerprint)
             new = store.record(company.name, jobs)
 
             if first_run:
-                store.mark_baselined(company.name)
+                store.mark_baselined(company.name, fingerprint)
                 result.baselined[company.name] = len(jobs)
-                if not cfg.notify_existing_on_first_run:
-                    log.info("%s: first check, %d jobs saved. Alerts start from the next new one.",
-                             company.name, len(jobs))
+                if not cfg.notify_existing_on_first_run or seen_before:
+                    what = "settings changed" if seen_before else "first check"
+                    log.info("%s: %s, %d jobs saved without alerts. Alerts start from the next new one.",
+                             company.name, what, len(jobs))
                     continue
 
             matching = [j for j in new if company.filters.matches(j)]

@@ -1,7 +1,7 @@
 """Find which hiring platform each company uses, by trying likely board names.
 
 Given company names, try each on the platforms that have public job APIs and keep
-the boards that exist and list at least one job in Germany. Platforms are tried in
+the boards that exist and list at least one job in Europe (per the location filter). Platforms are tried in
 parallel; requests to any one platform still respect the per-site gap.
 """
 
@@ -24,8 +24,9 @@ PLATFORMS = {
     "personio": "account",
     "smartrecruiters": "company",
     "recruitee": "account",
-    "workable": "account",
 }
+# Workable is left out: it rate-limits quickly (a day-long pause after a few hundred guesses).
+# Companies on Workable can still be added one by one with `jobwatcher add`.
 
 _LEGAL = r"\b(gmbh|ag|se|kgaa|kg|co|inc|ltd|group|gruppe|holding|deutschland|germany)\b"
 
@@ -40,8 +41,7 @@ class Hit:
     students: int
 
     def line(self) -> str:
-        extra = " | country=de" if self.platform == "smartrecruiters" else ""
-        return f"{self.name} | {self.slug} | {self.platform}{extra}"
+        return f"{self.name} | {self.slug} | {self.platform}"
 
 
 def slugs(name: str, platform: str) -> list[str]:
@@ -59,7 +59,7 @@ def slugs(name: str, platform: str) -> list[str]:
         camel = "".join(w[:1].upper() + w[1:] for w in words)
         out = [camel, camel + "GmbH", camel + "AG"]
     elif platform == "personio":
-        out = [joined, hyphen, f"{hyphen}-gmbh", f"{joined}-gmbh"]
+        out = [joined, hyphen, f"{hyphen}-gmbh"]
     else:
         out = [joined, hyphen]
     return list(dict.fromkeys(out))
@@ -67,8 +67,6 @@ def slugs(name: str, platform: str) -> list[str]:
 
 def _try(name: str, platform: str, slug: str, filters: Filters, germany: Filters) -> Hit | None:
     options: dict = {PLATFORMS[platform]: slug}
-    if platform == "smartrecruiters":
-        options["country"] = "de"   # one request; returns only German jobs
     try:
         jobs: list[Job] = fetch_jobs(Company(name, platform, options, filters))
     except Exception:  # noqa: BLE001 - most guesses simply do not exist
@@ -83,7 +81,7 @@ def _try(name: str, platform: str, slug: str, filters: Filters, germany: Filters
                sum(1 for j in jobs if filters.matches(j)))
 
 
-def discover(names: list[str], filters: Filters, progress=print) -> list[Hit]:
+def discover(names: list[str], filters: Filters, progress=print, on_hit=None) -> list[Hit]:
     germany = Filters(locations=filters.locations)
     found: dict[str, Hit] = {}
 
@@ -93,6 +91,8 @@ def discover(names: list[str], filters: Filters, progress=print) -> list[Hit]:
             for slug in slugs(name, platform):
                 hit = _try(name, platform, slug, filters, germany)
                 if hit:
+                    if on_hit:
+                        on_hit(hit)
                     progress(f"  found {name}: {platform} '{slug}', {hit.jobs} jobs, "
                              f"{hit.in_germany} in Germany, {hit.students} student jobs now")
                     hits.append(hit)
@@ -101,7 +101,7 @@ def discover(names: list[str], filters: Filters, progress=print) -> list[Hit]:
 
     # One worker per platform: platforms run side by side, each one's requests stay spaced.
     with ThreadPoolExecutor(max_workers=len(PLATFORMS)) as pool:
-        results = dict(zip(PLATFORMS, pool.map(run_platform, PLATFORMS)))
+        results = dict(zip(PLATFORMS, pool.map(run_platform, PLATFORMS), strict=True))
     for platform in PLATFORMS:           # keep the first platform per company, in PLATFORMS order
         for hit in results[platform]:
             found.setdefault(hit.name.lower(), hit)

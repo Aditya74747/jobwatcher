@@ -9,7 +9,11 @@ jobwatcher checks the career pages you choose every few minutes. It remembers ev
 - **Telegram**;
 - **email**.
 
-This copy is set up for **student jobs in Germany**: Werkstudent, internship / Praktikum, thesis / Abschlussarbeit and HiWi positions. The companies are in [companies-germany.txt](companies-germany.txt).
+This copy is set up for **student jobs in Germany and the rest of Europe**: Werkstudent, internship / Praktikum, thesis / Abschlussarbeit and HiWi positions, plus their names in other European languages (stage, stagiaire, tirocinio, prácticas, stagiair, staż, exjobb, harjoittelija…).
+
+- [COMPANIES.md](COMPANIES.md) lists every company watched automatically, with a link to its careers page and live counts. Regenerate it with `uv run jobwatcher companies-md --verify`.
+- [CAREER-SITES.md](CAREER-SITES.md) lists career sites to check by hand, because they can't be read automatically. Edit it freely.
+- [company-names-germany.txt](company-names-germany.txt) is the list of employers that `discover` searches for. [companies-germany.txt](companies-germany.txt) holds the boards added by hand.
 
 ## How it reads career pages
 
@@ -62,11 +66,22 @@ In `config.toml`, `[filters]` decides which new jobs you hear about:
 - `exclude`: never alert on these, e.g. `duales studium`, `ausbildung*`.
 - `locations`: the location must mention one of these, e.g. Germany or a German city. Jobs with no location are kept, so nothing is missed.
 
-Words match whole words, ignoring case. A `*` allows more letters at that end: `werkstud*` matches "Werkstudent:in" and "Werkstudierende"; `*praktikum*` matches "Pflichtpraktikum" and "Praktikumsstelle". Without a `*`, `intern` matches "Intern (m/w/d)" but not "International".
+Words match whole words, ignoring upper/lower case **and accents**: `munchen` matches "München", `practicas` matches "Prácticas", `stazysta` matches "Stażysta". So titles in any language and spelling are found. A `*` allows more letters at that end: `werkstud*` matches "Werkstudent:in" and "Werkstudierende"; `*praktikum*` matches "Pflichtpraktikum" and "Praktikumsstelle". Without a `*`, `intern` matches "Intern (m/w/d)" but not "International".
 
 A company can have its own `include`, `exclude` or `locations`, which replace the global ones for that company.
 
 `[settings].search_terms` are sent to sites that can search on their side (Workday, SmartRecruiters, Eightfold, Phenom, and search pages with `{search}`). Big employers then return only their student jobs instead of thousands of others, which keeps requests few and small.
+
+### Finding more companies
+
+```powershell
+uv run jobwatcher discover company-names-germany.txt --out discovered.txt   # try each name on 7 platforms
+uv run jobwatcher add-many discovered.txt --report failed.txt                # add the ones that work
+uv run jobwatcher verify                                                     # check every company now
+uv run jobwatcher companies-md --verify                                      # refresh COMPANIES.md
+```
+
+`discover` keeps a board only if it lists jobs in Europe. Before adding a company, `add-many` also opens one of its job links to confirm the jobs are really posted. `verify` runs the same checks on every company: its jobs load, some are in Europe, and a job link opens.
 
 ## Run it
 
@@ -90,7 +105,18 @@ It runs only while your PC is on and awake. Windows sleep pauses it, and it carr
 
 **The first check of a company is silent.** It saves the jobs already open and alerts only on jobs posted after that. To also get alerts for jobs already open, set `notify_existing_on_first_run = true`.
 
-### Run it on GitHub, even when your PC is off
+#### Finding more companies
+
+```powershell
+uv run jobwatcher discover company-names-germany.txt --out discovered.txt   # try each name on 7 platforms
+uv run jobwatcher add-many discovered.txt --report failed.txt                # add the ones that work
+uv run jobwatcher verify                                                     # check every company now
+uv run jobwatcher companies-md --verify                                      # refresh COMPANIES.md
+```
+
+`discover` keeps a board only if it lists jobs in Europe. Before adding a company, `add-many` also opens one of its job links to confirm the jobs are really posted. `verify` runs the same checks on every company: its jobs load, some are in Europe, and a job link opens.
+
+## Run it on GitHub, even when your PC is off
 
 [.github/workflows/watch.yml](.github/workflows/watch.yml) runs `jobwatcher check` on GitHub's servers about every 15 minutes and sends alerts to your phone through ntfy. There are no pop-ups there, because a server has no desktop.
 

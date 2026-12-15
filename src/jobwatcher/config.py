@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import re
 import tomllib
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -22,6 +25,21 @@ class ConfigError(Exception):
     pass
 
 
+# Letters that Unicode does not split into "base letter + accent".
+_FOLD = str.maketrans({"ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "œ": "oe", "Œ": "oe", "ł": "l", "Ł": "l",
+                       "đ": "d", "Đ": "d", "ı": "i", "þ": "th", "ð": "d"})
+
+
+def fold(text: str) -> str:
+    """Lower-case text without accents, so spelling variants match each other.
+
+    "München" -> "munchen", "Prácticas" -> "practicas", "Stażysta" -> "stazysta",
+    "Ørsted" -> "orsted", "Straße" -> "strasse".
+    """
+    text = unicodedata.normalize("NFKD", text.translate(_FOLD))
+    return "".join(ch for ch in text if not unicodedata.combining(ch)).casefold()
+
+
 def keyword_regex(keywords: list[str]) -> re.Pattern[str] | None:
     """Match keywords as whole words, ignoring case.
 
@@ -29,11 +47,12 @@ def keyword_regex(keywords: list[str]) -> re.Pattern[str] | None:
     and "Werkstudierende", "*praktikum" matches "Pflichtpraktikum". Without a *, "intern"
     matches "Intern (m/w/d)" but not "International". A space also matches - _ or /.
     A leading = means the whole text must be exactly that: "=remote" matches "Remote"
-    but not "Remote - US".
+    but not "Remote - US". Accents are ignored on both sides (see fold): the pattern
+    must be searched in fold()-ed text.
     """
     parts = []
     for raw in keywords:
-        k = raw.strip().lower()
+        k = fold(raw.strip())
         if k.startswith("="):  # "=remote": the whole text must be exactly this
             exact = r"[\s\-_/]+".join(re.escape(w) for w in re.split(r"[\s\-_/]+", k[1:]) if w)
             if exact:
@@ -65,12 +84,13 @@ class Filters:
         self._locations = keyword_regex(self.locations)
 
     def matches(self, job: Job) -> bool:
-        if self._include and not self._include.search(job.title):
+        title = fold(job.title)
+        if self._include and not self._include.search(title):
             return False
-        if self._exclude and self._exclude.search(job.title):
+        if self._exclude and self._exclude.search(title):
             return False
         # A job with no location listed is kept, so nothing is missed.
-        if self._locations and job.location and not self._locations.search(job.location):
+        if self._locations and job.location and not self._locations.search(fold(job.location)):
             return False
         return True
 
@@ -82,6 +102,14 @@ class Company:
     options: dict[str, Any]
     filters: Filters
     enabled: bool = True
+
+    def fingerprint(self) -> str:
+        """Short id of what is fetched for this company. When it changes (other board, search words,
+        countries), the next check records the jobs it now sees without alerting, like a first check."""
+        what = {"type": self.type, "options": self.options}
+        if self.type == "workday":  # Workday searches only the countries the location filter allows
+            what["locations"] = self.filters.locations
+        return hashlib.sha256(json.dumps(what, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
     def require(self, key: str) -> str:
         value = self.options.get(key)
