@@ -34,7 +34,7 @@ Two goals rank above everything else:
 | `watcher.py` | `check_once` (parallel fetch, save, alert), `Backoff` (persisted per company), `watch` loop |
 | `store.py` | SQLite: `jobs`, `companies` (with settings fingerprint), `backoff` |
 | `http.py` | All network access: rate-limit lanes, retries, Retry-After, pause on long 429, request stats |
-| `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email |
+| `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
 
 Tests: `uv run pytest` (about 70 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
 
@@ -57,7 +57,8 @@ Tests: `uv run pytest` (about 70 tests, no network). Lint: `uvx ruff check src t
 5. **Phenom** (`/global/en/search-results`): the URL is the site base, e.g. `https://careers.x.com/global/en`.
 6. **Plain or Avature search pages:** `type = "html"`, URL with `{search}`, and a `link_pattern` regex for job links. If the site is global and gives no locations, set `search = [...]` to European-only words (Werkstudent, Praktikum, Stage, Stagiaire, Tirocinio, Prácticas, Abschlussarbeit…).
 7. **Sites whose page carries its job list as JSON** (e.g. SAP's Next.js site): `type = "embedded"`, URL with `{search}`, `page_param = "page"`, `max_pages`. The reader finds a `"jobs":[...]` list anywhere in the page, including escaped flight data, and reads id, title, url and location. Use `json_key` if the list has another name (Zalando's is `data`). To find candidates, fetch a search page once and look for such lists.
-8. **JavaScript-only sites** (SAP, BMW, Mercedes, VW, Porsche, Telekom, Lidl, Bayer, DB…) can't be read. List them in `CAREER-SITES.md`.
+8. **Federal Employment Agency (Bundesagentur für Arbeit) Jobbörse:** `type = "arbeitsagentur"`, a single source for jobs of all employers in Germany. It uses the public search API (`rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs`, header `X-API-Key: jobboerse-jobsuche`, results under `ergebnisliste`; v4 paths now answer 403). It's searched per word for jobs published in the last `published_days`, without temp agencies or private recruiters. `only_field = true` keeps only tech/software/AI/data jobs (about 57 of 611 student jobs a day). The employer name is shown in alerts.
+9. **JavaScript-only sites** (SAP, BMW, Mercedes, VW, Porsche, Telekom, Lidl, Bayer, DB…) can't be read. List them in `CAREER-SITES.md`.
 
 A searched board (SmartRecruiters, RSS, Phenom, Eightfold, Workday) with no student jobs today still passes `add-many` and `verify` if the board itself is real. A plain HTML search page with 0 results fails, because there 0 can mean a wrong `link_pattern`.
 
@@ -100,6 +101,10 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 - **Accents ignored:** title, location and keywords all go through `fold()`, so "München" = "munchen" and "Stażysta" = "stazysta".
 - **Keywords:** whole words; a `*` at either end allows more letters there; `=remote` matches the whole text exactly.
 - **Include** covers German, English, French, Italian, Spanish/Portuguese, Dutch, Polish/Czech, Nordic, Hungarian and Romanian student words.
+- **Field of work:**
+  - `avoid` drops mechanical, production and electrical jobs, unless the title also has a `field` word, so a data or AI job in production is kept.
+  - `field` lists the wanted tech, software, AI and data words.
+  - `only_field` (used for the Agency source) requires a `field` word. The listed occupation counts only when the title is generic, because the Agency's occupation labels can be wrong (a warehouse job was labelled "Informatik").
 - **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").
 - **Locations:**
   - Countries, codes and big cities in Europe. The UK is deliberately out (not EU), and a job with no location is kept.

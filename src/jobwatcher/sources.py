@@ -519,6 +519,58 @@ def embedded(c: Company) -> list[Job]:
     return jobs
 
 
+# --- Bundesagentur für Arbeit (Jobbörse): jobs of all German employers ------------------
+
+AGENCY_API = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs"
+AGENCY_HEADERS = {"X-API-Key": "jobboerse-jobsuche"}   # the public client id used by the Jobbörse web app
+
+
+def agency_page(params: dict) -> tuple[list[dict], int]:
+    data = get_json(f"{AGENCY_API}?{urlencode(params)}", headers=AGENCY_HEADERS)
+    items = data.get("ergebnisliste") or data.get("stellenangebote") or []
+    return items, int(data.get("maxErgebnisse") or 0)
+
+
+def agency_job(j: dict, term: str) -> Job | None:
+    ref = str(j.get("referenznummer") or j.get("refnr") or "")
+    if not ref:
+        return None
+    places = []
+    for loc in j.get("stellenlokationen") or [j.get("arbeitsort") or {}]:
+        a = loc.get("adresse", loc) if isinstance(loc, dict) else {}
+        land = str(a.get("land") or "")
+        country = "Germany" if land.upper() in ("DEUTSCHLAND", "") else land.title()
+        if a.get("ort"):
+            places.append(f"{a['ort']}, {country}")
+    return Job(
+        id=ref,
+        title=str(j.get("stellenangebotsTitel") or j.get("titel") or "").strip(),
+        url=f"https://www.arbeitsagentur.de/jobsuche/jobdetail/{ref}",
+        location="; ".join(dict.fromkeys(places[:3])),
+        posted=str(j.get("datumErsteVeroeffentlichung") or j.get("aktuelleVeroeffentlichungsdatum") or ""),
+        employer=str(j.get("firma") or j.get("arbeitgeber") or "").strip(),
+        category=str(j.get("hauptberuf") or j.get("beruf") or ""),
+        tags=term,
+    )
+
+
+def arbeitsagentur(c: Company) -> list[Job]:
+    """Jobs of all employers in Germany from the Federal Employment Agency's Jobbörse, searched per
+    word and limited to the last `published_days` days (newest jobs only; checked every round).
+    Temp agencies and private recruiters are left out."""
+    days = int(c.options.get("published_days") or 1)
+    max_pages = int(c.options.get("max_pages") or 5)
+    jobs: list[Job] = []
+    for term in [t for t in _search_terms(c) if t]:
+        for page in range(1, max_pages + 1):
+            items, total = agency_page({"was": term, "veroeffentlichtseit": days, "size": 100, "page": page,
+                                        "zeitarbeit": "false", "pav": "false"})
+            jobs += [job for job in (agency_job(j, term) for j in items) if job]
+            if len(items) < 100 or page * 100 >= total:
+                break
+    return jobs
+
+
 # --- Any other page: collect links that look like job postings ------------
 
 DEFAULT_LINK_PATTERN = (
@@ -615,5 +667,6 @@ READERS = {
     "phenom": phenom,
     "rss": rss,
     "embedded": embedded,
+    "arbeitsagentur": arbeitsagentur,
     "html": html,
 }

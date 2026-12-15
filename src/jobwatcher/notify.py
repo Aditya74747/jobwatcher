@@ -26,7 +26,8 @@ MAX_SEPARATE = 10
 
 
 def _line(job: Job) -> str:
-    return f"{job.title} ({job.location})" if job.location else job.title
+    text = f"{job.title} – {job.employer}" if job.employer else job.title
+    return f"{text} ({job.location})" if job.location else text
 
 
 class Notifier:

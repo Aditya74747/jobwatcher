@@ -69,6 +69,30 @@ exclude = [
   "early stage*", "late stage*", "growth stage*", "seed stage*", "clinical stage*", "multi stage*",
   "stage manager*", "stage gate*", "student recruit*", "student success*",
 ]
+# Fields of work that are NOT wanted: a job whose title mentions one of these is dropped, unless its
+# title also mentions a `field` word below (e.g. "Datenanalyse in der Produktion" is kept).
+avoid = [
+  "maschinenbau*", "mechanical*", "mechanik*", "mechatronik*", "mechatronic*", "konstruktion*",
+  "konstrukteur*", "cad", "produktion*", "production*", "fertigung*", "manufacturing", "montage*",
+  "assembly", "elektrotechnik*", "electrical*", "elektrik*", "elektroniker*", "elektronik*",
+  "electronics", "schaltschrank*", "instandhaltung*", "werkzeug*", "cnc", "schweiss*",
+  "verfahrenstechnik*", "fahrzeugtechnik*", "antriebstechnik*", "hardware*", "hochspannung*",
+]
+# Wanted fields: technology, software, AI and data. Jobs mentioning these are always welcome; for
+# sources that list all employers (only_field = true) a job must mention one of them.
+field = [
+  "software*", "*software*", "developer*", "entwickler", "entwicklerin*", "softwareentwickl*",
+  "webentwickl*", "anwendungsentwickl*", "appentwickl*", "programmier*", "frontend*", "backend*",
+  "full stack", "fullstack*", "web", "informatik*", "*informatik*", "it", "it-*", "ki", "ai",
+  "kunstliche intelligenz", "artificial intelligence", "machine learning", "deep learning", "ml",
+  "llm*", "genai", "generative", "nlp", "computer vision", "data*", "*data", "big data", "daten",
+  "datenanaly*", "datenbank*", "datenmanagement*", "datenqualit*", "datenwissenschaft*",
+  "analytics", "*analytics", "analyst*", "business intelligence", "bi", "power bi", "tableau",
+  "sql", "python", "java*", "typescript", "cloud*", "devops", "mlops", "cyber*", "*security",
+  "it-sicherheit", "informationssicherheit*", "sap", "erp", "digitalisierung*", "rpa", "ux", "ui",
+  "statistik*", "algorithm*", "automation engineer*",
+]
+
 # Where the job is: Germany and the rest of the EU/EEA plus Switzerland (where students living in
 # Germany commonly look). Country names in English and the local language, codes and big cities.
 # The UK is left out (not in the EU); add "united kingdom", "london" etc. if you want it.
@@ -2583,3 +2607,160 @@ name = "Richard Bergner"
 type = "personio"
 account = "richard-bergner-holding-gmbh-co-kg"
 domain = "jobs.personio.com"
+
+[[company]]
+name = "Merck KGaA"
+type = "workday"
+url = "https://msd.wd5.myworkdayjobs.com/SearchJobs"
+
+[[company]]
+name = "Grundfos"
+type = "rss"
+url = "https://jobs.grundfos.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Vossloh"
+type = "workday"
+url = "https://vossloh.wd3.myworkdayjobs.com/Vossloh_External_Careers"
+
+[[company]]
+name = "Valeo"
+type = "workday"
+url = "https://valeo.wd3.myworkdayjobs.com/en-EN/valeo_jobs"
+
+[[company]]
+name = "Toyota"
+type = "workday"
+url = "https://toyota.wd503.myworkdayjobs.com/TMNA"
+
+[[company]]
+name = "Debeka"
+type = "workday"
+url = "https://debeka.wd3.myworkdayjobs.com/de-DE/Karriere"
+
+[[company]]
+name = "Santander"
+type = "workday"
+url = "https://santander.wd3.myworkdayjobs.com/de-DE/SantanderCareers"
+
+[[company]]
+name = "Worldline"
+type = "rss"
+url = "https://jobs.worldline.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Postbank"
+type = "workday"
+url = "https://db.wd3.myworkdayjobs.com/de-DE/PBWebsite"
+
+[[company]]
+name = "Scalable Capital"
+type = "smartrecruiters"
+company = "ScalableGmbH"
+
+[[company]]
+name = "GE HealthCare"
+type = "phenom"
+url = "https://careers.gehealthcare.com/global/en"
+
+[[company]]
+name = "Sopra Steria"
+type = "smartrecruiters"
+company = "SopraSteria1"
+
+[[company]]
+name = "Adobe"
+type = "phenom"
+url = "https://careers.adobe.com/us/en"
+
+[[company]]
+name = "Cisco"
+type = "phenom"
+url = "https://careers.cisco.com/global/en"
+
+[[company]]
+name = "Autodesk"
+type = "eightfold"
+url = "https://jobs.autodesk.com"
+domain = "autodesk.com"
+location = "Germany"
+
+[[company]]
+name = "Canonical"
+type = "greenhouse"
+board = "canonical"
+
+[[company]]
+name = "Deepset"
+type = "ashby"
+board = "deepsetai"
+
+[[company]]
+name = "Shopware"
+type = "recruitee"
+account = "shopwareag"
+
+[[company]]
+name = "Avelios"
+type = "ashby"
+board = "avelios-medical"
+
+[[company]]
+name = "Supabase"
+type = "ashby"
+board = "supabase"
+
+[[company]]
+name = "Sumo Logic"
+type = "greenhouse"
+board = "sumologic"
+
+[[company]]
+name = "Amadeus"
+type = "workday"
+url = "https://amadeus.wd502.myworkdayjobs.com/jobs"
+
+[[company]]
+name = "Applied Intuition"
+type = "ashby"
+board = "applied"
+
+[[company]]
+name = "CompuGroup Medical"
+type = "workday"
+url = "https://cgm.wd3.myworkdayjobs.com/cgm"
+
+[[company]]
+name = "IFS"
+type = "smartrecruiters"
+company = "IFS1"
+
+[[company]]
+name = "Pulumi"
+type = "greenhouse"
+board = "pulumicorporation"
+
+[[company]]
+name = "RevenueCat"
+type = "ashby"
+board = "revenuecat"
+
+[[company]]
+name = "Runway"
+type = "ashby"
+board = "runway-ml"
+
+# All employers in Germany, from the Federal Employment Agency's Jobbörse (public job search).
+# Only tech / software / AI / data student jobs (only_field), newest first, published in the last day.
+[[company]]
+name = "Jobbörse Arbeitsagentur"
+type = "arbeitsagentur"
+only_field = true
+published_days = 1
+search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit", "Working Student", "Internship",
+          "Werkstudent KI", "Werkstudent Data", "Praktikum KI", "Praktikum Data"]
+
+[[company]]
+name = "Slack"
+type = "workday"
+url = "https://salesforce.wd12.myworkdayjobs.com/Slack"

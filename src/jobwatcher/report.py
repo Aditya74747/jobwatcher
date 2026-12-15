@@ -202,6 +202,8 @@ def careers_link(company: Company) -> str:
         return f"https://jobs.smartrecruiters.com/{o['company']}"
     if t == "eightfold":
         return f"{str(o['url']).rstrip('/')}/careers"
+    if t == "arbeitsagentur":
+        return "https://www.arbeitsagentur.de/jobsuche/suche?angebotsart=1&was=Werkstudent%20Informatik"
     if t == "phenom":
         return f"{str(o['url']).rstrip('/')}/search-results?keywords=Werkstudent"
     url = str(o.get("url", ""))

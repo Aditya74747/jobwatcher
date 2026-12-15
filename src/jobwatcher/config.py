@@ -16,11 +16,11 @@ from .models import Job
 
 DEFAULT_CONFIG = "config.toml"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
-                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "html")
+                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "html")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).
-SEARCHABLE = ("workday", "html", "eightfold", "phenom", "rss", "embedded")
+SEARCHABLE = ("workday", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur")
 
 
 class ConfigError(Exception):
@@ -72,6 +72,14 @@ def keyword_regex(keywords: list[str]) -> re.Pattern[str] | None:
     return re.compile("|".join(parts), re.IGNORECASE) if parts else None
 
 
+def _is_generic(title: str, student_words: re.Pattern[str] | None) -> bool:
+    """True for titles like "Werkstudent (m/w/d)" that name no field at all."""
+    rest = re.sub(r"\([^)]*\)|\b[mwdfx]\s*/\s*[mwdfx](\s*/\s*[mwdfx])?\b", " ", title)
+    if student_words:
+        rest = student_words.sub(" ", rest)
+    return len(re.sub(r"[^a-z]", "", rest)) < 4
+
+
 @dataclass
 class Filters:
     """Which new jobs are worth an alert. Empty lists mean 'allow everything'."""
@@ -83,12 +91,35 @@ class Filters:
     # a location that matches neither list (a small town such as "Weiterstadt") is kept rather
     # than dropped: missing a job is worse than one stray alert.
     outside: list[str] = field(default_factory=list)
+    # Fields of work that are not wanted (e.g. mechanical, production, electrical). A job whose
+    # title mentions one is dropped, unless the title also mentions a `field` word (a data or AI
+    # job in a production setting is kept).
+    avoid: list[str] = field(default_factory=list)
+    # Wanted fields: technology, software, AI and data words.
+    field: list[str] = field(default_factory=list)
+    # When true, a job must mention a `field` word (used for job boards of all employers).
+    only_field: bool = False
 
     def __post_init__(self) -> None:
         self._include = keyword_regex(self.include)
         self._exclude = keyword_regex(self.exclude)
         self._locations = keyword_regex(self.locations)
         self._outside = keyword_regex(self.outside)
+        self._avoid = keyword_regex(self.avoid)
+        self._field = keyword_regex(self.field)
+
+    def in_field(self, job: Job) -> bool:
+        """Does the job mention a wanted field? Its title counts; so do the search words that found
+        it (e.g. "Werkstudent KI"), and its listed occupation when the title says nothing more than
+        "Werkstudent (m/w/d)" (occupations can be wrong, so only then)."""
+        if not self._field:
+            return False
+        title = fold(job.title)
+        if self._field.search(title):
+            return True
+        if job.tags and self._field.search(fold(job.tags)):
+            return True
+        return bool(job.category and _is_generic(title, self._include) and self._field.search(fold(job.category)))
 
     def location_ok(self, location: str) -> bool:
         """True if a job at this location is wanted. An empty location is always kept."""
@@ -106,6 +137,10 @@ class Filters:
         if self._include and not self._include.search(title):
             return False
         if self._exclude and self._exclude.search(title):
+            return False
+        if self._avoid and self._avoid.search(title) and not self.in_field(job):
+            return False
+        if self.only_field and not self.in_field(job):
             return False
         return self.location_ok(job.location)
 
@@ -182,6 +217,9 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         exclude=_str_list(table["exclude"], f"{where}.exclude") if "exclude" in table else fallback.exclude,
         locations=_str_list(table["locations"], f"{where}.locations") if "locations" in table else fallback.locations,
         outside=_str_list(table["outside"], f"{where}.outside") if "outside" in table else fallback.outside,
+        avoid=_str_list(table["avoid"], f"{where}.avoid") if "avoid" in table else fallback.avoid,
+        field=_str_list(table["field"], f"{where}.field") if "field" in table else fallback.field,
+        only_field=bool(table.get("only_field", False)),
     )
 
 
@@ -215,7 +253,8 @@ def load(path: Path) -> Config:
                 f'Company "{name}" has type "{kind}"; use one of: {", ".join(SOURCE_TYPES)}'
             )
         options = {k: v for k, v in raw.items()
-                   if k not in ("name", "type", "enabled", "include", "exclude", "locations", "outside")}
+                   if k not in ("name", "type", "enabled", "include", "exclude", "locations", "outside",
+                                "avoid", "field", "only_field")}
         if kind in SEARCHABLE and "search" not in options and (terms_by_type.get(kind) or search_terms):
             options["search"] = terms_by_type.get(kind) or search_terms
         companies.append(Company(

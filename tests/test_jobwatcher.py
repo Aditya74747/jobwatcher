@@ -1156,3 +1156,43 @@ def test_failed_heavy_site_waits_its_interval(tmp_path, monkeypatch):
     check_once(cfg, store, [])       # failed a moment ago: not tried again until its interval passes
     assert calls == ["Acme"]
     store.close()
+
+
+# --- Federal Employment Agency source and the tech/AI/data field filter -------------------------
+
+def test_arbeitsagentur_reader(monkeypatch):
+    seen = []
+    def fake(url, headers=None):
+        seen.append((url, headers))
+        return {"maxErgebnisse": 1, "ergebnisliste": [{
+            "referenznummer": "10001-123-S", "stellenangebotsTitel": "Werkstudent Data Analytics (m/w/d)",
+            "firma": "Beispiel GmbH", "hauptberuf": "Informatiker/in",
+            "datumErsteVeroeffentlichung": "2026-12-15",
+            "stellenlokationen": [{"adresse": {"ort": "München", "land": "DEUTSCHLAND"}}]}]}
+    monkeypatch.setattr(sources, "get_json", fake)
+    [job] = sources.fetch_jobs(company("arbeitsagentur", search=["Werkstudent"]))
+    assert job.url == "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-123-S"
+    assert (job.location, job.employer, job.category) == ("München, Germany", "Beispiel GmbH", "Informatiker/in")
+    url, headers = seen[0]
+    assert "veroeffentlichtseit=1" in url and "zeitarbeit=false" in url and headers == {"X-API-Key": "jobboerse-jobsuche"}
+
+
+def test_field_and_avoid_filters():
+    f = Filters(include=["werkstud*", "*praktikum*"], avoid=["produktion*", "maschinenbau*", "elektrotechnik*"],
+                field=["software*", "ki", "data*", "datenanaly*", "informatik*"], only_field=True)
+    keep = [Job("1", "Werkstudent Softwareentwicklung", "u"), Job("2", "Werkstudent Marketing mit KI", "u"),
+            Job("3", "Werkstudent Datenanalyse in der Produktion", "u"),                 # data wins over production
+            Job("4", "Werkstudent (m/w/d)", "u", category="Informatiker/in"),          # generic title: occupation counts
+            Job("5", "Praktikum Vertrieb", "u", tags="Praktikum KI")]                  # found by an AI search
+    drop = [Job("6", "Werkstudent Marketing", "u"), Job("7", "Werkstudent Produktion", "u"),
+            Job("8", "Werkstudent Lager & Logistik", "u", category="Assistent/in - Informatik"),   # wrong occupation label
+            Job("9", "Praktikum Elektrotechnik", "u")]
+    assert [j.id for j in keep if not f.matches(j)] == []
+    assert [j.id for j in drop if f.matches(j)] == []
+    broad = Filters(include=["werkstud*"], avoid=["produktion*"], field=["data*"])   # company boards: no only_field
+    assert broad.matches(Job("10", "Werkstudent Marketing", "u")) and not broad.matches(Job("11", "Werkstudent Produktion", "u"))
+
+
+def test_alert_line_names_the_employer():
+    from jobwatcher.notify import _line
+    assert _line(Job("1", "Werkstudent IT", "u", "Berlin", employer="Acme GmbH")) == "Werkstudent IT – Acme GmbH (Berlin)"
