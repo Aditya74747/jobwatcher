@@ -1,0 +1,130 @@
+"""What one job alert says: built to be read in two seconds on a lock screen, by someone applying
+to many jobs in a row.
+
+    Title:   🎓 Thesis · Bosch
+    Message: Masterarbeit: KI-gestützte Bildverarbeitung
+             🤖 AI · 💻 Software
+             📍 Renningen, Germany · 🕒 posted 2 h ago
+             🗓 Start: Summer 2027
+             ⚠️ Pflichtpraktikum: usually only if your degree requires an internship
+
+The order is what decides whether to apply now: kind of job and company first, then the exact
+title, the field, place and freshness, then anything that could rule the job out.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+
+from .config import fold
+from .models import Job
+
+# (emoji, label, words), checked in order; a title can name two kinds ("Praktikum / Werkstudent").
+KINDS = [
+    ("🎓", "Thesis", r"thesis|abschlussarbeit|masterarbeit|bachelorarbeit|diplomarbeit|master ?arbeit"
+                    r"|tfm|tfg|memoire|tesi|praca dyplomowa|examensarbeit|abschlussthesis"),
+    ("🔬", "HiWi", r"hiwi|hilfskraft|tutor|research assistant|studentische assistenz|student research"),
+    ("🧪", "Internship", r"praktik\w*|pflichtpraktik\w*|intern|interns|internship\w*|stage|stagiaire|tirocin\w*"
+                        r"|practicas|practica|praktykant\w*|staz\w*|stazysta|stagair\w*|praktikant\w*|placement"),
+    ("💼", "Werkstudent", r"werkstudent\w*|working student|studentische\w* (mitarbeit\w*|aushilfe)"
+                         r"|student (job|worker|employee|assistant)|studentenjob|minijob|student\w* mitarbeiter\w*"),
+]
+FIELDS = [
+    ("🤖", "AI", r"ai|ki|ia|artificial intelligence|kunstliche intelligenz|machine learning|ml|deep learning|llm\w*"
+                r"|genai|generative|computer vision|nlp|neural|data science|data scientist"),
+    ("📊", "Data", r"data|daten\w*|analytics|analyst\w*|analys\w*|business intelligence|bi|statisti\w*|reporting"
+                  r"|power bi|sql|tableau|dashboard\w*"),
+    ("💻", "Software", r"software\w*|develop\w*|entwickl\w*|programm\w*|backend|frontend|full ?stack|devops"
+                      r"|cloud|web|app|apps|it|informatik|coding|python|java"),
+]
+_REMOTE = re.compile(r"(?<!\w)(remote|hybrid|home ?office|mobiles arbeiten|teletravail|telelavoro)(?!\w)")
+_MANDATORY = re.compile(r"pflichtpraktik\w*|mandatory internship|curricular|stage obligatoire")
+_START = re.compile(
+    r"(?:summer|winter|spring|fall|autumn|sommer|fruhjahr|herbst|ws|ss)\s*(?:semester\s*)?(?:20)?\d\d(?:/\d\d)?(?!\d)"
+    r"|(?:ab|from|start(?:ing)?(?: in)?|starting|beginn)\s+(?:\w+\s+)?20\d\d"
+    r"|(?:jan|feb|mar|marz|apr|may|mai|jun|jul|aug|sep|oct|okt|nov|dec|dez)\w*\.?\s+20\d\d"
+    r"|(?:q[1-4])\s*20\d\d")
+_DURATION = re.compile(r"(?<!\w)(\d{1,2})\s*(?:-\s*\d{1,2}\s*)?(monat\w*|months?|mois|mesi|meses|miesi\w*)(?!\w)")
+
+
+def _find(table: list[tuple[str, str, str]], text: str) -> list[tuple[str, str]]:
+    return [(emoji, label) for emoji, label, words in table if re.search(rf"(?<!\w)({words})(?!\w)", text)]
+
+
+def _when(posted: str, now: datetime) -> str:
+    """'posted 3 h ago', 'posted today', 'posted 4 days ago'; '' if the source gives no date."""
+    if not posted:
+        return ""
+    try:
+        when = datetime.fromisoformat(posted.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            when = parsedate_to_datetime(posted)
+        except (TypeError, ValueError):
+            return ""
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    if len(posted.strip()) <= 10:              # a date without a time: count in days
+        days = (now.date() - when.date()).days
+        return "" if days < 0 else "posted today" if days == 0 else \
+            "posted yesterday" if days == 1 else f"posted {days} days ago"
+    hours = (now - when).total_seconds() / 3600
+    if hours < 0:
+        return ""
+    if hours < 1:
+        return "posted just now"
+    if hours < 24:
+        return f"posted {int(hours)} h ago"
+    days = int(hours // 24)
+    return "posted yesterday" if days == 1 else f"posted {days} days ago"
+
+
+def describe(company: str, job: Job, openings: int = 1, now: datetime | None = None) -> tuple[str, str]:
+    """(title, message) of the alert for one job."""
+    now = now or datetime.now(timezone.utc)
+    text = fold(job.title)
+    kinds = _find(KINDS, text)
+    if len(kinds) > 1 and kinds[0][1] == "Thesis":
+        kinds = kinds[:1]                      # "Praktikum mit Abschlussarbeit" is a thesis
+    emoji = kinds[0][0] if kinds else "📌"
+    kind = " / ".join(label for _, label in kinds[:2]) or "Student job"
+    employer = job.employer or company
+    title = f"{emoji} {kind} · {employer}"
+
+    # "Copy of" is left by some job systems when a job is posted again; it says nothing to you.
+    lines = [re.sub(r"^\s*(copy of|kopie von)\s+", "", job.title, flags=re.I)]
+    fields = _find(FIELDS, text + " " + fold(job.category))
+    if fields:
+        lines.append(" · ".join(f"{e} {label}" for e, label in fields))
+    where = []
+    if job.location:
+        where.append(f"📍 {job.location}")
+    if _REMOTE.search(text + " " + fold(job.location)):
+        where.append("🏠 remote/hybrid")
+    age = _when(job.posted, now)
+    if age:
+        where.append(f"🕒 {age}")
+    if where:
+        lines.append(" · ".join(where))
+    timing = []
+    # Show the words as the title writes them, unless folding changed its length (e.g. "ß").
+    shown = job.title if len(job.title) == len(text) else text
+    start = _START.search(text)
+    if start:
+        timing.append(f"🗓 Start: {shown[start.start():start.end()].strip()}")
+    duration = _DURATION.search(text)
+    if duration:
+        timing.append(f"⏳ {shown[duration.start():duration.end()].strip()}")
+    if timing:
+        lines.append(" · ".join(timing))
+    if openings > 1:
+        lines.append(f"👥 {openings} openings like this")
+    if _MANDATORY.search(text):
+        lines.append("⚠️ Mandatory internship: usually only if your degree requires one")
+    if job.note:
+        lines.append(job.note)
+    if job.employer:
+        lines.append(f"via {company}")
+    return title, "\n".join(lines)

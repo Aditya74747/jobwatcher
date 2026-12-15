@@ -222,6 +222,9 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                 if age is not None and age >= REPOST_MAX_DAYS:
                     result.reposts.setdefault(company.name, []).append((j, age))
                     log.info("REPOST (first up %d days ago, not alerted)  %s | %s", age, company.name, j.title)
+                elif age is not None:
+                    when = "today" if age == 0 else "1 day ago" if age == 1 else f"{age} days ago"
+                    fresh.append(replace(j, note=f"↻ Reposted: first copy went up {when}"))
                 else:
                     fresh.append(j)
             matching = fresh

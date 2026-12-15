@@ -14,6 +14,7 @@ from email.message import EmailMessage
 from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
+from .alert_text import describe
 from .config import ConfigError, resolve_secret
 from .http import post_json
 from .models import Job
@@ -52,10 +53,8 @@ class PushStyle(Notifier):
         ordered = list(groups.values())
         for same in ordered[:MAX_SEPARATE]:
             job = same[0]
-            if len(same) == 1:
-                self.push(f"New job at {company}", _line(job), job.url)
-            else:
-                self.push(f"{len(same)} openings at {company}", f"{_line(job)}\n{len(same)} openings", job.url)
+            title, message = describe(company, job, openings=len(same))
+            self.push(title, message, job.url)
         rest = ordered[MAX_SEPARATE:]
         if rest:
             self.push_list(f"{sum(len(g) for g in rest)} more new jobs at {company}", [g[0] for g in rest])
@@ -139,7 +138,7 @@ class Ntfy(PushStyle):
         headers = {"Authorization": f"Bearer {self.token}"} if self.token else None
         payload: dict[str, Any] = {
             "topic": self.topic, "title": title, "message": message,
-            "priority": self.priority, "tags": ["briefcase"],
+            "priority": self.priority,
         }
         if url:
             payload["click"] = url
@@ -152,7 +151,7 @@ class Ntfy(PushStyle):
         lines = [f"- [{md(j.title)}]({j.url})" + (f" ({md(j.location)})" if j.location else "") for j in jobs]
         headers = {"Authorization": f"Bearer {self.token}"} if self.token else None
         post_json(self.server, {"topic": self.topic, "title": title, "message": "\n".join(lines),
-                                "markdown": True, "priority": self.priority, "tags": ["briefcase"],
+                                "markdown": True, "priority": self.priority,
                                 "click": jobs[0].url}, headers=headers)
 
 

@@ -1087,9 +1087,9 @@ def test_each_job_gets_its_own_notification_and_link():
              [Job(f"c{i}", "alternance 12 mois support production", f"https://s/c{i}", "Aramon, France") for i in range(6)]
     ch.send("Sanofi", sanofi)
     assert [(t, u) for t, _, u in ch.sent] == [
-        ("New job at Sanofi", "https://s/a"),
-        ("New job at Sanofi", "https://s/b"),
-        ("6 openings at Sanofi", "https://s/c0")]          # identical openings: one notification
+        ("🧪 Internship · Sanofi", "https://s/a"),
+        ("🧪 Internship · Sanofi", "https://s/b"),
+        ("📌 Student job · Sanofi", "https://s/c0")]       # identical openings: one notification
     assert "6 openings" in ch.sent[2][1]
 
 
@@ -1458,3 +1458,32 @@ def test_jobs_posted_again_long_after_the_first_copy_are_ghost_jobs(tmp_path):
     assert repost_age_days(store, company, brand_new, {"7"}, now) is None
     agency = Company(name="Acme", type="arbeitsagentur", options={}, filters=Filters())
     assert repost_age_days(store, agency, again, {"4"}, now) is None               # many employers share titles
+
+
+def test_alerts_say_kind_field_place_and_freshness_at_a_glance():
+    from datetime import datetime, timezone
+
+    from jobwatcher.alert_text import describe
+
+    now = datetime(2026, 12, 15, 17, 45, tzinfo=timezone.utc)
+    title, msg = describe("Bosch", Job("1", "Pflichtpraktikum Agile Softwareentwicklung & KI", "u",
+                                       "Abstatt, Germany", "2026-12-15T15:10:06Z"), now=now)
+    assert title == "🧪 Internship · Bosch"
+    assert msg.splitlines() == [
+        "Pflichtpraktikum Agile Softwareentwicklung & KI",
+        "🤖 AI · 💻 Software",
+        "📍 Abstatt, Germany · 🕒 posted 2 h ago",
+        "⚠️ Mandatory internship: usually only if your degree requires one"]
+    # A thesis inside an internship is a thesis; the Agency names the real employer.
+    title, msg = describe("Jobbörse Arbeitsagentur", Job(
+        "2", "Praktikum mit Masterarbeit Machine Learning (Summer 27)", "u", "Hamburg", "2026-12-14",
+        employer="Otto Group", note="↻ Reposted: first copy went up 12 days ago"), openings=3, now=now)
+    assert title == "🎓 Thesis · Otto Group"
+    assert "🕒 posted yesterday" in msg and "🗓 Start: Summer 27" in msg and "👥 3 openings like this" in msg
+    assert msg.endswith("↻ Reposted: first copy went up 12 days ago\nvia Jobbörse Arbeitsagentur")
+    title, msg = describe("SAP", Job("3", "Copy of Working Student Data Engineering – hybrid", "u"), now=now)
+    assert title == "💼 Werkstudent · SAP"
+    assert msg.splitlines()[0] == "Working Student Data Engineering – hybrid"
+    assert "🏠 remote/hybrid" in msg
+    title, msg = describe("Sanofi", Job("4", "Stage 6 mois - Data Scientist IA générative", "u", "Lyon"), now=now)
+    assert title.startswith("🧪 Internship") and "🤖 AI · 📊 Data" in msg and "⏳ 6 mois" in msg

@@ -17,3 +17,4 @@ class Job:
     employer: str = field(default="", compare=False)
     category: str = field(default="", compare=False)
     tags: str = field(default="", compare=False)
+    note: str = field(default="", compare=False)      # extra line for the alert, e.g. "reposted"
