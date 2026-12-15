@@ -1034,3 +1034,24 @@ def test_search_terms_by_platform(tmp_path):
                     '[[company]]\nname = "P"\ntype = "phenom"\nurl = "https://p.com/global/en"\n', encoding="utf-8")
     w, p = load(path).companies
     assert w.options["search"] == ["A"] and p.options["search"] == ["A", "B", "C"]
+
+
+def test_workflow_file_is_strictly_valid():
+    """GitHub rejects a workflow with a duplicated key (e.g. two `if:`), which plain YAML parsers accept."""
+    import yaml
+
+    class Strict(yaml.SafeLoader):
+        pass
+
+    def no_duplicates(loader, node, deep=False):
+        keys = [loader.construct_object(k, deep=deep) for k, _ in node.value]
+        dupes = {k for k in keys if keys.count(k) > 1}
+        assert not dupes, f"duplicate keys {dupes} at line {node.start_mark.line + 1}"
+        return yaml.SafeLoader.construct_mapping(loader, node, deep)
+
+    Strict.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, no_duplicates)
+    workflow = Path(__file__).parent.parent / ".github" / "workflows" / "watch.yml"
+    data = yaml.load(workflow.read_text(encoding="utf-8"), Loader=Strict)
+    steps = data["jobs"]["check"]["steps"]
+    names = [s.get("name") for s in steps]
+    assert "Check the pause switch" in names and "Start the next run (fallback while the schedule is not firing)" in names
