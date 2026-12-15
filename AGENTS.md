@@ -137,4 +137,4 @@ A round lasts as long as its **longest single-site queue**, because each site ge
   - Miele, Amprion and 50Hertz: a Typesense API that needs a key from the page; probably skip.
 - **No data in the page:** Mercedes, Porsche, Commerzbank, dm, Lufthansa, Airbus, Amazon and Daimler Truck. They stay manual in `CAREER-SITES.md`.
 - **GitHub schedule:** had not fired for hours. The self-starting chain (last workflow step) needs one manual "Run workflow" to begin. Check the run list via the public API.
-- **Paused:** runs are paused by the `PAUSED` file in the repository root, at the owner's request (overnight). Delete it, then click "Run workflow" to resume.
+- **Pause switch:** create a file named `PAUSED` in the repository root to stop all runs (no checks, no next run); delete it and click "Run workflow" to resume.
