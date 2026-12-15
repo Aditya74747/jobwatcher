@@ -2967,3 +2967,43 @@ board = "zoominfo"
 name = "zscaler"
 type = "greenhouse"
 board = "zscaler"
+
+[[company]]
+name = "Allane"
+type = "personio"
+account = "allane"
+
+[[company]]
+name = "Baker Tilly"
+type = "recruitee"
+account = "bakertilly"
+
+[[company]]
+name = "Blackwave"
+type = "personio"
+account = "blackwave"
+
+[[company]]
+name = "Bloomwell Group"
+type = "greenhouse"
+board = "bloomwell"
+
+[[company]]
+name = "ee technik"
+type = "recruitee"
+account = "eetechnik"
+
+[[company]]
+name = "HUBER"
+type = "personio"
+account = "huber"
+
+[[company]]
+name = "Randstad Deutschland"
+type = "personio"
+account = "randstad"
+
+[[company]]
+name = "ValueNet Group"
+type = "personio"
+account = "valuenet-group"
