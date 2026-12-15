@@ -1,0 +1,77 @@
+# jobwatcher settings
+#
+# The easiest way to add a company is:
+#     uv run jobwatcher add https://company.com/careers
+# which works out the hiring platform and adds a [[company]] block below.
+
+[settings]
+# How often to check, in minutes. 5 to 15 is a good range.
+interval_minutes = 10
+# Where seen jobs are remembered (relative to this file).
+database = "jobwatcher.db"
+# On a company's first check, its current jobs are saved without alerts,
+# so you only hear about jobs posted after that. Set true to get alerts for them too.
+notify_existing_on_first_run = false
+
+
+# Which new jobs deserve an alert. Matching ignores upper/lower case.
+# Empty lists allow everything. A [[company]] block can set its own
+# include / exclude / locations to replace these for that company.
+[filters]
+# Alert only if the job title contains at least one of these words.
+include = []            # e.g. ["engineer", "developer", "data", "analyst"]
+# Never alert if the title contains any of these.
+exclude = []            # e.g. ["intern", "principal", "director"]
+# Alert only if the location contains one of these (jobs with no location are kept).
+locations = []          # e.g. ["remote", "india", "bengaluru", "bangalore", "pune"]
+
+
+# ---- Where alerts go: enable as many as you like ----------------------
+
+# Pop-up on this computer. Click it to open the job.
+[notify.desktop]
+enabled = true
+
+# Push to your phone, free: install the "ntfy" app, subscribe to a topic name
+# that nobody could guess, and put the same name here.
+[notify.ntfy]
+enabled = false
+topic = "jobwatcher-change-me-to-something-random"
+server = "https://ntfy.sh"
+
+# Telegram: create a bot with @BotFather, send it a message, then find your chat id.
+# "env:NAME" reads the value from an environment variable, so secrets stay out of this file.
+[notify.telegram]
+enabled = false
+bot_token = "env:TELEGRAM_BOT_TOKEN"
+chat_id = "env:TELEGRAM_CHAT_ID"
+
+# Email. For Gmail, create an App Password (Google account > Security) and use it as the password.
+[notify.email]
+enabled = false
+smtp_host = "smtp.gmail.com"
+smtp_port = 465
+username = "you@gmail.com"
+password = "env:JOBWATCHER_SMTP_PASSWORD"
+to = "you@gmail.com"
+
+
+# ---- Companies to watch -----------------------------------------------
+#
+# type = "greenhouse"       board = "<name in boards.greenhouse.io/NAME>"
+# type = "lever"            site = "<name in jobs.lever.co/NAME>"   (region = "eu" for jobs.eu.lever.co)
+# type = "ashby"            board = "<name in jobs.ashbyhq.com/NAME>"
+# type = "workday"          url = "https://company.wd5.myworkdayjobs.com/SiteName"   (optional: search = "engineer")
+# type = "smartrecruiters"  company = "<name in jobs.smartrecruiters.com/NAME>"
+# type = "workable"         account = "<name in apply.workable.com/NAME>"
+# type = "html"             url = "https://company.com/careers"
+#                           (optional: link_pattern = a regular expression that job links match)
+#
+# Add `enabled = false` to pause a company.
+#
+# Example:
+# [[company]]
+# name = "Example Co"
+# type = "greenhouse"
+# board = "exampleco"
+# include = ["backend", "python"]   # optional, replaces [filters].include for this company

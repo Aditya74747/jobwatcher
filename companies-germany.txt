@@ -1,0 +1,234 @@
+# Companies in Germany that hire many working students, interns and thesis students.
+# Load them with:   uv run jobwatcher add-many companies-germany.txt --report failed.txt
+# Each line:  Name | careers URL or board name [| type] [| key=value ...]
+# A company listed twice is tried in order; the first line that works is used.
+# {search} in a URL is replaced by each of [settings].search_terms.
+
+# ---- Large employers: industry, automotive, tech -------------------------------
+Siemens | https://jobs.siemens.com/en_US/externaljobs/SearchJobs/{search} | html | link_pattern=/externaljobs/JobDetail/\d+$
+Siemens Energy | https://jobs.siemens-energy.com/en_US/jobs/SearchJobs/{search} | html | link_pattern=/JobDetail/\d+$
+Siemens Energy | https://jobs.siemens-energy.com/
+Siemens Healthineers | https://jobs.siemens-healthineers.com/global/en | phenom
+Bosch | BoschGroup | smartrecruiters | country=de
+Infineon | https://jobs.infineon.com | eightfold | domain=infineon.com | location=Germany
+Vodafone Germany | https://jobs.vodafone.com | eightfold | domain=vodafone.com | location=Germany
+DHL Group | https://careers.dhl.com/eu/de | phenom
+Merck | https://careers.merckgroup.com/global/en | phenom
+PwC Germany | https://jobs.pwc.de/de/en | phenom
+HelloFresh | https://careers.hellofresh.com/global/en | phenom
+Fraunhofer | https://jobs.fraunhofer.de/search/?q={search}&sortColumn=referencedate&sortDirection=desc | html | link_pattern=/job/[^/]+/\d+/?$
+Deutsche Bank | https://db.wd3.myworkdayjobs.com/DBWebsite | workday
+Accenture | https://accenture.wd103.myworkdayjobs.com/AccentureCareers | workday
+DATEV | https://datev.wd3.myworkdayjobs.com/de-DE/Datev_Careers | workday
+thyssenkrupp Steel | https://steeleurope.wd3.myworkdayjobs.com/Job_Board | workday
+ZF | https://jobs.zf.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc | html | link_pattern=/job/[^/]+/\d+/?$
+E.ON | https://jobs.eon.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc | html | link_pattern=/job/[^/]+/\d+/?$
+BASF | https://jobs.basf.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc | html | link_pattern=/job/[^/]+/\d+/?$
+BASF | https://www.basf.com/global/de/careers/jobs
+Knorr-Bremse | https://jobs.knorr-bremse.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc | html | link_pattern=/job/[^/]+/\d+/?$
+Knorr-Bremse | https://www.knorr-bremse.com/de/karriere/
+Brose | https://jobs.brose.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc | html | link_pattern=/job/[^/]+/\d+/?$
+Brose | https://www.brose.com/de-de/karriere/
+Rewe Group | https://karriere.rewe-group.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc | html | link_pattern=/job/[^/]+/\d+/?$
+Lidl | https://jobs.lidl.de/
+Mercedes-Benz | https://jobs.mercedes-benz.com/
+Volkswagen | https://jobs.volkswagen-group.com/
+Allianz | https://careers.allianz.com/
+Porsche | https://jobs.porsche.com/
+Continental | https://jobs.continental.com/
+Commerzbank | https://jobs.commerzbank.com/
+Munich Re | https://www.munichre.com/de/karriere.html
+MTU Aero Engines | https://www.mtu.de/careers/
+Evonik | https://careers.evonik.com/
+Henkel | https://www.henkel.de/karriere/jobs-und-bewerbung
+Beiersdorf | https://www.beiersdorf.de/karriere
+adidas | https://careers.adidas-group.com/
+Puma | https://about.puma.com/en/careers
+Zeiss | https://www.zeiss.de/corporate/karriere.html
+Carl Zeiss SMT | https://www.zeiss.de/semiconductor-manufacturing-technology/karriere.html
+Fresenius | https://karriere.fresenius.de/
+DZ Bank | https://karriere.dzbank.de/
+Otto Group | https://www.ottogroup.com/de/karriere
+dm | https://www.dm-jobs.com/
+Telefonica Germany | https://www.telefonica.de/karriere.html
+Diehl | https://www.diehl.com/career/de/
+OHB | https://www.ohb.de/de/karriere
+RWE | https://www.rwe.com/karriere/
+EnBW | https://www.enbw.com/karriere/
+KPMG Germany | https://kpmg.com/de/de/home/karriere.html
+Deloitte Germany | https://www2.deloitte.com/de/de/careers.html
+EY Germany | https://www.ey.com/de_de/careers
+Zalando | https://jobs.zalando.com/
+Delivery Hero | DeliveryHero | smartrecruiters | country=de
+Auto1 Group | Auto1 | smartrecruiters | country=de
+Sixt | Sixt | smartrecruiters | country=de
+MediaMarktSaturn | MediaMarktSaturn | smartrecruiters | country=de
+Henkel | Henkel | smartrecruiters | country=de
+Continental | ContinentalAG | smartrecruiters | country=de
+Kaufland | Kaufland | smartrecruiters | country=de
+IKEA Germany | IKEA | smartrecruiters | country=de
+Ubisoft Blue Byte | Ubisoft2 | smartrecruiters | country=de
+Wolt | Wolt | smartrecruiters | country=de
+Free Now | FREENOW | smartrecruiters | country=de
+Visa | Visa | smartrecruiters | country=de
+Bosch Rexroth | BoschRexroth | smartrecruiters | country=de
+
+# ---- Tech companies and scale-ups (Greenhouse) ---------------------------------
+Celonis | celonis | greenhouse
+N26 | n26 | greenhouse
+SumUp | sumup | greenhouse
+Contentful | contentful | greenhouse
+GetYourGuide | getyourguide | greenhouse
+Trade Republic | traderepublicbank | greenhouse
+Raisin | raisin | greenhouse
+Scalable Capital | scalablecapital | greenhouse
+Taxfix | taxfix | greenhouse
+Mambu | mambu | greenhouse
+Babbel | babbel | greenhouse
+Sennder | sennder | greenhouse
+Forto | forto | greenhouse
+Wefox | wefox | greenhouse
+Solaris | solarisbank | greenhouse
+idealo | idealo | greenhouse
+Flix | flix | greenhouse
+Omio | omio | greenhouse
+Smava | smava | greenhouse
+Ottonova | ottonova | greenhouse
+commercetools | commercetools | greenhouse
+Staffbase | staffbase | greenhouse
+Adjust | adjust | greenhouse
+OneFootball | onefootball | greenhouse
+Ada Health | adahealth | greenhouse
+Isar Aerospace | isaraerospace | greenhouse
+Enpal | enpal | greenhouse
+1KOMMA5 | 1komma5grad | greenhouse
+Billie | billie | greenhouse
+Pliant | pliant | greenhouse
+Finn | finn | greenhouse
+Personio | personio | greenhouse
+HelloFresh | hellofresh | greenhouse
+Delivery Hero | deliveryhero | greenhouse
+Zalando | zalando | greenhouse
+Signavio | signavio | greenhouse
+Spryker | spryker | greenhouse
+Thermondo | thermondo | greenhouse
+Clark | clark | greenhouse
+Navvis | navvis | greenhouse
+Lilium | lilium | greenhouse
+Volocopter | volocopter | greenhouse
+Holidu | holidu | greenhouse
+Freeletics | freeletics | greenhouse
+Bryter | bryter | greenhouse
+Agicap | agicap | greenhouse
+Choco | choco | greenhouse
+Kontist | kontist | greenhouse
+Vivid Money | vividmoney | greenhouse
+Upvest | upvest | greenhouse
+Grover | grover | greenhouse
+Hometogo | hometogo | greenhouse
+Researchgate | researchgate | greenhouse
+Klarna | klarna | greenhouse
+Miro | realtimeboardglobal | greenhouse
+Datadog | datadog | greenhouse
+MongoDB | mongodb | greenhouse
+Stripe | stripe | greenhouse
+Airbnb | airbnb | greenhouse
+Twilio | twilio | greenhouse
+Cloudflare | cloudflare | greenhouse
+Elastic | elastic | greenhouse
+GitLab | gitlab | greenhouse
+Databricks | databricks | greenhouse
+Pinterest | pinterest | greenhouse
+Unity | unity3d | greenhouse
+Riot Games | riotgames | greenhouse
+Booking.com | bookingcom | greenhouse
+Siemens Mobility | siemensmobility | greenhouse
+Zeiss Digital | zeissdigitalinnovationpartners | greenhouse
+DeepL | deepl | greenhouse
+Helsing | helsing | greenhouse
+Quantum Systems | quantumsystems | greenhouse
+Parloa | parloa | greenhouse
+Aleph Alpha | alephalpha | greenhouse
+Black Forest Labs | blackforestlabs | greenhouse
+Hive | hive | greenhouse
+Tado | tado | greenhouse
+Sumup | sumup | greenhouse
+Tier Dott | tier | greenhouse
+Mobile.de | mobilede | greenhouse
+Check24 | check24 | greenhouse
+Trivago | trivago | greenhouse
+Zattoo | zattoo | greenhouse
+Bolt | bolt | greenhouse
+Moia | moia | greenhouse
+
+# ---- Tech companies and scale-ups (Ashby / Lever / Personio / Recruitee) -------
+DeepL | deepl | ashby
+Helsing | helsing | ashby
+Parloa | parloa | ashby
+Aleph Alpha | aleph-alpha | ashby
+Black Forest Labs | blackforestlabs | ashby
+n8n | n8n | ashby
+Langfuse | langfuse | ashby
+Trade Republic | trade-republic | ashby
+Pliant | pliant | ashby
+Tacto | tacto | ashby
+Cognigy | cognigy | ashby
+Enpal | enpal | ashby
+1KOMMA5 | 1komma5 | ashby
+Finn | finn | ashby
+Upvest | upvest | ashby
+Scalable Capital | scalable-capital | ashby
+Moss | moss | ashby
+Buena | buena | ashby
+Quantum Systems | quantum-systems | ashby
+Isar Aerospace | isar-aerospace | ashby
+Marvel Fusion | marvelfusion | ashby
+Proxima Fusion | proximafusion | ashby
+Neura Robotics | neura-robotics | ashby
+Agile Robots | agile-robots | ashby
+Sereact | sereact | ashby
+Tado | tado | ashby
+OpenAI | openai | ashby
+Notion | notion | ashby
+Ramp | ramp | ashby
+Revolut | revolut | lever
+Palantir | palantir | lever
+Spotify | spotify | lever
+Zalando | zalando | lever
+Wolt | wolt | lever
+Pitch | pitch | lever
+Climatepartner | climatepartner | lever
+Kry | kry | lever
+Cariad | cariad | lever
+Quantum Systems | quantum-systems | personio
+Isar Aerospace | isar-aerospace | personio
+1KOMMA5 | 1komma5grad | personio
+Enpal | enpal | personio
+Personio | personio | personio
+Tado | tado | personio
+Sono Motors | sonomotors | personio
+Volocopter | volocopter | personio
+Lilium | lilium | personio
+Konux | konux | personio
+Twaice | twaice | personio
+Celonis | celonis | personio
+Bryter | bryter | personio
+Navvis | navvis | personio
+Neura Robotics | neura-robotics | personio
+Magazino | magazino | personio
+Franka Robotics | franka | personio
+Agile Robots | agile-robots | personio
+Ottobock | ottobock | personio
+Holidu | holidu | personio
+Smartpatient | smartpatient | personio
+Flink | flink | personio
+Gorillas | gorillas | personio
+Doctolib | doctolib | personio
+Sennder | sennder | personio
+Taxdoo | taxdoo | personio
+Pitch | pitch | recruitee
+Studitemps | studitemps | personio
+
+# ---- Checked by hand: job links are on the page --------------------------------
+adidas | https://jobs.adidas-group.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc | html | link_pattern=/job/[^/]+/\d+
+MTU Aero Engines | https://www.mtu.de/careers/online-job-market/ | html | link_pattern=/(stellenanzeige|job-posting)/

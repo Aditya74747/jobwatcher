@@ -1,0 +1,430 @@
+"""Read the current job list for a company, one reader per hiring platform.
+
+Most career pages are hosted by an applicant-tracking system (ATS) that also
+publishes the same jobs as JSON. Reading that JSON is faster and far more
+reliable than scraping the page, and shows a posting as soon as it goes live.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from urllib.parse import quote, urlencode, urljoin, urlparse
+from xml.etree import ElementTree
+
+from .config import Company, ConfigError
+from .http import FetchError, get_json, get_text, post_json, request
+from .models import Job
+
+MAX_PAGES = 50  # safety cap on pagination
+
+
+def fetch_jobs(company: Company) -> list[Job]:
+    reader = READERS[company.type]
+    jobs = reader(company)
+    # De-duplicate by id, keeping the first.
+    unique: dict[str, Job] = {}
+    for job in jobs:
+        unique.setdefault(job.id, job)
+    return list(unique.values())
+
+
+def _join(*parts: object) -> str:
+    return ", ".join(str(p).strip() for p in parts if p and str(p).strip())
+
+
+# --- Greenhouse -----------------------------------------------------------
+
+def greenhouse(c: Company) -> list[Job]:
+    board = c.require("board")
+    data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{quote(board)}/jobs")
+    return [
+        Job(
+            id=str(j["id"]),
+            title=(j.get("title") or "").strip(),
+            url=j.get("absolute_url") or "",
+            location=((j.get("location") or {}).get("name") or "").strip(),
+            posted=j.get("first_published") or j.get("updated_at") or "",
+        )
+        for j in data.get("jobs", [])
+    ]
+
+
+# --- Lever ----------------------------------------------------------------
+
+def lever(c: Company) -> list[Job]:
+    site = c.require("site")
+    host = "api.eu.lever.co" if str(c.options.get("region", "")).lower() == "eu" else "api.lever.co"
+    data = get_json(f"https://{host}/v0/postings/{quote(site)}?mode=json")
+    jobs = []
+    for j in data:
+        cats = j.get("categories") or {}
+        created = j.get("createdAt")
+        posted = (
+            datetime.fromtimestamp(created / 1000, tz=timezone.utc).isoformat()
+            if isinstance(created, (int, float)) else ""
+        )
+        jobs.append(Job(
+            id=str(j["id"]),
+            title=(j.get("text") or "").strip(),
+            url=j.get("hostedUrl") or "",
+            location=cats.get("location") or "",
+            posted=posted,
+        ))
+    return jobs
+
+
+# --- Ashby ----------------------------------------------------------------
+
+def ashby(c: Company) -> list[Job]:
+    board = c.require("board")
+    data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{quote(board)}")
+    jobs = []
+    for j in data.get("jobs", []):
+        if j.get("isListed") is False:
+            continue
+        loc = j.get("location") or ""
+        if j.get("isRemote") and "remote" not in loc.lower():
+            loc = _join(loc, "Remote")
+        jobs.append(Job(
+            id=str(j.get("id") or j.get("jobUrl")),
+            title=(j.get("title") or "").strip(),
+            url=j.get("jobUrl") or j.get("applyUrl") or "",
+            location=loc,
+            posted=j.get("publishedAt") or "",
+        ))
+    return jobs
+
+
+# --- SmartRecruiters ------------------------------------------------------
+
+def _search_terms(c: Company) -> list[str]:
+    """Search words to send to the platform; [""] means fetch everything."""
+    s = c.options.get("search")
+    if not s:
+        return [""]
+    return [s] if isinstance(s, str) else [str(t) for t in s]
+
+
+def smartrecruiters(c: Company) -> list[Job]:
+    company_id = c.require("company")
+    country = str(c.options.get("country", "")).lower()
+    jobs: list[Job] = []
+    for term in _search_terms(c):
+        offset, limit = 0, 100
+        for _ in range(MAX_PAGES):
+            params = {"limit": limit, "offset": offset}
+            if term:
+                params["q"] = term
+            if country:
+                params["country"] = country
+            data = get_json(f"https://api.smartrecruiters.com/v1/companies/{quote(company_id)}/postings?"
+                            + urlencode(params))
+            page = data.get("content", [])
+            for j in page:
+                loc = j.get("location") or {}
+                location = loc.get("fullLocation") or _join(loc.get("city"), loc.get("region"), loc.get("country"))
+                if loc.get("remote") and "remote" not in location.lower():
+                    location = _join(location, "Remote")
+                jobs.append(Job(
+                    id=str(j["id"]),
+                    title=(j.get("name") or "").strip(),
+                    url=f"https://jobs.smartrecruiters.com/{quote(company_id)}/{j['id']}",
+                    location=location,
+                    posted=j.get("releasedDate") or "",
+                ))
+            offset += limit
+            if not page or offset >= int(data.get("totalFound", 0)):
+                break
+    return jobs
+
+
+# --- Personio (common at German startups and mid-sized companies) ------------
+
+def personio(c: Company) -> list[Job]:
+    account = c.require("account")
+    domain = str(c.options.get("domain") or "jobs.personio.de")
+    base = f"https://{quote(account)}.{domain}"
+    try:
+        root = ElementTree.fromstring(request(f"{base}/xml?language=en"))
+    except ElementTree.ParseError as e:
+        raise FetchError(f"{base}/xml did not return a job list") from e
+    jobs = []
+    for pos in root.iter("position"):
+        def text(tag: str) -> str:
+            el = pos.find(tag)
+            return (el.text or "").strip() if el is not None and el.text else ""
+        job_id = text("id")
+        if not job_id:
+            continue
+        offices = [text("office")] + [
+            (o.text or "").strip() for o in pos.findall("additionalOffices/office") if o.text
+        ]
+        jobs.append(Job(
+            id=job_id,
+            title=text("name"),
+            url=f"{base}/job/{job_id}",
+            location=_join(*dict.fromkeys(o for o in offices if o)),
+            posted=text("createdAt"),
+        ))
+    return jobs
+
+
+# --- Recruitee --------------------------------------------------------------
+
+def recruitee(c: Company) -> list[Job]:
+    account = c.require("account")
+    data = get_json(f"https://{quote(account)}.recruitee.com/api/offers/")
+    jobs = []
+    for j in data.get("offers", []):
+        if j.get("status") not in (None, "published"):
+            continue
+        location = j.get("location") or _join(j.get("city"), j.get("country"))
+        if j.get("remote") and "remote" not in location.lower():
+            location = _join(location, "Remote")
+        jobs.append(Job(
+            id=str(j["id"]),
+            title=(j.get("title") or "").strip(),
+            url=j.get("careers_url") or f"https://{account}.recruitee.com/o/{j.get('slug', '')}",
+            location=location,
+            posted=j.get("published_at") or "",
+        ))
+    return jobs
+
+
+# --- Workable -------------------------------------------------------------
+
+def workable(c: Company) -> list[Job]:
+    account = c.require("account")
+    url = f"https://apply.workable.com/api/v3/accounts/{quote(account)}/jobs"
+    payload: dict = {"query": "", "location": [], "department": [], "worktype": [], "remote": []}
+    jobs: list[Job] = []
+    for _ in range(MAX_PAGES):
+        data = post_json(url, payload)
+        for j in data.get("results", []):
+            loc = j.get("location") or {}
+            location = _join(loc.get("city"), loc.get("region"), loc.get("country"))
+            if j.get("remote") and "remote" not in location.lower():
+                location = _join(location, "Remote")
+            jobs.append(Job(
+                id=str(j["shortcode"]),
+                title=(j.get("title") or "").strip(),
+                url=f"https://apply.workable.com/{quote(account)}/j/{j['shortcode']}/",
+                location=location,
+                posted=j.get("published") or "",
+            ))
+        token = data.get("nextPage")
+        if not token:
+            break
+        payload = {**payload, "token": token}
+    return jobs
+
+
+# --- Workday --------------------------------------------------------------
+
+_LOCALE = re.compile(r"^[a-z]{2}-[A-Z]{2}$")
+
+
+def workday_endpoint(careers_url: str) -> tuple[str, str, str]:
+    """Return (host, site, api_url) for a *.myworkdayjobs.com careers URL."""
+    parsed = urlparse(careers_url)
+    host = parsed.netloc
+    if not host.endswith(".myworkdayjobs.com"):
+        raise ConfigError(f"{careers_url} is not a myworkdayjobs.com address")
+    tenant = host.split(".")[0]
+    segments = [s for s in parsed.path.split("/") if s and not _LOCALE.match(s)]
+    if not segments:
+        raise ConfigError(
+            f"{careers_url} has no site name; use the full careers URL, "
+            "for example https://company.wd5.myworkdayjobs.com/External"
+        )
+    site = segments[0]
+    return host, site, f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
+
+
+def workday(c: Company) -> list[Job]:
+    host, site, api = workday_endpoint(c.require("url"))
+    jobs: list[Job] = []
+    for term in _search_terms(c):
+        offset, limit, total = 0, 20, None
+        for _ in range(MAX_PAGES):
+            data = post_json(api, {"appliedFacets": {}, "limit": limit, "offset": offset, "searchText": term})
+            page = data.get("jobPostings", [])
+            if total is None:  # Workday only reports the total reliably on the first page
+                total = int(data.get("total", 0))
+            for j in page:
+                path = j.get("externalPath") or ""
+                if not path:
+                    continue
+                jobs.append(Job(
+                    id=path,
+                    title=(j.get("title") or "").strip(),
+                    url=f"https://{host}/{site}{path}",
+                    location=j.get("locationsText") or "",
+                    posted=j.get("postedOn") or "",
+                ))
+            offset += limit
+            if not page or offset >= total:
+                break
+    return jobs
+
+
+# --- Eightfold (Infineon, Deutsche Telekom, Vodafone, ...) ------------------
+
+def eightfold(c: Company) -> list[Job]:
+    base = c.require("url").rstrip("/")
+    domain = c.require("domain")
+    location = str(c.options.get("location", ""))
+    jobs: list[Job] = []
+    for term in _search_terms(c):
+        start = 0
+        for _ in range(MAX_PAGES):
+            params = {"domain": domain, "query": term, "start": start, "sort_by": "timestamp"}
+            if location:
+                params["location"] = location
+            data = get_json(f"{base}/api/pcsx/search?" + urlencode(params)).get("data") or {}
+            page = data.get("positions") or []
+            for j in page:
+                locs = j.get("standardizedLocations") or j.get("locations") or []
+                posted = j.get("postedTs")
+                jobs.append(Job(
+                    id=str(j["id"]),
+                    title=(j.get("name") or "").strip(),
+                    url=base + (j.get("positionUrl") or f"/careers/job/{j['id']}"),
+                    location="; ".join(locs[:3]) + (f" (+{len(locs) - 3} more)" if len(locs) > 3 else ""),
+                    posted=datetime.fromtimestamp(posted, tz=timezone.utc).isoformat()
+                    if isinstance(posted, (int, float)) else "",
+                ))
+            start += len(page)
+            if not page or start >= int(data.get("count") or 0):
+                break
+    return jobs
+
+
+# --- Phenom (DHL, Merck, Siemens Healthineers, PwC, ...) --------------------
+
+def phenom_jobs(page_html: str) -> tuple[list[dict], int]:
+    """The search results Phenom embeds in its search page, and the total number of hits."""
+    i = page_html.find('"eagerLoadRefineSearch"')
+    if i < 0:
+        raise FetchError("page has no Phenom search results (has the site moved?)")
+    obj, _ = json.JSONDecoder().raw_decode(page_html, page_html.index("{", i))
+    return (obj.get("data") or {}).get("jobs") or [], int(obj.get("totalHits") or 0)
+
+
+def phenom(c: Company) -> list[Job]:
+    site = c.require("url").rstrip("/")  # e.g. https://careers.dhl.com/global/en
+    jobs: list[Job] = []
+    for term in _search_terms(c):
+        offset = 0
+        for _ in range(10):
+            params = {"keywords": term}
+            if offset:
+                params.update({"from": offset, "s": 1})
+            found, total = phenom_jobs(get_text(f"{site}/search-results?" + urlencode(params)))
+            for j in found:
+                job_id = str(j.get("jobId") or j.get("reqId") or "")
+                if not job_id:
+                    continue
+                jobs.append(Job(
+                    id=job_id,
+                    title=(j.get("title") or "").strip(),
+                    url=f"{site}/job/{quote(job_id)}",
+                    location=j.get("location") or _join(j.get("city"), j.get("country")),
+                    posted=j.get("postedDate") or j.get("dateCreated") or "",
+                ))
+            offset += len(found)
+            if not found or offset >= total:
+                break
+    return jobs
+
+
+# --- Any other page: collect links that look like job postings ------------
+
+DEFAULT_LINK_PATTERN = (
+    r"/(jobs?|careers?|positions?|openings?|opportunit(y|ies)|vacanc(y|ies)|requisitions?|roles?)"
+    r"/[^/?#]+"
+)
+
+
+class _LinkCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "a":
+            self._href = dict(attrs).get("href")
+            self._text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._href is not None:
+            self.links.append((self._href, " ".join("".join(self._text).split())))
+            self._href = None
+
+
+def html_links(page_url: str, html: str, pattern: str | None) -> list[Job]:
+    regex = re.compile(pattern or DEFAULT_LINK_PATTERN, re.IGNORECASE)
+    collector = _LinkCollector()
+    collector.feed(html)
+    base = page_url.split("#")[0].rstrip("/")
+    jobs: dict[str, Job] = {}
+    for href, text in collector.links:
+        if not href or href.startswith(("mailto:", "tel:", "javascript:")):
+            continue
+        absolute = urljoin(page_url, href).split("#")[0]
+        if not absolute.startswith("http") or absolute.rstrip("/") == base:
+            continue
+        if not regex.search(absolute):
+            continue
+        title = text or absolute.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
+        if absolute not in jobs or (text and not jobs[absolute].title):
+            jobs[absolute] = Job(id=absolute, title=title[:200], url=absolute)
+    return list(jobs.values())
+
+
+def html(c: Company) -> list[Job]:
+    """Read job links from a page. A {search} in the URL is replaced by each search term in turn,
+    e.g. https://jobs.example.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"""
+    template = c.require("url")
+    pattern = c.options.get("link_pattern")
+    if "{search}" in template:
+        terms = c.options.get("search") or []
+        terms = [terms] if isinstance(terms, str) else list(terms)
+        if not terms:
+            raise ConfigError(f'Company "{c.name}" has {{search}} in its url but no search terms')
+        urls = [template.replace("{search}", quote(str(t))) for t in terms]
+    else:
+        urls = [template]
+    jobs: list[Job] = []
+    for url in urls:
+        jobs += html_links(url, get_text(url), pattern)
+    if not jobs and "{search}" not in template:
+        raise FetchError(
+            f"No job links found on {template}. The page may load its jobs with JavaScript: "
+            f"try `jobwatcher detect {template}`, or set link_pattern for this company."
+        )
+    return jobs
+
+
+READERS = {
+    "greenhouse": greenhouse,
+    "lever": lever,
+    "ashby": ashby,
+    "smartrecruiters": smartrecruiters,
+    "workable": workable,
+    "workday": workday,
+    "personio": personio,
+    "recruitee": recruitee,
+    "eightfold": eightfold,
+    "phenom": phenom,
+    "html": html,
+}

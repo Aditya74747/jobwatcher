@@ -1,0 +1,186 @@
+"""Load and validate config.toml."""
+
+from __future__ import annotations
+
+import os
+import re
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from .models import Job
+
+DEFAULT_CONFIG = "config.toml"
+SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
+                "personio", "recruitee", "eightfold", "phenom", "html")
+# Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
+SEARCHABLE = ("workday", "smartrecruiters", "html", "eightfold", "phenom")
+
+
+class ConfigError(Exception):
+    pass
+
+
+def keyword_regex(keywords: list[str]) -> re.Pattern[str] | None:
+    """Match keywords as whole words, ignoring case.
+
+    A * at either end allows more letters there: "werkstud*" matches "Werkstudent:in"
+    and "Werkstudierende", "*praktikum" matches "Pflichtpraktikum". Without a *, "intern"
+    matches "Intern (m/w/d)" but not "International". A space also matches - _ or /.
+    """
+    parts = []
+    for raw in keywords:
+        k = raw.strip().lower()
+        core = k.strip("*")
+        if not core:
+            continue
+        body = r"[\s\-_/]+".join(re.escape(w) for w in core.split())
+        # Word boundaries apply only where the keyword itself starts/ends with a letter or digit,
+        # so ", de" still matches the end of "Regensburg, BY, DE".
+        start = r"\w*" if k.startswith("*") else (r"(?<!\w)" if re.match(r"\w", core) else "")
+        end = r"\w*" if k.endswith("*") else (r"(?!\w)" if re.search(r"\w$", core) else "")
+        parts.append(start + body + end)
+    return re.compile("|".join(parts), re.IGNORECASE) if parts else None
+
+
+@dataclass
+class Filters:
+    """Which new jobs are worth an alert. Empty lists mean 'allow everything'."""
+
+    include: list[str] = field(default_factory=list)
+    exclude: list[str] = field(default_factory=list)
+    locations: list[str] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        self._include = keyword_regex(self.include)
+        self._exclude = keyword_regex(self.exclude)
+        self._locations = keyword_regex(self.locations)
+
+    def matches(self, job: Job) -> bool:
+        if self._include and not self._include.search(job.title):
+            return False
+        if self._exclude and self._exclude.search(job.title):
+            return False
+        # A job with no location listed is kept, so nothing is missed.
+        if self._locations and job.location and not self._locations.search(job.location):
+            return False
+        return True
+
+
+@dataclass
+class Company:
+    name: str
+    type: str
+    options: dict[str, Any]
+    filters: Filters
+    enabled: bool = True
+
+    def require(self, key: str) -> str:
+        value = self.options.get(key)
+        if not value:
+            raise ConfigError(f'Company "{self.name}" (type {self.type}) needs a "{key}" setting')
+        return str(value)
+
+
+@dataclass
+class Config:
+    path: Path
+    interval_minutes: float
+    database: Path
+    notify_existing_on_first_run: bool
+    request_gap_seconds: float
+    max_parallel: int
+    search_terms: list[str]
+    filters: Filters
+    notify: dict[str, dict[str, Any]]
+    companies: list[Company]
+
+
+def resolve_secret(value: Any) -> Any:
+    """Values written as "env:NAME" are read from the environment variable NAME."""
+    if isinstance(value, str) and value.startswith("env:"):
+        name = value[4:]
+        resolved = os.environ.get(name)
+        if not resolved:
+            raise ConfigError(f"Environment variable {name} is not set")
+        return resolved
+    return value
+
+
+def config_path(explicit: str | None) -> Path:
+    return Path(explicit or os.environ.get("JOBWATCHER_CONFIG") or DEFAULT_CONFIG)
+
+
+def _str_list(value: Any, where: str) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list) and all(isinstance(v, str) for v in value):
+        return [v for v in value if v.strip()]
+    raise ConfigError(f"{where} must be a list of strings")
+
+
+def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
+    return Filters(
+        include=_str_list(table["include"], f"{where}.include") if "include" in table else fallback.include,
+        exclude=_str_list(table["exclude"], f"{where}.exclude") if "exclude" in table else fallback.exclude,
+        locations=_str_list(table["locations"], f"{where}.locations") if "locations" in table else fallback.locations,
+    )
+
+
+def load(path: Path) -> Config:
+    if not path.exists():
+        raise ConfigError(f"No config file at {path}. Run `jobwatcher init` to create one.")
+    try:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as e:
+        raise ConfigError(f"{path} is not valid TOML: {e}") from e
+
+    settings = data.get("settings", {})
+    global_filters = _filters(data.get("filters", {}), Filters(), "filters")
+    search_terms = _str_list(settings.get("search_terms"), "settings.search_terms")
+
+    companies: list[Company] = []
+    seen_names: set[str] = set()
+    for i, raw in enumerate(data.get("company", []), start=1):
+        name = str(raw.get("name") or "").strip()
+        if not name:
+            raise ConfigError(f"[[company]] #{i} has no name")
+        if name.lower() in seen_names:
+            raise ConfigError(f'Two companies are named "{name}"; names must be unique')
+        seen_names.add(name.lower())
+        kind = str(raw.get("type") or "").lower()
+        if kind not in SOURCE_TYPES:
+            raise ConfigError(
+                f'Company "{name}" has type "{kind}"; use one of: {", ".join(SOURCE_TYPES)}'
+            )
+        options = {k: v for k, v in raw.items()
+                   if k not in ("name", "type", "enabled", "include", "exclude", "locations")}
+        if kind in SEARCHABLE and "search" not in options and search_terms:
+            options["search"] = search_terms
+        companies.append(Company(
+            name=name,
+            type=kind,
+            options=options,
+            filters=_filters(raw, global_filters, f'company "{name}"'),
+            enabled=bool(raw.get("enabled", True)),
+        ))
+
+    db = Path(settings.get("database", "jobwatcher.db"))
+    if not db.is_absolute():
+        db = path.parent / db
+
+    return Config(
+        path=path,
+        interval_minutes=max(1.0, float(settings.get("interval_minutes", 10))),
+        database=db,
+        notify_existing_on_first_run=bool(settings.get("notify_existing_on_first_run", False)),
+        request_gap_seconds=max(0.5, float(settings.get("request_gap_seconds", 2))),
+        max_parallel=min(16, max(1, int(settings.get("max_parallel", 6)))),
+        search_terms=search_terms,
+        filters=global_filters,
+        notify=data.get("notify", {}),
+        companies=companies,
+    )

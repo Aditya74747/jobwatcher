@@ -1,0 +1,65 @@
+# Checks every career page in config.toml about every 15 minutes on GitHub's servers,
+# and sends phone alerts (ntfy) for new student jobs, even when your PC is off.
+#
+# Needs one repository secret: JOBWATCHER_NTFY_TOPIC (your ntfy topic name).
+# The list of jobs already seen is kept in jobwatcher.db on the "state" branch.
+
+name: jobwatcher
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # GitHub may start scheduled runs some minutes late when it is busy
+  workflow_dispatch:          # lets you start a check by hand from the Actions tab
+
+permissions:
+  contents: write   # to save jobwatcher.db on the state branch
+  actions: write    # to keep this schedule switched on
+
+concurrency:
+  group: jobwatcher
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load the jobs already seen
+        run: |
+          if git fetch --quiet --depth=1 origin state 2>/dev/null \
+             && git show FETCH_HEAD:jobwatcher.db > /tmp/jobwatcher.db 2>/dev/null; then
+            mv /tmp/jobwatcher.db jobwatcher.db
+            echo "Loaded $(du -h jobwatcher.db | cut -f1) of saved state."
+          else
+            echo "No saved state yet: this run records today's jobs without alerts."
+          fi
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Check career pages
+        env:
+          JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
+        run: uv run --frozen jobwatcher check
+
+      - name: Save the jobs seen
+        if: always()
+        run: |
+          [ -s jobwatcher.db ] || exit 0
+          dir="$(mktemp -d)"
+          cp jobwatcher.db "$dir/"
+          cd "$dir"
+          git init --quiet --initial-branch=state
+          git add jobwatcher.db
+          git -c user.name="jobwatcher" -c user.email="jobwatcher@users.noreply.github.com" \
+              commit --quiet -m "Jobs seen up to $(date -u +%Y-%m-%dT%H:%MZ)"
+          # One commit, replaced each run, so the branch never grows.
+          git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
+
+      - name: Keep the schedule switched on
+        # GitHub turns off schedules in repositories with no activity for 60 days.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/watch.yml/enable" || true

@@ -1,0 +1,138 @@
+# jobwatcher
+
+Get an alert within minutes of a company posting a new job on its careers page, so you can apply early.
+
+jobwatcher checks the career pages you choose every few minutes. It remembers every job it has seen and alerts you only about new ones that match your keywords and locations. Alerts can go to:
+
+- a **Windows pop-up**: click it to open the job;
+- your **phone**, through the free [ntfy](https://ntfy.sh) app;
+- **Telegram**;
+- **email**.
+
+This copy is set up for **student jobs in Germany**: Werkstudent, internship / Praktikum, thesis / Abschlussarbeit and HiWi positions. The companies are in [companies-germany.txt](companies-germany.txt).
+
+## How it reads career pages
+
+Most companies host their careers page on a hiring platform, and that platform also publishes the same jobs as data. jobwatcher reads that data, which is faster and more reliable than scraping the page, and it sees a job as soon as the job is published.
+
+| Platform        | Used by, for example                   | Config                                          |
+|-----------------|----------------------------------------|-------------------------------------------------|
+| Greenhouse      | Celonis, N26, GetYourGuide             | `type = "greenhouse"`, `board = "NAME"`         |
+| Lever           | Palantir                               | `type = "lever"`, `site = "NAME"`               |
+| Ashby           | DeepL, Helsing, OpenAI                 | `type = "ashby"`, `board = "NAME"`              |
+| Personio        | many German start-ups and SMEs         | `type = "personio"`, `account = "NAME"`         |
+| Recruitee       |                                        | `type = "recruitee"`, `account = "NAME"`        |
+| Workable        |                                        | `type = "workable"`, `account = "NAME"`         |
+| SmartRecruiters | Bosch, Delivery Hero                   | `type = "smartrecruiters"`, `company = "NAME"`, `country = "de"` |
+| Workday         | Deutsche Bank, DATEV, Accenture        | `type = "workday"`, `url = "https://NAME.wd3.myworkdayjobs.com/Site"` |
+| Eightfold       | Infineon, Vodafone                     | `type = "eightfold"`, `url`, `domain`, `location = "Germany"` |
+| Phenom          | DHL, Merck, Siemens Healthineers, PwC  | `type = "phenom"`, `url = "https://careers.NAME.com/global/en"` |
+| Search pages    | Siemens (Avature), Fraunhofer (SuccessFactors) | `type = "html"`, `url` containing `{search}`, `link_pattern` |
+| Any other page  |                                        | `type = "html"`, `url` (reads job links from the page) |
+
+Give `add` a company's careers page and it works out the platform behind it.
+
+## Setup
+
+You need [uv](https://docs.astral.sh/uv/). It installs Python by itself.
+
+```powershell
+cd C:\Users\lenovo\Desktop\jobwatcher
+uv run jobwatcher add https://www.company.com/careers --name "Company"   # one company
+uv run jobwatcher add-many companies-germany.txt --report failed.txt      # a whole list
+```
+
+`add` and `add-many` read each company's jobs before adding it, so only boards that actually work end up in `config.toml`. `add-many` skips companies that are already there, so you can run it again after editing the list. Remove a company with `uv run jobwatcher remove "Company Name"`, or pause it with `enabled = false`.
+
+A company whose site searches on its side can have its own `search` list, which replaces `[settings].search_terms` for it. That's useful for global employers, where English terms like "Intern" match jobs worldwide:
+
+```toml
+[[company]]
+name = "Accenture"
+type = "workday"
+url = "https://accenture.wd103.myworkdayjobs.com/AccentureCareers"
+search = ["Werkstudent", "Working Student", "Praktikum", "Abschlussarbeit", "Masterarbeit"]
+```
+
+### What gets an alert
+
+In `config.toml`, `[filters]` decides which new jobs you hear about:
+
+- `include`: the title must contain one of these words, e.g. `werkstud*`, `*praktikum*`, `intern`, `thesis`.
+- `exclude`: never alert on these, e.g. `duales studium`, `ausbildung*`.
+- `locations`: the location must mention one of these, e.g. Germany or a German city. Jobs with no location are kept, so nothing is missed.
+
+Words match whole words, ignoring case. A `*` allows more letters at that end: `werkstud*` matches "Werkstudent:in" and "Werkstudierende"; `*praktikum*` matches "Pflichtpraktikum" and "Praktikumsstelle". Without a `*`, `intern` matches "Intern (m/w/d)" but not "International".
+
+A company can have its own `include`, `exclude` or `locations`, which replace the global ones for that company.
+
+`[settings].search_terms` are sent to sites that can search on their side (Workday, SmartRecruiters, Eightfold, Phenom, and search pages with `{search}`). Big employers then return only their student jobs instead of thousands of others, which keeps requests few and small.
+
+## Run it
+
+```powershell
+uv run jobwatcher watch          # check every 15 minutes, alert on new jobs (Ctrl+C to stop)
+uv run jobwatcher check          # check once and exit
+uv run jobwatcher list           # recently found jobs, newest first
+uv run jobwatcher status         # companies, filters and alert channels
+uv run jobwatcher test-notify    # send a test alert to every enabled channel
+```
+
+### Keep it running in the background
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-autostart.ps1
+```
+
+This creates a Windows scheduled task named **jobwatcher**. It runs hidden, starts each time you log in, restarts itself if it stops, and never runs twice at once. The log is written to `jobwatcher.log`. To remove it, run `scripts\uninstall-autostart.ps1`.
+
+It runs only while your PC is on and awake. Windows sleep pauses it, and it carries on when the PC wakes up.
+
+**The first check of a company is silent.** It saves the jobs already open and alerts only on jobs posted after that. To also get alerts for jobs already open, set `notify_existing_on_first_run = true`.
+
+### Run it on GitHub, even when your PC is off
+
+[.github/workflows/watch.yml](.github/workflows/watch.yml) runs `jobwatcher check` on GitHub's servers about every 15 minutes and sends alerts to your phone through ntfy. There are no pop-ups there, because a server has no desktop.
+
+1. Create a **public** repository on GitHub. Scheduled runs this often are free only in public repositories. Your code and company list will be visible; your ntfy topic will not.
+2. In the repository, go to **Settings → Secrets and variables → Actions → New repository secret**. Add `JOBWATCHER_NTFY_TOPIC` with your topic name as the value.
+3. Push this project to the repository's `main` branch.
+4. Open the **Actions** tab, choose **jobwatcher → Run workflow** to run the first check now, and confirm that it ends green.
+
+The list of jobs already seen is saved after every run in `jobwatcher.db`, on a separate branch named `state`. Push your local `jobwatcher.db` there once, so the cloud starts where your PC left off.
+
+Good to know:
+
+- **Timing.** GitHub starts scheduled runs late when it's busy, sometimes by 10 to 30 minutes, so alerts can be a little slower than on your PC.
+- **Only one place should send alerts.** Once the cloud works, turn off the PC task with `scripts\uninstall-autostart.ps1`, or you'll get every phone alert twice.
+- **To change companies or filters,** edit `config.toml` and push. The next run uses it.
+- **To pause,** go to Actions → jobwatcher → ⋯ → Disable workflow.
+
+## Alerts on your phone
+
+1. Install **ntfy** from the Play Store or App Store.
+2. Subscribe to the topic written under `[notify.ntfy]` in `config.toml`. Anyone who knows the topic name can read your alerts, so keep it private.
+3. Run `uv run jobwatcher test-notify` to check that it arrives.
+
+For Telegram or email, fill in those sections of `config.toml`. Passwords and tokens can be written as `"env:VARIABLE_NAME"`, so they're read from an environment variable and never stored in the file.
+
+## Not getting blocked
+
+jobwatcher is built to be a light, well-behaved visitor:
+
+- **Per-site spacing.** At most one request every `request_gap_seconds` (2 s) to any one site, even when many companies share it, as all Greenhouse boards do.
+- **Search instead of download.** Big employers are searched for student jobs instead of having their whole job list downloaded every round.
+- **Backoff.** A site that fails is retried after 1, 3, 7, then up to 12 rounds, not every round. A site that answers "too many requests" (HTTP 429) is given the wait it asks for.
+- **Interval.** The default is 15 minutes, with a little randomness. Going below 10 minutes gains little.
+- **Public data only.** It reads the public job lists anyone can see, logs in nowhere and never applies for you.
+
+## Good to know
+
+- **Plain pages (`type = "html"`).** These work only when the page lists its jobs as ordinary links. If the jobs are loaded by JavaScript, open one job, look at its address, and add that platform's board instead, or a search page with `{search}`.
+- **Your files.** `config.toml`, `jobwatcher.db` and `jobwatcher.log` are personal, and git ignores them.
+
+## Development
+
+```powershell
+uv run pytest
+```

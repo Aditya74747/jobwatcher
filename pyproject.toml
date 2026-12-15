@@ -1,0 +1,24 @@
+[project]
+name = "jobwatcher"
+version = "0.1.0"
+description = "Get an alert as soon as a company posts a new job on its careers page"
+readme = "README.md"
+authors = [
+    { name = "Aditya Ghatage" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "truststore>=0.10.5",
+]
+
+[project.scripts]
+jobwatcher = "jobwatcher:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

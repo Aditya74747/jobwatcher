@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Seen-jobs database (kept on the "state" branch on GitHub) and log
+*.db
+*.log
+
+# Personal output and runtime files
+current-student-jobs.csv
+config.lock

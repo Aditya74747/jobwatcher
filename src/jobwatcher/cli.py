@@ -1,0 +1,478 @@
+"""Command line: jobwatcher init | add | detect | check | watch | list | status | test-notify."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import logging.handlers
+import re
+import sys
+from datetime import datetime
+from importlib import resources
+from pathlib import Path
+
+from . import notify
+from . import http
+from .config import SEARCHABLE, SOURCE_TYPES, Company, ConfigError, Filters, config_path, load
+from .detect import Detected, detect, suggest_name
+from .http import FetchError
+from .models import Job
+from .sources import fetch_jobs
+from .store import Store
+from .watcher import Backoff, check_once, watch
+
+log = logging.getLogger("jobwatcher")
+
+
+def _setup_output(verbose: bool, log_file: str | None) -> None:
+    # Job titles can contain any character; never let the Windows console crash on one.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    handlers: list[logging.Handler] = []
+    if sys.stdout is not None:  # None when started hidden with pythonw.exe
+        handlers.append(logging.StreamHandler(sys.stdout))
+    if log_file:
+        # Keep at most ~4 files of 2 MB, so the log never fills the disk.
+        handlers.append(logging.handlers.RotatingFileHandler(
+            log_file, maxBytes=2_000_000, backupCount=3, encoding="utf-8"))
+    if not handlers:
+        handlers.append(logging.NullHandler())
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format="%(asctime)s  %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        handlers=handlers,
+    )
+
+
+# --- init ------------------------------------------------------------------
+
+def cmd_init(args: argparse.Namespace) -> int:
+    path = config_path(args.config)
+    if path.exists() and not args.force:
+        print(f"{path} already exists. Use --force to overwrite it.")
+        return 1
+    text = resources.files("jobwatcher").joinpath("example_config.toml").read_text(encoding="utf-8")
+    path.write_text(text, encoding="utf-8")
+    print(f"Created {path.resolve()}")
+    print("Next: add companies with  uv run jobwatcher add <careers page URL>")
+    return 0
+
+
+# --- detect / add ------------------------------------------------------------
+
+def _toml_str(value: str) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def _company_block(name: str, kind: str, options: dict[str, str]) -> str:
+    lines = ["", "[[company]]", f"name = {_toml_str(name)}", f"type = {_toml_str(kind)}"]
+    lines += [f"{k} = {_toml_str(v)}" for k, v in options.items()]
+    return "\n".join(lines) + "\n"
+
+
+def _preview(company: Company) -> list[Job]:
+    jobs = fetch_jobs(company)
+    print(f"  Found {len(jobs)} open job(s).")
+    if not jobs:
+        print("  Note: zero jobs can mean the board name is wrong. Open the careers page and "
+              "check that it really has no openings.")
+    for job in jobs[:5]:
+        print(f"    - {job.title}" + (f" ({job.location})" if job.location else ""))
+    if len(jobs) > 5:
+        print(f"    ... and {len(jobs) - 5} more")
+    return jobs
+
+
+_SETTING_FOR_TYPE = {"greenhouse": "board", "lever": "site", "ashby": "board", "smartrecruiters": "company",
+                     "workable": "account", "workday": "url", "personio": "account", "recruitee": "account",
+                     "eightfold": "url", "phenom": "url", "html": "url"}
+
+
+def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, str], Detected | None]:
+    """Return (type, options, detection) for a careers URL."""
+    if forced_type:
+        return forced_type, {_SETTING_FOR_TYPE[forced_type]: url}, None
+    print(f"Looking at {url} ...")
+    try:
+        found = detect(url)
+    except FetchError as e:
+        print(f"  Could not open the page ({e}); trying it as a plain page anyway.")
+        found = None
+    if found:
+        print(f"  Hiring platform: {found.type} ({found.key} = {found.value})")
+        return found.type, found.options(), found
+    print("  No known hiring platform found; will read job links from the page itself.")
+    return "html", {"url": url}, None
+
+
+def cmd_add_many(args: argparse.Namespace) -> int:
+    """Add many companies from a text file, checking each one first.
+
+    One company per line:   Name | careers URL or board name [| type] [| key=value ...]
+    (the | must have a space on each side)
+    Lines starting with # are ignored. Companies already in the config are skipped.
+    """
+    path = config_path(args.config)
+    cfg = load(path)
+    http.set_min_gap(cfg.request_gap_seconds)
+    existing = {c.name.lower() for c in cfg.companies}
+
+    added, failed = 0, []
+    lines = Path(args.file).read_text(encoding="utf-8").splitlines()
+    for raw in lines:
+        line = raw.split("#", 1)[0].strip() if raw.lstrip().startswith("#") else raw.strip()
+        if not line:
+            continue
+        # Columns are separated by " | " (with spaces), so a regex like (a|b) can contain a bare |.
+        parts = [p.strip() for p in re.split(r"\s+\|\s+", line)]
+        if len(parts) < 2 or not parts[0] or not parts[1]:
+            failed.append((line, "expected: Name | URL [| type] [| key=value]"))
+            continue
+        name, target = parts[0], parts[1]
+        if name.lower() in existing:
+            continue
+        forced = parts[2] if len(parts) > 2 and parts[2] in SOURCE_TYPES else None
+        extras = dict(p.split("=", 1) for p in parts[2:] if "=" in p)
+        try:
+            if forced:
+                kind, options = forced, {_SETTING_FOR_TYPE[forced]: target}
+            else:
+                found = detect(target)
+                if not found:
+                    # Unreviewed homepage links are mostly menus; only add pages that were checked by hand.
+                    raise FetchError("no hiring platform found on the page (add it with type html "
+                                     "and a link_pattern if its job links are on the page)")
+                kind, options = found.type, found.options()
+            options.update(extras)
+            preview_opts = dict(options)
+            if kind in SEARCHABLE and "search" not in preview_opts:
+                preview_opts["search"] = cfg.search_terms
+            jobs = fetch_jobs(Company(name=name, type=kind, options=preview_opts, filters=Filters()))
+        except Exception as e:  # noqa: BLE001 - report this line and carry on with the rest
+            failed.append((name, str(e)))
+            print(f"  FAIL  {name}: {e}")
+            continue
+        if not jobs:
+            failed.append((name, f"{kind}: found 0 jobs (wrong board name?)"))
+            print(f"  FAIL  {name}: {kind} returned 0 jobs")
+            continue
+        with path.open("a", encoding="utf-8") as f:
+            f.write(_company_block(name, kind, options))
+        existing.add(name.lower())
+        added += 1
+        print(f"  OK    {name}: {kind}, {len(jobs)} job(s)")
+
+    print(f"\nAdded {added} compan{'y' if added == 1 else 'ies'}; {len(failed)} could not be added.")
+    if failed and args.report:
+        Path(args.report).write_text("".join(f"{n} | {why}\n" for n, why in failed), encoding="utf-8")
+        print(f"Failures written to {args.report}")
+    return 0
+
+
+def remove_companies(text: str, names: set[str]) -> tuple[str, set[str]]:
+    """Drop the [[company]] blocks with these names (any case) from config text."""
+    wanted = {n.lower() for n in names}
+    out: list[str] = []
+    block: list[str] = []
+    removed: set[str] = set()
+
+    def flush() -> None:
+        name = next((tomllib_name(line) for line in block if tomllib_name(line)), None)
+        if name is not None and name.lower() in wanted:
+            removed.add(name)
+            while out and not out[-1].strip():  # also drop the blank line before it
+                out.pop()
+            out.append("")
+        else:
+            out.extend(block)
+        block.clear()
+
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("["):
+            if block:
+                flush()
+            if stripped == "[[company]]":
+                block.append(line)
+                continue
+        if block:
+            block.append(line)
+        else:
+            out.append(line)
+    if block:
+        flush()
+    return "\n".join(out).rstrip("\n") + "\n", removed
+
+
+def tomllib_name(line: str) -> str | None:
+    m = re.match(r'\s*name\s*=\s*"((?:[^"\\]|\\.)*)"', line)
+    return json.loads(f'"{m.group(1)}"') if m else None
+
+
+def cmd_remove(args: argparse.Namespace) -> int:
+    path = config_path(args.config)
+    load(path)  # make sure the file is valid first
+    text, removed = remove_companies(path.read_text(encoding="utf-8"), set(args.names))
+    missing = {n for n in args.names if n.lower() not in {r.lower() for r in removed}}
+    path.write_text(text, encoding="utf-8")
+    load(path)
+    for name in sorted(removed):
+        print(f"Removed {name}")
+    for name in sorted(missing):
+        print(f'No company named "{name}"')
+    return 0 if not missing else 1
+
+
+def cmd_detect(args: argparse.Namespace) -> int:
+    kind, options, found = _resolve(args.url)
+    try:
+        _preview(Company(name="preview", type=kind, options=options, filters=Filters()))
+    except (FetchError, ConfigError) as e:
+        print(f"  Could not read jobs: {e}")
+        return 1
+    print("\nConfig block:" + _company_block(suggest_name(args.url, found), kind, options))
+    return 0
+
+
+def cmd_add(args: argparse.Namespace) -> int:
+    path = config_path(args.config)
+    cfg = load(path)
+
+    kind, options, found = _resolve(args.url, args.type)
+    name = args.name or suggest_name(args.url, found)
+    if any(c.name.lower() == name.lower() for c in cfg.companies):
+        print(f'A company named "{name}" is already in {path}. Pick another with --name.')
+        return 1
+
+    preview_opts = dict(options)
+    if kind in SEARCHABLE and cfg.search_terms:
+        preview_opts["search"] = cfg.search_terms
+    company = Company(name=name, type=kind, options=preview_opts, filters=cfg.filters)
+    try:
+        _preview(company)
+    except (FetchError, ConfigError) as e:
+        print(f"  Could not read jobs: {e}")
+        print("  Nothing was added. If you know the platform, pass --type and the board name.")
+        return 1
+
+    with path.open("a", encoding="utf-8") as f:
+        f.write(_company_block(name, kind, options))
+    print(f'Added "{name}" to {path}.')
+    return 0
+
+
+# --- check / watch -------------------------------------------------------------
+
+def _open(args: argparse.Namespace):
+    cfg = load(config_path(args.config))
+    return cfg, Store(cfg.database), notify.build(cfg.notify)
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    cfg, store, notifiers = _open(args)
+    try:
+        result = check_once(cfg, store, notifiers, Backoff(store))
+    finally:
+        store.close()
+    total = sum(len(v) for v in result.alerted.values())
+    log.info("Done: %d new matching job(s), %d site error(s).", total, len(result.failed))
+    return 1 if result.failed and len(result.failed) == len([c for c in cfg.companies if c.enabled]) else 0
+
+
+def _single_instance(lock_path: Path):
+    """Return an open lock file, or None if another watcher already holds it."""
+    f = open(lock_path, "a+")
+    try:
+        if sys.platform == "win32":
+            import msvcrt
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close()
+        return None
+    return f
+
+
+def cmd_watch(args: argparse.Namespace) -> int:
+    path = config_path(args.config)
+    lock = _single_instance(path.with_suffix(".lock"))
+    if lock is None:
+        log.info("Another jobwatcher is already watching with %s; this one will exit.", path)
+        return 0
+    cfg, store, notifiers = _open(args)
+    if not notifiers:
+        log.warning("No alert channel is enabled in %s; new jobs will only be printed here.", cfg.path)
+    try:
+        watch(cfg, store, notifiers, args.interval or cfg.interval_minutes)
+    except KeyboardInterrupt:
+        log.info("Stopped.")
+    finally:
+        store.close()
+    return 0
+
+
+# --- list / status / test-notify -----------------------------------------------------
+
+def _matching_rows(cfg, store: Store, company: str | None, limit: int | None, matching: bool):
+    filters = {c.name: c.filters for c in cfg.companies}
+    rows = store.recent(10**9 if matching else (limit or 30), company)
+    if matching:
+        rows = [r for r in rows if r[1] in filters and filters[r[1]].matches(r[2])]
+        rows = rows[:limit] if limit else rows
+    return rows
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    cfg = load(config_path(args.config))
+    store = Store(cfg.database)
+    try:
+        rows = _matching_rows(cfg, store, args.company, args.limit, args.matching)
+    finally:
+        store.close()
+    if not rows:
+        print("No jobs saved yet. Run `jobwatcher check` first.")
+        return 0
+    for seen, company, job in rows:
+        loc = f" | {job.location}" if job.location else ""
+        when = datetime.fromisoformat(seen).astimezone().strftime("%Y-%m-%d %H:%M")
+        print(f"{when}  {company} | {job.title}{loc}\n                  {job.url}")
+    return 0
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    """Write the jobs that match your filters to a CSV file (opens in Excel)."""
+    import csv
+    cfg = load(config_path(args.config))
+    store = Store(cfg.database)
+    try:
+        rows = _matching_rows(cfg, store, args.company, None, not args.all)
+    finally:
+        store.close()
+    rows.sort(key=lambda r: (r[1].lower(), r[2].title.lower()))
+    # utf-8-sig so Excel shows umlauts correctly.
+    with open(args.file, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f, delimiter=args.delimiter)
+        w.writerow(["Company", "Title", "Location", "Link", "First seen", "Posted"])
+        for seen, company, job in rows:
+            when = datetime.fromisoformat(seen).astimezone().strftime("%Y-%m-%d %H:%M")
+            w.writerow([company, job.title, job.location, job.url, when, job.posted])
+    print(f"Wrote {len(rows)} job(s) to {args.file}")
+    return 0
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    cfg = load(config_path(args.config))
+    store = Store(cfg.database)
+    try:
+        counts = store.counts()
+    finally:
+        store.close()
+    print(f"Config:   {cfg.path.resolve()}")
+    print(f"Database: {cfg.database.resolve()}")
+    print(f"Interval: every {cfg.interval_minutes:g} minutes")
+    channels = [n.name for n in notify.build(cfg.notify)]
+    print(f"Alerts:   {', '.join(channels) or 'none enabled (console only)'}")
+    print(f"Filters:  include={cfg.filters.include or 'any'} exclude={cfg.filters.exclude or 'none'} "
+          f"locations={cfg.filters.locations or 'any'}")
+    print(f"\nCompanies ({len(cfg.companies)}):")
+    for c in cfg.companies:
+        state = "" if c.enabled else "  [paused]"
+        detail = ", ".join(f"{k}={v}" for k, v in c.options.items())
+        print(f"  {c.name:<24} {c.type:<16} {detail}  ({counts.get(c.name, 0)} seen){state}")
+    return 0
+
+
+def cmd_test_notify(args: argparse.Namespace) -> int:
+    cfg = load(config_path(args.config))
+    notifiers = notify.build(cfg.notify)
+    if not notifiers:
+        print("No alert channel is enabled in the config.")
+        return 1
+    sample = Job(id="test", title="Test alert from jobwatcher", url="https://example.com/jobs/test",
+                 location="Anywhere")
+    ok = True
+    for n in notifiers:
+        try:
+            n.send("jobwatcher", [sample])
+            print(f"  {n.name}: sent")
+        except Exception as e:  # noqa: BLE001
+            ok = False
+            print(f"  {n.name}: FAILED - {e}")
+    return 0 if ok else 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="jobwatcher",
+        description="Get an alert as soon as a company posts a new job on its careers page.",
+    )
+    p.add_argument("-c", "--config", help="config file (default: config.toml, or $JOBWATCHER_CONFIG)")
+    p.add_argument("-v", "--verbose", action="store_true", help="show more detail")
+    p.add_argument("--log-file", help="also write the log to this file")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    s = sub.add_parser("init", help="create a starter config.toml")
+    s.add_argument("--force", action="store_true", help="overwrite an existing config")
+    s.set_defaults(func=cmd_init)
+
+    s = sub.add_parser("add", help="add a company from its careers page URL")
+    s.add_argument("url", help="careers page URL (or the board name when --type is given)")
+    s.add_argument("--name", help="display name for the company")
+    s.add_argument("--type", choices=list(SOURCE_TYPES),
+                   help="skip detection and use this platform")
+    s.set_defaults(func=cmd_add)
+
+    s = sub.add_parser("add-many", help="add many companies from a text file (Name | URL per line)")
+    s.add_argument("file")
+    s.add_argument("--report", help="write the companies that could not be added to this file")
+    s.set_defaults(func=cmd_add_many)
+
+    s = sub.add_parser("remove", help="remove companies from the config by name")
+    s.add_argument("names", nargs="+")
+    s.set_defaults(func=cmd_remove)
+
+    s = sub.add_parser("detect", help="show which platform a careers page uses, without adding it")
+    s.add_argument("url")
+    s.set_defaults(func=cmd_detect)
+
+    s = sub.add_parser("check", help="check every company once (good for Task Scheduler)")
+    s.set_defaults(func=cmd_check)
+
+    s = sub.add_parser("watch", help="keep checking on a timer and alert on new jobs")
+    s.add_argument("--interval", type=float, help="minutes between checks (overrides the config)")
+    s.set_defaults(func=cmd_watch)
+
+    s = sub.add_parser("list", help="show the most recently discovered jobs")
+    s.add_argument("--company", help="only this company")
+    s.add_argument("-n", "--limit", type=int, default=30)
+    s.add_argument("--matching", action="store_true", help="only jobs that match your filters")
+    s.set_defaults(func=cmd_list)
+
+    s = sub.add_parser("export", help="save the jobs matching your filters to a CSV file for Excel")
+    s.add_argument("file")
+    s.add_argument("--company", help="only this company")
+    s.add_argument("--all", action="store_true", help="all saved jobs, not only matching ones")
+    s.add_argument("--delimiter", default=";", help="column separator (default ; which German Excel expects)")
+    s.set_defaults(func=cmd_export)
+
+    s = sub.add_parser("status", help="show the config, companies and alert channels")
+    s.set_defaults(func=cmd_status)
+
+    s = sub.add_parser("test-notify", help="send a test alert to every enabled channel")
+    s.set_defaults(func=cmd_test_notify)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    _setup_output(args.verbose, args.log_file)
+    try:
+        return args.func(args)
+    except ConfigError as e:
+        print(f"Config problem: {e}", file=sys.stderr)
+        return 2

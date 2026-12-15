@@ -1,0 +1,99 @@
+"""Remember which jobs have already been seen, in a local SQLite file."""
+
+from __future__ import annotations
+
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .models import Job
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS jobs (
+    company     TEXT NOT NULL,
+    job_id      TEXT NOT NULL,
+    title       TEXT NOT NULL,
+    url         TEXT NOT NULL,
+    location    TEXT NOT NULL DEFAULT '',
+    posted      TEXT NOT NULL DEFAULT '',
+    first_seen  TEXT NOT NULL,
+    PRIMARY KEY (company, job_id)
+);
+CREATE TABLE IF NOT EXISTS companies (
+    name          TEXT PRIMARY KEY,
+    baselined_at  TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS backoff (
+    name      TEXT PRIMARY KEY,
+    failures  INTEGER NOT NULL,
+    wait      INTEGER NOT NULL
+);
+"""
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+class Store:
+    def __init__(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(path)
+        self.db.executescript(_SCHEMA)
+
+    def close(self) -> None:
+        self.db.close()
+
+    def is_baselined(self, company: str) -> bool:
+        row = self.db.execute("SELECT 1 FROM companies WHERE name = ?", (company,)).fetchone()
+        return row is not None
+
+    def mark_baselined(self, company: str) -> None:
+        with self.db:
+            self.db.execute(
+                "INSERT OR IGNORE INTO companies (name, baselined_at) VALUES (?, ?)", (company, _now())
+            )
+
+    def record(self, company: str, jobs: list[Job]) -> list[Job]:
+        """Save jobs and return the ones not seen before."""
+        new: list[Job] = []
+        now = _now()
+        with self.db:
+            for job in jobs:
+                cur = self.db.execute(
+                    "INSERT OR IGNORE INTO jobs (company, job_id, title, url, location, posted, first_seen) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (company, job.id, job.title, job.url, job.location, job.posted, now),
+                )
+                if cur.rowcount:
+                    new.append(job)
+        return new
+
+    def recent(self, limit: int = 30, company: str | None = None) -> list[tuple[str, str, Job]]:
+        """Most recently discovered jobs, as (first_seen, company, job)."""
+        sql = "SELECT first_seen, company, job_id, title, url, location, posted FROM jobs"
+        params: list[object] = []
+        if company:
+            sql += " WHERE company = ? COLLATE NOCASE"
+            params.append(company)
+        sql += " ORDER BY first_seen DESC, rowid DESC LIMIT ?"
+        params.append(limit)
+        return [
+            (seen, comp, Job(id=jid, title=t, url=u, location=loc, posted=p))
+            for seen, comp, jid, t, u, loc, p in self.db.execute(sql, params)
+        ]
+
+    def load_backoff(self) -> tuple[dict[str, int], dict[str, int]]:
+        rows = self.db.execute("SELECT name, failures, wait FROM backoff").fetchall()
+        return {n: f for n, f, _ in rows}, {n: w for n, _, w in rows}
+
+    def save_backoff(self, name: str, failures: int, wait: int) -> None:
+        with self.db:
+            if failures or wait:
+                self.db.execute("INSERT OR REPLACE INTO backoff (name, failures, wait) VALUES (?, ?, ?)",
+                                (name, failures, wait))
+            else:
+                self.db.execute("DELETE FROM backoff WHERE name = ?", (name,))
+
+    def counts(self) -> dict[str, int]:
+        return dict(self.db.execute("SELECT company, COUNT(*) FROM jobs GROUP BY company"))

@@ -1,0 +1,553 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from jobwatcher import detect, sources
+from jobwatcher.config import Company, ConfigError, Filters, load
+from jobwatcher.models import Job
+from jobwatcher.notify import Notifier
+from jobwatcher.store import Store
+from jobwatcher.watcher import check_once
+
+
+def company(kind: str, **options) -> Company:
+    return Company(name="Acme", type=kind, options=options, filters=Filters())
+
+
+# --- http retries ------------------------------------------------------------
+
+def test_rate_limited_request_is_retried(monkeypatch):
+    import io
+    import urllib.error
+    from jobwatcher import http
+
+    calls = []
+    def fake_urlopen(req, timeout):
+        calls.append(req.full_url)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {"Retry-After": "2"}, None)
+        return io.BytesIO(b'{"ok": true}')
+    slept = []
+    monkeypatch.setattr(http, "MIN_GAP", 0.0)
+    monkeypatch.setattr(http.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(http.time, "sleep", slept.append)
+    assert http.get_json("https://x/api") == {"ok": True}
+    assert slept == [2.0] and len(calls) == 2
+
+
+def test_persistent_rate_limit_gives_clear_error(monkeypatch):
+    import urllib.error
+    from jobwatcher import http
+
+    def fake_urlopen(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {}, None)
+    monkeypatch.setattr(http.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    with pytest.raises(http.FetchError, match="limiting requests"):
+        http.get_json("https://x/api")
+
+
+# --- filters ---------------------------------------------------------------
+
+def test_filters_include_exclude_location():
+    f = Filters(include=["engineer"], exclude=["senior"], locations=["remote", "pune"])
+    assert f.matches(Job("1", "Software Engineer", "u", "Pune, India"))
+    assert f.matches(Job("2", "Data ENGINEER", "u", ""))  # unknown location is kept
+    assert not f.matches(Job("3", "Senior Software Engineer", "u", "Remote"))
+    assert not f.matches(Job("4", "Product Manager", "u", "Remote"))
+    assert not f.matches(Job("5", "Engineer", "u", "London"))
+    assert Filters().matches(Job("6", "Anything", "u", "Anywhere"))
+
+
+# --- platform readers (network replaced with sample responses) ---------------
+
+def test_greenhouse(monkeypatch):
+    monkeypatch.setattr(sources, "get_json", lambda url: {"jobs": [
+        {"id": 11, "title": " Backend Engineer ", "absolute_url": "https://x/11",
+         "location": {"name": "Remote"}, "first_published": "2026-12-01"},
+    ]})
+    [job] = sources.fetch_jobs(company("greenhouse", board="acme"))
+    assert job == Job("11", "Backend Engineer", "https://x/11", "Remote", "2026-12-01")
+
+
+def test_lever(monkeypatch):
+    calls = []
+    def fake(url):
+        calls.append(url)
+        return [{"id": "abc", "text": "QA", "hostedUrl": "https://l/abc",
+                 "categories": {"location": "Pune"}, "createdAt": 1765000000000}]
+    monkeypatch.setattr(sources, "get_json", fake)
+    [job] = sources.fetch_jobs(company("lever", site="acme", region="eu"))
+    assert calls[0].startswith("https://api.eu.lever.co/v0/postings/acme")
+    assert (job.id, job.title, job.location) == ("abc", "QA", "Pune")
+    assert job.posted.startswith("2025-12-06")
+
+
+def test_ashby_skips_unlisted_and_marks_remote(monkeypatch):
+    monkeypatch.setattr(sources, "get_json", lambda url: {"jobs": [
+        {"id": "a", "title": "Dev", "location": "Berlin", "isRemote": True, "jobUrl": "https://a/a"},
+        {"id": "b", "title": "Hidden", "isListed": False, "jobUrl": "https://a/b"},
+    ]})
+    jobs = sources.fetch_jobs(company("ashby", board="acme"))
+    assert [(j.id, j.location) for j in jobs] == [("a", "Berlin, Remote")]
+
+
+def test_workday_paginates_and_builds_urls(monkeypatch):
+    pages = []
+    def fake_post(url, payload):
+        pages.append(payload["offset"])
+        assert url == "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/External/jobs"
+        if payload["offset"] == 0:
+            return {"total": 21, "jobPostings": [
+                {"title": f"Job {i}", "externalPath": f"/job/X/Job-{i}_R{i}", "locationsText": "Pune"}
+                for i in range(20)]}
+        return {"total": 0, "jobPostings": [{"title": "Job 20", "externalPath": "/job/X/Job-20_R20"}]}
+    monkeypatch.setattr(sources, "post_json", fake_post)
+    jobs = sources.fetch_jobs(company("workday", url="https://acme.wd5.myworkdayjobs.com/en-US/External"))
+    assert pages == [0, 20]
+    assert len(jobs) == 21
+    assert jobs[0].url == "https://acme.wd5.myworkdayjobs.com/External/job/X/Job-0_R0"
+
+
+def test_workday_url_needs_site():
+    with pytest.raises(ConfigError):
+        sources.workday_endpoint("https://acme.wd5.myworkdayjobs.com/")
+
+
+def test_smartrecruiters_paginates(monkeypatch):
+    def fake(url):
+        offset = int(url.rsplit("offset=", 1)[1])
+        n = 100 if offset == 0 else 5
+        return {"totalFound": 105, "content": [
+            {"id": f"{offset + i}", "name": "Role", "location": {"city": "Pune", "country": "in"}}
+            for i in range(n)]}
+    monkeypatch.setattr(sources, "get_json", fake)
+    jobs = sources.fetch_jobs(company("smartrecruiters", company="Acme"))
+    assert len(jobs) == 105
+    assert jobs[0].location == "Pune, in"
+
+
+def test_workable_follows_next_page(monkeypatch):
+    def fake_post(url, payload):
+        if "token" not in payload:
+            return {"results": [{"shortcode": "A1", "title": "One"}], "nextPage": "t2"}
+        return {"results": [{"shortcode": "B2", "title": "Two", "remote": True}]}
+    monkeypatch.setattr(sources, "post_json", fake_post)
+    jobs = sources.fetch_jobs(company("workable", account="acme"))
+    assert [j.id for j in jobs] == ["A1", "B2"]
+    assert jobs[1].location == "Remote"
+    assert jobs[0].url == "https://apply.workable.com/acme/j/A1/"
+
+
+def test_html_collects_job_links():
+    page = """
+      <a href="/careers">Careers</a>
+      <a href="/careers/jobs/123-python-dev">  Python
+         Developer </a>
+      <a href="https://acme.com/careers/jobs/456#apply">QA Lead</a>
+      <a href="/about">About</a>
+      <a href="mailto:hr@acme.com">Mail</a>
+    """
+    jobs = sources.html_links("https://acme.com/careers", page, None)
+    assert [(j.title, j.url) for j in jobs] == [
+        ("Python Developer", "https://acme.com/careers/jobs/123-python-dev"),
+        ("QA Lead", "https://acme.com/careers/jobs/456"),
+    ]
+
+
+def test_html_custom_pattern():
+    page = '<a href="/x/role?id=7">Role</a><a href="/careers/team">Team</a>'
+    jobs = sources.html_links("https://acme.com/", page, r"role\?id=\d+")
+    assert [j.title for j in jobs] == ["Role"]
+
+
+# --- platform detection ------------------------------------------------------------
+
+@pytest.mark.parametrize("url, expected", [
+    ("https://boards.greenhouse.io/acme", ("greenhouse", "acme")),
+    ("https://job-boards.greenhouse.io/acme/jobs/123", ("greenhouse", "acme")),
+    ("https://boards.greenhouse.io/embed/job_board?for=acme", ("greenhouse", "acme")),
+    ("https://jobs.lever.co/acme", ("lever", "acme")),
+    ("https://jobs.ashbyhq.com/acme", ("ashby", "acme")),
+    ("https://apply.workable.com/acme/", ("workable", "acme")),
+    ("https://careers.smartrecruiters.com/Acme1", ("smartrecruiters", "Acme1")),
+    ("https://acme.wd5.myworkdayjobs.com/en-US/External",
+     ("workday", "https://acme.wd5.myworkdayjobs.com/en-US/External")),
+])
+def test_detect_from_url(url, expected):
+    found = detect.from_url(url)
+    assert (found.type, found.value) == expected
+
+
+def test_detect_lever_eu_region():
+    found = detect.from_url("https://jobs.eu.lever.co/acme")
+    assert found.options() == {"site": "acme", "region": "eu"}
+
+
+def test_detect_from_page(monkeypatch):
+    page = '<script src="https://boards.greenhouse.io/embed/job_board/js?for=acmeco"></script>'
+    monkeypatch.setattr(detect, "get_text", lambda url: page)
+    found = detect.detect("https://acme.com/careers")
+    assert (found.type, found.value) == ("greenhouse", "acmeco")
+
+
+def test_detect_nothing(monkeypatch):
+    monkeypatch.setattr(detect, "get_text", lambda url: "<html>no jobs here</html>")
+    assert detect.detect("https://acme.com/careers") is None
+
+
+# --- the check loop: alert only on new, matching jobs ---------------------------
+
+class Recorder(Notifier):
+    name = "recorder"
+
+    def __init__(self):
+        self.sent: list[tuple[str, list[Job]]] = []
+
+    def send(self, company, jobs):
+        self.sent.append((company, jobs))
+
+
+def write_config(tmp_path: Path, extra: str = "") -> Path:
+    path = tmp_path / "config.toml"
+    path.write_text(f"""
+[settings]
+database = "test.db"
+{extra}
+[filters]
+exclude = ["intern"]
+
+[[company]]
+name = "Acme"
+type = "greenhouse"
+board = "acme"
+""", encoding="utf-8")
+    return path
+
+
+def test_first_check_is_silent_then_alerts_on_new(tmp_path, monkeypatch):
+    cfg = load(write_config(tmp_path))
+    assert cfg.database == tmp_path / "test.db"
+    store = Store(cfg.database)
+    rec = Recorder()
+    listing = [Job("1", "Engineer", "u1")]
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: list(listing))
+
+    first = check_once(cfg, store, [rec])
+    assert first.baselined == {"Acme": 1} and rec.sent == []
+
+    listing += [Job("2", "Designer", "u2"), Job("3", "Summer Intern", "u3")]
+    check_once(cfg, store, [rec])
+    assert rec.sent == [("Acme", [Job("2", "Designer", "u2")])]
+
+    check_once(cfg, store, [rec])  # nothing new the third time
+    assert len(rec.sent) == 1
+    store.close()
+
+
+def test_notify_existing_on_first_run(tmp_path, monkeypatch):
+    cfg = load(write_config(tmp_path, "notify_existing_on_first_run = true"))
+    store = Store(cfg.database)
+    rec = Recorder()
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: [Job("1", "Engineer", "u1")])
+    check_once(cfg, store, [rec])
+    assert rec.sent == [("Acme", [Job("1", "Engineer", "u1")])]
+    store.close()
+
+
+def test_failing_site_does_not_stop_others(tmp_path, monkeypatch):
+    path = write_config(tmp_path)
+    path.write_text(path.read_text() + '\n[[company]]\nname = "Beta"\ntype = "lever"\nsite = "beta"\n')
+    cfg = load(path)
+    store = Store(cfg.database)
+
+    def fake(c):
+        if c.name == "Acme":
+            raise sources.FetchError("HTTP 404")
+        return [Job("x", "Dev", "u")]
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", fake)
+    result = check_once(cfg, store, [])
+    assert result.failed == {"Acme": "HTTP 404"}
+    assert result.baselined == {"Beta": 1}
+    store.close()
+
+
+def test_config_errors(tmp_path):
+    path = tmp_path / "c.toml"
+    path.write_text('[[company]]\nname = "X"\ntype = "monster"\n')
+    with pytest.raises(ConfigError, match="type"):
+        load(path)
+    path.write_text('[[company]]\nname = "X"\ntype = "lever"\n[[company]]\nname = "x"\ntype = "lever"\n')
+    with pytest.raises(ConfigError, match="unique"):
+        load(path)
+
+
+def test_company_filters_override_global(tmp_path):
+    path = tmp_path / "c.toml"
+    path.write_text('[filters]\ninclude = ["engineer"]\nlocations = ["india"]\n'
+                    '[[company]]\nname = "X"\ntype = "lever"\nsite = "x"\ninclude = ["designer"]\n')
+    [c] = load(path).companies
+    assert c.filters.include == ["designer"]
+    assert c.filters.locations == ["india"]
+    assert c.options == {"site": "x"}
+
+
+# --- student-job keywords and politeness -------------------------------------------
+
+def test_keywords_are_whole_words_with_wildcards():
+    f = Filters(include=["werkstud*", "intern", "internship*", "*praktikum*", "abschlussarbeit*", "thesis",
+                         "working student*"],
+                exclude=["schüler*", "duales studium"])
+    yes = ["Werkstudent:in Software (m/w/d)", "Werkstudierende im Marketing", "Intern (m/f/d) Finance",
+           "Pflichtpraktikum Controlling", "Praktikumsstelle HR", "Abschlussarbeiten im Bereich KI",
+           "Master Thesis: Battery Aging", "Working Students - Data", "Working-Student Sales"]
+    no = ["International Sales Manager", "Internal Auditor", "Schülerpraktikum Technik",
+          "Duales Studium Informatik", "Senior Engineer"]
+    assert [t for t in yes if not f.matches(Job("x", t, "u"))] == []
+    assert [t for t in no if f.matches(Job("x", t, "u"))] == []
+
+
+def test_location_words():
+    f = Filters(locations=["germany", "münchen", "munich"])
+    assert f.matches(Job("1", "x", "u", "München, Bayern"))
+    assert f.matches(Job("2", "x", "u", "Munich, Germany"))
+    assert not f.matches(Job("3", "x", "u", "Paris, France"))
+
+
+def test_requests_to_one_site_are_spaced(monkeypatch):
+    from jobwatcher import http
+    clock = [100.0]
+    monkeypatch.setattr(http, "MIN_GAP", 2.0)
+    monkeypatch.setattr(http, "_last_request", {})
+    monkeypatch.setattr(http.time, "monotonic", lambda: clock[0])
+    waits = []
+    def fake_sleep(s):
+        waits.append(round(s, 2)); clock[0] += s
+    monkeypatch.setattr(http.time, "sleep", fake_sleep)
+    http._wait_turn("a.example")
+    http._wait_turn("b.example")   # different site: no wait
+    clock[0] += 0.5
+    http._wait_turn("a.example")   # same site 0.5 s later: waits the rest of the gap
+    assert waits == [1.5]
+
+
+def test_backoff_rests_failing_sites():
+    from jobwatcher.watcher import Backoff
+    b = Backoff()
+    pattern = []
+    for _ in range(12):
+        if b.due("x"):
+            pattern.append("try")
+            b.failed("x")
+        else:
+            pattern.append("rest")
+    # skips 0, 1, 3, 7 rounds after the 1st, 2nd, 3rd, 4th failure
+    assert pattern == ["try", "try", "rest", "try", "rest", "rest", "rest", "try", "rest", "rest", "rest", "rest"]
+    b.succeeded("x")
+    assert b.due("x")
+
+
+def test_search_terms_sent_to_workday(tmp_path, monkeypatch):
+    path = tmp_path / "c.toml"
+    path.write_text('[settings]\nsearch_terms = ["Werkstudent", "Praktikum"]\n'
+                    '[[company]]\nname = "W"\ntype = "workday"\nurl = "https://w.wd3.myworkdayjobs.com/Ext"\n'
+                    '[[company]]\nname = "G"\ntype = "greenhouse"\nboard = "g"\n', encoding="utf-8")
+    w, g = load(path).companies
+    assert w.options["search"] == ["Werkstudent", "Praktikum"]
+    assert "search" not in g.options
+    terms = []
+    def fake_post(url, payload):
+        terms.append(payload["searchText"])
+        return {"total": 1, "jobPostings": [{"title": "Werkstudent", "externalPath": "/job/1"}]}
+    monkeypatch.setattr(sources, "post_json", fake_post)
+    jobs = sources.fetch_jobs(w)
+    assert terms == ["Werkstudent", "Praktikum"] and len(jobs) == 1   # same job from both searches kept once
+
+
+def test_smartrecruiters_search_and_country(monkeypatch):
+    urls = []
+    def fake(url):
+        urls.append(url)
+        return {"totalFound": 1, "content": [{"id": "1", "name": "Werkstudent", "location": {"city": "Berlin"}}]}
+    monkeypatch.setattr(sources, "get_json", fake)
+    sources.fetch_jobs(company("smartrecruiters", company="BoschGroup", country="de", search=["Werkstudent"]))
+    assert "q=Werkstudent" in urls[0] and "country=de" in urls[0]
+
+
+def test_personio(monkeypatch):
+    xml = b"""<?xml version="1.0" encoding="UTF-8"?><workzag-jobs>
+      <position><id>123</id><name>Werkstudent Marketing (m/w/d)</name><office>Berlin</office>
+        <additionalOffices><office>Hamburg</office></additionalOffices><createdAt>2026-12-01</createdAt></position>
+      <position><id>456</id><name>Praktikum HR</name><office>Berlin</office></position>
+    </workzag-jobs>"""
+    monkeypatch.setattr(sources, "request", lambda url: xml)
+    jobs = sources.fetch_jobs(company("personio", account="acme"))
+    assert jobs[0] == Job("123", "Werkstudent Marketing (m/w/d)", "https://acme.jobs.personio.de/job/123",
+                          "Berlin, Hamburg", "2026-12-01")
+    assert len(jobs) == 2
+
+
+def test_recruitee(monkeypatch):
+    monkeypatch.setattr(sources, "get_json", lambda url: {"offers": [
+        {"id": 7, "title": "Intern", "location": "Berlin, Germany", "careers_url": "https://a/7", "status": "published"},
+        {"id": 8, "title": "Old", "status": "closed"}]})
+    assert [j.id for j in sources.fetch_jobs(company("recruitee", account="acme"))] == ["7"]
+
+
+@pytest.mark.parametrize("url, expected", [
+    ("https://acme-gmbh.jobs.personio.de/", {"account": "acme-gmbh"}),
+    ("https://acme.jobs.personio.com/job/1", {"account": "acme", "domain": "jobs.personio.com"}),
+    ("https://acme.recruitee.com/o/intern", {"account": "acme"}),
+])
+def test_detect_personio_recruitee(url, expected):
+    assert detect.from_url(url).options() == expected
+
+
+def test_add_many(tmp_path, monkeypatch, capsys):
+    from jobwatcher import cli
+    cfg = write_config(tmp_path)
+    listing = tmp_path / "companies.txt"
+    listing.write_text("# comment\nAcme | https://boards.greenhouse.io/acme\n"
+                       "Beta | https://jobs.lever.co/beta\nGamma | gamma | personio\n"
+                       "Delta | https://jobs.lever.co/delta\nbroken line\n"
+                       "Eps | https://e.com/jobs | html | link_pattern=/(job|stelle)/\n"
+                       "Zeta | https://z.com/jobs | html | link_pattern=(unclosed\n", encoding="utf-8")
+    def fake_fetch(c):
+        if c.name == "Delta":
+            raise sources.FetchError("HTTP 404")
+        if "link_pattern" in c.options:
+            import re
+            re.compile(c.options["link_pattern"])   # like the real reader: a bad pattern raises
+        return [Job("1", "Werkstudent", "u")]
+    monkeypatch.setattr(cli, "fetch_jobs", fake_fetch)
+    report = tmp_path / "failed.txt"
+    assert cli.main(["-c", str(cfg), "add-many", str(listing), "--report", str(report)]) == 0
+    names = [c.name for c in load(cfg).companies]
+    assert names == ["Acme", "Beta", "Gamma", "Eps"]   # Acme was already there, not added twice
+    assert load(cfg).companies[3].options["link_pattern"] == "/(job|stelle)/"
+    assert load(cfg).companies[2].options == {"account": "gamma"}
+    report_text = report.read_text(encoding="utf-8")
+    assert "Delta | HTTP 404" in report_text and "Zeta |" in report_text
+
+
+# --- Eightfold, Phenom, search pages, single instance ---------------------------------
+
+def test_location_country_code_suffix():
+    f = Filters(locations=[", de", "germany"])
+    assert f.matches(Job("1", "x", "u", "Regensburg, BY, DE"))
+    assert not f.matches(Job("2", "x", "u", "Madrid, Comunidad de Madrid, ES"))
+
+
+def test_eightfold(monkeypatch):
+    urls = []
+    def fake(url):
+        urls.append(url)
+        start = int(url.split("start=")[1].split("&")[0])
+        page = [{"id": start + i, "name": f"Werkstudent {start + i}", "standardizedLocations": ["Munich, BY, DE"],
+                 "postedTs": 1797251288, "positionUrl": f"/careers/job/{start + i}"} for i in range(10 if start == 0 else 2)]
+        return {"data": {"count": 12, "positions": page}}
+    monkeypatch.setattr(sources, "get_json", fake)
+    jobs = sources.fetch_jobs(company("eightfold", url="https://jobs.acme.com", domain="acme.com",
+                                      location="Germany", search=["Werkstudent"]))
+    assert len(jobs) == 12 and len(urls) == 2
+    assert "domain=acme.com" in urls[0] and "location=Germany" in urls[0] and "query=Werkstudent" in urls[0]
+    assert jobs[0].url == "https://jobs.acme.com/careers/job/0" and jobs[0].location == "Munich, BY, DE"
+
+
+def test_phenom(monkeypatch):
+    def page(jobs, total):
+        import json as _j
+        return ('<script>phApp.ddo = {"eagerLoadRefineSearch":' +
+                _j.dumps({"status": 200, "totalHits": total, "data": {"jobs": jobs}}) + ', "other": 1};</script>')
+    def fake(url):
+        if "from=" not in url:
+            return page([{"jobId": f"A{i}", "title": "Praktikum", "location": "Bonn, Germany"} for i in range(10)], 11)
+        return page([{"jobId": "A10", "title": "Werkstudent", "city": "Köln", "country": "Germany"}], 11)
+    monkeypatch.setattr(sources, "get_text", fake)
+    jobs = sources.fetch_jobs(company("phenom", url="https://careers.acme.com/global/en", search="Praktikum"))
+    assert len(jobs) == 11
+    assert jobs[0].url == "https://careers.acme.com/global/en/job/A0"
+    assert jobs[-1].location == "Köln, Germany"
+
+
+def test_html_search_template(monkeypatch):
+    fetched = []
+    def fake(url):
+        fetched.append(url)
+        n = len(fetched)
+        return f'<a href="/job/Berlin-Werkstudent-{n}/10{n}/">Werkstudent {n}</a>'
+    monkeypatch.setattr(sources, "get_text", fake)
+    jobs = sources.fetch_jobs(company("html", url="https://jobs.acme.com/search/?q={search}",
+                                      link_pattern=r"/job/[^/]+/\d+/?$", search=["Working Student", "Praktikum"]))
+    assert fetched == ["https://jobs.acme.com/search/?q=Working%20Student", "https://jobs.acme.com/search/?q=Praktikum"]
+    assert [j.title for j in jobs] == ["Werkstudent 1", "Werkstudent 2"]
+
+
+def test_detect_eightfold_and_phenom_pages(monkeypatch):
+    pages = {
+        "https://jobs.acme.com/": '<div id="pcsx-data">{&#34;domain&#34;: &#34;acme.com&#34;}</div>',
+        "https://careers.beta.com/": '<script>phApp.x=1</script><a href="/global/en/job/1">x</a>'
+                                     '<a href="https://careers.beta.com/global/en/c/it">y</a>',
+    }
+    monkeypatch.setattr(detect, "get_text", lambda url: pages[url])
+    assert detect.detect("https://jobs.acme.com/").options() == {
+        "url": "https://jobs.acme.com", "domain": "acme.com", "location": "Germany"}
+    assert detect.detect("https://careers.beta.com/").options() == {"url": "https://careers.beta.com/global/en"}
+
+
+def test_only_one_watcher_at_a_time(tmp_path):
+    from jobwatcher.cli import _single_instance
+    first = _single_instance(tmp_path / "x.lock")
+    assert first is not None
+    assert _single_instance(tmp_path / "x.lock") is None
+    first.close()
+    again = _single_instance(tmp_path / "x.lock")
+    assert again is not None
+    again.close()
+
+
+def test_remove_companies(tmp_path):
+    from jobwatcher import cli
+    path = write_config(tmp_path)
+    path.write_text(path.read_text() + '\n[[company]]\nname = "Beta"\ntype = "lever"\nsite = "beta"\n'
+                    '\n[[company]]\nname = "Gamma"\ntype = "lever"\nsite = "gamma"\n')
+    assert cli.main(["-c", str(path), "remove", "beta", "Nope"]) == 1
+    cfg = load(path)
+    assert [c.name for c in cfg.companies] == ["Acme", "Gamma"]
+    assert cfg.filters.exclude == ["intern"]   # other sections untouched
+
+
+def test_export_matching_jobs(tmp_path, monkeypatch):
+    from jobwatcher import cli
+    path = write_config(tmp_path)
+    cfg = load(path)
+    store = Store(cfg.database)
+    store.record("Acme", [Job("1", "Werkstudent Data", "u1", "Berlin"), Job("2", "Summer Intern", "u2", "Berlin")])
+    store.close()
+    out = tmp_path / "jobs.csv"
+    assert cli.main(["-c", str(path), "export", str(out)]) == 0
+    text = out.read_text(encoding="utf-8-sig")
+    assert "Werkstudent Data" in text and "Summer Intern" not in text   # "intern" is excluded in this config
+    assert text.splitlines()[0] == "Company;Title;Location;Link;First seen;Posted"
+
+
+def test_backoff_survives_between_check_runs(tmp_path):
+    from jobwatcher.watcher import Backoff
+    store = Store(tmp_path / "s.db")
+    b = Backoff(store)
+    b.failed("x"); b.failed("x")          # 2nd failure: rest 1 round
+    again = Backoff(Store(tmp_path / "s.db"))   # a new run, like the next GitHub Actions job
+    assert again.failures == {"x": 2} and not again.due("x") and again.due("x")
+    again.succeeded("x")
+    assert Backoff(Store(tmp_path / "s.db")).failures == {}
+
+
+def test_no_desktop_alerts_on_ci(monkeypatch):
+    from jobwatcher import notify
+    monkeypatch.setenv("CI", "true")
+    assert notify.build({"desktop": {"enabled": True}}) == []
+    monkeypatch.delenv("CI")
+    monkeypatch.setenv("JOBWATCHER_NO_DESKTOP", "1")
+    assert notify.build({"desktop": {"enabled": True}}) == []
