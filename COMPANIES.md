@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-15 21:17 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-15 22:44 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -708,6 +708,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | unity | join | [join.com/companies/unity](https://join.com/companies/unity) |  |
 | univention | personio | [univention.jobs.personio.de](https://univention.jobs.personio.de) |  |
 | Universität Tübingen | rss | [www.uni-tuebingen.de/universitaet/karriere/freie-stellen/](https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/) |  |
+| Universität zu Köln | html | [jobportal.uni-koeln.de/](https://jobportal.uni-koeln.de/) |  |
 | Upvest | ashby | [jobs.ashbyhq.com/upvest](https://jobs.ashbyhq.com/upvest) |  |
 | Valeo | workday | [valeo.wd3.myworkdayjobs.com/en-EN/valeo_jobs](https://valeo.wd3.myworkdayjobs.com/en-EN/valeo_jobs) |  |
 | Valtech | greenhouse | [job-boards.greenhouse.io/valtech](https://job-boards.greenhouse.io/valtech) |  |

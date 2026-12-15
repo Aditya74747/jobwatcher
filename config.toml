@@ -107,6 +107,30 @@ field = [
   "sql", "python", "java*", "typescript", "cloud*", "devops", "mlops",
   "sap", "erp", "digitalisierung*", "rpa", "ux", "ui",
   "statistik*", "algorithm*", "automation engineer*",
+  # the same in other European languages ("ia" is AI in French, Spanish, Italian, Portuguese)
+  "ia", "intelligence artificielle", "intelligenza artificiale", "inteligencia artificial",
+  "sztuczn* inteligencj*", "kunstmatige intelligentie", "apprentissage automatique",
+  "informatique", "informatica", "informatico", "informatyk*", "informatiker*",
+  "donnees", "dati", "datos", "dados", "gegevens", "logiciel*", "developpeur*", "sviluppat*",
+  "desarrollador*", "programador*", "programmeur*", "ontwikkelaar*", "programist*",
+  # tools and methods that make any job a tech job
+  "salesforce", "servicenow", "power platform", "power apps", "powerapps", "vba", "matlab",
+  "c++", "c#", "linux", "kubernetes", "api", "apis", "saas", "digital twin", "process mining",
+  "dashboard*", "user experience", "chatbot*", "agentic", "prompt engineering", "test automation",
+  "testautomatis*", "data-driven", "datengetrieben*", "virtual reality", "augmented reality",
+]
+# Broader tech words: they make a job count for `only_field` (a digital marketing or simulation job
+# has technology in it), but unlike `field` words they don't rescue a job in an `avoid` field, so
+# "Production Technology Assembly" or "HR Controlling & Reporting" stay out.
+broad = [
+  "digital", "digitale*", "digitaler", "digitales", "digitalen", "digitization", "digitalization",
+  "digitalisation", "tech", "technology", "technologies", "technologie", "technologien",
+  "e-commerce", "ecommerce", "online marketing", "seo", "crm", "iot", "internet of things", "fintech",
+  "robot*", "robotik", "simulation*", "modellierung*", "modelling", "modeling", "optimization",
+  "operations research", "automation", "automatisierung", "reporting", "kpi*", "intelligence",
+  "quant", "quantitative", "mathemati*", "computational", "quantum*", "hpc", "embedded*",
+  "information systems", "informationssystem*", "systems engineering", "webdesign*", "web design*",
+  "interaction design", "game*", "gaming", "qa", "innovation management", "innovationsmanagement",
 ]
 
 # Where the job is: Germany and the rest of the EU/EEA plus Switzerland (where students living in
@@ -4167,3 +4191,10 @@ url = "https://mutares.teamtailor.com/jobs.rss"
 name = "Panpharma"
 type = "rss"
 url = "https://panpharma.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Universität zu Köln"
+type = "html"
+url = "https://jobportal.uni-koeln.de/?max=100&sort=bewerbungsfrist"
+link_pattern = "/ausschreibung/renderFile/\\d+"
+careers_url = "https://jobportal.uni-koeln.de/"

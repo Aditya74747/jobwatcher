@@ -100,6 +100,9 @@ class Filters:
     # title mentions one is dropped, unless the title also mentions a `field` word (a data or AI
     # job in a production setting is kept).
     avoid: list[str] = field(default_factory=list)
+    # Broader tech words ("digital", "simulation", "automation"): they make a job count as a wanted
+    # field, but don't rescue one in an avoided field ("Production Technology Assembly").
+    broad: list[str] = field(default_factory=list)
     # Wanted fields: technology, software, AI and data words.
     field: list[str] = field(default_factory=list)
     # When true, a job must mention a `field` word (used for job boards of all employers).
@@ -114,8 +117,9 @@ class Filters:
         self._outside = keyword_regex(self.outside)
         self._avoid = keyword_regex(self.avoid)
         self._field = keyword_regex(self.field)
+        self._broad = keyword_regex(self.broad)
 
-    def in_field(self, job: Job) -> bool:
+    def in_field(self, job: Job, strong_only: bool = False) -> bool:
         """Does the job mention a wanted field? Its title counts; so do the search words that found
         it (e.g. "Werkstudent KI"), and its listed occupation when the title says nothing more than
         "Werkstudent (m/w/d)" (occupations can be wrong, so only then)."""
@@ -124,7 +128,7 @@ class Filters:
         title = fold(job.title)
         if self.own_name:
             title = re.sub(rf"(?<!\w){re.escape(fold(self.own_name))}(?!\w)", " ", title)
-        if self._field.search(title):
+        if self._field.search(title) or (not strong_only and self._broad and self._broad.search(title)):
             return True
         # Found by a field search ("Werkstudent KI"), unless title or occupation is an unwanted field.
         unwanted = self._avoid and (self._avoid.search(title) or self._avoid.search(fold(job.category)))
@@ -149,7 +153,7 @@ class Filters:
             return False
         if self._exclude and self._exclude.search(title):
             return False
-        if self._avoid and self._avoid.search(title) and not self.in_field(job):
+        if self._avoid and self._avoid.search(title) and not self.in_field(job, strong_only=True):
             return False
         if self.only_field and not self.in_field(job):
             return False
@@ -230,6 +234,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         outside=_str_list(table["outside"], f"{where}.outside") if "outside" in table else fallback.outside,
         avoid=_str_list(table["avoid"], f"{where}.avoid") if "avoid" in table else fallback.avoid,
         field=_str_list(table["field"], f"{where}.field") if "field" in table else fallback.field,
+        broad=_str_list(table["broad"], f"{where}.broad") if "broad" in table else fallback.broad,
         only_field=bool(table["only_field"]) if "only_field" in table else fallback.only_field,
         own_name=str(table.get("name") or ""),
     )

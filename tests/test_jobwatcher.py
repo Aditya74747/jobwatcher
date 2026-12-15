@@ -1555,3 +1555,18 @@ def test_a_single_feed_needs_no_more_urls(monkeypatch):
     monkeypatch.setattr(sources, "request", fake)
     jobs = sources.rss(Company(name="One", type="rss", filters=Filters(), options={"url": "https://x/jobs.rss"}))
     assert asked == ["https://x/jobs.rss"] and [j.url for j in jobs] == ["https://x/1"]
+
+
+def test_tech_inside_other_jobs_counts_but_does_not_rescue_unwanted_fields(monkeypatch):
+    monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "test")
+    f = load(Path(__file__).parent.parent / "config.toml").filters
+    kept = ["Stage Ingénieur Développement - Solutions IA F/H", "Werkstudent Salesforce Center of Excellence (m/w/d)",
+            "Intern Digital Business Development", "Student Trainee Tech Advisory",
+            "Werkstudent (w/m/d) Digital Transformation, Process Optimization", "Quantum Compilation Intern M/F",
+            "Praktikant (m/w/d) Entwicklung Simulation", "Stage - Analyse des données clients",
+            "Mandatory Internship Simulation & Digital Twin in Manufacturing"]
+    dropped = ["Praktikant*in im Bereich Production Technology Assembly (m/w/d)",
+               "Werkstudent HR Controlling & Reporting (all genders)", "Praktikant HR Digital Transformation (m/w/d)",
+               "Werkstudent Graphic Design & Digital Content Production", "Praktikum Marketing (m/w/d)"]
+    assert [t for t in kept if not f.matches(Job("x", t, "u"))] == []
+    assert [t for t in dropped if f.matches(Job("x", t, "u"))] == []
