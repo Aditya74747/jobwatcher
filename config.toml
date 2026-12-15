@@ -2889,3 +2889,16 @@ account = "yalwa"
 name = "zollsoft"
 type = "personio"
 account = "zollsoft"
+
+[[company]]
+name = "Lovion"
+type = "personio"
+account = "its-gruppe"
+
+# Arbeitnow: free public job API (Germany-focused, all companies, newest first, updated hourly).
+# Its terms ask not to abuse it: the newest 2 pages (600 jobs), once an hour.
+[[company]]
+name = "Arbeitnow"
+type = "arbeitnow"
+max_pages = 2
+check_every_minutes = 60

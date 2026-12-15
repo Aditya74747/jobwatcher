@@ -91,7 +91,7 @@ def _preview(company: Company) -> list[Job]:
 
 _SETTING_FOR_TYPE = {"greenhouse": "board", "lever": "site", "ashby": "board", "smartrecruiters": "company",
                      "workable": "account", "workday": "url", "personio": "account", "recruitee": "account",
-                     "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "html": "url"}
+                     "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "arbeitnow": "max_pages", "html": "url"}
 
 
 def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, str], Detected | None]:

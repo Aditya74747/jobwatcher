@@ -571,6 +571,37 @@ def arbeitsagentur(c: Company) -> list[Job]:
     return jobs
 
 
+# --- Arbeitnow: free public job API, Germany-focused, newest first, updated hourly -------------
+
+def arbeitnow(c: Company) -> list[Job]:
+    """The newest jobs of all companies on Arbeitnow (https://www.arbeitnow.com/api/job-board-api).
+    Its terms ask not to abuse the free API: read only the newest pages, about once an hour."""
+    max_pages = int(c.options.get("max_pages") or 2)
+    jobs: list[Job] = []
+    for page in range(1, max_pages + 1):
+        data = get_json(f"https://www.arbeitnow.com/api/job-board-api?page={page}")
+        for j in data.get("data") or []:
+            slug = str(j.get("slug") or j.get("url") or "")
+            if not slug:
+                continue
+            location = str(j.get("location") or "")
+            if j.get("remote") and "remote" not in location.lower():
+                location = _join(location, "Remote")
+            created = j.get("created_at")
+            jobs.append(Job(
+                id=slug,
+                title=str(j.get("title") or "").strip(),
+                url=str(j.get("url") or f"https://www.arbeitnow.com/view/{slug}"),
+                location=location,
+                posted=datetime.fromtimestamp(created, tz=timezone.utc).isoformat()
+                if isinstance(created, (int, float)) else "",
+                employer=str(j.get("company_name") or "").strip(),
+            ))
+        if not (data.get("links") or {}).get("next"):
+            break
+    return jobs
+
+
 # --- Any other page: collect links that look like job postings ------------
 
 DEFAULT_LINK_PATTERN = (
@@ -668,5 +699,6 @@ READERS = {
     "rss": rss,
     "embedded": embedded,
     "arbeitsagentur": arbeitsagentur,
+    "arbeitnow": arbeitnow,
     "html": html,
 }

@@ -1230,3 +1230,18 @@ def test_real_config_alerts_only_tech_ai_data(monkeypatch):
           "Werkstudent Produktion", "Werkstudent Vertrieb", "Abschlussarbeit Maschinenbau"]
     assert [t for t in yes if not f.matches(Job("x", t, "u", "Berlin"))] == []
     assert [t for t in no if f.matches(Job("x", t, "u", "Berlin"))] == []
+
+
+def test_arbeitnow_reader(monkeypatch):
+    pages = []
+    def fake(url):
+        pages.append(url)
+        return {"data": [{"slug": "werkstudent-data-acme-berlin-1", "title": "Werkstudent Data (m/w/d)",
+                          "company_name": "Acme GmbH", "location": "Berlin", "remote": True,
+                          "url": "https://www.arbeitnow.com/jobs/companies/acme/werkstudent-data-1",
+                          "created_at": 1797332442}],
+                "links": {"next": None}}
+    monkeypatch.setattr(sources, "get_json", fake)
+    [job] = sources.fetch_jobs(company("arbeitnow"))
+    assert pages == ["https://www.arbeitnow.com/api/job-board-api?page=1"]   # stops when there is no next page
+    assert (job.employer, job.location) == ("Acme GmbH", "Berlin, Remote") and job.posted.startswith("2026")
