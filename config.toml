@@ -16,7 +16,9 @@ request_gap_seconds = 2
 max_parallel = 24
 # Heavy, search-based platforms are checked less often than every round (minutes). Student jobs
 # stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
-check_every_minutes = { workday = 60, eightfold = 30, phenom = 30, embedded = 30 }
+# Workday refuses GitHub's shared servers ("too many requests") almost every time, so it is
+# only tried every 4 hours: one request per attempt, and alerts still come if it gets through.
+check_every_minutes = { workday = 240, eightfold = 30, phenom = 30, embedded = 30 }
 
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the
@@ -373,6 +375,7 @@ board = "databricks"
 name = "Riot Games"
 type = "greenhouse"
 board = "riotgames"
+careers_url = "https://www.riotgames.com/en/work-with-us/jobs"
 
 [[company]]
 name = "Helsing"
@@ -514,11 +517,6 @@ account = "studysmarter"
 name = "Simplesurance"
 type = "greenhouse"
 board = "simplesurance"
-
-[[company]]
-name = "Statista"
-type = "ashby"
-board = "statista"
 
 [[company]]
 name = "Tourlane"
@@ -680,6 +678,7 @@ board = "babbel"
 name = "Gostudent"
 type = "greenhouse"
 board = "gostudent"
+careers_url = "https://www.gostudent.org/de-de/karriere"
 
 [[company]]
 name = "Continental"

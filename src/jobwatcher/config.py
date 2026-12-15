@@ -122,7 +122,7 @@ class Company:
         """Short id of what is fetched for this company. When it changes (other board, search words,
         countries), the next check records the jobs it now sees without alerting, like a first check."""
         what = {"type": self.type,
-                "options": {k: v for k, v in self.options.items() if k != "check_every_minutes"}}
+                "options": {k: v for k, v in self.options.items() if k not in ("check_every_minutes", "careers_url")}}
         if self.type == "workday":  # Workday searches only the countries the location filter allows
             what["locations"] = self.filters.locations
             what["outside"] = self.filters.outside

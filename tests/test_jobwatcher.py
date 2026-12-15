@@ -1111,3 +1111,11 @@ def test_link_text_location_becomes_the_location():
             'Category: Production</a>')
     [job] = sources.html_links("https://jobs.sanofi.com/en/search-jobs/x/2649/1", page, r"/job/")
     assert (job.title, job.location) == ("alternance 12 mois support", "Aramon, France")
+
+
+def test_careers_url_override_and_fingerprint():
+    from jobwatcher.report import careers_link
+    a = Company("G", "greenhouse", {"board": "g"}, Filters())
+    b = Company("G", "greenhouse", {"board": "g", "careers_url": "https://g.org/karriere"}, Filters())
+    assert careers_link(b) == "https://g.org/karriere"
+    assert a.fingerprint() == b.fingerprint()     # setting a link must not re-record the jobs

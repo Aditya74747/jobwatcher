@@ -184,6 +184,8 @@ def careers_link(company: Company) -> str:
     """A page a person can open in a browser to see this company's jobs."""
     o = company.options
     t = company.type
+    if o.get("careers_url"):   # set when the platform's own board page is hidden or moved
+        return str(o["careers_url"])
     if t == "greenhouse":
         return f"https://job-boards.greenhouse.io/{o['board']}"
     if t == "lever":
@@ -222,7 +224,11 @@ def companies_markdown(companies: list[Company], verified: dict[str, Verified] |
     if verified:
         ok = sum(1 for v in verified.values() if v.ok)
         students = sum(v.matching for v in verified.values())
-        lines += [f"**{ok} of {len(verified)} companies OK; {students} student jobs in Europe open at check time.**", "",
+        counted = students or any(v.matching for v in verified.values())
+        summary = f"**{ok} of {len(verified)} companies OK"
+        summary += f"; {students} student jobs in Europe open at check time.**" if counted else \
+            " (links checked; job counts are in the run reports).**"
+        lines += [summary, "",
                   "| Company | Platform | Careers page | Jobs listed | In Europe | Student jobs now | Check |",
                   "|---|---|---|---:|---:|---:|---|"]
     else:
