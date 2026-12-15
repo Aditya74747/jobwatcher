@@ -2902,3 +2902,68 @@ name = "Arbeitnow"
 type = "arbeitnow"
 max_pages = 2
 check_every_minutes = 60
+
+[[company]]
+name = "tide"
+type = "greenhouse"
+board = "tide"
+
+[[company]]
+name = "Tonies"
+type = "ashby"
+board = "tonies"
+
+[[company]]
+name = "twilio"
+type = "greenhouse"
+board = "twilio"
+
+[[company]]
+name = "ubitium"
+type = "join"
+company = "ubitium"
+
+[[company]]
+name = "uipath"
+type = "ashby"
+board = "uipath"
+
+[[company]]
+name = "unity"
+type = "join"
+company = "unity"
+
+[[company]]
+name = "univention"
+type = "personio"
+account = "univention"
+
+[[company]]
+name = "vercel"
+type = "greenhouse"
+board = "vercel"
+
+[[company]]
+name = "wayve"
+type = "ashby"
+board = "wayve"
+
+[[company]]
+name = "zetaglobal"
+type = "greenhouse"
+board = "zetaglobal"
+
+[[company]]
+name = "zimperium"
+type = "lever"
+site = "zimperium"
+
+[[company]]
+name = "zoominfo"
+type = "greenhouse"
+board = "zoominfo"
+
+[[company]]
+name = "zscaler"
+type = "greenhouse"
+board = "zscaler"
