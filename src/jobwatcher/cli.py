@@ -111,6 +111,14 @@ def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, s
     return "html", {"url": url}, None
 
 
+def board_key(kind: str, options: dict) -> tuple[str, str]:
+    """Identifies a job board regardless of the company name it is listed under."""
+    value = options.get(_SETTING_FOR_TYPE.get(kind, "url"), "")
+    if isinstance(value, list):
+        value = ",".join(value)
+    return kind, str(value).strip().rstrip("/").lower()
+
+
 def _names_in(path: Path) -> set[str]:
     return {n.lower() for n in (tomllib_name(line) for line in path.read_text(encoding="utf-8").splitlines()) if n}
 
@@ -150,6 +158,7 @@ def cmd_add_many(args: argparse.Namespace) -> int:
     cfg = load(path)
     http.set_min_gap(cfg.request_gap_seconds)
     existing = {c.name.lower() for c in cfg.companies}
+    boards = {board_key(c.type, c.options) for c in cfg.companies}   # same board under another name
     germany = Filters(locations=cfg.filters.locations, outside=cfg.filters.outside)
 
     added, failed = 0, []
@@ -182,6 +191,9 @@ def cmd_add_many(args: argparse.Namespace) -> int:
                                      "and a link_pattern if its job links are on the page)")
                 kind, options = found.type, found.options()
             options.update(extras)
+            if board_key(kind, options) in boards:
+                print(f"  SKIP  {name}: this {kind} board is already watched under another name")
+                continue
             preview_opts = dict(options)
             if kind in SEARCHABLE and "search" not in preview_opts:
                 preview_opts["search"] = cfg.search_terms
@@ -200,6 +212,7 @@ def cmd_add_many(args: argparse.Namespace) -> int:
             existing.add(name.lower())   # another run added it in the meantime
             continue
         existing.add(name.lower())
+        boards.add(board_key(kind, options))
         added += 1
         print(f"  OK    {name}: {kind}, {v.jobs} job(s), {v.in_germany} in Europe, "
               f"{v.matching} student job(s) now")

@@ -1196,3 +1196,15 @@ def test_field_and_avoid_filters():
 def test_alert_line_names_the_employer():
     from jobwatcher.notify import _line
     assert _line(Job("1", "Werkstudent IT", "u", "Berlin", employer="Acme GmbH")) == "Werkstudent IT – Acme GmbH (Berlin)"
+
+
+def test_add_many_skips_a_board_already_watched_under_another_name(tmp_path, monkeypatch):
+    from jobwatcher import cli
+    from jobwatcher import report as report_mod
+    cfg = write_config(tmp_path)          # has Acme | greenhouse | board acme
+    listing = tmp_path / "l.txt"
+    listing.write_text("Acme Corporation | ACME | greenhouse\nBeta | beta | lever\n", encoding="utf-8")
+    monkeypatch.setattr(report_mod, "fetch_jobs", lambda c: [Job("1", "Werkstudent", "u")])
+    monkeypatch.setattr(report_mod, "request", lambda url, timeout=30: b"ok")
+    assert cli.main(["-c", str(cfg), "add-many", str(listing)]) == 0
+    assert [c.name for c in load(cfg).companies] == ["Acme", "Beta"]
