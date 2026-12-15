@@ -1224,10 +1224,14 @@ def test_real_config_alerts_only_tech_ai_data(monkeypatch):
     f = load(Path(__file__).parent.parent / "config.toml").filters
     assert f.only_field
     yes = ["Werkstudent Softwareentwicklung (m/w/d)", "Werkstudent Marketing Analytics", "Praktikum KI im Controlling",
-           "Working Student Data Engineering", "Pflichtpraktikum IT-Sicherheit", "Masterarbeit Machine Learning",
+           "Working Student Data Engineering", "Pflichtpraktikum IT-Support", "Masterarbeit Machine Learning",
            "Werkstudent Datenanalyse in der Produktion", "Stage Data Analyst (H/F)", "Werkstudent:in Business Intelligence"]
     no = ["Werkstudent Marketing", "Praktikum Einkauf", "Werkstudent Konstruktion", "Praktikum Elektrotechnik",
-          "Werkstudent Produktion", "Werkstudent Vertrieb", "Abschlussarbeit Maschinenbau"]
+          "Werkstudent Produktion", "Werkstudent Vertrieb", "Abschlussarbeit Maschinenbau",
+          # no cybersecurity, even when the title also mentions data or AI
+          "Werkstudent Cyber Security", "Werkstudent (m/w/d) Informationssicherheit", "Praktikum IT-Sicherheit",
+          "Working Student Cloud Security", "Werkstudent Cyber Defense", "Thesis: AI for Security Operations",
+          "Werkstudent SOC Analyst", "Praktikum Penetration Testing"]
     assert [t for t in yes if not f.matches(Job("x", t, "u", "Berlin"))] == []
     assert [t for t in no if f.matches(Job("x", t, "u", "Berlin"))] == []
 

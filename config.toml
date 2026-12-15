@@ -70,6 +70,10 @@ exclude = [
   # English phrases where "stage" or "student" is not about a student job
   "early stage*", "late stage*", "growth stage*", "seed stage*", "clinical stage*", "multi stage*",
   "stage manager*", "stage gate*", "student recruit*", "student success*",
+  # no cybersecurity / IT security jobs (owner's choice)
+  "cyber*", "*security*", "it-sicherheit*", "informationssicherheit*", "cybersicherheit*",
+  "datensicherheit*", "netzwerksicherheit*", "pentest*", "penetration test*", "soc", "siem", "isms",
+  "incident response",
 ]
 # Fields of work that are NOT wanted: a job whose title mentions one of these is dropped, unless its
 # title also mentions a `field` word below (e.g. "Datenanalyse in der Produktion" is kept).
@@ -93,8 +97,8 @@ field = [
   "llm*", "genai", "generative", "nlp", "computer vision", "data*", "*data", "big data", "daten",
   "datenanaly*", "datenbank*", "datenmanagement*", "datenqualit*", "datenwissenschaft*",
   "analytics", "*analytics", "analyst*", "business intelligence", "bi", "power bi", "tableau",
-  "sql", "python", "java*", "typescript", "cloud*", "devops", "mlops", "cyber*", "*security",
-  "it-sicherheit", "informationssicherheit*", "sap", "erp", "digitalisierung*", "rpa", "ux", "ui",
+  "sql", "python", "java*", "typescript", "cloud*", "devops", "mlops",
+  "sap", "erp", "digitalisierung*", "rpa", "ux", "ui",
   "statistik*", "algorithm*", "automation engineer*",
 ]
 
