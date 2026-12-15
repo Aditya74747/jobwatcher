@@ -4157,3 +4157,13 @@ url = "https://templafy.teamtailor.com/jobs.rss"
 name = "Tibber"
 type = "rss"
 url = "https://tibber.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Mutares"
+type = "rss"
+url = "https://mutares.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Panpharma"
+type = "rss"
+url = "https://panpharma.teamtailor.com/jobs.rss"
