@@ -219,7 +219,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         outside=_str_list(table["outside"], f"{where}.outside") if "outside" in table else fallback.outside,
         avoid=_str_list(table["avoid"], f"{where}.avoid") if "avoid" in table else fallback.avoid,
         field=_str_list(table["field"], f"{where}.field") if "field" in table else fallback.field,
-        only_field=bool(table.get("only_field", False)),
+        only_field=bool(table["only_field"]) if "only_field" in table else fallback.only_field,
     )
 
 

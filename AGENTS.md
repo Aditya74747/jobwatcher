@@ -104,7 +104,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 - **Field of work:**
   - `avoid` drops mechanical, production and electrical jobs, unless the title also has a `field` word, so a data or AI job in production is kept.
   - `field` lists the wanted tech, software, AI and data words.
-  - `only_field` (used for the Agency source) requires a `field` word. The listed occupation counts only when the title is generic, because the Agency's occupation labels can be wrong (a warehouse job was labelled "Informatik").
+  - `only_field = true` is set **globally** (owner's choice, 2026-12-15): companies of every sector are watched, but alerts come only for tech/software/AI/data student jobs, including non-tech jobs whose title mentions AI or data. A company can set `only_field = false` to get all its student jobs. `only_field` requires a `field` word. The listed occupation counts only when the title is generic, because the Agency's occupation labels can be wrong (a warehouse job was labelled "Informatik").
 - **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").
 - **Locations:**
   - Countries, codes and big cities in Europe. The UK is deliberately out (not EU), and a job with no location is kept.

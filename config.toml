@@ -80,8 +80,11 @@ avoid = [
   "electronics", "schaltschrank*", "instandhaltung*", "werkzeug*", "cnc", "schweiss*",
   "verfahrenstechnik*", "fahrzeugtechnik*", "antriebstechnik*", "hardware*", "hochspannung*",
 ]
-# Wanted fields: technology, software, AI and data. Jobs mentioning these are always welcome; for
-# sources that list all employers (only_field = true) a job must mention one of them.
+# Alerts only for jobs in the wanted fields below (tech, software, AI, data), from every source and
+# every sector: a non-tech job counts when its title mentions AI or data. Set false (here or for one
+# company) to get all student jobs.
+only_field = true
+# Wanted fields: technology, software, AI and data.
 field = [
   "software*", "*software*", "developer*", "entwickler", "entwicklerin*", "softwareentwickl*",
   "webentwickl*", "anwendungsentwickl*", "appentwickl*", "programmier*", "frontend*", "backend*",

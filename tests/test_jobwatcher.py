@@ -685,7 +685,8 @@ NOT_EUROPE = ["Wilmington, DE", "Newark, DE, US", "Long Island, NY", "Porto Aleg
 
 def test_real_config_filters(monkeypatch):
     monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "test")
-    f = load(Path(__file__).parent.parent / "config.toml").filters
+    from dataclasses import replace
+    f = replace(load(Path(__file__).parent.parent / "config.toml").filters, only_field=False)   # student words only
     assert [t for t in STUDENT_TITLES if not f.matches(Job("x", t, "u"))] == []
     assert [t for t in NOT_STUDENT_TITLES if f.matches(Job("x", t, "u"))] == []
     assert [l for l in EUROPE if not f.matches(Job("x", "Werkstudent", "u", l))] == []
@@ -915,9 +916,9 @@ def test_unknown_small_towns_are_kept(monkeypatch):
     monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "test")
     f = load(Path(__file__).parent.parent / "config.toml").filters
     for town in ["Weiterstadt", "Schönaich", "Lohr am Main", "Neubiberg / Remote", "Bietigheim-Bissingen"]:
-        assert f.matches(Job("x", "Werkstudent", "u", town)), town
+        assert f.matches(Job("x", "Werkstudent Data", "u", town)), town
     for place in ["Gurgaon, HR, India", "Toronto, ON", "Austin, TX", "Remote - US", "Shenzhen"]:
-        assert not f.matches(Job("x", "Werkstudent", "u", place)), place
+        assert not f.matches(Job("x", "Werkstudent Data", "u", place)), place
 
 
 def test_outside_list_only_applies_when_set():
@@ -1215,3 +1216,17 @@ def test_add_many_skips_a_board_already_watched_under_another_name(tmp_path, mon
     monkeypatch.setattr(report_mod, "request", lambda url, timeout=30: b"ok")
     assert cli.main(["-c", str(cfg), "add-many", str(listing)]) == 0
     assert [c.name for c in load(cfg).companies] == ["Acme", "Beta"]
+
+
+
+def test_real_config_alerts_only_tech_ai_data(monkeypatch):
+    monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "test")
+    f = load(Path(__file__).parent.parent / "config.toml").filters
+    assert f.only_field
+    yes = ["Werkstudent Softwareentwicklung (m/w/d)", "Werkstudent Marketing Analytics", "Praktikum KI im Controlling",
+           "Working Student Data Engineering", "Pflichtpraktikum IT-Sicherheit", "Masterarbeit Machine Learning",
+           "Werkstudent Datenanalyse in der Produktion", "Stage Data Analyst (H/F)", "Werkstudent:in Business Intelligence"]
+    no = ["Werkstudent Marketing", "Praktikum Einkauf", "Werkstudent Konstruktion", "Praktikum Elektrotechnik",
+          "Werkstudent Produktion", "Werkstudent Vertrieb", "Abschlussarbeit Maschinenbau"]
+    assert [t for t in yes if not f.matches(Job("x", t, "u", "Berlin"))] == []
+    assert [t for t in no if f.matches(Job("x", t, "u", "Berlin"))] == []
