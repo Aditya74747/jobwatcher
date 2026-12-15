@@ -2274,3 +2274,312 @@ name = "GSI Helmholtz Centre"
 type = "html"
 url = "https://www.gsi.de/jobskarriere/stellenangebote"
 link_pattern = "/stellenangebote_details/"
+
+[[company]]
+name = "Heidelberg Materials"
+type = "workday"
+url = "https://heidelbergmaterials.wd3.myworkdayjobs.com/en-US/Global_HM_Career_Site"
+
+[[company]]
+name = "Evotec"
+type = "workday"
+url = "https://evotecgroup.wd3.myworkdayjobs.com/en-US/Evotec_Career_Site"
+
+[[company]]
+name = "ENERTRAG"
+type = "smartrecruiters"
+company = "ENERTRAG"
+
+[[company]]
+name = "BEUMER Group"
+type = "smartrecruiters"
+company = "BEUMERGroup1"
+
+[[company]]
+name = "SUSE"
+type = "workday"
+url = "https://suse.wd3.myworkdayjobs.com/Jobsatsuse"
+
+[[company]]
+name = "Colliers International"
+type = "smartrecruiters"
+company = "ColliersInternationalEMEA"
+
+[[company]]
+name = "G.RAU"
+type = "smartrecruiters"
+company = "GRAUGmbHCoKG"
+
+[[company]]
+name = "OTTO FUCHS"
+type = "smartrecruiters"
+company = "OTTOFUCHSKG"
+
+[[company]]
+name = "FIR an der RWTH Aachen"
+type = "smartrecruiters"
+company = "FIREVAnDerRWTHAachen"
+
+[[company]]
+name = "Breuninger"
+type = "smartrecruiters"
+company = "EBreuningerGmbHCo"
+
+[[company]]
+name = "Haufe Group"
+type = "smartrecruiters"
+company = "HaufeGroup"
+
+[[company]]
+name = "VONQ"
+type = "smartrecruiters"
+company = "VONQ"
+
+[[company]]
+name = "Dachser"
+type = "rss"
+url = "https://careers.dachser.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "SOLEDOS"
+type = "smartrecruiters"
+company = "SOLEDOSGmbH"
+
+[[company]]
+name = "Via"
+type = "greenhouse"
+board = "via"
+
+[[company]]
+name = "Simtra BioPharma Solutions"
+type = "greenhouse"
+board = "simtrabps"
+
+[[company]]
+name = "kununu"
+type = "greenhouse"
+board = "kununu"
+
+[[company]]
+name = "The Quality Group"
+type = "greenhouse"
+board = "thequalitygroupgmbh2"
+
+[[company]]
+name = "mindsquare"
+type = "greenhouse"
+board = "mindsquareag"
+
+[[company]]
+name = "Forvis Mazars Germany"
+type = "greenhouse"
+board = "forvismazars"
+
+[[company]]
+name = "audibene hear.com"
+type = "greenhouse"
+board = "audibenehearcom"
+
+[[company]]
+name = "QuantCo"
+type = "lever"
+site = "quantco-"
+
+[[company]]
+name = "Hypersonica"
+type = "lever"
+site = "hypersonica-prod"
+
+[[company]]
+name = "amber"
+type = "ashby"
+board = "amber"
+
+[[company]]
+name = "Steuerbot"
+type = "ashby"
+board = "steuerbot"
+
+[[company]]
+name = "GALVANY"
+type = "ashby"
+board = "galvany"
+
+[[company]]
+name = "Oviva"
+type = "ashby"
+board = "oviva"
+
+[[company]]
+name = "Klim"
+type = "ashby"
+board = "klim"
+
+[[company]]
+name = "Glow25"
+type = "ashby"
+board = "glow25"
+
+[[company]]
+name = "Vogel"
+type = "ashby"
+board = "vogel"
+
+[[company]]
+name = "Roadsurfer"
+type = "ashby"
+board = "roadsurfer.com"
+
+[[company]]
+name = "Flip"
+type = "ashby"
+board = "flip"
+
+[[company]]
+name = "Carwow"
+type = "ashby"
+board = "Carwow"
+
+[[company]]
+name = "CLAR AI"
+type = "ashby"
+board = "clar"
+
+[[company]]
+name = "BERNARD Gruppe"
+type = "recruitee"
+account = "bernardgruppe"
+
+[[company]]
+name = "i-profile"
+type = "recruitee"
+account = "iprofilegmbh"
+
+[[company]]
+name = "Winterhoff Edelstahl"
+type = "recruitee"
+account = "winterhoffedelstahl"
+
+[[company]]
+name = "ahc"
+type = "recruitee"
+account = "ahcgmbh"
+
+[[company]]
+name = "Zeppelin"
+type = "workday"
+url = "https://zeppelin.wd3.myworkdayjobs.com/de-DE/careers"
+
+[[company]]
+name = "temicon"
+type = "recruitee"
+account = "temicongmbh"
+
+[[company]]
+name = "Zoi"
+type = "recruitee"
+account = "zoi"
+
+[[company]]
+name = "Abrio"
+type = "recruitee"
+account = "abriogmbh"
+
+[[company]]
+name = "dpa"
+type = "personio"
+account = "dpa"
+
+[[company]]
+name = "Consileon"
+type = "personio"
+account = "consileon"
+
+[[company]]
+name = "Krauss-Maffei"
+type = "rss"
+url = "https://jobs.kraussmaffei.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Vössing Ingenieurgesellschaft"
+type = "personio"
+account = "voessing"
+
+[[company]]
+name = "InfraTec"
+type = "personio"
+account = "infratec-gmbh"
+
+[[company]]
+name = "Meierhofer"
+type = "personio"
+account = "meierhofer"
+
+[[company]]
+name = "ampack"
+type = "personio"
+account = "ampack"
+
+[[company]]
+name = "VisiConsult X-ray Systems"
+type = "personio"
+account = "visiconsult-x-ray-systems-solutions-gmbh"
+
+[[company]]
+name = "Q-Energy"
+type = "personio"
+account = "q-energy"
+
+[[company]]
+name = "IT-HAUS"
+type = "personio"
+account = "it-haus-gmbh"
+
+[[company]]
+name = "HWP"
+type = "personio"
+account = "hwp"
+
+[[company]]
+name = "FSCOM"
+type = "personio"
+account = "fscom"
+
+[[company]]
+name = "Banauten"
+type = "personio"
+account = "banauten"
+
+[[company]]
+name = "Krämmel"
+type = "personio"
+account = "kraemmel"
+
+[[company]]
+name = "JPM"
+type = "personio"
+account = "jpm"
+
+[[company]]
+name = "iba AG"
+type = "personio"
+account = "iba-ag"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "LIQUI MOLY"
+type = "personio"
+account = "liqui-moly-gmbh"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "REMBE"
+type = "personio"
+account = "rembe-gmbh-safety-control"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Richard Bergner"
+type = "personio"
+account = "richard-bergner-holding-gmbh-co-kg"
+domain = "jobs.personio.com"
