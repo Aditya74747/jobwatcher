@@ -285,6 +285,41 @@ def cmd_remove(args: argparse.Namespace) -> int:
     return 0 if not missing else 1
 
 
+def cmd_prune(args: argparse.Namespace) -> int:
+    """Take retired companies (no matching student job in 60 days) out of the config."""
+    from .watcher import RETIRE_DAYS, company_groups
+    path = config_path(args.config)
+    cfg = load(path)
+    store = Store(Path(args.db) if args.db else cfg.database)
+    try:
+        groups = company_groups([c for c in cfg.companies if c.enabled], store)
+    finally:
+        store.close()
+    retired = [c for c in cfg.companies if groups.get(c.name) == "retired"]
+    if not retired:
+        print("No company is retired.")
+        return 0
+    for c in retired:
+        print(f"{'Would remove' if args.dry_run else 'Removing'} {c.name} (no matching student job in {RETIRE_DAYS}+ days)")
+    if args.dry_run:
+        return 0
+    original = path.read_text(encoding="utf-8")
+    text, _ = remove_companies(original, {c.name for c in retired})
+    path.write_text(text, encoding="utf-8")
+    try:
+        load(path)
+    except ConfigError:
+        path.write_text(original, encoding="utf-8")
+        raise
+    keep = path.with_name("retired-companies.toml")
+    head = "" if keep.exists() else ("# Companies taken out by `jobwatcher prune`: no matching student job in their first "
+                                     f"{RETIRE_DAYS} days.\n# To bring one back, copy its block into config.toml.\n")
+    with keep.open("a", encoding="utf-8") as f:
+        f.write(head + "".join(_company_block(c.name, c.type, c.options) for c in retired))
+    print(f"Removed {len(retired)}; their lines are in {keep.name}.")
+    return 0
+
+
 def cmd_discover(args: argparse.Namespace) -> int:
     """Try company names on the hiring platforms; write the boards with jobs in Europe."""
     from .discover import discover
@@ -596,6 +631,11 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("remove", help="remove companies from the config by name")
     s.add_argument("names", nargs="+")
     s.set_defaults(func=cmd_remove)
+
+    s = sub.add_parser("prune", help="remove retired companies (no matching student job in 60 days)")
+    s.add_argument("--db", help="database to judge by (default: the configured one; use the state branch's)")
+    s.add_argument("--dry-run", action="store_true", help="only list them")
+    s.set_defaults(func=cmd_prune)
 
     s = sub.add_parser("detect", help="show which platform a careers page uses, without adding it")
     s.add_argument("url")

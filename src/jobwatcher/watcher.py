@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import random
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
@@ -30,6 +31,8 @@ class CheckResult:
     skipped: list[str] = field(default_factory=list)
     not_due: list[str] = field(default_factory=list)   # heavy platforms waiting for their next slot
     reposts: dict[str, list[tuple[Job, int]]] = field(default_factory=dict)  # dropped: (job, days since first copy)
+    groups: dict[str, int] = field(default_factory=dict)   # trial / active / quiet / retired: companies in each
+    retired: list[str] = field(default_factory=list)       # not checked any more (see `group`)
 
 
 class Backoff:
@@ -73,17 +76,42 @@ class Backoff:
             self._save(name)
 
 
-def check_every_minutes(company: Company, cfg: Config) -> float:
-    """How often this company is checked: per company, else per platform, else every round."""
+# Companies earn their place (owner's choice, 2026-12-16). A new company is checked at full speed
+# for a trial. One that never lists a matching student job is then checked once a day, and after
+# RETIRE_DAYS it is not checked at all (`jobwatcher prune` takes it out of config.toml). A matching
+# job at any check puts it back to full speed for good.
+TRIAL_DAYS = 14
+QUIET_EVERY_MINUTES = 24 * 60
+RETIRE_DAYS = 60
+
+
+def group(company: Company, watched_since: str | None, last_match: str | None,
+          now: datetime | None = None) -> str:
+    """trial, active, quiet or retired (see TRIAL_DAYS)."""
+    if last_match or company.type in MANY_EMPLOYERS or company.options.get("many_employers") \
+            or str(company.options.get("keep", "")).lower() == "true":
+        return "active"
+    since = _date(watched_since or "")
+    if since is None:
+        return "trial"          # not checked yet (or never successfully)
+    days = ((now or datetime.now(timezone.utc)) - since).days
+    return "trial" if days < TRIAL_DAYS else "quiet" if days < RETIRE_DAYS else "retired"
+
+
+def check_every_minutes(company: Company, cfg: Config, quiet: bool = False) -> float:
+    """How often this company is checked: per company, else per platform, else every round;
+    at least once a day for a quiet company."""
     value = company.options.get("check_every_minutes") or cfg.check_every.get(company.type) or 0
-    return max(float(value), cfg.interval_minutes)
+    every = max(float(value), cfg.interval_minutes)
+    return max(every, QUIET_EVERY_MINUTES) if quiet else every
 
 
-def is_due(company: Company, cfg: Config, last_checked: float | None, now: float) -> bool:
+def is_due(company: Company, cfg: Config, last_checked: float | None, now: float,
+           quiet: bool = False) -> bool:
     """Heavy, search-based platforms (Workday, Eightfold, Phenom...) are checked every 30-60 minutes
     instead of every round. Student jobs stay open for weeks, so this costs nothing in practice,
     and it keeps every round short and light on those sites."""
-    every = check_every_minutes(company, cfg)
+    every = check_every_minutes(company, cfg, quiet)
     if every <= cfg.interval_minutes or last_checked is None:
         return True
     # Half a round of slack, so a run that starts a little early still counts.
@@ -150,6 +178,23 @@ def repost_age_days(store: Store, company: Company, job: Job, skip_ids: set[str]
     return ((now or datetime.now(timezone.utc)) - min(dates)).days
 
 
+def company_groups(companies: list[Company], store: Store) -> dict[str, str]:
+    """Group of each company. The first time (an empty `useful` table), the saved jobs are read
+    once to find which companies already listed a matching job."""
+    last_match = store.last_matches()
+    if not last_match:
+        by_name = {c.name: c for c in companies}
+        for name, saved in store.saved_jobs().items():
+            c = by_name.get(name)
+            seen = [s for s, j in saved if c and c.filters.matches(j)]
+            if seen:
+                store.mark_useful(name, max(seen))
+        last_match = store.last_matches()
+    since = store.watched_since()
+    now = datetime.now(timezone.utc)
+    return {c.name: group(c, since.get(c.name), last_match.get(c.name), now) for c in companies}
+
+
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                backoff: Backoff | None = None, force_all: bool = False) -> CheckResult:
     result = CheckResult()
@@ -158,13 +203,17 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
     if not companies:
         log.warning("No companies to watch. Add one with `jobwatcher add <careers page URL>`.")
         return result
+    groups = company_groups(companies, store)
+    result.groups = dict(Counter(groups.values()))
+    result.retired = sorted(n for n, g in groups.items() if g == "retired")
+    companies = [c for c in companies if groups[c.name] != "retired"]
     if backoff:
         result.skipped = [c.name for c in companies if not backoff.due(c.name)]
         companies = [c for c in companies if c.name not in result.skipped]
     if not force_all:
         last = store.last_checked()
         now = time.time()
-        due = [c for c in companies if is_due(c, cfg, last.get(c.name), now)]
+        due = [c for c in companies if is_due(c, cfg, last.get(c.name), now, groups[c.name] == "quiet")]
         result.not_due = [c.name for c in companies if c not in due]
         companies = due
     if not companies:
@@ -192,7 +241,9 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                 continue
             if backoff:
                 backoff.succeeded(company.name)
-            every = check_every_minutes(company, cfg)
+            if groups[company.name] != "active" and any(company.filters.matches(j) for j in jobs):
+                store.mark_useful(company.name)
+            every = check_every_minutes(company, cfg, groups[company.name] == "quiet")
             checked_at = time.time()
             if every > cfg.interval_minutes and company.name not in last_seen:
                 # First time: spread heavy companies over the rounds instead of all in the same one.

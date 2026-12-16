@@ -1608,3 +1608,77 @@ def test_a_star_inside_a_keyword_is_refused():
     from jobwatcher.config import ConfigError, keyword_regex
     with pytest.raises(ConfigError):
         keyword_regex(["kunstlich* intelligenz"])
+
+
+def test_company_groups_by_age_and_matches():
+    from datetime import datetime, timedelta, timezone
+    from jobwatcher.watcher import group
+    now = datetime(2026, 12, 16, tzinfo=timezone.utc)
+    ago = lambda d: (now - timedelta(days=d)).isoformat()   # noqa: E731
+    c = Company("Acme", "greenhouse", {"board": "acme"}, Filters())
+    assert group(c, None, None, now) == "trial"           # never checked
+    assert group(c, ago(3), None, now) == "trial"
+    assert group(c, ago(20), None, now) == "quiet"
+    assert group(c, ago(61), None, now) == "retired"
+    assert group(c, ago(61), ago(50), now) == "active"     # listed a matching job once: kept for good
+    agency = Company("BA", "arbeitsagentur", {"search": ["x"]}, Filters())
+    kept = Company("Fav", "greenhouse", {"board": "fav", "keep": True}, Filters())
+    assert group(agency, ago(90), None, now) == group(kept, ago(90), None, now) == "active"
+
+
+def test_quiet_companies_are_checked_daily_and_retired_ones_not_at_all(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    path = write_config(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8") + '\n[[company]]\nname = "Dull"\ntype = "greenhouse"\nboard = "dull"\n',
+                    encoding="utf-8")
+    cfg = load(path)
+    store = Store(cfg.database)
+    calls = []
+    listings = {"Acme": [Job("1", "Werkstudent Data", "u1")], "Dull": [Job("2", "Senior intern manager", "u2")]}
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: calls.append(c.name) or listings[c.name])
+    first = check_once(cfg, store, [])
+    assert sorted(calls) == ["Acme", "Dull"] and first.groups == {"trial": 2}
+    assert set(store.last_matches()) == {"Acme"}            # Dull's only job is filtered out
+
+    def age(days):
+        when = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        with store.db:
+            store.db.execute("UPDATE companies SET baselined_at = ?", (when,))
+
+    age(20)
+    calls.clear()
+    second = check_once(cfg, store, [])
+    assert second.groups == {"active": 1, "quiet": 1}
+    assert calls == ["Acme"]                                 # Dull was checked minutes ago: next one in a day
+    with store.db:
+        store.db.execute("UPDATE checked SET at = at - 86400 WHERE name = 'Dull'")
+    calls.clear()
+    check_once(cfg, store, [])
+    assert sorted(calls) == ["Acme", "Dull"]
+
+    age(61)
+    calls.clear()
+    third = check_once(cfg, store, [])
+    assert third.retired == ["Dull"] and "Dull" not in calls
+    store.close()
+
+    from jobwatcher import cli
+    assert cli.main(["-c", str(path), "prune", "--dry-run"]) == 0
+    assert "Dull" in path.read_text(encoding="utf-8")
+    assert cli.main(["-c", str(path), "prune"]) == 0
+    assert "Dull" not in path.read_text(encoding="utf-8") and [c.name for c in load(path).companies] == ["Acme"]
+    kept = (tmp_path / "retired-companies.toml").read_text(encoding="utf-8")
+    assert 'name = "Dull"' in kept and 'board = "dull"' in kept
+
+
+def test_saved_matching_jobs_count_on_first_use(tmp_path):
+    """A database from before the groups existed: companies that listed a matching job are found
+    from the saved jobs, so they don't go quiet just because that job has closed."""
+    from jobwatcher.watcher import company_groups
+    cfg = load(write_config(tmp_path))
+    store = Store(cfg.database)
+    store.record("Acme", [Job("1", "Werkstudent Data", "u1")])
+    assert store.last_matches() == {}
+    assert company_groups(cfg.companies, store) == {"Acme": "active"}
+    assert set(store.last_matches()) == {"Acme"}
+    store.close()

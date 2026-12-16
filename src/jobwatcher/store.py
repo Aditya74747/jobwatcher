@@ -30,6 +30,10 @@ CREATE TABLE IF NOT EXISTS checked (
     name  TEXT PRIMARY KEY,
     at    REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS useful (
+    name        TEXT PRIMARY KEY,
+    last_match  TEXT NOT NULL      -- last time this company listed a job that passed its filters
+);
 CREATE TABLE IF NOT EXISTS backoff (
     name      TEXT PRIMARY KEY,
     failures  INTEGER NOT NULL,
@@ -142,6 +146,28 @@ class Store:
     def mark_checked(self, name: str, at: float) -> None:
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO checked (name, at) VALUES (?, ?)", (name, at))
+
+    def watched_since(self) -> dict[str, str]:
+        """When each company was first checked with its current settings (ISO time)."""
+        return dict(self.db.execute("SELECT name, baselined_at FROM companies"))
+
+    def last_matches(self) -> dict[str, str]:
+        """When each company last listed a job that passed its filters (ISO time)."""
+        return dict(self.db.execute("SELECT name, last_match FROM useful"))
+
+    def mark_useful(self, name: str, at: str | None = None) -> None:
+        with self.db:
+            self.db.execute("INSERT INTO useful (name, last_match) VALUES (?, ?) ON CONFLICT(name) "
+                            "DO UPDATE SET last_match = max(last_match, excluded.last_match)",
+                            (name, at or _now()))
+
+    def saved_jobs(self) -> dict[str, list[tuple[str, Job]]]:
+        """Every saved job by company, as (first_seen, job)."""
+        out: dict[str, list[tuple[str, Job]]] = {}
+        for comp, jid, t, u, loc, p, seen in self.db.execute(
+                "SELECT company, job_id, title, url, location, posted, first_seen FROM jobs"):
+            out.setdefault(comp, []).append((seen, Job(id=jid, title=t, url=u, location=loc, posted=p)))
+        return out
 
     def counts(self) -> dict[str, int]:
         return dict(self.db.execute("SELECT company, COUNT(*) FROM jobs GROUP BY company"))

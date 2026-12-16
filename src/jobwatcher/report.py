@@ -164,6 +164,12 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
     ]
     if interval_note:
         lines.append(f"- {interval_note}")
+    groups = getattr(result, "groups", None)
+    if groups:
+        lines.append(f"- Groups: {groups.get('active', 0)} active (listed a matching student job), "
+                     f"{groups.get('trial', 0)} on trial (first 14 days), "
+                     f"{groups.get('quiet', 0)} quiet (none yet, checked once a day), "
+                     f"{groups.get('retired', 0)} retired (none in 60 days, not checked)")
     if result.baselined:
         lines.append(f"- First check (no alerts) for: {', '.join(sorted(result.baselined))}")
     if result.alerted:
@@ -185,6 +191,9 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
             lines.append(f"| {company} | {err.replace('|', '/')} |")
     if result.skipped:
         lines += ["", f"Resting this round: {', '.join(sorted(result.skipped))}"]
+    if getattr(result, "retired", None):
+        lines += ["", f"Retired, not checked (no matching student job in 60 days; `jobwatcher prune` removes them): "
+                      f"{', '.join(result.retired)}"]
     if getattr(result, "not_due", None):
         lines += ["", f"Checked less often (heavy sites), not due this round: {len(result.not_due)} companies"]
     requests, refusals = http_stats()
