@@ -3136,9 +3136,9 @@ type = "join"
 company = "exco"
 
 [[company]]
-name = "HDI"
-type = "join"
-company = "hdi"
+name = "HDI Group (Talanx)"
+type = "rss"
+url = "https://job.hdi.group/services/rss/job/?keywords=({search})"
 
 [[company]]
 name = "InnoSenT"
@@ -18286,3 +18286,215 @@ name = "Novaspace"
 type = "lever"
 site = "novaspace"
 check_every_minutes = 60
+
+# msg group: its career page's own job list (157 jobs, robots.txt allows /.rest/components/).
+[[company]]
+name = "msg group"
+type = "embedded"
+url = "https://www.msg.group/.rest/components/jobPublicationList?locale=de&limit=500"
+json_key = "results"
+check_every_minutes = 30
+
+# FAU Erlangen-Nürnberg job portal: the newest jobs on its first page (its /page/2/ answers 410).
+[[company]]
+name = "FAU Erlangen-Nürnberg"
+type = "html"
+url = "https://www.jobs.fau.de/jobs/"
+link_pattern = "/jobs/(?!page/)[a-z0-9-]+-\\d+/$"
+location = "Erlangen, Germany"
+check_every_minutes = 30
+
+[[company]]
+name = "BDEW"
+type = "dvinci"
+url = "https://bdew-karriere.dvinci-hr.com"
+careers_url = "https://bdew-karriere.dvinci-hr.com/de/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "BAADER"
+type = "dvinci"
+url = "https://baader-karriere.dvinci-hr.com"
+careers_url = "https://baader-karriere.dvinci-hr.com/de/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "Henkell Freixenet"
+type = "dvinci"
+url = "https://henkell-freixenet.dvinci-hr.com"
+careers_url = "https://henkell-freixenet.dvinci-hr.com/de/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "Westag"
+type = "dvinci"
+url = "https://westag-getalit.dvinci-hr.com"
+careers_url = "https://westag-getalit.dvinci-hr.com/de/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "KAMAX"
+type = "dvinci"
+url = "https://kamaxjobs.dvinci-hr.com"
+careers_url = "https://kamaxjobs.dvinci-hr.com/de/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "SDF Deutschland"
+type = "dvinci"
+url = "https://karriere-deutz-fahr.dvinci-hr.com"
+careers_url = "https://karriere-deutz-fahr.dvinci-hr.com/de/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "Hauck"
+type = "dvinci"
+url = "https://hauck-jobs.dvinci-hr.com"
+careers_url = "https://hauck-jobs.dvinci-hr.com/de/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "WWF Deutschland"
+type = "onlyfy"
+url = "https://wwf.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://wwf.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "GATX Rail Europe"
+type = "onlyfy"
+url = "https://gatx-rail-europe.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://gatx-rail-europe.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "PEAC Finance"
+type = "onlyfy"
+url = "https://peacfinance.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://peacfinance.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "ARYZTA Deutschland"
+type = "onlyfy"
+url = "https://aryzta-germany.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://aryzta-germany.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "alstria"
+type = "onlyfy"
+url = "https://alstria.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://alstria.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "Storch-Ciret"
+type = "onlyfy"
+url = "https://storch-ciret.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://storch-ciret.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "ias-Gruppe"
+type = "onlyfy"
+url = "https://ias-gruppe.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://ias-gruppe.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "MDM Deutsche Münze"
+type = "onlyfy"
+url = "https://mdm-mnzhandelsgesellschaft-mbhco-kg-deutsche-mnze.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://mdm-mnzhandelsgesellschaft-mbhco-kg-deutsche-mnze.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "Heino Ilsemann"
+type = "onlyfy"
+url = "https://ilsemann.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://ilsemann.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "STOPA Anlagenbau"
+type = "onlyfy"
+url = "https://stopa-anlagenbau.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://stopa-anlagenbau.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "Krieger Gruppe"
+type = "onlyfy"
+url = "https://krieger-gruppe.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://krieger-gruppe.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "Diringer & Scheidel"
+type = "onlyfy"
+url = "https://dus.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://dus.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "Orkla"
+type = "smartrecruiters"
+company = "Orkla"
+
+[[company]]
+name = "People Can Fly"
+type = "smartrecruiters"
+company = "PeopleCanFly"
+
+[[company]]
+name = "Playtech"
+type = "smartrecruiters"
+company = "Playtech"
+
+[[company]]
+name = "Provalliance"
+type = "smartrecruiters"
+company = "Provalliance"
+
+[[company]]
+name = "Psi Cro"
+type = "smartrecruiters"
+company = "PsiCro"
+
+[[company]]
+name = "Reos GmbH"
+type = "personio"
+account = "reos"
+
+[[company]]
+name = "Slotegrator"
+type = "smartrecruiters"
+company = "Slotegrator"
+
+[[company]]
+name = "Tertianum"
+type = "personio"
+account = "tertianum"
+
+[[company]]
+name = "Zühlke Engineering AG"
+type = "smartrecruiters"
+company = "ZuhlkeEngineeringAG"
+
+[[company]]
+name = "esurance AG"
+type = "personio"
+account = "esurance"

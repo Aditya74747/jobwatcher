@@ -1150,6 +1150,16 @@ def test_embedded_liebherr_city_and_link(monkeypatch):
     assert job == Job("42", "Werkstudent IT", "https://example.org/jobs/42", "Rostock")
 
 
+def test_embedded_msg_position_and_publication_url(monkeypatch):
+    page = ('{"companies":[{"displayName":"msg"}],"results":[{"position":"Werkstudent AI (all genders)",'
+            '"jobPublicationUrl":"https://jobs.example.org/de/jobs/171/werkstudent-ai",'
+            '"locations":[{"displayName":"Berlin"},{"displayName":"Hamburg"}]}]}')
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    job, = sources.fetch_jobs(company("embedded", url="https://example.org/list", json_key="results"))
+    url = "https://jobs.example.org/de/jobs/171/werkstudent-ai"
+    assert job == Job(url, "Werkstudent AI (all genders)", url, "Berlin; Hamburg")
+
+
 def test_embedded_json_jobs(monkeypatch):
     import json as _j
     def page(items):   # like Next.js flight data: JSON inside an escaped string

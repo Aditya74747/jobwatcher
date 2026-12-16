@@ -511,8 +511,8 @@ def rss(c: Company) -> list[Job]:
 # --- Job lists embedded as JSON in a page (e.g. SAP's Next.js careers site) ----------
 
 _ID_KEYS = ("id", "jobId", "jobID", "reqId", "requisitionId", "slug")
-_TITLE_KEYS = ("title", "name", "jobTitle")
-_URL_KEYS = ("url", "absoluteUrl", "jobUrl", "jobDetailUrl", "applyUrl", "link", "path", "jobDetailPageUrl")
+_TITLE_KEYS = ("title", "name", "jobTitle", "position")
+_URL_KEYS = ("url", "absoluteUrl", "jobUrl", "jobDetailUrl", "applyUrl", "link", "path", "jobDetailPageUrl", "jobPublicationUrl")
 _LOCATION_KEYS = ("locations", "location", "city", "locationsText", "place")
 
 
@@ -543,7 +543,7 @@ def _place(value: object) -> str:
         return "; ".join(_place(v) for v in value[:3] if v)
     if isinstance(value, dict):
         country = value.get("country")
-        return _join(value.get("city") or value.get("name") or value.get("label"),
+        return _join(value.get("city") or value.get("name") or value.get("label") or value.get("displayName"),
                      _COUNTRY_CODES.get(str(country), country))
     return str(value or "")
 

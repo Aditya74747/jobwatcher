@@ -30,7 +30,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Trumpf | https://www.trumpf.com/de_DE/karriere/ | blocks bots | |
 | Dräger | https://www.draeger.com/de_de/Careers | blocks bots | |
 | Symrise | https://www.symrise.com/your-career/search-and-apply/ | blocks bots | |
-| Talanx / HDI | https://careers.hdi.group/ | | |
 | McKinsey | https://www.mckinsey.com/careers/search-jobs | blocks bots | German site https://karriere.mckinsey.de |
 | Roland Berger | https://www.rolandberger.com/en/Join/All-Jobs/ | | |
 | Otto Group | https://www.ottogroup.com/de/karriere | opens | |

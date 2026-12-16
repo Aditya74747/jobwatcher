@@ -204,13 +204,11 @@ These sites allow programs, but their job lists are built in the browser. They m
 | Eberspächer | https://www.eberspaecher.com/en/career | |
 | Siltronic | https://www.siltronic.com/en/careers | |
 | Cancom | https://www.cancom.com/karriere | |
-| msg | https://www.msg.group/karriere | |
 | Hella (Forvia) | https://www.forvia.com/en/careers | |
 | Ørsted | https://orsted.com/en/careers/vacancies-list | |
 | Otto Group | https://www.ottogroup.com/de/karriere | |
 | dm | https://www.dm-jobs.com/ | A sitemap may list its jobs |
 | 1&1 | https://www.1und1.net/karriere | |
-| Talanx | https://careers.hdi.group/ | "HDI" is watched |
 | DESY | https://v22.desy.de/ | Check by hand. Its robots file restricts AI crawlers. Also see [IT student jobs](https://it.desy.de/wir_ueber_uns/studentenjobs/). |
 | Netflix | https://explore.jobs.netflix.net/careers | Readable, but no student jobs in Europe, so not added |
 
@@ -248,7 +246,8 @@ The Ashby API returned 401 on the robots file during research. These employer li
 
 | University | Notes |
 |---|---|
-| TU Dresden, LMU München, FAU Erlangen-Nürnberg | Their job lists load by script |
+| LMU München | Its job list loads by script |
+| TU Dresden | Readable, but only a few student posts with generic titles |
 | Bonn, Saarland, Bochum (RUB), Göttingen, Paderborn, TU Hamburg, Würzburg, KIT, TUM | They list jobs by script or send students to Stellenwerk, which refuses automated visits |
 | HWR Berlin, UdK Berlin, TH Brandenburg, HTWK Leipzig, EAH Jena, Dresden-concept | Their Stellenticket feeds kept answering 429 |
 | HU Berlin | Its feed isn't valid XML |
