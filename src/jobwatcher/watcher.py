@@ -35,6 +35,7 @@ class CheckResult:
     groups: dict[str, int] = field(default_factory=dict)   # trial / active / quiet / retired: companies in each
     retired: list[str] = field(default_factory=list)       # not checked any more (see `group`)
     deferred: list[str] = field(default_factory=list)      # due, but over their site's time budget: next round
+    duplicates: dict[str, list[tuple[Job, str]]] = field(default_factory=dict)  # (job, company that listed it first)
 
 
 class Backoff:
@@ -338,6 +339,11 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
             new_ids = {j.id for j in new}
             fresh = []
             for j in matching:
+                first = store.seen_elsewhere(company.name, j)
+                if first:
+                    result.duplicates.setdefault(company.name, []).append((j, first))
+                    log.info("SAME JOB (already listed by %s, not alerted)  %s | %s", first, company.name, j.title)
+                    continue
                 age = repost_age_days(store, company, j, new_ids)
                 if age is not None and age >= REPOST_MAX_DAYS:
                     result.reposts.setdefault(company.name, []).append((j, age))

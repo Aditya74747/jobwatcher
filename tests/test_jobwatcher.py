@@ -1477,6 +1477,22 @@ def test_jobs_posted_again_long_after_the_first_copy_are_ghost_jobs(tmp_path):
     assert repost_age_days(store, agency, again, {"4"}, now) is None               # many employers share titles
 
 
+def test_the_same_job_on_two_watched_sites_alerts_once(tmp_path):
+    # Owner's report, 2026-12-16: SAP's own site and SAP's SmartRecruiters board both alerted
+    # "Working Student - Industry AI - Energy and Natural Resources" (same id 744000167450517).
+    from jobwatcher.store import Store
+
+    store = Store(tmp_path / "jobs.db")
+    title = "Working Student (f/m/d) - Industry AI - Energy and Natural Resources"
+    store.record("SAP IT Business Systeme", [Job("744000167450517", title, "u1", "Garching near Munich, Germany")])
+    same = Job("744000167450517", title.replace(" - ", " – "), "u2", "Garching, Germany")
+    assert store.seen_elsewhere("SAP", same) == "SAP IT Business Systeme"
+    assert store.seen_elsewhere("SAP IT Business Systeme", same) is None              # its own board
+    assert store.seen_elsewhere("SAP", Job("744000167450517", "Senior Architect", "u3")) is None  # id clash
+    store.record("A", [Job("12", "Werkstudent Data", "u4")])
+    assert store.seen_elsewhere("B", Job("12", "Werkstudent Data", "u5")) is None      # short ids aren't unique
+
+
 def test_alerts_say_kind_field_place_and_freshness_at_a_glance():
     from datetime import datetime, timezone
 

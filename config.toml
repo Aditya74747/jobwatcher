@@ -6275,11 +6275,6 @@ type = "softgarden"
 url = "https://shimadzu-eu.career.softgarden.de"
 
 [[company]]
-name = "Bischof+Klein"
-type = "softgarden"
-url = "https://bk-international.softgarden.io"
-
-[[company]]
 name = "IDnow"
 type = "greenhouse"
 board = "idnow"

@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS jobs (
     first_seen  TEXT NOT NULL,
     PRIMARY KEY (company, job_id)
 );
+CREATE INDEX IF NOT EXISTS jobs_by_id ON jobs (job_id);
 CREATE TABLE IF NOT EXISTS companies (
     name          TEXT PRIMARY KEY,
     baselined_at  TEXT NOT NULL,
@@ -97,6 +98,20 @@ class Store:
                 if cur.rowcount:
                     new.append(job)
         return new
+
+    def seen_elsewhere(self, company: str, job: Job) -> str | None:
+        """Another watched company that already listed this very job (same id and title), if any.
+        Two entries can read the same board (SAP's own site and its SmartRecruiters board), and group
+        sites share jobs (Meyer Werft, Hörmann); the job should alert only once."""
+        if len(job.id) < 6:   # short ids ("12") are only unique within one board
+            return None
+        title = same_job_key(job.title)
+        for other, t in self.db.execute(
+            "SELECT company, title FROM jobs WHERE job_id = ? AND company != ?", (job.id, company)
+        ):
+            if same_job_key(t) == title:
+                return other
+        return None
 
     def earlier_copies(self, company: str, job: Job, skip_ids: set[str]) -> list[tuple[str, str]]:
         """Earlier jobs of this company with the same title (and place, when both name one),

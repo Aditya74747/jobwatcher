@@ -185,6 +185,12 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         for company, items in sorted(result.reposts.items()):
             for j, age in items:
                 lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {age} days ago |")
+    if getattr(result, "duplicates", None):
+        lines += ["", "### Same job on two watched sites, alerted once", "",
+                  "| Company | Job | Already listed by |", "|---|---|---|"]
+        for company, items in sorted(result.duplicates.items()):
+            for j, first in items:
+                lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {first} |")
     if result.failed:
         lines += ["", "### Sites that failed", "", "| Company | Error |", "|---|---|"]
         for company, err in sorted(result.failed.items()):
