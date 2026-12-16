@@ -7912,3 +7912,95 @@ company = "qmh-group"
 name = "INVERTO (A BCG Company)"
 type = "dvinci"
 url = "https://inverto.dvinci-hr.com"
+
+[[company]]
+name = "chargecloud"
+type = "personio"
+account = "chargecloud-gmbh"
+
+[[company]]
+name = "IMTF"
+type = "workable"
+account = "imtf"
+
+[[company]]
+name = "KKS GmbH"
+type = "softgarden"
+url = "https://kks-group.career.softgarden.de"
+
+[[company]]
+name = "L.I.T. Gruppe"
+type = "softgarden"
+url = "https://litjobs.softgarden.io"
+
+[[company]]
+name = "EMIL Group"
+type = "personio"
+account = "emil-group-gmbh"
+
+[[company]]
+name = "ORAFOL"
+type = "rss"
+url = "https://careers.orafol.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "RRC power solutions GmbH"
+type = "personio"
+account = "rrcpowersolutions"
+
+[[company]]
+name = "Gesundheit Nord gGmbH"
+type = "softgarden"
+url = "https://gesundheitnord1.career.softgarden.de"
+
+[[company]]
+name = "Octapharma Pharmazeutika Produktionsges.m.b.H."
+type = "rss"
+url = "https://careers.octapharma.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Dunia Innovations"
+type = "personio"
+account = "dunia"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "proSicherheit GmbH"
+type = "softgarden"
+url = "https://prosicherheit.softgarden.io"
+
+[[company]]
+name = "Leinemann & Partner RAe mbB"
+type = "personio"
+account = "leinemann-partner"
+
+[[company]]
+name = "Horbach Wirtschaftsberatung GmbH"
+type = "softgarden"
+url = "https://horbach-wirtschaftsberatung.softgarden.io"
+
+[[company]]
+name = "KnowBe4"
+type = "greenhouse"
+board = "knowbe4"
+
+[[company]]
+name = "NanoTemper Technologies"
+type = "personio"
+account = "nanotemper"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "AiCuris Anti-infective Cures AG"
+type = "personio"
+account = "aicuris"
+
+[[company]]
+name = "Lactalis"
+type = "rss"
+url = "https://jobs.lactalisexperience.fr/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Heinrich-Braun-Klinikum gGmbH"
+type = "softgarden"
+url = "https://heinrich-braun-klinikum.softgarden.io"
