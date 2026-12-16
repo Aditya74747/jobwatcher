@@ -60,7 +60,9 @@ jobs:
         timeout-minutes: 25   # a round takes ~5-10 min; this cap makes sure the steps below always run
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
-        run: uv run --frozen jobwatcher check --summary last-run.md
+        # Workday refuses GitHub's shared servers; the owner's PC checks Workday companies instead
+        # (scripts/install-workday-task.ps1).
+        run: uv run --frozen jobwatcher check --skip workday --summary last-run.md
 
       # Once a day: check every company end to end (jobs load, jobs in Europe, a job link and the
       # careers page open) and keep the result as HEALTH.md on the state branch, so a link that

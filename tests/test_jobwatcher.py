@@ -1719,3 +1719,19 @@ def test_slower_companies_drift_apart(tmp_path, monkeypatch):
     assert sizes[0] == 61                       # all due at first
     assert max(sizes[-6:]) < 50                 # later no round carries (nearly) all of them
     assert 140 <= sum(sizes) <= 480             # about one check per company per 30 minutes
+
+
+def test_check_only_or_skip_platforms_with_own_database(tmp_path, monkeypatch):
+    from jobwatcher import cli
+    path = write_config(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8")
+                    + '\n[[company]]\nname = "W"\ntype = "workday"\nurl = "https://w.wd3.myworkdayjobs.com/Ext"\n',
+                    encoding="utf-8")
+    calls = []
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: calls.append(c.name) or [])
+    assert cli.main(["-c", str(path), "check", "--skip", "workday"]) == 0
+    assert calls == ["Acme"] and (tmp_path / "test.db").exists()
+    calls.clear()
+    assert cli.main(["-c", str(path), "check", "--only", "workday", "--db", str(tmp_path / "wd.db")]) == 0
+    assert calls == ["W"] and (tmp_path / "wd.db").exists()
+    assert cli.main(["-c", str(path), "check", "--only", "workdya"]) != 0   # a typo is refused

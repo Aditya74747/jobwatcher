@@ -290,7 +290,8 @@ def cmd_prune(args: argparse.Namespace) -> int:
     from .watcher import RETIRE_DAYS, company_groups
     path = config_path(args.config)
     cfg = load(path)
-    store = Store(Path(args.db) if args.db else cfg.database)
+    _limit_types(cfg, args)      # judge each company only by the database of the place that checks it
+    store = Store(cfg.database)
     try:
         groups = company_groups([c for c in cfg.companies if c.enabled], store)
     finally:
@@ -457,8 +458,23 @@ def _open(args: argparse.Namespace):
     return cfg, Store(cfg.database), notify.build(cfg.notify)
 
 
+def _limit_types(cfg, args: argparse.Namespace) -> None:
+    """--only / --skip: check just some platforms. Production skips Workday, which refuses GitHub's
+    shared servers; the owner's PC checks only Workday, with its own database (--db)."""
+    only = {t.strip() for t in (getattr(args, "only", None) or "").split(",") if t.strip()}
+    skip = {t.strip() for t in (getattr(args, "skip", None) or "").split(",") if t.strip()}
+    unknown = (only | skip) - set(SOURCE_TYPES)
+    if unknown:
+        raise ConfigError(f"Unknown platform(s): {', '.join(sorted(unknown))}")
+    cfg.companies = [c for c in cfg.companies if (not only or c.type in only) and c.type not in skip]
+    if getattr(args, "db", None):
+        cfg.database = Path(args.db)
+
+
 def cmd_check(args: argparse.Namespace) -> int:
-    cfg, store, notifiers = _open(args)
+    cfg = load(config_path(args.config))
+    _limit_types(cfg, args)
+    store, notifiers = Store(cfg.database), notify.build(cfg.notify)
     try:
         result = check_once(cfg, store, notifiers, Backoff(store), force_all=args.all)
     finally:
@@ -634,6 +650,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("prune", help="remove retired companies (no matching student job in 60 days)")
     s.add_argument("--db", help="database to judge by (default: the configured one; use the state branch's)")
+    s.add_argument("--only", help="judge only these platforms (e.g. workday, with the PC's Workday database)")
+    s.add_argument("--skip", help="leave out these platforms (e.g. workday, which GitHub does not check)")
     s.add_argument("--dry-run", action="store_true", help="only list them")
     s.set_defaults(func=cmd_prune)
 
@@ -644,6 +662,9 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("check", help="check every company once (good for Task Scheduler)")
     s.add_argument("--summary", help="also write a Markdown report of this round to this file")
     s.add_argument("--all", action="store_true", help="check every company now, also heavy ones not yet due")
+    s.add_argument("--only", help="check only these platforms, comma-separated (e.g. workday)")
+    s.add_argument("--skip", help="leave out these platforms, comma-separated (e.g. workday)")
+    s.add_argument("--db", help="database to use instead of the configured one")
     s.set_defaults(func=cmd_check)
 
     s = sub.add_parser("discover", help="find the job boards of many companies by name (one name per line)")
