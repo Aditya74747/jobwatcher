@@ -298,6 +298,38 @@ def test_a_round_stops_starting_checks_when_its_time_is_up(tmp_path, monkeypatch
     store.close()
 
 
+def test_checks_running_past_the_round_stop_and_wait_for_the_next(tmp_path, monkeypatch):
+    # 2026-12-16: a round still took 16 min: checks started before the stop kept sending requests.
+    import time as _t
+    from jobwatcher import http
+    monkeypatch.setattr(http, "_wait_turn", lambda host: None)
+    http.set_round_deadline(_t.monotonic() - 1)
+    try:
+        with pytest.raises(http.RoundOver):
+            http.request("https://example.invalid/jobs")
+        sent = []
+        monkeypatch.setattr(http.urllib.request, "urlopen", lambda *a, **k: sent.append(1) or (_ for _ in ()).throw(OSError("x")))
+        http.exempt_this_thread()                       # job-page lookups are never cut off
+        with pytest.raises(http.FetchError) as err:
+            http.request("https://example.invalid/page")
+        assert not isinstance(err.value, http.RoundOver)
+        assert sent
+    finally:
+        http.set_round_deadline(None)
+        http.exempt_this_thread(False)
+    cfg = load(write_config(tmp_path))
+    store = Store(cfg.database)
+    from jobwatcher.watcher import Backoff
+    backoff = Backoff(store)
+    def late(c):
+        raise http.RoundOver("round time is up")
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", late)
+    result = check_once(cfg, store, [], backoff)
+    assert result.deferred == ["Acme"] and result.failed == {} and backoff.due("Acme")
+    assert store.last_checked() == {} and http._round_deadline[0] is None
+    store.close()
+
+
 def test_config_errors(tmp_path):
     path = tmp_path / "c.toml"
     path.write_text('[[company]]\nname = "X"\ntype = "monster"\n')

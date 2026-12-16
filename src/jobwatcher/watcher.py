@@ -244,6 +244,7 @@ def check_cost(company: Company) -> int:
 # description pages): past this share of the interval, companies not yet started wait for the next
 # round, where they go first. On 2026-12-16 one round's check took 20 minutes despite the budgets.
 ROUND_LIMIT_SHARE = 0.7
+ROUND_GRACE_SECONDS = 90
 
 
 class _TooLate(Exception):
@@ -294,7 +295,6 @@ def company_groups(companies: list[Company], store: Store) -> dict[str, str]:
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                backoff: Backoff | None = None, force_all: bool = False) -> CheckResult:
     result = CheckResult()
-    pages_left = [DESCRIPTION_PAGES_PER_RUN]
     http.set_min_gap(cfg.request_gap_seconds)
     companies = [c for c in cfg.companies if c.enabled]
     if not companies:
@@ -321,6 +321,20 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
     # Shuffle so no site is always first in line; fetch in parallel, save and alert one at a time.
     random.shuffle(companies)
     deadline = None if force_all else time.monotonic() + cfg.interval_minutes * 60 * ROUND_LIMIT_SHARE
+    # Checks already running when the time is up may send requests for this much longer; then they stop.
+    http.set_round_deadline(None if deadline is None else deadline + ROUND_GRACE_SECONDS)
+    http.exempt_this_thread()   # this thread only reads job pages for location and description
+    try:
+        return _run_round(cfg, store, notifiers, backoff, companies, groups, last_seen, deadline, result, force_all)
+    finally:
+        http.set_round_deadline(None)
+        http.exempt_this_thread(False)
+
+
+def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Backoff | None,
+               companies: list[Company], groups: dict[str, str], last_seen: dict[str, float],
+               deadline: float | None, result: CheckResult, force_all: bool) -> CheckResult:
+    pages_left = [DESCRIPTION_PAGES_PER_RUN]
 
     def fetch_in_time(c: Company) -> list[Job]:
         if deadline is not None and time.monotonic() > deadline:
@@ -333,7 +347,7 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
             company = futures[fut]
             try:
                 jobs = fut.result()
-            except _TooLate:
+            except (_TooLate, http.RoundOver):
                 result.deferred.append(company.name)   # not marked checked: first in line next round
                 continue
             except Exception as e:  # noqa: BLE001 - one broken site must not stop the rest

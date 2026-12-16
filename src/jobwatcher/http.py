@@ -28,8 +28,29 @@ USER_AGENT = (
 TIMEOUT = 30
 
 
+_round_deadline: list[float | None] = [None]   # time.monotonic() after which no request is sent
+
+
+_exempt = threading.local()   # threads whose requests ignore the round deadline
+
+
+def exempt_this_thread(on: bool = True) -> None:
+    """Requests from this thread ignore the round deadline (a few job-page lookups after a check:
+    stopping them would save a new job without its location or description and lose it)."""
+    _exempt.on = on
+
+
+def set_round_deadline(when: float | None) -> None:
+    """After `when` (time.monotonic()), requests raise RoundOver instead of being sent; None: no limit."""
+    _round_deadline[0] = when
+
+
 class FetchError(Exception):
     """A page or API could not be fetched."""
+
+
+class RoundOver(FetchError):
+    """The round's time is up: this check stops and the company goes first next round."""
 
 
 def request(
@@ -58,6 +79,9 @@ def request(
         if paused:
             raise FetchError(f"{lane} asked for a pause earlier in this run; not contacting it ({url})")
         _wait_turn(host)
+        if (_round_deadline[0] is not None and time.monotonic() > _round_deadline[0]
+                and not getattr(_exempt, "on", False)):
+            raise RoundOver(f"round time is up; {url} is left for the next round")
         _count(host)
         req = urllib.request.Request(url, data=body, headers=hdrs)
         try:
