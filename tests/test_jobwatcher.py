@@ -530,6 +530,16 @@ def test_deel(monkeypatch):
     assert detect.from_url("https://jobs.deel.com/job-boards/klarna").value == "https://jobs.deel.com/klarna"
 
 
+def test_html_job_cards_are_cut_to_their_title(monkeypatch):
+    page = ('<a href="/de/jobs/it/ref1-werkstudent?career_levels=studentin">Werkstudent (m/w/d) Data Steuer '
+            'Teilen Steuer Dortmund Was Du mitbringst: Python</a>')
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    jobs = sources.fetch_jobs(company("html", url="https://jobs.check24.de/de/jobs/?career_levels=studentin",
+                                      link_pattern=r"/de/jobs/[^/?]+/[^/?]+\?career_levels",
+                                      title_end=r"\s+Teilen\b", location="Germany"))
+    assert [(j.title, j.location) for j in jobs] == [("Werkstudent (m/w/d) Data Steuer", "Germany")]
+
+
 def test_phenom(monkeypatch):
     def page(jobs, total):
         import json as _j

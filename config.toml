@@ -2847,6 +2847,16 @@ search = ["0", "20", "40", "60", "80", "100"]
 link_pattern = "/jobs/FolderDetail/[^/]+/\\d+"
 check_every_minutes = 30
 
+# CHECK24's own career site, student jobs only (career_levels=studentin; 37 on 2026-12-16). Each link
+# wraps the whole job card, so the title is cut at "Teilen" (share). All its jobs are in Germany.
+[[company]]
+name = "CHECK24"
+type = "html"
+url = "https://jobs.check24.de/de/jobs/?career_levels=studentin"
+link_pattern = "/de/jobs/[^/?]+/[^/?]+\\?career_levels"
+title_end = "\\s+Teilen\\b"
+location = "Germany"
+
 # Deutsche Telekom: its main career site loads jobs from /api, which its robots.txt forbids. Its
 # Eightfold site (telekom-growthhub) is allowed and lists part of its jobs (congstar, T-Systems, ...).
 [[company]]

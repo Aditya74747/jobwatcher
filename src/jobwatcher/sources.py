@@ -996,6 +996,14 @@ def html(c: Company) -> list[Job]:
     jobs: list[Job] = []
     for url in urls:
         jobs += html_links(url, get_text(url), pattern)
+    # Some sites wrap a whole job card in its link: `title_end` cuts the title where the card's other
+    # text starts (CHECK24: "<title> Teilen <unit> <city> Was Du mitbringst ..."). `location` names the
+    # place of every job, for sites whose jobs are all in one country.
+    end = c.options.get("title_end")
+    place = str(c.options.get("location") or "")
+    if end or place:
+        jobs = [replace(j, title=re.split(str(end), j.title, maxsplit=1)[0].strip() if end else j.title,
+                        location=j.location or place) for j in jobs]
     if not jobs and "{search}" not in template:
         raise FetchError(
             f"No job links found on {template}. The page may load its jobs with JavaScript: "
