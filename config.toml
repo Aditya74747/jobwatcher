@@ -10184,3 +10184,448 @@ board = "axon"
 name = "Aduna Global"
 type = "lever"
 site = "adunaglobal"
+
+[[company]]
+name = "Vanta"
+type = "ashby"
+board = "vanta"
+
+[[company]]
+name = "Zego"
+type = "ashby"
+board = "zego"
+
+[[company]]
+name = "Altana"
+type = "ashby"
+board = "altana"
+
+[[company]]
+name = "AvePoint"
+type = "greenhouse"
+board = "avepoint"
+
+[[company]]
+name = "BDO Germany"
+type = "rss"
+url = "https://bdo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Kpler"
+type = "lever"
+site = "kpler"
+
+[[company]]
+name = "Neko Health"
+type = "ashby"
+board = "neko-health"
+
+[[company]]
+name = "OneTrust"
+type = "greenhouse"
+board = "onetrust"
+
+[[company]]
+name = "project44"
+type = "greenhouse"
+board = "project44"
+
+[[company]]
+name = "Scopely"
+type = "greenhouse"
+board = "scopely"
+
+[[company]]
+name = "RWS"
+type = "lever"
+site = "rws"
+
+[[company]]
+name = "Verkada"
+type = "greenhouse"
+board = "verkada"
+
+[[company]]
+name = "Zip"
+type = "ashby"
+board = "zip"
+
+[[company]]
+name = "Aceve"
+type = "ashby"
+board = "aceve"
+
+[[company]]
+name = "Accso"
+type = "recruitee"
+account = "accso"
+
+[[company]]
+name = "Xsolla"
+type = "lever"
+site = "xsolla"
+
+[[company]]
+name = "Ashby"
+type = "ashby"
+board = "ashby"
+
+[[company]]
+name = "PA Consulting"
+type = "smartrecruiters"
+company = "PAConsulting"
+
+[[company]]
+name = "bunch"
+type = "ashby"
+board = "bunch"
+
+[[company]]
+name = "Cint"
+type = "ashby"
+board = "cint"
+
+[[company]]
+name = "CreatorIQ"
+type = "ashby"
+board = "creatoriq"
+
+[[company]]
+name = "Dash0"
+type = "ashby"
+board = "dash0"
+
+[[company]]
+name = "Decagon"
+type = "ashby"
+board = "decagon"
+
+[[company]]
+name = "ERNI"
+type = "rss"
+url = "https://erni.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Eucalyptus"
+type = "greenhouse"
+board = "eucalyptus"
+
+[[company]]
+name = "Freshworks"
+type = "smartrecruiters"
+company = "Freshworks"
+
+[[company]]
+name = "Hublo"
+type = "rss"
+url = "https://hublo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Lucid Software"
+type = "greenhouse"
+board = "lucidsoftware"
+
+[[company]]
+name = "Lynx Tech"
+type = "greenhouse"
+board = "lynxtech"
+
+[[company]]
+name = "Keyloop"
+type = "lever"
+site = "keyloop"
+
+[[company]]
+name = "Nasdaq"
+type = "greenhouse"
+board = "nasdaq"
+
+[[company]]
+name = "OKX"
+type = "greenhouse"
+board = "okx"
+
+[[company]]
+name = "padoa"
+type = "rss"
+url = "https://padoa.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "OpenTable"
+type = "greenhouse"
+board = "opentable"
+
+[[company]]
+name = "Qida"
+type = "rss"
+url = "https://qida.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Raona"
+type = "rss"
+url = "https://raona.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Toast"
+type = "greenhouse"
+board = "toast"
+
+[[company]]
+name = "Unframe"
+type = "greenhouse"
+board = "unframe"
+
+[[company]]
+name = "SFEIR"
+type = "lever"
+site = "sfeir"
+
+[[company]]
+name = "VREY"
+type = "ashby"
+board = "vrey"
+
+[[company]]
+name = "Workato"
+type = "greenhouse"
+board = "workato"
+
+[[company]]
+name = "ADEO"
+type = "rss"
+url = "https://adeo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "AlixPartners"
+type = "greenhouse"
+board = "alixpartners"
+
+[[company]]
+name = "Alma"
+type = "ashby"
+board = "alma"
+
+[[company]]
+name = "Arrive"
+type = "ashby"
+board = "arrive"
+
+[[company]]
+name = "Busuu"
+type = "rss"
+url = "https://busuu.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Mirantis"
+type = "smartrecruiters"
+company = "Mirantis"
+
+[[company]]
+name = "BioCatch"
+type = "lever"
+site = "biocatch"
+
+[[company]]
+name = "Convera"
+type = "greenhouse"
+board = "convera"
+
+[[company]]
+name = "Discord"
+type = "greenhouse"
+board = "discord"
+
+[[company]]
+name = "Dotmatics"
+type = "greenhouse"
+board = "dotmatics"
+
+[[company]]
+name = "Eftsure"
+type = "rss"
+url = "https://eftsure.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Ekco"
+type = "rss"
+url = "https://ekco.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Fugro"
+type = "join"
+company = "fugro"
+
+[[company]]
+name = "HeadFirst Group"
+type = "recruitee"
+account = "headfirst"
+
+[[company]]
+name = "Ideals"
+type = "ashby"
+board = "ideals"
+
+[[company]]
+name = "JCDecaux"
+type = "greenhouse"
+board = "jcdecaux"
+
+[[company]]
+name = "Joko"
+type = "ashby"
+board = "joko"
+
+[[company]]
+name = "JUPUS"
+type = "ashby"
+board = "jupus"
+
+[[company]]
+name = "Kaluza"
+type = "ashby"
+board = "kaluza"
+
+[[company]]
+name = "Keeper Security, Inc."
+type = "greenhouse"
+board = "keepersecurity"
+
+[[company]]
+name = "Manychat"
+type = "ashby"
+board = "manychat"
+
+[[company]]
+name = "ML6"
+type = "rss"
+url = "https://ml6.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Modjo"
+type = "rss"
+url = "https://modjo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "N-iX"
+type = "greenhouse"
+board = "nix"
+
+[[company]]
+name = "Nooks"
+type = "ashby"
+board = "nooks"
+
+[[company]]
+name = "Nozomi Networks"
+type = "greenhouse"
+board = "nozominetworks"
+
+[[company]]
+name = "PQShield"
+type = "greenhouse"
+board = "pqshield"
+
+[[company]]
+name = "Poki"
+type = "ashby"
+board = "poki"
+
+[[company]]
+name = "Quantexa"
+type = "ashby"
+board = "quantexa"
+
+[[company]]
+name = "Reachdesk"
+type = "greenhouse"
+board = "reachdesk"
+
+[[company]]
+name = "Quantum Metric"
+type = "lever"
+site = "quantummetric"
+
+[[company]]
+name = "Verifone"
+type = "greenhouse"
+board = "verifone"
+
+[[company]]
+name = "Youwe"
+type = "recruitee"
+account = "youwe"
+
+[[company]]
+name = "Valiantys"
+type = "lever"
+site = "valiantys"
+
+[[company]]
+name = "ACTIU"
+type = "rss"
+url = "https://actiu.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "WalkMe"
+type = "lever"
+site = "walkme"
+
+[[company]]
+name = "ABH24®"
+type = "join"
+company = "abh24"
+
+[[company]]
+name = "adjoe"
+type = "ashby"
+board = "adjoe"
+
+[[company]]
+name = "Aclue GmbH"
+type = "join"
+company = "aclue"
+
+[[company]]
+name = "AIMMS"
+type = "recruitee"
+account = "aimms"
+
+[[company]]
+name = "agap2"
+type = "join"
+company = "agap2"
+
+[[company]]
+name = "Armada"
+type = "greenhouse"
+board = "armada"
+
+[[company]]
+name = "Ascom"
+type = "rss"
+url = "https://ascom.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Ateme"
+type = "rss"
+url = "https://ateme.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Aubay"
+type = "recruitee"
+account = "aubay"
+
+[[company]]
+name = "Analytic Partners"
+type = "lever"
+site = "analyticpartners"
+
+[[company]]
+name = "Bliro"
+type = "ashby"
+board = "bliro"
+
+[[company]]
+name = "Castrol"
+type = "greenhouse"
+board = "castrol"
