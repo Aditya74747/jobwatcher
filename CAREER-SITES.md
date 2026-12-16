@@ -4,6 +4,8 @@ jobwatcher checks the companies in [COMPANIES.md](COMPANIES.md) on its own. The 
 
 Most of these sites have filters on the page. Set **location** (Germany, or a European country) and **job type** (Students / Werkstudent / Praktikum / Thesis / Internship), then bookmark the filtered page.
 
+Why each company isn't watched, grouped by reason, is in [NOT-WATCHED.md](NOT-WATCHED.md).
+
 Links checked on 2026-12-15. "Opens" means the page loaded. "Blocks bots" means it refused the automated check but opens normally in your browser.
 
 ## Large employers not watched automatically
@@ -12,7 +14,7 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 
 | Company | Careers page | Checked | Notes |
 |---|---|---|---|
-| Deutsche Telekom | https://www.telekom.com/en/careers/jobsearch | opens | |
+| Deutsche Telekom | https://www.telekom.com/en/careers/jobsearch | opens | Partly watched since 2026-12-16 (its Eightfold site); the main site's jobs aren't |
 | Bayer | https://career.bayer.com/de/jobs | blocks bots | |
 | Boehringer Ingelheim | https://jobs.boehringer-ingelheim.com/ | | Its feed lists mostly US jobs; search "Working Student" in the browser |
 | Fresenius (Kabi, FMC, Helios) | https://karriere.fresenius.de/ | opens | Also https://jobs.freseniusmedicalcare.com/ |

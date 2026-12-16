@@ -1,7 +1,7 @@
 # Workday boards waiting to be added, 2 or 3 per round, straight into config.toml (no local test:
 # Workday limits per client). Add only after a GitHub run report shows no Workday 429. See AGENTS.md.
 # Format as in companies-germany.txt: Name | careers URL | type
-First Financial | https://aareon.wd103.myworkdayjobs.com/de-DE/Aareon | workday
+Aareon | https://aareon.wd103.myworkdayjobs.com/de-DE/Aareon | workday
 Air Products GmbH | https://airproducts.wd5.myworkdayjobs.com/de-DE/AP0001 | workday
 RACCORDS ET PLASTIQUES NICOLL | https://aliaxis.wd3.myworkdayjobs.com/Aliaxis_EMEA | workday
 Simons Voss | https://allegion.wd5.myworkdayjobs.com/de-DE/careers_SimonsVoss | workday
@@ -37,7 +37,6 @@ ista GmbH | https://ista.wd3.myworkdayjobs.com/en-US/ista | workday
 Marel TREIF Cutting | https://jbtm.wd108.myworkdayjobs.com/JBT_Marel_Career_Site | workday
 JLL Workplace Strategy DACH | https://jll.wd1.myworkdayjobs.com/jllcareers | workday
 Kardex | https://kardex.wd103.myworkdayjobs.com/Kardex | workday
-Kelly | https://kellyservices.wd503.myworkdayjobs.com/corporatecareers-kellyservices-com | workday
 KEREIS FRANCE | https://kereis.wd116.myworkdayjobs.com/fr-FR/Kereis | workday
 Linde Material Handling Deutschland | https://kiongroup.wd3.myworkdayjobs.com/de-DE/KIONGroup | workday
 Kyriba DACH | https://kyriba.wd5.myworkdayjobs.com/Kyriba-Careers | workday
@@ -63,34 +62,24 @@ UPM Biochemicals | https://upm.wd103.myworkdayjobs.com/Careers | workday
 Vontobel | https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career | workday
 Xylem Water Solutions Deutschland GmbH | https://xylem.wd5.myworkdayjobs.com/de-DE/xylem-careers | workday
 Zebra Enterprise Solutions GmbH | https://zebra.wd501.myworkdayjobs.com/en-US/Zebra_careers | workday
-Motorflug Baden-Baden GmbH | https://ag.wd3.myworkdayjobs.com/de-DE/Airbus | workday
 Dr. Ellwanger & Kramm GmbH & Co. KG | https://ggwgroup.wd103.myworkdayjobs.com/de-DE/GGWGroup | workday
 Vantage Leuna GmbH | https://vantage.wd1.myworkdayjobs.com/Vantage_Careers | workday
 Athora Germany | https://athora.wd3.myworkdayjobs.com/athora-careers | workday
 SCIENION | https://bico.wd103.myworkdayjobs.com/External | workday
 DUAL Deutschland GmbH | https://hyperiongrp.wd3.myworkdayjobs.com/de-DE/Hyperion_External | workday
-UWM - College of Engineering & Applied Science | https://wisconsin.wd1.myworkdayjobs.com/UW_Milwaukee | workday
 FTI-Andersch | https://fticonsulting.wd108.myworkdayjobs.com/FTIConsultingCareers | workday
 Canadian Solar EMEA GmbH | https://canadiansolar.wd5.myworkdayjobs.com/CanadianSolar | workday
 ASID BONZ GmbH | https://medline.wd5.myworkdayjobs.com/Medline | workday
 Alcoa Automotive Gmbh | https://alcoa.wd5.myworkdayjobs.com/en-US/Careers | workday
 Car Professional Management | https://ayvens.wd3.myworkdayjobs.com/AyvensCareers | workday
-GBH News | https://publicmedia.wd1.myworkdayjobs.com/WGBH_Careers | workday
 pro-micron GmbH | https://sandvik.wd3.myworkdayjobs.com/de-DE/sandvik-jobs | workday
 ARGES GmbH | https://novanta.wd5.myworkdayjobs.com/Novanta-Careers | workday
 NorSea Wind | https://wilhelmsen.wd3.myworkdayjobs.com/Norsea_Norway | workday
 PSG (Paris Saint-Germain) | https://parissaintgermain.wd3.myworkdayjobs.com/rejoigneznous | workday
 Hitachi | https://hitachi.wd1.myworkdayjobs.com/hitachi | workday
-RBC | https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1 | workday
 GE Vernova | https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite | workday
 Expedia Group | https://expedia.wd108.myworkdayjobs.com/en-US/search | workday
-Labcorp | https://labcorp.wd1.myworkdayjobs.com/External | workday
 Nike | https://nike.wd1.myworkdayjobs.com/nke | workday
-Bank of Montreal | https://bmo.wd3.myworkdayjobs.com/External | workday
-U.S. Bank National Association | https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers | workday
-Southeast Alaska Regional Health Consortium | https://searhc.wd5.myworkdayjobs.com/SEARHC | workday
-Mercy | https://mercy.wd1.myworkdayjobs.com/en-us | workday
-Centene Corporation | https://centene.wd5.myworkdayjobs.com/centene_external | workday
 Children's Minnesota | https://ensemblehp.wd5.myworkdayjobs.com/en-US/EnsembleHealthPartnersCareers | workday
 Children’s Hospital of Philadelphia | https://chop.wd108.myworkdayjobs.com/CHOPExternalCareers | workday
 Borr Drilling | https://borrdrilling.wd103.myworkdayjobs.com/Borr_Career_Site | workday
