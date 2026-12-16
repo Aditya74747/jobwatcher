@@ -6864,3 +6864,392 @@ url = "https://naue.softgarden.io"
 name = "EFA Autoteilewelt GmbH"
 type = "softgarden"
 url = "https://emilfrey.softgarden.io"
+
+[[company]]
+name = "ElectronicPartner Handel SE"
+type = "softgarden"
+url = "https://electronicpartner-verwaltung.softgarden.io"
+
+[[company]]
+name = "Indutec International Holding GmbH & Co. KG"
+type = "personio"
+account = "indutec-holding-gmbh"
+
+[[company]]
+name = "apraxon GmbH"
+type = "personio"
+account = "apraxon"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Berlin.Industrial.Group. (B.I.G.)"
+type = "softgarden"
+url = "https://berlin-industrial-group.softgarden.io"
+
+[[company]]
+name = "COBUS ConCept GmbH"
+type = "dvinci"
+url = "https://cobus-concept.dvinci-hr.com"
+
+[[company]]
+name = "RISK IDENT"
+type = "personio"
+account = "riskident"
+
+[[company]]
+name = "NeoTaste"
+type = "ashby"
+board = "neotaste"
+
+[[company]]
+name = "MTG AG"
+type = "personio"
+account = "mtg-ag"
+
+[[company]]
+name = "SimScale"
+type = "greenhouse"
+board = "simscale"
+
+[[company]]
+name = "ELATEC GmbH"
+type = "smartrecruiters"
+company = "ElatecGmbH"
+
+[[company]]
+name = "TAXMARO"
+type = "join"
+company = "taxmaro"
+
+[[company]]
+name = "Fashion Cloud"
+type = "recruitee"
+account = "fashioncloudgmbh"
+
+[[company]]
+name = "Südwestfalen-IT"
+type = "dvinci"
+url = "https://sit.dvinci-hr.com"
+
+[[company]]
+name = "BASYS IT-Service GmbH"
+type = "personio"
+account = "basebeyond"
+
+[[company]]
+name = "Civey"
+type = "personio"
+account = "civey-gmbh"
+
+[[company]]
+name = "SWAN GmbH"
+type = "personio"
+account = "swan-gmbh"
+
+[[company]]
+name = "Blueforte GmbH"
+type = "personio"
+account = "blueforte"
+
+[[company]]
+name = "creativestyle GmbH"
+type = "join"
+company = "creativestyle"
+
+[[company]]
+name = "Myra Security GmbH"
+type = "personio"
+account = "myra"
+
+[[company]]
+name = "AILY LABS"
+type = "personio"
+account = "ailylabs"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Neuffer Fenster + Türen GmbH"
+type = "join"
+company = "neuffer"
+
+[[company]]
+name = "Wire"
+type = "personio"
+account = "wire-1"
+
+[[company]]
+name = "i22 Digital Agency"
+type = "personio"
+account = "i22"
+
+[[company]]
+name = "NT Neue Technologie AG"
+type = "join"
+company = "nt-ag"
+
+[[company]]
+name = "OpenSynergy"
+type = "personio"
+account = "opensynergy"
+
+[[company]]
+name = "Netzlink Informationstechnik GmbH"
+type = "personio"
+account = "netzlink"
+
+[[company]]
+name = "Greenfield Technology"
+type = "personio"
+account = "greenfieldtechnology"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "neoshare AG"
+type = "personio"
+account = "neoshare"
+
+[[company]]
+name = "PROLOGA GmbH"
+type = "personio"
+account = "prologa-1"
+
+[[company]]
+name = "GRÜN raw GmbH"
+type = "softgarden"
+url = "https://gruen.softgarden.io"
+
+[[company]]
+name = "exccon AG"
+type = "personio"
+account = "exccon"
+
+[[company]]
+name = "pd digital"
+type = "recruitee"
+account = "pdkarriere"
+
+[[company]]
+name = "heycater!"
+type = "smartrecruiters"
+company = "heycater"
+
+[[company]]
+name = "Steadforce"
+type = "personio"
+account = "steadforce"
+
+[[company]]
+name = "Gesundheitsforen"
+type = "personio"
+account = "gesundheitsforen-leipzig-gmbh"
+
+[[company]]
+name = "Scandio GmbH"
+type = "personio"
+account = "hiq"
+
+[[company]]
+name = "KYOCERA Document Solutions Deutschland"
+type = "softgarden"
+url = "https://jobs-germanykyocera.career.softgarden.de"
+
+[[company]]
+name = "Micromata GmbH"
+type = "personio"
+account = "micromata"
+
+[[company]]
+name = "OctaVIA AG"
+type = "softgarden"
+url = "https://octavia.softgarden.io"
+
+[[company]]
+name = "Scalefree"
+type = "personio"
+account = "scalefree"
+
+[[company]]
+name = "Foxway Germany"
+type = "rss"
+url = "https://foxway.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ACCURE Battery Intelligence"
+type = "personio"
+account = "accure"
+
+[[company]]
+name = "enmacc"
+type = "greenhouse"
+board = "enmacc"
+
+[[company]]
+name = "Modell Aachen GmbH"
+type = "personio"
+account = "ariadneio"
+
+[[company]]
+name = "Rapid Data GmbH"
+type = "personio"
+account = "rapid-data"
+
+[[company]]
+name = "Adsquare"
+type = "personio"
+account = "adsquare"
+
+[[company]]
+name = "iWelt"
+type = "personio"
+account = "krick-com-gmbh-co-kg"
+
+[[company]]
+name = "microtech GmbH"
+type = "personio"
+account = "microtech"
+
+[[company]]
+name = "MobiLab Solutions"
+type = "personio"
+account = "mobilab-solutions-gmbh"
+
+[[company]]
+name = "Hypatos"
+type = "personio"
+account = "hypatos-gmbh"
+
+[[company]]
+name = "Leibniz-Institut für Psychologie (ZPID)"
+type = "onlyfy"
+url = "https://leibniz-psychology.onlyfy.jobs"
+
+[[company]]
+name = "d.u.h.Group"
+type = "personio"
+account = "duh-group-gmbh"
+
+[[company]]
+name = "Unternehmensberatung H & D GmbH"
+type = "personio"
+account = "hd-unternehmensberatung-gmbh"
+
+[[company]]
+name = "SPARETECH"
+type = "greenhouse"
+board = "sparetech"
+
+[[company]]
+name = "maincubes SECURE DATACENTERS"
+type = "personio"
+account = "maincubes-1"
+
+[[company]]
+name = "PRISMA European Capacity Platform"
+type = "greenhouse"
+board = "prisma6"
+
+[[company]]
+name = "synyx GmbH & Co. KG"
+type = "softgarden"
+url = "https://synyx.softgarden.io"
+
+[[company]]
+name = "Speed Kit"
+type = "personio"
+account = "baqend"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Join GmbH"
+type = "personio"
+account = "join"
+
+[[company]]
+name = "snapADDY GmbH"
+type = "personio"
+account = "snapaddy"
+
+[[company]]
+name = "Bittner+Krull Softwaresysteme GmbH"
+type = "personio"
+account = "bittner"
+
+[[company]]
+name = "XL2 by Audi & Capgemini"
+type = "softgarden"
+url = "https://xl2jobs.career.softgarden.de"
+
+[[company]]
+name = "Orbem"
+type = "ashby"
+board = "orbem"
+
+[[company]]
+name = "4process AG"
+type = "rss"
+url = "https://karriere.4process.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Kayzen"
+type = "greenhouse"
+board = "kayzen"
+
+[[company]]
+name = "DTAD GmbH"
+type = "personio"
+account = "dtad-gmbh"
+
+[[company]]
+name = "Travelcircus"
+type = "personio"
+account = "travelcircus"
+
+[[company]]
+name = "Retraced"
+type = "rss"
+url = "https://retraced.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "PlanOrg Informatik GmbH"
+type = "personio"
+account = "planorg"
+
+[[company]]
+name = "nicos AG"
+type = "personio"
+account = "nicos-ag"
+
+[[company]]
+name = "Demodesk"
+type = "personio"
+account = "demodesk-gmbh"
+
+[[company]]
+name = "synaforce"
+type = "personio"
+account = "synaforce-gmbh"
+
+[[company]]
+name = "charles"
+type = "greenhouse"
+board = "charles"
+
+[[company]]
+name = "dedicom"
+type = "personio"
+account = "dedicom"
+
+[[company]]
+name = "xax managing data & information GmbH"
+type = "personio"
+account = "xax-managing-data-information-gmbh"
+
+[[company]]
+name = "Michael Wessel Informationstechnologie GmbH"
+type = "personio"
+account = "michael-wessel"
+
+[[company]]
+name = "financial.com"
+type = "personio"
+account = "financialcom"
