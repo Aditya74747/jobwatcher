@@ -7253,3 +7253,369 @@ account = "michael-wessel"
 name = "financial.com"
 type = "personio"
 account = "financialcom"
+
+[[company]]
+name = "Riege Software"
+type = "join"
+company = "riege"
+
+[[company]]
+name = "BRANDAD Group AG"
+type = "softgarden"
+url = "https://brandad.softgarden.io"
+
+[[company]]
+name = "ISGUS Group"
+type = "softgarden"
+url = "https://isgus.softgarden.io"
+
+[[company]]
+name = ":em engineering methods AG"
+type = "personio"
+account = "avelion-group"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "ProSec GmbH"
+type = "personio"
+account = "prosec"
+
+[[company]]
+name = "BettercallPaul"
+type = "personio"
+account = "bettercallpaul"
+
+[[company]]
+name = "Trafineo"
+type = "recruitee"
+account = "trafineo"
+
+[[company]]
+name = "ÖKOTEC Energiemanagement GmbH"
+type = "personio"
+account = "oekotec-energiemanagement-gmbh"
+
+[[company]]
+name = "360dialog"
+type = "workable"
+account = "360dialog-gmbh"
+
+[[company]]
+name = "engram GmbH"
+type = "personio"
+account = "finnofleet"
+
+[[company]]
+name = "Ingentis"
+type = "onlyfy"
+url = "https://ingentis.onlyfy.jobs"
+
+[[company]]
+name = "B.i.Team Gesellschaft für Softwareberatung mbH"
+type = "personio"
+account = "biteam"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "msu solutions GmbH"
+type = "personio"
+account = "energy-software-holding-gmbh"
+
+[[company]]
+name = "TAIFUN Software AG"
+type = "softgarden"
+url = "https://taifun-software.softgarden.io"
+
+[[company]]
+name = "CARFAX Europe"
+type = "personio"
+account = "carfax-europe-gmbh"
+
+[[company]]
+name = "FAST LTA"
+type = "personio"
+account = "fastlta"
+
+[[company]]
+name = "Objektkultur Software GmbH"
+type = "softgarden"
+url = "https://objektkultur.softgarden.io"
+
+[[company]]
+name = "ABILITY GmbH"
+type = "personio"
+account = "allgeier-inovar-gmbh"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Mintos"
+type = "rss"
+url = "https://mintos.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "GoFundMe"
+type = "greenhouse"
+board = "gofundme"
+
+[[company]]
+name = "Tech11"
+type = "personio"
+account = "tech11"
+
+[[company]]
+name = "Palturai"
+type = "join"
+company = "palturai"
+
+[[company]]
+name = "finAPI"
+type = "personio"
+account = "finapi-gmbh"
+
+[[company]]
+name = "ThinxNet"
+type = "personio"
+account = "ryd"
+
+[[company]]
+name = "Kontowechsel24"
+type = "softgarden"
+url = "https://tp-georgia.softgarden.io"
+
+[[company]]
+name = "MetalsHub"
+type = "personio"
+account = "metalshub"
+
+[[company]]
+name = "Microblink"
+type = "greenhouse"
+board = "microblink"
+
+[[company]]
+name = "fintus"
+type = "personio"
+account = "fintus-gmbh"
+
+[[company]]
+name = "CloudRail"
+type = "rss"
+url = "https://careers.belden.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Fincite"
+type = "personio"
+account = "fincite-gmbh"
+
+[[company]]
+name = "weclapp"
+type = "personio"
+account = "weclapp"
+
+[[company]]
+name = "Soley"
+type = "personio"
+account = "soley-gmbh"
+
+[[company]]
+name = "perseus"
+type = "personio"
+account = "perseus"
+
+[[company]]
+name = "truelayer"
+type = "ashby"
+board = "truelayer"
+
+[[company]]
+name = "Banxware"
+type = "personio"
+account = "banxware"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "qnips"
+type = "personio"
+account = "menio"
+
+[[company]]
+name = "Vivid Money"
+type = "personio"
+account = "vivid"
+
+[[company]]
+name = "Lynx"
+type = "softgarden"
+url = "https://lynx-germany.softgarden.io"
+
+[[company]]
+name = "holvi"
+type = "rss"
+url = "https://holvi.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Rentablo"
+type = "join"
+company = "wealthapi"
+
+[[company]]
+name = "getquin"
+type = "personio"
+account = "getquin"
+
+[[company]]
+name = "Qplix"
+type = "personio"
+account = "qplix"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "guidants"
+type = "personio"
+account = "stock3-ag"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "ready2order"
+type = "personio"
+account = "ready2order"
+
+[[company]]
+name = "Bullfinch"
+type = "rss"
+url = "https://bullfinch.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Nyala"
+type = "personio"
+account = "nyala"
+
+[[company]]
+name = "finway"
+type = "personio"
+account = "finway"
+
+[[company]]
+name = "cashlink"
+type = "personio"
+account = "cashlink"
+
+[[company]]
+name = "Montessori-Pädagogik Erlangen e.V."
+type = "rss"
+url = "https://montessori-erlangen.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Autohaus Hansa Nord"
+type = "softgarden"
+url = "https://hansanord.softgarden.io"
+
+[[company]]
+name = "MintCode Solutions GmbH"
+type = "join"
+company = "mintcode-solutions"
+
+[[company]]
+name = "MINTANO GmbH"
+type = "join"
+company = "mintano"
+
+[[company]]
+name = "Diakonie Westsachsen Stiftung"
+type = "softgarden"
+url = "https://diakonie-westsachsen.softgarden.io"
+
+[[company]]
+name = "AHORN Harz Hotel Braunlage"
+type = "softgarden"
+url = "https://ahorn-hotels.softgarden.io"
+
+[[company]]
+name = "A2MAC1"
+type = "workable"
+account = "a2mac1"
+
+[[company]]
+name = "Vicoland"
+type = "join"
+company = "vicoland"
+
+[[company]]
+name = "SAEKI"
+type = "personio"
+account = "saeki"
+
+[[company]]
+name = "DIE KETTE Rhein.Berg.V. f. Sozialtherapeutische D."
+type = "personio"
+account = "die-kette-ev"
+
+[[company]]
+name = "zur Mühlen Gruppe"
+type = "onlyfy"
+url = "https://zurmuehlengruppe.onlyfy.jobs"
+
+[[company]]
+name = "HÖRMANN Kommunikation & Netze GmbH"
+type = "softgarden"
+url = "https://communication-hoermann-gruppe.career.softgarden.de"
+
+[[company]]
+name = "Technica Engineering GmbH"
+type = "recruitee"
+account = "technicaengineeringspain"
+
+[[company]]
+name = "G-Service Management GmbH"
+type = "softgarden"
+url = "https://g-service.career.softgarden.de"
+
+[[company]]
+name = "R+S solutions GmbH"
+type = "softgarden"
+url = "https://rs-group.softgarden.io"
+
+[[company]]
+name = "Pestalozzi Foundation"
+type = "dvinci"
+url = "https://pestalozzi-stiftung.dvinci-hr.com"
+
+[[company]]
+name = "MÖBEL MARTIN"
+type = "softgarden"
+url = "https://moebelmartin.career.softgarden.de"
+
+[[company]]
+name = "DRK-Region Hannover e.V."
+type = "dvinci"
+url = "https://drkjobs.dvinci-hr.com"
+
+[[company]]
+name = "Thermofisher Scientific"
+type = "phenom"
+url = "https://jobs.thermofisher.com/global/en"
+
+[[company]]
+name = "Gusti Leder GmbH"
+type = "recruitee"
+account = "gustileder"
+
+[[company]]
+name = "Mercedes-AMG GmbH"
+type = "rss"
+url = "https://jobs.mercedes-amg.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Sozialstiftung Bamberg"
+type = "dvinci"
+url = "https://sozialstiftung-bamberg.dvinci-easy.com"
+
+[[company]]
+name = "FISHBULL Franz Fischer SE & Co. KG"
+type = "dvinci"
+url = "https://fishbull.dvinci-easy.com"
+
+[[company]]
+name = "E-M-C-direct GmbH & Co. KG"
+type = "join"
+company = "emc-direct"
