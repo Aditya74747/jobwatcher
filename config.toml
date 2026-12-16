@@ -11696,3 +11696,287 @@ account = "dfvag"
 name = "Odendahl & Heise GmbH"
 type = "join"
 company = "odendahl-heise"
+
+[[company]]
+name = "German Chemical Industry Association VCI"
+type = "softgarden"
+url = "https://vcijobs.softgarden.io"
+
+[[company]]
+name = "TRB Chemedica AG"
+type = "personio"
+account = "trb-chemedica-ag"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "IMS Röntgensysteme GmbH"
+type = "onlyfy"
+url = "https://ims.onlyfy.jobs"
+
+[[company]]
+name = "GETEC net GmbH"
+type = "personio"
+account = "getec-holding"
+
+[[company]]
+name = "ASZ GmbH & Co. KG"
+type = "personio"
+account = "asz"
+
+[[company]]
+name = "JUNGLÜCK GmbH"
+type = "personio"
+account = "junglueck"
+
+[[company]]
+name = "voiio"
+type = "personio"
+account = "voiio"
+
+[[company]]
+name = "FRANK-SIEM GmbH"
+type = "softgarden"
+url = "https://frank-siem.softgarden.io"
+
+[[company]]
+name = "Thüga Energie GmbH"
+type = "softgarden"
+url = "https://thuega-energie.career.softgarden.de"
+
+[[company]]
+name = "Code Red."
+type = "personio"
+account = "codered"
+
+[[company]]
+name = "abs Sicherheitstechnik Vertriebs- und Service GmbH / abs Sicherungstechnik GmbH & Co. KG"
+type = "softgarden"
+url = "https://abs-brandschutz.softgarden.io"
+
+[[company]]
+name = "Remazing"
+type = "personio"
+account = "remazing-gmbh"
+
+[[company]]
+name = "Lease a Bike - Deutschland"
+type = "softgarden"
+url = "https://lease-a-bike.softgarden.io"
+
+[[company]]
+name = "IMS Robotics Group"
+type = "softgarden"
+url = "https://ims-robotics.softgarden.io"
+
+[[company]]
+name = "MOBEX GmbH & Co. KG"
+type = "personio"
+account = "mobex"
+
+[[company]]
+name = "Prospitalia GmbH"
+type = "softgarden"
+url = "https://vivecti-group.softgarden.io"
+
+[[company]]
+name = "Loxxess Pharma GmbH"
+type = "softgarden"
+url = "https://loxxess.softgarden.io"
+
+[[company]]
+name = "Oskar Pahlke GmbH"
+type = "personio"
+account = "oskar-pahlke"
+
+[[company]]
+name = "ViGEM GmbH"
+type = "personio"
+account = "vigem"
+
+[[company]]
+name = "Stadtwerke Wertheim GmbH"
+type = "softgarden"
+url = "https://stadtwerke-wertheim.softgarden.io"
+
+[[company]]
+name = "Hexagon Agility GmbH"
+type = "dvinci"
+url = "https://hexagonagility.dvinci-hr.com"
+
+[[company]]
+name = "INTILION"
+type = "personio"
+account = "intilion"
+
+[[company]]
+name = "JOM Group"
+type = "personio"
+account = "jom-group"
+
+[[company]]
+name = "Stadtwerke Herford GmbH"
+type = "softgarden"
+url = "https://stadtwerke-herford.softgarden.io"
+
+[[company]]
+name = "FLH MEDIA DIGITAL"
+type = "personio"
+account = "flh"
+
+[[company]]
+name = "Four 20 Pharma GmbH"
+type = "personio"
+account = "420pharma"
+
+[[company]]
+name = "PAS Financial Advisory AG"
+type = "lever"
+site = "cfgi"
+
+[[company]]
+name = "constellr"
+type = "greenhouse"
+board = "constellrgmbh"
+
+[[company]]
+name = "Ingenieurbüros der agc-gruppe"
+type = "join"
+company = "agc-gruppe"
+
+[[company]]
+name = "vitroconnect GmbH"
+type = "softgarden"
+url = "https://vitroconnect.softgarden.io"
+
+[[company]]
+name = "Sensoplast Packmitteltechnik GmbH"
+type = "personio"
+account = "sensoplast"
+
+[[company]]
+name = "Göcke Umformtechnik GmbH & Co. KG"
+type = "recruitee"
+account = "goeckeumformtechnik"
+
+[[company]]
+name = "Netcom Connected Services GmbH"
+type = "personio"
+account = "netcom-connected-services-gmbh"
+
+[[company]]
+name = "LoyaltyEffect GmbH"
+type = "personio"
+account = "loyalty-effect-gmbh"
+
+[[company]]
+name = "SIGNal Design GmbH"
+type = "personio"
+account = "signal-design-gmbh"
+
+[[company]]
+name = "MATHEUS Industrie-Automation GmbH"
+type = "personio"
+account = "matheus"
+
+[[company]]
+name = "Formex Plastik GmbH"
+type = "personio"
+account = "walther-faltsysteme"
+
+[[company]]
+name = "TRICERA energy GmbH"
+type = "personio"
+account = "triceraenergygmbh"
+
+[[company]]
+name = "BRAUN Auftragsfertigung"
+type = "personio"
+account = "braun-feinwerktechnik-gmbh"
+
+[[company]]
+name = "Heumann Pharma GmbH & Co. Generica KG"
+type = "softgarden"
+url = "https://heumannpharmagmbhcogenericakg.career.softgarden.de"
+
+[[company]]
+name = "BARTENBACH AG"
+type = "personio"
+account = "bartenbach"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Rochus Vital Apotheke"
+type = "recruitee"
+account = "rochusvitalapotheken"
+
+[[company]]
+name = "Renneberg - Wirtschaftskanzlei"
+type = "softgarden"
+url = "https://renneberg.softgarden.io"
+
+[[company]]
+name = "CMBlu Energy"
+type = "greenhouse"
+board = "engcmbluenergyag"
+
+[[company]]
+name = "ADS-TEC Industrial IT"
+type = "dvinci"
+url = "https://adstec-karriere.dvinci-hr.com"
+
+[[company]]
+name = "Telekonnekt GmbH"
+type = "personio"
+account = "telekonnekt-gmbh"
+
+[[company]]
+name = "AVL SET GmbH"
+type = "rss"
+url = "https://jobs.avl.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "RIMASYS GROUP"
+type = "personio"
+account = "rimasys-gmbh"
+
+[[company]]
+name = "Zentrum Aktiver Prävention GmbH & Co. KG"
+type = "recruitee"
+account = "zapnussloch"
+
+[[company]]
+name = "RECUP"
+type = "personio"
+account = "recup"
+
+[[company]]
+name = "Inheco"
+type = "personio"
+account = "inheco"
+
+[[company]]
+name = "HELLO"
+type = "personio"
+account = "hello-1"
+
+[[company]]
+name = "Autohaus Royal GmbH"
+type = "personio"
+account = "autohaus-royal"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "HyImpulse"
+type = "personio"
+account = "hyimpulse-technologies-gmbh"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Miller & Meier Consulting"
+type = "personio"
+account = "millerundmeier"
+
+[[company]]
+name = "Bugenhagen Berufsbildungswerk"
+type = "softgarden"
+url = "https://bugenhagen.softgarden.io"
