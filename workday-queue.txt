@@ -81,3 +81,16 @@ ARGES GmbH | https://novanta.wd5.myworkdayjobs.com/Novanta-Careers | workday
 NorSea Wind | https://wilhelmsen.wd3.myworkdayjobs.com/Norsea_Norway | workday
 PSG (Paris Saint-Germain) | https://parissaintgermain.wd3.myworkdayjobs.com/rejoigneznous | workday
 Hitachi | https://hitachi.wd1.myworkdayjobs.com/hitachi | workday
+RBC | https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1 | workday
+GE Vernova | https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite | workday
+Expedia Group | https://expedia.wd108.myworkdayjobs.com/en-US/search | workday
+Labcorp | https://labcorp.wd1.myworkdayjobs.com/External | workday
+Nike | https://nike.wd1.myworkdayjobs.com/nke | workday
+Bank of Montreal | https://bmo.wd3.myworkdayjobs.com/External | workday
+U.S. Bank National Association | https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers | workday
+Southeast Alaska Regional Health Consortium | https://searhc.wd5.myworkdayjobs.com/SEARHC | workday
+Mercy | https://mercy.wd1.myworkdayjobs.com/en-us | workday
+Centene Corporation | https://centene.wd5.myworkdayjobs.com/centene_external | workday
+Children's Minnesota | https://ensemblehp.wd5.myworkdayjobs.com/en-US/EnsembleHealthPartnersCareers | workday
+Children’s Hospital of Philadelphia | https://chop.wd108.myworkdayjobs.com/CHOPExternalCareers | workday
+Borr Drilling | https://borrdrilling.wd103.myworkdayjobs.com/Borr_Career_Site | workday

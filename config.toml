@@ -14985,3 +14985,250 @@ board = "3redpartners"
 name = "Life.Church"
 type = "lever"
 site = "life"
+
+[[company]]
+name = "INFORM GmbH"
+type = "softgarden"
+url = "https://career.inform-software.com"
+
+[[company]]
+name = "Kerckhoff-Klinik GmbH"
+type = "softgarden"
+url = "https://kerckhoff-klinik.softgarden.io"
+
+[[company]]
+name = "UKSH Gesellschaft für IT Services mbH"
+type = "softgarden"
+url = "https://jobs.itsg.uksh.de"
+
+[[company]]
+name = "VITA Zahnfabrik H. Rauter GmbH & Co. KG"
+type = "softgarden"
+url = "https://benefits-vita-zahnfabrik.career.softgarden.de"
+
+[[company]]
+name = "Axpo Group"
+type = "rss"
+url = "https://axposystemsag.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Lagardère"
+type = "rss"
+url = "https://lagardere.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "WSP Switzerland"
+type = "rss"
+url = "https://wspcentraleurope.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "LNE"
+type = "rss"
+url = "https://lne.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "HORIBA ABX SAS"
+type = "rss"
+url = "https://horibamedical-1725630448.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "IÉSEG School of Management"
+type = "rss"
+url = "https://iesegschoolofmanagementrecrutementadministratif.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "TP Vision Europe BV"
+type = "rss"
+url = "https://tpvisioneuropebv.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Asobo Studio"
+type = "lever"
+site = "asobostudio"
+region = "eu"
+
+[[company]]
+name = "Covivio"
+type = "softgarden"
+url = "https://covivio.softgarden.io"
+
+[[company]]
+name = "Hobbii"
+type = "rss"
+url = "https://hobbii.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Fonroche Lighting"
+type = "rss"
+url = "https://fonrochelighting-1741108097.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Herba Chemosan"
+type = "onlyfy"
+url = "https://herba-chemosan.onlyfy.jobs"
+
+[[company]]
+name = "Fluvius"
+type = "rss"
+url = "https://jobs.fluvius.be/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "ITS Kanal Services"
+type = "softgarden"
+url = "https://itskanal.softgarden.io"
+
+[[company]]
+name = "Kogel Trailer"
+type = "rss"
+url = "https://jobs.humbaurkoegel.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Polaroid"
+type = "ashby"
+board = "polaroid"
+
+[[company]]
+name = "PDV Systems"
+type = "softgarden"
+url = "https://pdvgmbh.softgarden.io"
+
+[[company]]
+name = "SeQura"
+type = "recruitee"
+account = "sequra"
+
+[[company]]
+name = "LEDVANCE"
+type = "softgarden"
+url = "https://ledvance.career.softgarden.de"
+
+[[company]]
+name = "Zapf Gmbh"
+type = "dvinci"
+url = "https://zapf.dvinci-hr.com"
+
+[[company]]
+name = "Silverfin (Visma)"
+type = "lever"
+site = "silverfin"
+region = "eu"
+
+[[company]]
+name = "Catalent"
+type = "phenom"
+url = "https://careers.catalent.com/de/de"
+
+[[company]]
+name = "BRP"
+type = "phenom"
+url = "https://careers.brp.com/global/en"
+
+[[company]]
+name = "Corning"
+type = "phenom"
+url = "https://careers.corning.com/fr/fr"
+
+[[company]]
+name = "AkzoNobel"
+type = "phenom"
+url = "https://careers.akzonobel.com/de/de"
+
+[[company]]
+name = "Givaudan"
+type = "phenom"
+url = "https://careers.givaudan.com/global/de"
+
+[[company]]
+name = "Zimmer Biomet"
+type = "phenom"
+url = "https://careers.zimmerbiomet.com/us/en"
+
+[[company]]
+name = "DuPont"
+type = "phenom"
+url = "https://careers.dupont.com/us/en"
+
+[[company]]
+name = "PVH"
+type = "phenom"
+url = "https://careers.pvh.com/de/de"
+
+[[company]]
+name = "PPG"
+type = "phenom"
+url = "https://careers.ppg.com/nl/nl"
+
+[[company]]
+name = "GSK"
+type = "phenom"
+url = "https://jobs.gsk.com/gb/en"
+
+[[company]]
+name = "Genmab"
+type = "phenom"
+url = "https://careers.genmab.com/global/en"
+
+[[company]]
+name = "Sunrise"
+type = "phenom"
+url = "https://careers.sunrise.ch/de/de"
+
+[[company]]
+name = "Mars"
+type = "phenom"
+url = "https://careers.mars.com/global/en"
+
+[[company]]
+name = "Thales"
+type = "phenom"
+url = "https://careers.thalesgroup.com/global/en"
+
+[[company]]
+name = "OpenText"
+type = "phenom"
+url = "https://careers.opentext.com/us/en"
+
+[[company]]
+name = "Philips"
+type = "phenom"
+url = "https://www.careers.philips.com/global/en"
+
+[[company]]
+name = "Lilly"
+type = "phenom"
+url = "https://careers.lilly.com/us/en"
+
+[[company]]
+name = "STERIS"
+type = "phenom"
+url = "https://careers.steris.com/us/en"
+
+[[company]]
+name = "Hikma"
+type = "phenom"
+url = "https://talents.hikma.com/gb/en"
+
+[[company]]
+name = "UCB"
+type = "phenom"
+url = "https://careers.ucb.com/global/en"
+
+[[company]]
+name = "Primetals Technologies"
+type = "phenom"
+url = "https://careers.primetals.com/global/en"
+
+[[company]]
+name = "IDEXX"
+type = "phenom"
+url = "https://careers.idexx.com/global/de"
+
+[[company]]
+name = "Ecolab"
+type = "phenom"
+url = "https://jobs.ecolab.com/global/en"
+
+[[company]]
+name = "HPE"
+type = "phenom"
+url = "https://careers.hpe.com/ca/fr"
