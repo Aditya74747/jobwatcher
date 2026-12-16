@@ -48,6 +48,7 @@ Tests: `uv run pytest` (about 134 tests, no network). Lint: `uvx ruff check src 
 | `config.toml` | **Source of truth**: settings, filters, alert channels, every watched `[[company]]` | Yes, but prefer `add` / `add-many` / `remove` |
 | `COMPANIES.md` | Generated list of watched companies with careers links and live counts | No: `uv run jobwatcher companies-md --verify` |
 | `CAREER-SITES.md` | Hand-kept list of career sites that can't be read automatically, for the owner to check by hand | Yes |
+| `NOT-WATCHED.md` | Companies not watched, grouped by reason (not allowed, refuse visits, Workday on hold, jobs loaded by script, universities), for the owner to find other ways in. Its Workday tables come from `config.toml` and `workday-queue.txt` | Yes; update it when a company is added or found unreadable |
 | `companies-germany.txt` | Hand-verified sources in `add-many` format (`Name \| value \| type \| key=value`; columns separated by space-pipe-space; `search=a;b;c` gives a list) | Yes |
 | `company-names-germany.txt` | Plain company names for `discover` | Yes |
 | `workday-queue.txt` | Workday boards found but not yet added (2 or 3 per round, no local test) | Yes: remove a line when it's added |
