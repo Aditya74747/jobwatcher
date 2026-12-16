@@ -16316,3 +16316,513 @@ company = "lpp"
 name = "Mayflower"
 type = "recruitee"
 account = "mayflower"
+
+[[company]]
+name = "Metaline"
+type = "rss"
+url = "https://metaline.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Glovis Europe GmbH"
+type = "personio"
+account = "glovis-europe"
+
+[[company]]
+name = "Modash"
+type = "rss"
+url = "https://modash.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Miep B.V."
+type = "recruitee"
+account = "miepbv"
+
+[[company]]
+name = "Mitsubishi Elevator Europe"
+type = "recruitee"
+account = "mitsubishielevatoreurope"
+
+[[company]]
+name = "Midnite"
+type = "ashby"
+board = "midnite"
+
+[[company]]
+name = "Mutuelle MBV"
+type = "rss"
+url = "https://mutuellembv.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "NEO2 Consultant"
+type = "rss"
+url = "https://neo2consultant.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "NHC"
+type = "rss"
+url = "https://nhc.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "NORMAL Netherlands"
+type = "rss"
+url = "https://normal-netherlands.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Larian"
+type = "lever"
+site = "larian"
+
+[[company]]
+name = "MORITZ Consulting GmbH"
+type = "join"
+company = "moritzconsulting"
+
+[[company]]
+name = "MSC Cruises GmbH"
+type = "join"
+company = "msccruises"
+
+[[company]]
+name = "Nordic Wellness"
+type = "rss"
+url = "https://nordicwellness.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Neon Health"
+type = "ashby"
+board = "neon-health"
+
+[[company]]
+name = "NetBird"
+type = "ashby"
+board = "netbird"
+
+[[company]]
+name = "Nouvelle Garde"
+type = "rss"
+url = "https://nouvellegarde.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Marador"
+type = "join"
+company = "marador"
+
+[[company]]
+name = "Nytida"
+type = "rss"
+url = "https://nytida.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Maredo"
+type = "join"
+company = "maredo"
+
+[[company]]
+name = "Marketplace Maniacs GmbH"
+type = "join"
+company = "marketplacemaniacs"
+
+[[company]]
+name = "OmaSp"
+type = "rss"
+url = "https://omasp.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ONESTOPTRANSFORMATION AG"
+type = "recruitee"
+account = "onestoptransformation"
+
+[[company]]
+name = "Onni"
+type = "rss"
+url = "https://onni.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "MicroHarvest"
+type = "join"
+company = "microharvest"
+
+[[company]]
+name = "OrderYOYO"
+type = "rss"
+url = "https://orderyoyo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "OnTarget Communications"
+type = "recruitee"
+account = "ontargetcommunications"
+
+[[company]]
+name = "Ons Tweede Thuis"
+type = "recruitee"
+account = "onstweedethuis"
+
+[[company]]
+name = "Mission Solar GmbH"
+type = "join"
+company = "mission-solar"
+
+[[company]]
+name = "Gameloft"
+type = "smartrecruiters"
+company = "Gameloft"
+
+[[company]]
+name = "Moby Digg GmbH"
+type = "join"
+company = "mobydigg"
+
+[[company]]
+name = "Momox"
+type = "join"
+company = "momox"
+
+[[company]]
+name = "P1 Travel"
+type = "recruitee"
+account = "p1travel"
+
+[[company]]
+name = "PHW-Gruppe"
+type = "recruitee"
+account = "phw"
+
+[[company]]
+name = "Ouihelp"
+type = "greenhouse"
+board = "ouihelp"
+
+[[company]]
+name = "NCC"
+type = "join"
+company = "ncc"
+
+[[company]]
+name = "Pandektes"
+type = "ashby"
+board = "pandektes"
+
+[[company]]
+name = "Neurawork GmbH & Co. KG"
+type = "join"
+company = "neurawork"
+
+[[company]]
+name = "Perspectief"
+type = "recruitee"
+account = "perspectief"
+
+[[company]]
+name = "Pincho Nation Denmark"
+type = "rss"
+url = "https://pinchonationdenmark.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Patrianna"
+type = "ashby"
+board = "patrianna"
+
+[[company]]
+name = "Patronus"
+type = "ashby"
+board = "patronus"
+
+[[company]]
+name = "Noah Labs"
+type = "join"
+company = "noah-labs"
+
+[[company]]
+name = "Porkkana ja Keppi Oy"
+type = "rss"
+url = "https://porkkanajakeppioy.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Praktikertjänst"
+type = "rss"
+url = "https://praktikertjanst.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Prevas"
+type = "rss"
+url = "https://prevas.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Novatera GmbH"
+type = "join"
+company = "novatera"
+
+[[company]]
+name = "Musixmatch"
+type = "lever"
+site = "musixmatch"
+
+[[company]]
+name = "Novu"
+type = "join"
+company = "novu"
+
+[[company]]
+name = "PlantingSpace"
+type = "ashby"
+board = "plantingspace"
+
+[[company]]
+name = "OBJECTS Manufacturing"
+type = "join"
+company = "objectsmanufacturing"
+
+[[company]]
+name = "Puuilo"
+type = "rss"
+url = "https://puuilo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Prijsvrij Vakanties"
+type = "recruitee"
+account = "prijsvrijvakanties"
+
+[[company]]
+name = "Ocasa"
+type = "join"
+company = "ocasa"
+
+[[company]]
+name = "PrepayPower"
+type = "greenhouse"
+board = "prepaypower"
+
+[[company]]
+name = "Rejlers SWEDEN"
+type = "rss"
+url = "https://rejlerssweden.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Retta Isännöinti"
+type = "rss"
+url = "https://rettaisannointi.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Right at Home Galway"
+type = "rss"
+url = "https://rightathomegalway.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Reinaerde"
+type = "recruitee"
+account = "reinaerde"
+
+[[company]]
+name = "PaKo Consulting"
+type = "join"
+company = "pako-consulting"
+
+[[company]]
+name = "Particula"
+type = "join"
+company = "particula"
+
+[[company]]
+name = "Rode Kruis Ziekenhuis"
+type = "recruitee"
+account = "rodekruisziekenhuis"
+
+[[company]]
+name = "Passion4Business GmbH"
+type = "join"
+company = "passion4business"
+
+[[company]]
+name = "SATS"
+type = "rss"
+url = "https://sats.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "SOFTSWISS"
+type = "rss"
+url = "https://softswiss.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Ruby Hotels"
+type = "greenhouse"
+board = "rubyhotels"
+
+[[company]]
+name = "Omnisend"
+type = "lever"
+site = "omnisend"
+
+[[company]]
+name = "Rush Street Interactive"
+type = "greenhouse"
+board = "rushstreetinteractive"
+
+[[company]]
+name = "SCAEL"
+type = "recruitee"
+account = "scael"
+
+[[company]]
+name = "SafeTeam"
+type = "rss"
+url = "https://safeteam.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "SIDEN SIAN NOREADE"
+type = "recruitee"
+account = "sidensiannoreade"
+
+[[company]]
+name = "Picture Puzzle Medien GmbH & Co. KG"
+type = "join"
+company = "picturepuzzlemedien"
+
+[[company]]
+name = "Pixida Group"
+type = "join"
+company = "pixida"
+
+[[company]]
+name = "KBC"
+type = "personio"
+account = "kbc"
+
+[[company]]
+name = "Sanity Group"
+type = "ashby"
+board = "sanity"
+
+[[company]]
+name = "ProChema GmbH"
+type = "join"
+company = "prochema"
+
+[[company]]
+name = "Projekt 3T GmbH"
+type = "join"
+company = "projekt-3t"
+
+[[company]]
+name = "Six Robotics"
+type = "rss"
+url = "https://sixrobotics.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Pulse Advertising GmbH"
+type = "join"
+company = "pulse-advertising"
+
+[[company]]
+name = "Sollentunahem"
+type = "rss"
+url = "https://sollentunahem.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Silverein"
+type = "recruitee"
+account = "silverein"
+
+[[company]]
+name = "QualityMinds GmbH"
+type = "join"
+company = "qualityminds"
+
+[[company]]
+name = "Radio P.O.S."
+type = "join"
+company = "radio-pos"
+
+[[company]]
+name = "Placemakr"
+type = "lever"
+site = "placemakr"
+
+[[company]]
+name = "Soft2Bet"
+type = "greenhouse"
+board = "soft2bet"
+
+[[company]]
+name = "SpottingMe AB"
+type = "rss"
+url = "https://spottingmeab.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ReSus Consult GmbH"
+type = "join"
+company = "resus-consult"
+
+[[company]]
+name = "RentSales"
+type = "join"
+company = "rentsales"
+
+[[company]]
+name = "Suara Cooperativa"
+type = "rss"
+url = "https://suaracooperativa.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Retail.me GmbH"
+type = "join"
+company = "retailme"
+
+[[company]]
+name = "IOTAGROUP"
+type = "smartrecruiters"
+company = "IOTAGROUP"
+
+[[company]]
+name = "Svevia"
+type = "rss"
+url = "https://svevia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Rockstardevelopers GmbH"
+type = "join"
+company = "rockstardevelopers"
+
+[[company]]
+name = "TARGET ITALIA"
+type = "rss"
+url = "https://targetitalia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "SAPPLIER GmbH"
+type = "join"
+company = "sapplier"
+
+[[company]]
+name = "SC Media House"
+type = "join"
+company = "scmediahouse"
+
+[[company]]
+name = "Telenor Sweden"
+type = "rss"
+url = "https://telenorsweden.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "SKINBRO GmbH"
+type = "join"
+company = "skinbro"
+
+[[company]]
+name = "Table du Sud"
+type = "recruitee"
+account = "tabledusud"
+
+[[company]]
+name = "SOPREMA"
+type = "join"
+company = "soprema"
+
+[[company]]
+name = "Tet"
+type = "rss"
+url = "https://tet.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "SaleLab GmbH"
+type = "join"
+company = "salelab"
