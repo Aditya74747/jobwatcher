@@ -38,7 +38,7 @@ Two goals rank above everything else:
 | `alert_text.py` | What each alert says, made to be read in two seconds by someone applying in a sprint: title `<kind emoji> <kind> · <employer>` (🎓 Thesis, 🔬 HiWi, 🧪 Internship, 💼 Werkstudent, 📌 other), then the job title, field (🤖 AI · 📊 Data · 💻 Software), 📍 place · 🏠 remote · 🕒 age, 🗓 start · ⏳ duration, 👥 openings, ⚠️ mandatory internship, ↻ recent repost. No "New job" wording (owner's choice) |
 | `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
 
-Tests: `uv run pytest` (about 119 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
+Tests: `uv run pytest` (about 125 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
 
 ## Data files
 
@@ -113,6 +113,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 - **Eightfold paging:** results are sorted newest first, so 2 pages per search are enough.
 - **The daily health check re-downloaded everything:** it now runs `companies-md --verify --quick`, which opens the newest *saved* job link and the careers page per company, in parallel.
 - **The daily health check must never break a run** (2026-12-16): at 939 companies it passed its 15-minute step limit. The date wasn't saved, so every run retried it: each run failed, took about 30 minutes, and every other cron start was cancelled. Its Workday link checks also earned a Workday 429 that rested 15+ Workday companies. Now the workflow writes the date first, and `--minutes 8` stops opening links after 8 minutes (the rest show "OK (not reached…)"). Workday links are never opened by it, and the careers page is skipped when a job link on the same site opened.
+- **Personio and SmartRecruiters every 30 minutes** (2026-12-16): at 1,779 companies a round took 12.5 min; their queues (358 and 374 requests at one per 2 s) were each about 12 min. Companies checked less often than every round now get a random shift of up to a round on each check, so those all checked in the same round spread evenly (about half per round) instead of all coming due together.
 - **Every search word costs requests** on every searched site, every round. Keep `search_terms` short; the title filter catches other words in the results. Workday gets its own shorter list (`search_terms_by_type`).
 - **SmartRecruiters lists postings newest first,** so only the newest 3 pages (300 postings) are read per board. Bosch alone used to take 51 requests per round.
 - **Measured on 2026-12-15:**

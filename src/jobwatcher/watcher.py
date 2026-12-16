@@ -248,6 +248,10 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
             if every > cfg.interval_minutes and company.name not in last_seen:
                 # First time: spread heavy companies over the rounds instead of all in the same one.
                 checked_at -= random.uniform(0, (every - cfg.interval_minutes) * 60)
+            elif every > cfg.interval_minutes:
+                # Later: up to a round earlier or later, so companies that were all checked in the same
+                # round (e.g. when their interval was raised) drift apart and share the rounds evenly.
+                checked_at += random.uniform(-1, 1) * min(every - cfg.interval_minutes, cfg.interval_minutes) * 60
             store.mark_checked(company.name, checked_at)
 
             fingerprint = company.fingerprint()

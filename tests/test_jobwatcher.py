@@ -1682,3 +1682,40 @@ def test_saved_matching_jobs_count_on_first_use(tmp_path):
     assert company_groups(cfg.companies, store) == {"Acme": "active"}
     assert set(store.last_matches()) == {"Acme"}
     store.close()
+
+
+def test_keep_does_not_count_as_a_settings_change():
+    a = Company("Acme", "greenhouse", {"board": "acme"}, Filters())
+    b = Company("Acme", "greenhouse", {"board": "acme", "keep": True}, Filters())
+    assert a.fingerprint() == b.fingerprint()
+
+
+def test_slower_companies_drift_apart(tmp_path, monkeypatch):
+    """Companies checked every 30 minutes that were all checked in one round get spread out,
+    so rounds share the load instead of every other round carrying all of it."""
+    import random as _random
+    _random.seed(1)
+    path = write_config(tmp_path, 'interval_minutes = 15\ncheck_every_minutes = { greenhouse = 30 }')
+    body = path.read_text(encoding="utf-8")
+    for i in range(60):
+        body += f'\n[[company]]\nname = "C{i}"\ntype = "greenhouse"\nboard = "c{i}"\n'
+    path.write_text(body, encoding="utf-8")
+    cfg = load(path)
+    store = Store(cfg.database)
+    calls = []
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: calls.append(c.name) or [])
+    clock = [1_000_000.0]
+    monkeypatch.setattr("jobwatcher.watcher.time.time", lambda: clock[0])
+    with store.db:   # all checked in the same round, 30 minutes ago
+        store.db.executemany("INSERT INTO checked (name, at) VALUES (?, ?)",
+                             [(c.name, clock[0] - 1800) for c in cfg.companies])
+    sizes = []
+    for _ in range(12):
+        calls.clear()
+        check_once(cfg, store, [])
+        sizes.append(len(calls))
+        clock[0] += 15 * 60
+    store.close()
+    assert sizes[0] == 61                       # all due at first
+    assert max(sizes[-6:]) < 50                 # later no round carries (nearly) all of them
+    assert 140 <= sum(sizes) <= 480             # about one check per company per 30 minutes
