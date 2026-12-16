@@ -7619,3 +7619,296 @@ url = "https://fishbull.dvinci-easy.com"
 name = "E-M-C-direct GmbH & Co. KG"
 type = "join"
 company = "emc-direct"
+
+[[company]]
+name = "KÖ-KLINIK GmbH"
+type = "recruitee"
+account = "koklinikgmbh"
+
+[[company]]
+name = "Metzner Maschinenbau GmbH"
+type = "onlyfy"
+url = "https://metzner.onlyfy.jobs"
+
+[[company]]
+name = "itelligence"
+type = "rss"
+url = "https://careers.nttdata-solutions.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "AL-KO Therm GmbH"
+type = "phenom"
+url = "https://careers.tranetechnologies.com/global/en"
+
+[[company]]
+name = "McPaper AG Schreibwaren"
+type = "softgarden"
+url = "https://mcpaper.softgarden.io"
+
+[[company]]
+name = "Yekta IT GmbH"
+type = "join"
+company = "yekta-it"
+
+[[company]]
+name = "Wichtelteam GmbH"
+type = "softgarden"
+url = "https://wichtelteam.softgarden.io"
+
+[[company]]
+name = "Arbeiterwohlfahrt Soziale Dienste Chemnitz und Umgebung gGmbH"
+type = "softgarden"
+url = "https://awo-chemnitz.career.softgarden.de"
+
+[[company]]
+name = "Stiftung Bethel"
+type = "rss"
+url = "https://karriere.bethel.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "PMX GmbH"
+type = "personio"
+account = "pmx"
+
+[[company]]
+name = "Euro-Schulen-Organisation GmbH"
+type = "softgarden"
+url = "https://euro-schulen-organisationgmbh.softgarden.io"
+
+[[company]]
+name = "The Bellezza Group"
+type = "recruitee"
+account = "thebellezzagroup"
+
+[[company]]
+name = "Kaiserswerther Diakonie e.V."
+type = "softgarden"
+url = "https://ausbildung-kaiserswerther-diakonie.career.softgarden.de"
+
+[[company]]
+name = "RISE PARTNERS Audit GmbH"
+type = "personio"
+account = "rise-partners"
+
+[[company]]
+name = "SLB Langehaneberg Bialy & PartnerPartnerschaft mbB"
+type = "personio"
+account = "slb"
+
+[[company]]
+name = "IronMaxx Nutrition"
+type = "personio"
+account = "ironmaxx-nutrition-gmbh-co-kg"
+
+[[company]]
+name = "Vanguard Internet SA (Batmaid)"
+type = "workable"
+account = "batgroup"
+
+[[company]]
+name = "AraCom Software"
+type = "personio"
+account = "aracom"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Huzzle"
+type = "workable"
+account = "huzzle"
+
+[[company]]
+name = "Connect2 Cleaning"
+type = "softgarden"
+url = "https://connect2.softgarden.io"
+
+[[company]]
+name = "Genoverband e.V."
+type = "dvinci"
+url = "https://genoverband-karriere.dvinci-hr.com"
+
+[[company]]
+name = "Skalbach GmbH"
+type = "personio"
+account = "skalbach-gmbh"
+
+[[company]]
+name = "timpla by Renggli"
+type = "personio"
+account = "timpla"
+
+[[company]]
+name = "REWAG Regensburger Energie- und Wasserversorgung AG & Co KG"
+type = "softgarden"
+url = "https://rewag-karriere.softgarden.io"
+
+[[company]]
+name = "Wittmann Entsorgungswirtschaft GmbH"
+type = "personio"
+account = "wittmann-entsorgungswirtschaft-gmbh"
+
+[[company]]
+name = "GEBO GESUNDHEITSEINRICHTUNGEN BEZIRKS OBERFRANKEN"
+type = "softgarden"
+url = "https://gebo-med.softgarden.io"
+
+[[company]]
+name = "AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH"
+type = "personio"
+account = "awigo-gmbh"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "INTERSPORT Deutschland e.G."
+type = "softgarden"
+url = "https://intersport.softgarden.io"
+
+[[company]]
+name = "planqc"
+type = "personio"
+account = "planqc-gmbh"
+
+[[company]]
+name = "Dryft"
+type = "ashby"
+board = "dryft"
+
+[[company]]
+name = "Neue Osnabrücker Zeitung GmbH & Co. KG"
+type = "onlyfy"
+url = "https://noz.onlyfy.jobs"
+
+[[company]]
+name = "SE3 Labs"
+type = "ashby"
+board = "se3"
+
+[[company]]
+name = "International School of Management"
+type = "softgarden"
+url = "https://ism-jobs.softgarden.io"
+
+[[company]]
+name = "visit Soziale Dienste GmbH & Co. KG"
+type = "onlyfy"
+url = "https://visit-gruppe.onlyfy.jobs"
+
+[[company]]
+name = "GWK Kuhlmann GmbH"
+type = "personio"
+account = "gwk"
+
+[[company]]
+name = "Sozialdienst katholischer Frauen e.V. Berlin"
+type = "recruitee"
+account = "skfberlin"
+
+[[company]]
+name = "JENZ GmbH"
+type = "onlyfy"
+url = "https://jenz.onlyfy.jobs"
+
+[[company]]
+name = "KIKO MILANO"
+type = "softgarden"
+url = "https://kiko.softgarden.io"
+
+[[company]]
+name = "Sirius Facilities GmbH"
+type = "personio"
+account = "sirius"
+
+[[company]]
+name = "Walter de Gruyter GmbH"
+type = "onlyfy"
+url = "https://de-gruyter.onlyfy.jobs"
+
+[[company]]
+name = "Höffner Möbelgesellschaft GmbH & Co. KG"
+type = "softgarden"
+url = "https://job-hoeffner.career.softgarden.de"
+
+[[company]]
+name = "Georg Koch GmbH"
+type = "softgarden"
+url = "https://georgkoch.softgarden.io"
+
+[[company]]
+name = "PROJECT EADEN"
+type = "personio"
+account = "project-eaden-1"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Deutsche Extrakt Kaffee GmbH"
+type = "recruitee"
+account = "deutscheextraktkaffeegmbh"
+
+[[company]]
+name = "Arkema"
+type = "rss"
+url = "https://jobs.arkema.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Schütz GmbH & Co. KGaA"
+type = "softgarden"
+url = "https://berufserfahrene-schuetz.career.softgarden.de"
+
+[[company]]
+name = "Salo+Partner Berufl. Bildung GmbH Schwerin"
+type = "onlyfy"
+url = "https://salo-ag.onlyfy.jobs"
+
+[[company]]
+name = "Evangelische Jugendhilfe Godesheim"
+type = "softgarden"
+url = "https://godesheim.softgarden.io"
+
+[[company]]
+name = "eleQtron GmbH"
+type = "recruitee"
+account = "eleqtron"
+
+[[company]]
+name = "Grün Berlin"
+type = "softgarden"
+url = "https://gruen-berlin.softgarden.io"
+
+[[company]]
+name = "IntReal Solutions GmbH"
+type = "softgarden"
+url = "https://intrealkarriere.career.softgarden.de"
+
+[[company]]
+name = "ETIMEX Primary Packaging GmbH"
+type = "softgarden"
+url = "https://etimex.softgarden.io"
+
+[[company]]
+name = "Wilhelm Hoyer B.V. & Co. KG"
+type = "softgarden"
+url = "https://hoyer.career.softgarden.de"
+
+[[company]]
+name = "trawa"
+type = "ashby"
+board = "trawa"
+
+[[company]]
+name = "ASK Service GmbH"
+type = "softgarden"
+url = "https://ask-service.career.softgarden.de"
+
+[[company]]
+name = "der Brotmacher GmbH"
+type = "softgarden"
+url = "https://der-brotmacher.softgarden.io"
+
+[[company]]
+name = "QMH Consulting GmbH"
+type = "join"
+company = "qmh-group"
+
+[[company]]
+name = "INVERTO (A BCG Company)"
+type = "dvinci"
+url = "https://inverto.dvinci-hr.com"
