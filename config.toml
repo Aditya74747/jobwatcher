@@ -13455,3 +13455,498 @@ board = "proconex"
 name = "Galaxy"
 type = "greenhouse"
 board = "galaxydigitalservices"
+
+[[company]]
+name = "AvidXchange, Inc."
+type = "greenhouse"
+board = "avidxchangeinc"
+
+[[company]]
+name = "Redgate"
+type = "ashby"
+board = "red-gate"
+
+[[company]]
+name = "MAP"
+type = "greenhouse"
+board = "map"
+
+[[company]]
+name = "iSAM"
+type = "greenhouse"
+board = "isam"
+
+[[company]]
+name = "SharkNinja"
+type = "greenhouse"
+board = "sharkninjaoperatingllc"
+
+[[company]]
+name = "Ema"
+type = "ashby"
+board = "ema"
+
+[[company]]
+name = "Rover.com"
+type = "lever"
+site = "rover"
+
+[[company]]
+name = "Litmus"
+type = "ashby"
+board = "litmushiring"
+
+[[company]]
+name = "Dynamic Catholic"
+type = "lever"
+site = "dynamiccatholic"
+
+[[company]]
+name = "Mach9"
+type = "ashby"
+board = "mach9"
+
+[[company]]
+name = "KBRA"
+type = "greenhouse"
+board = "krollbondratingagency"
+
+[[company]]
+name = "Avride"
+type = "greenhouse"
+board = "avride"
+
+[[company]]
+name = "Federato"
+type = "greenhouse"
+board = "federato"
+
+[[company]]
+name = "Atoms"
+type = "greenhouse"
+board = "atoms"
+
+[[company]]
+name = "TaxRise"
+type = "greenhouse"
+board = "taxrise"
+
+[[company]]
+name = "Semgrep"
+type = "ashby"
+board = "semgrep"
+
+[[company]]
+name = "Cerebras Systems"
+type = "ashby"
+board = "cerebras"
+
+[[company]]
+name = "Alpha Financial Markets Consulting"
+type = "greenhouse"
+board = "alphafmcroles"
+
+[[company]]
+name = "Visual Concepts"
+type = "greenhouse"
+board = "visualconcepts"
+
+[[company]]
+name = "Deeplocal"
+type = "greenhouse"
+board = "deeplocal"
+
+[[company]]
+name = "euNetworks"
+type = "greenhouse"
+board = "eunetworks"
+
+[[company]]
+name = "Greenhouse"
+type = "greenhouse"
+board = "greenhouse"
+
+[[company]]
+name = "ARQ"
+type = "ashby"
+board = "arq"
+
+[[company]]
+name = "Alta Resource Technologies, Inc."
+type = "greenhouse"
+board = "altaresourcetechnologiesinc"
+
+[[company]]
+name = "Sigma Computing"
+type = "greenhouse"
+board = "sigmacomputing"
+
+[[company]]
+name = "CharterUP"
+type = "greenhouse"
+board = "charterup"
+
+[[company]]
+name = "Addepar"
+type = "greenhouse"
+board = "addepar1"
+
+[[company]]
+name = "think-cell"
+type = "greenhouse"
+board = "think-cell"
+
+[[company]]
+name = "SingleStore"
+type = "greenhouse"
+board = "singlestore"
+
+[[company]]
+name = "Cohere Health"
+type = "greenhouse"
+board = "coherehealth"
+
+[[company]]
+name = "ION Group"
+type = "lever"
+site = "ion"
+
+[[company]]
+name = "ARC'TERYX"
+type = "lever"
+site = "arcteryx.com"
+
+[[company]]
+name = "Isembard"
+type = "ashby"
+board = "isembard"
+
+[[company]]
+name = "Odys"
+type = "ashby"
+board = "odys-aviation"
+
+[[company]]
+name = "Fantom Corporation"
+type = "lever"
+site = "fantom-corporation"
+
+[[company]]
+name = "Orbis"
+type = "greenhouse"
+board = "orbisoperations"
+
+[[company]]
+name = "Absolics Inc"
+type = "greenhouse"
+board = "absolicsinc"
+
+[[company]]
+name = "Neros Technologies"
+type = "greenhouse"
+board = "nerostechnologies"
+
+[[company]]
+name = "Ooma"
+type = "greenhouse"
+board = "ooma"
+
+[[company]]
+name = "Dark Wolf Solutions"
+type = "greenhouse"
+board = "darkwolfsolutions"
+
+[[company]]
+name = "Glia"
+type = "ashby"
+board = "glia"
+
+[[company]]
+name = "BGE Inc.  Campus Recruiting"
+type = "greenhouse"
+board = "bgeinccampus"
+
+[[company]]
+name = "Technergetics"
+type = "greenhouse"
+board = "technergetics"
+
+[[company]]
+name = "Minitab"
+type = "greenhouse"
+board = "minitab"
+
+[[company]]
+name = "Surge AI"
+type = "ashby"
+board = "surge-ai"
+
+[[company]]
+name = "Cision"
+type = "greenhouse"
+board = "cision"
+
+[[company]]
+name = "CGS Immersive"
+type = "greenhouse"
+board = "immersive"
+
+[[company]]
+name = "Renaissance Learning North America"
+type = "greenhouse"
+board = "renaissancelearning-nam"
+
+[[company]]
+name = "Chowbus"
+type = "greenhouse"
+board = "chowbus"
+
+[[company]]
+name = "KoBold Metals"
+type = "greenhouse"
+board = "koboldmetals"
+
+[[company]]
+name = "Focal Systems"
+type = "greenhouse"
+board = "focalsystems"
+
+[[company]]
+name = "Pebl"
+type = "ashby"
+board = "pebl"
+
+[[company]]
+name = "RoadRunner Recycling Inc."
+type = "greenhouse"
+board = "roadrunner"
+
+[[company]]
+name = "Axle"
+type = "greenhouse"
+board = "axle"
+
+[[company]]
+name = "Capital Technology Group"
+type = "greenhouse"
+board = "capitaltg"
+
+[[company]]
+name = "PerfectServe"
+type = "greenhouse"
+board = "perfectserve"
+
+[[company]]
+name = "Faculty Fellowship"
+type = "ashby"
+board = "faculty-fellowship"
+
+[[company]]
+name = "DMC Engineering - Campus Recruiting"
+type = "greenhouse"
+board = "dmcengineering_campus"
+
+[[company]]
+name = "Tebra"
+type = "greenhouse"
+board = "tebra"
+
+[[company]]
+name = "Old Mission"
+type = "ashby"
+board = "old-mission-capital"
+
+[[company]]
+name = "Scale AI"
+type = "greenhouse"
+board = "scaleai"
+
+[[company]]
+name = "Atomic Object"
+type = "greenhouse"
+board = "atomicobject"
+
+[[company]]
+name = "Patreon"
+type = "ashby"
+board = "patreon"
+
+[[company]]
+name = "Albedo"
+type = "greenhouse"
+board = "albedo"
+
+[[company]]
+name = "Yes Energy"
+type = "greenhouse"
+board = "yesenergy"
+
+[[company]]
+name = "Centerfield"
+type = "ashby"
+board = "centerfield"
+
+[[company]]
+name = "Arcesium LLC"
+type = "greenhouse"
+board = "arcesiumllc"
+
+[[company]]
+name = "WeRide.ai"
+type = "lever"
+site = "weride"
+
+[[company]]
+name = "Businessolver - Invitation Only Job Board"
+type = "greenhouse"
+board = "businessolverinvitationonly"
+
+[[company]]
+name = "CodeRabbit"
+type = "ashby"
+board = "coderabbit"
+
+[[company]]
+name = "Phamily"
+type = "greenhouse"
+board = "jobsatphamily"
+
+[[company]]
+name = "Brave"
+type = "greenhouse"
+board = "brave"
+
+[[company]]
+name = "Clockwork.io"
+type = "greenhouse"
+board = "clockworksystems"
+
+[[company]]
+name = "Farther"
+type = "greenhouse"
+board = "fartherfinance"
+
+[[company]]
+name = "PlayStation Global"
+type = "greenhouse"
+board = "sonyinteractiveentertainmentglobal"
+
+[[company]]
+name = "Actian Corporation"
+type = "lever"
+site = "actian"
+
+[[company]]
+name = "LHV Bank"
+type = "greenhouse"
+board = "lhvuk"
+
+[[company]]
+name = "Conveo.ai"
+type = "ashby"
+board = "conveo"
+
+[[company]]
+name = "Antares"
+type = "ashby"
+board = "antares"
+
+[[company]]
+name = "AMI"
+type = "ashby"
+board = "ami"
+
+[[company]]
+name = "Exa"
+type = "ashby"
+board = "exa"
+
+[[company]]
+name = "Rackner"
+type = "greenhouse"
+board = "rackner"
+
+[[company]]
+name = "Eulerity"
+type = "greenhouse"
+board = "eulerity"
+
+[[company]]
+name = "Kiva.org"
+type = "greenhouse"
+board = "kivaorg"
+
+[[company]]
+name = "Bevi"
+type = "greenhouse"
+board = "bevicareers"
+
+[[company]]
+name = "Wilson Elser - Business & Legal Professionals"
+type = "greenhouse"
+board = "wilsonelser"
+
+[[company]]
+name = "Aera Technology"
+type = "lever"
+site = "aeratechnology"
+
+[[company]]
+name = "OneImaging"
+type = "greenhouse"
+board = "oneimaging"
+
+[[company]]
+name = "moss robotics"
+type = "ashby"
+board = "mossrobotics"
+
+[[company]]
+name = "Garda Capital Partners"
+type = "greenhouse"
+board = "gardacp"
+
+[[company]]
+name = "Sentry"
+type = "ashby"
+board = "sentry"
+
+[[company]]
+name = "nCino Early Talent"
+type = "greenhouse"
+board = "ncinoearlytalent"
+
+[[company]]
+name = "The New York Times"
+type = "greenhouse"
+board = "thenewyorktimes"
+
+[[company]]
+name = "Dev Technology"
+type = "greenhouse"
+board = "devtechnology"
+
+[[company]]
+name = "Pocket (YC W26)"
+type = "ashby"
+board = "pocket"
+
+[[company]]
+name = "Boston Red Sox"
+type = "lever"
+site = "redsox"
+
+[[company]]
+name = "Kairos Power"
+type = "greenhouse"
+board = "kairospower"
+
+[[company]]
+name = "Laminar"
+type = "lever"
+site = "runlaminar"
+
+[[company]]
+name = "Lightspark"
+type = "ashby"
+board = "lightspark"
