@@ -5539,3 +5539,461 @@ url = "https://suedzucker-gruppe.dvinci-easy.com"
 name = "SINC GmbH"
 type = "softgarden"
 url = "https://sinc.softgarden.io"
+
+[[company]]
+name = "Aenova Group"
+type = "onlyfy"
+url = "https://aenova-group.onlyfy.jobs"
+
+[[company]]
+name = "INM-Leibniz Institute for New Materials"
+type = "softgarden"
+url = "https://leibniz-inm.softgarden.io"
+
+[[company]]
+name = "IBYKUS AG Für Informationstechnologie"
+type = "dvinci"
+url = "https://ibykus.dvinci-hr.com"
+
+[[company]]
+name = "MONTANA"
+type = "personio"
+account = "montana"
+
+[[company]]
+name = "Viehoff Gruppe"
+type = "personio"
+account = "viehoff-gruppe"
+
+[[company]]
+name = "Berlin Recycling"
+type = "onlyfy"
+url = "https://berlin-recycling.onlyfy.jobs"
+
+[[company]]
+name = "Blum-Novotest GmbH"
+type = "softgarden"
+url = "https://blum-novotest.softgarden.io"
+
+[[company]]
+name = "Putsch GmbH & Co. KG"
+type = "softgarden"
+url = "https://deputsch.career.softgarden.de"
+
+[[company]]
+name = "Thüringen-Kliniken \"Georgius Agricola\" GmbH"
+type = "softgarden"
+url = "https://thueringen-kliniken.career.softgarden.de"
+
+[[company]]
+name = "Creditplus Bank AG"
+type = "softgarden"
+url = "https://creditplus.career.softgarden.de"
+
+[[company]]
+name = "HEGEMANN-REINERS GRUPPE"
+type = "softgarden"
+url = "https://hegemann-gruppe.softgarden.io"
+
+[[company]]
+name = "IMO Oberflächentechnik GmbH"
+type = "softgarden"
+url = "https://imooberflaechentechnikgmbh.softgarden.io"
+
+[[company]]
+name = "LINSS Malsfeld GmbH"
+type = "softgarden"
+url = "https://berufseinsteigerundberufserfahrene-pfeiffer-may-gruppe.career.softgarden.de"
+
+[[company]]
+name = "PSI Software"
+type = "dvinci"
+url = "https://psi-hr.dvinci-hr.com"
+
+[[company]]
+name = "URSAPHARM Arzneimittel GmbH"
+type = "softgarden"
+url = "https://ursapharm.softgarden.io"
+
+[[company]]
+name = "Nordgetreide GmbH & Co. KG"
+type = "dvinci"
+url = "https://nordgetreide-jobs.dvinci-hr.com"
+
+[[company]]
+name = "POLO Motorrad und Sportswear GmbH"
+type = "dvinci"
+url = "https://polo-motorrad.dvinci-hr.com"
+
+[[company]]
+name = "AMZ LEIPZIG"
+type = "dvinci"
+url = "https://avag.dvinci-easy.com"
+
+[[company]]
+name = "Gameforge"
+type = "rss"
+url = "https://corporate.gameforge.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "GBG Unternehmensgruppe"
+type = "softgarden"
+url = "https://karrieregbg-mannheim.softgarden.io"
+
+[[company]]
+name = "KEMMLER Electronic GmbH"
+type = "personio"
+account = "kemmler-electronic-gmbh"
+
+[[company]]
+name = "Kubota Brabender Technologie GmbH"
+type = "softgarden"
+url = "https://brabender-tech.softgarden.io"
+
+[[company]]
+name = "WH Care Holding GmbH"
+type = "softgarden"
+url = "https://vidacura.softgarden.io"
+
+[[company]]
+name = "AVISTA OIL AG"
+type = "softgarden"
+url = "https://avista-oil1.softgarden.io"
+
+[[company]]
+name = "tobaccoland Automaten GmbH & Co. KG"
+type = "dvinci"
+url = "https://tobaccoland.dvinci-hr.com"
+
+[[company]]
+name = "HARDY SCHMITZ GmbH"
+type = "softgarden"
+url = "https://hardyschmitzgmbh.softgarden.io"
+
+[[company]]
+name = "BINDER GmbH"
+type = "rss"
+url = "https://jobs.binder-world.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "360T"
+type = "personio"
+account = "360t"
+
+[[company]]
+name = "ROSE Bikes"
+type = "softgarden"
+url = "https://rosebikes.softgarden.io"
+
+[[company]]
+name = "WESSLING"
+type = "softgarden"
+url = "https://als-germany.softgarden.io"
+
+[[company]]
+name = "Deutscher Landwirtschaftsverlag GmbH"
+type = "softgarden"
+url = "https://dlvjobs.softgarden.io"
+
+[[company]]
+name = "Altendorf Group GmbH"
+type = "personio"
+account = "altendorf"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Flemming Dental"
+type = "personio"
+account = "flemming-dental"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "KWS Group"
+type = "rss"
+url = "https://jobs.kws.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Diakonie-Klinikum Stuttgart"
+type = "dvinci"
+url = "https://karriere-diakonie-klinikum.dvinci-hr.com"
+
+[[company]]
+name = "MaibornWolff GmbH"
+type = "recruitee"
+account = "maibornwolffgmbh"
+
+[[company]]
+name = "Bürger GmbH & Co. KG"
+type = "softgarden"
+url = "https://buerger.softgarden.io"
+
+[[company]]
+name = "Rhön-Montage Fernmeldebau GmbH"
+type = "softgarden"
+url = "https://axians.softgarden.io"
+
+[[company]]
+name = "ek robotics"
+type = "softgarden"
+url = "https://neura-mobile-robots.career.softgarden.de"
+
+[[company]]
+name = "EASA - European Union Aviation Safety Agency"
+type = "rss"
+url = "https://careers.easa.europa.eu/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Klinik Dr. Hancken"
+type = "softgarden"
+url = "https://hancken.softgarden.io"
+
+[[company]]
+name = "Herta Deutschland"
+type = "recruitee"
+account = "karriere"
+
+[[company]]
+name = "RENK Group"
+type = "softgarden"
+url = "https://renk-group.softgarden.io"
+
+[[company]]
+name = "FrischeParadies GmbH & Co. KG"
+type = "dvinci"
+url = "https://frischeparadies-karriere.dvinci-easy.com"
+
+[[company]]
+name = "Gewandhaus Gruber"
+type = "personio"
+account = "gruber"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Andreas Schmid Group"
+type = "recruitee"
+account = "andreasschmid"
+
+[[company]]
+name = "BDT Media Automation GmbH"
+type = "softgarden"
+url = "https://bdtjobs.softgarden.io"
+
+[[company]]
+name = "Bankhaus DONNER & REUSCHEL"
+type = "softgarden"
+url = "https://donner-reuschel.softgarden.io"
+
+[[company]]
+name = "KZVK"
+type = "dvinci"
+url = "https://kzvk.dvinci-hr.com"
+
+[[company]]
+name = "PTC"
+type = "workday"
+url = "https://ptc.wd1.myworkdayjobs.com/PTC"
+
+[[company]]
+name = "Cloudflight"
+type = "workday"
+url = "https://cloudflight.wd103.myworkdayjobs.com/en-GB/external_career_site"
+
+[[company]]
+name = "Mister Spex"
+type = "workday"
+url = "https://misterspex.wd103.myworkdayjobs.com/de-DE/Mister_Spex_Careers"
+
+[[company]]
+name = "EBK Krüger GmbH & Co.KG"
+type = "softgarden"
+url = "https://ebk-gruppe.softgarden.io"
+
+[[company]]
+name = "PERI 3D Construction"
+type = "rss"
+url = "https://jobs.peri.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Schmetterling International GmbH & Co. KG"
+type = "personio"
+account = "schmetterling"
+
+[[company]]
+name = "AUTODOC"
+type = "smartrecruiters"
+company = "Autodoc3"
+
+[[company]]
+name = "F.C. Hansa Rostock"
+type = "personio"
+account = "f-c-hansa-rostock"
+
+[[company]]
+name = "SPIEGEL-Gruppe"
+type = "softgarden"
+url = "https://gruppespiegel.softgarden.io"
+
+[[company]]
+name = "Zurbrüggen Wohn-Zentrum GmbH"
+type = "softgarden"
+url = "https://zurbrueggen.career.softgarden.de"
+
+[[company]]
+name = "Warner Bros. Discovery Germany"
+type = "phenom"
+url = "https://careers.wbd.com/global/en"
+
+[[company]]
+name = "Festool"
+type = "rss"
+url = "https://www.festool-group.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Lehnhoff Hartstahl GmbH"
+type = "softgarden"
+url = "https://lehnhoff.career.softgarden.de"
+
+[[company]]
+name = "Schultz Gruppe I PHM"
+type = "softgarden"
+url = "https://schultz-gruppe.softgarden.io"
+
+[[company]]
+name = "GONDER Group"
+type = "join"
+company = "gonder"
+
+[[company]]
+name = "DRK Kreisverband Bad Doberan e.V."
+type = "softgarden"
+url = "https://drk-dbr.softgarden.io"
+
+[[company]]
+name = "Master of Business Development (MBD) @ Hochschule Hannover"
+type = "join"
+company = "muvn"
+
+[[company]]
+name = "Knipping Kunststofftechnik"
+type = "softgarden"
+url = "https://king-plastic.softgarden.io"
+
+[[company]]
+name = "KEYLENS Management Consultants"
+type = "greenhouse"
+board = "prophet"
+
+[[company]]
+name = "Brückner Maschinenbau GmbH"
+type = "rss"
+url = "https://jobs.brueckner-group.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "AAF International (American Air Filter) Europe & Dinair"
+type = "rss"
+url = "https://aafdinair.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "tts - we empower people"
+type = "rss"
+url = "https://careers.tt-s.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Department of Cardiology, University Hospital Freiburg"
+type = "softgarden"
+url = "https://mwk-bw.softgarden.io"
+
+[[company]]
+name = "Schmidt-Rudersdorf Handel und Dienstleistungen GmbH & Co. KG"
+type = "dvinci"
+url = "https://magnarius-gruppe.dvinci-hr.com"
+
+[[company]]
+name = "MR PLAN Group"
+type = "personio"
+account = "mr-plan-gmbh"
+
+[[company]]
+name = "Stadtwerke Ettlingen GmbH"
+type = "softgarden"
+url = "https://sw-ettlingen.career.softgarden.de"
+
+[[company]]
+name = "Sitec Dienstleistungs GmbH"
+type = "recruitee"
+account = "siteckarriere"
+
+[[company]]
+name = "TANIOBIS GmbH"
+type = "softgarden"
+url = "https://taniobis.softgarden.io"
+
+[[company]]
+name = "ESCAD AUTOMATION GmbH"
+type = "dvinci"
+url = "https://spie.dvinci-hr.com"
+
+[[company]]
+name = "Faculty of Engineering"
+type = "join"
+company = "twk"
+
+[[company]]
+name = "Franz Fischer Spedition GmbH"
+type = "personio"
+account = "franz-fischer-spedition-gmbh"
+
+[[company]]
+name = "Müller Fleisch GmbH"
+type = "softgarden"
+url = "https://mueller-fleisch.career.softgarden.de"
+
+[[company]]
+name = "RICOH Germany"
+type = "phenom"
+url = "https://careersatricoh.com/de/de"
+
+[[company]]
+name = "Trusted Shops"
+type = "recruitee"
+account = "trustedshops"
+
+[[company]]
+name = "Federal Company for Radioactive Waste Disposal"
+type = "rss"
+url = "https://karriere.bge.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "LAUDA"
+type = "rss"
+url = "https://lauda.jobs.hr.cloud.sap/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "sdm Sicherheitsdienste München Gmbh & Co. KG"
+type = "recruitee"
+account = "sdm"
+
+[[company]]
+name = "Henrich Baustoffzentrum GmbH & Co. KG"
+type = "softgarden"
+url = "https://henrich-baustoffzentrum.career.softgarden.de"
+
+[[company]]
+name = "Thyssengas"
+type = "softgarden"
+url = "https://thyssengas.softgarden.io"
+
+[[company]]
+name = "Uniklinik Köln"
+type = "onlyfy"
+url = "https://jobs-uk-koeln.onlyfy.jobs"
+
+[[company]]
+name = "Quarzwerke GmbH"
+type = "softgarden"
+url = "https://quarzwerke.softgarden.io"
+
+[[company]]
+name = "Neuenhauser Gruppe"
+type = "dvinci"
+url = "https://neuenhauser.dvinci-easy.com"
