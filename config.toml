@@ -8004,3 +8004,433 @@ url = "https://jobs.lactalisexperience.fr/services/rss/job/?keywords=({search})"
 name = "Heinrich-Braun-Klinikum gGmbH"
 type = "softgarden"
 url = "https://heinrich-braun-klinikum.softgarden.io"
+
+[[company]]
+name = "Voodoo"
+type = "ashby"
+board = "voodoo"
+
+[[company]]
+name = "Elsevier"
+type = "greenhouse"
+board = "elsevier"
+
+[[company]]
+name = "Preply"
+type = "ashby"
+board = "preply"
+
+[[company]]
+name = "Eraneos"
+type = "recruitee"
+account = "eraneos"
+
+[[company]]
+name = "Platform Engineering"
+type = "ashby"
+board = "platform-engineering"
+
+[[company]]
+name = "Keyrus"
+type = "rss"
+url = "https://keyrus.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "EverAI"
+type = "ashby"
+board = "everai"
+
+[[company]]
+name = "Air Apps"
+type = "ashby"
+board = "airapps"
+
+[[company]]
+name = "KPMG Nederland"
+type = "smartrecruiters"
+company = "KPMGNederland"
+
+[[company]]
+name = "Scalian"
+type = "smartrecruiters"
+company = "Scalian"
+
+[[company]]
+name = "Ruby Labs"
+type = "ashby"
+board = "ruby-labs"
+
+[[company]]
+name = "SplitMetrics"
+type = "ashby"
+board = "splitmetrics"
+
+[[company]]
+name = "Eye Security"
+type = "ashby"
+board = "eye-security"
+
+[[company]]
+name = "Machine Learning Reply GmbH"
+type = "recruitee"
+account = "machinelearningreply"
+
+[[company]]
+name = "team.blue"
+type = "rss"
+url = "https://teamblue.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "VINCI Energies"
+type = "rss"
+url = "https://vincienergies.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Theodo"
+type = "lever"
+site = "theodo"
+
+[[company]]
+name = "Bitvavo"
+type = "ashby"
+board = "bitvavo"
+
+[[company]]
+name = "statworx"
+type = "personio"
+account = "statworx"
+
+[[company]]
+name = "CONVOTIS Iberia"
+type = "rss"
+url = "https://convotisiberia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "emagine"
+type = "ashby"
+board = "emagine"
+
+[[company]]
+name = "Allegro"
+type = "smartrecruiters"
+company = "Allegro"
+
+[[company]]
+name = "Kimchi"
+type = "greenhouse"
+board = "kimchi"
+
+[[company]]
+name = "LawZero"
+type = "greenhouse"
+board = "lawzero"
+
+[[company]]
+name = "Multiverse"
+type = "join"
+company = "multiverse"
+
+[[company]]
+name = "TRUSTEQ GmbH"
+type = "personio"
+account = "trusteq-gmbh"
+
+[[company]]
+name = "Appfire"
+type = "greenhouse"
+board = "appfire"
+
+[[company]]
+name = "GROUPE LR TECHNOLOGIES"
+type = "rss"
+url = "https://groupelrtechnologies.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "FARFETCH"
+type = "lever"
+site = "farfetch"
+
+[[company]]
+name = "Lefebvre Dalloz"
+type = "rss"
+url = "https://lefebvredalloz.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "LumApps"
+type = "rss"
+url = "https://lumapps.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Lefebvre Sdu"
+type = "recruitee"
+account = "lefebvresdu"
+
+[[company]]
+name = "Orakl Oncology"
+type = "ashby"
+board = "orakloncology"
+
+[[company]]
+name = "EcoVadis"
+type = "smartrecruiters"
+company = "EcoVadis"
+
+[[company]]
+name = "StackFuel"
+type = "ashby"
+board = "stackfuel"
+
+[[company]]
+name = "Sonova Group"
+type = "join"
+company = "sonova"
+
+[[company]]
+name = "Neptune Software"
+type = "personio"
+account = "neptune-software"
+
+[[company]]
+name = "Assystem"
+type = "smartrecruiters"
+company = "Assystem"
+
+[[company]]
+name = "Dustin"
+type = "rss"
+url = "https://dustin.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Excelia"
+type = "rss"
+url = "https://excelia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "DiliTrust"
+type = "lever"
+site = "dilitrust"
+
+[[company]]
+name = "Fundamental"
+type = "ashby"
+board = "fundamental"
+
+[[company]]
+name = "Holafly"
+type = "rss"
+url = "https://holafly.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Insight"
+type = "greenhouse"
+board = "insight"
+
+[[company]]
+name = "Last Mile Solutions"
+type = "rss"
+url = "https://lastmilesolutions.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "LegalPlace"
+type = "rss"
+url = "https://legalplace.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Multiverse Computing"
+type = "rss"
+url = "https://multiversecomputing.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Europ Assistance"
+type = "personio"
+account = "europ-assistance"
+
+[[company]]
+name = "PartSpace"
+type = "join"
+company = "partspace"
+
+[[company]]
+name = "Reonic"
+type = "ashby"
+board = "reonic"
+
+[[company]]
+name = "Signode"
+type = "recruitee"
+account = "signode"
+
+[[company]]
+name = "Scaleway"
+type = "lever"
+site = "scaleway"
+
+[[company]]
+name = "Valeuriad"
+type = "recruitee"
+account = "valeuriad"
+
+[[company]]
+name = "Windsor.ai"
+type = "rss"
+url = "https://windsorai.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "3Shape"
+type = "rss"
+url = "https://3shape.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "12Build"
+type = "recruitee"
+account = "12build"
+
+[[company]]
+name = "CITECH"
+type = "smartrecruiters"
+company = "CITECH"
+
+[[company]]
+name = "TOPdesk"
+type = "lever"
+site = "topdesk"
+
+[[company]]
+name = "AdEx Partners"
+type = "recruitee"
+account = "adexpartners"
+
+[[company]]
+name = "360Learning"
+type = "lever"
+site = "360learning"
+
+[[company]]
+name = "Almetra"
+type = "ashby"
+board = "almetra"
+
+[[company]]
+name = "Appinio"
+type = "greenhouse"
+board = "appinio"
+
+[[company]]
+name = "AssoConnect"
+type = "rss"
+url = "https://assoconnect.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ATECNA"
+type = "rss"
+url = "https://atecna.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Autorola Group · Germany"
+type = "rss"
+url = "https://autorola.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Anderson MacGyver"
+type = "personio"
+account = "andersonmacgyver"
+
+[[company]]
+name = "B:RIGHT"
+type = "recruitee"
+account = "bright"
+
+[[company]]
+name = "Buynomics"
+type = "greenhouse"
+board = "buynomics"
+
+[[company]]
+name = "NEXTON"
+type = "smartrecruiters"
+company = "NEXTON"
+
+[[company]]
+name = "ChannelEngine"
+type = "recruitee"
+account = "channelengine"
+
+[[company]]
+name = "Constructor Knowledge Labs"
+type = "greenhouse"
+board = "constructorknowledgelabs"
+
+[[company]]
+name = "Curamando"
+type = "rss"
+url = "https://curamando.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Distribusion Technologies"
+type = "recruitee"
+account = "distribusiontechnologies"
+
+[[company]]
+name = "EcoOnline"
+type = "rss"
+url = "https://ecoonline.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Eidra Consulting"
+type = "rss"
+url = "https://eidraconsulting.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Enginy"
+type = "greenhouse"
+board = "enginy"
+
+[[company]]
+name = "Elektrovorteil"
+type = "join"
+company = "elektrovorteil"
+
+[[company]]
+name = "Fistrek"
+type = "rss"
+url = "https://fistrek.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Fractal"
+type = "rss"
+url = "https://fractal.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Freeday"
+type = "recruitee"
+account = "freeday"
+
+[[company]]
+name = "grubel"
+type = "ashby"
+board = "grubel"
+
+[[company]]
+name = "HADDAD BRANDS EUROPE"
+type = "rss"
+url = "https://haddadbrandseurope.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Hollander Techniek"
+type = "recruitee"
+account = "hollandertechniek"
+
+[[company]]
+name = "Horoquartz"
+type = "recruitee"
+account = "horoquartz"
+
+[[company]]
+name = "Hubvisory"
+type = "recruitee"
+account = "hubvisory"
+
+[[company]]
+name = "Indie Campers"
+type = "greenhouse"
+board = "indiecampers"
