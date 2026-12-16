@@ -12980,3 +12980,478 @@ board = "happyrobot.ai"
 name = "Alpha Financial Markets Consulting - Early Careers"
 type = "greenhouse"
 board = "alphafmcrolesearlycareers"
+
+[[company]]
+name = "Envision Horizons LLC"
+type = "ashby"
+board = "envision-horizons"
+
+[[company]]
+name = "Blockchain.com"
+type = "greenhouse"
+board = "blockchain"
+
+[[company]]
+name = "Kensington"
+type = "greenhouse"
+board = "kensingtontours"
+
+[[company]]
+name = "Rho"
+type = "ashby"
+board = "rho"
+
+[[company]]
+name = "Nium"
+type = "lever"
+site = "nium"
+
+[[company]]
+name = "G-P"
+type = "greenhouse"
+board = "globalizationpartners"
+
+[[company]]
+name = "XYZ Reality"
+type = "ashby"
+board = "xyz-reality"
+
+[[company]]
+name = "Provectus"
+type = "lever"
+site = "provectus"
+
+[[company]]
+name = "Niural"
+type = "ashby"
+board = "niural"
+
+[[company]]
+name = "Hiya"
+type = "ashby"
+board = "hiya"
+
+[[company]]
+name = "2K"
+type = "greenhouse"
+board = "2k"
+
+[[company]]
+name = "Humanoid"
+type = "ashby"
+board = "humanoid"
+
+[[company]]
+name = "Prosper AI"
+type = "ashby"
+board = "prosper-ai"
+
+[[company]]
+name = "AHEAD"
+type = "lever"
+site = "thinkahead"
+
+[[company]]
+name = "Inizio"
+type = "greenhouse"
+board = "inizio"
+
+[[company]]
+name = "Coupang"
+type = "greenhouse"
+board = "coupang"
+
+[[company]]
+name = "Aeva, Inc."
+type = "lever"
+site = "aeva"
+
+[[company]]
+name = "Meshy LLC"
+type = "ashby"
+board = "meshy"
+
+[[company]]
+name = "IDMe"
+type = "greenhouse"
+board = "idme"
+
+[[company]]
+name = "Natera"
+type = "greenhouse"
+board = "natera"
+
+[[company]]
+name = "Postscript"
+type = "greenhouse"
+board = "postscript"
+
+[[company]]
+name = "ATOMS Careers page"
+type = "greenhouse"
+board = "cssmerge"
+
+[[company]]
+name = "Censys"
+type = "greenhouse"
+board = "censys"
+
+[[company]]
+name = "Netcraft"
+type = "greenhouse"
+board = "netcraft"
+
+[[company]]
+name = "Workshop"
+type = "greenhouse"
+board = "workshop"
+
+[[company]]
+name = "Ping Identity"
+type = "greenhouse"
+board = "pingidentity"
+
+[[company]]
+name = "Zeit AI (YC S24)"
+type = "ashby"
+board = "zeit-ai"
+
+[[company]]
+name = "Hasbro"
+type = "greenhouse"
+board = "hasbro"
+
+[[company]]
+name = "Torc Robotics"
+type = "greenhouse"
+board = "torcrobotics"
+
+[[company]]
+name = "Yext"
+type = "greenhouse"
+board = "yext"
+
+[[company]]
+name = "Handshake"
+type = "ashby"
+board = "handshake"
+
+[[company]]
+name = "Firework"
+type = "lever"
+site = "fireworkhq"
+
+[[company]]
+name = "SiTime Corporation"
+type = "greenhouse"
+board = "sitimecorporation"
+
+[[company]]
+name = "BillionToOne"
+type = "greenhouse"
+board = "billiontoone"
+
+[[company]]
+name = "Aledade PBC"
+type = "lever"
+site = "aledade"
+
+[[company]]
+name = "Swarm Aero"
+type = "ashby"
+board = "swarmaero"
+
+[[company]]
+name = "Nex"
+type = "greenhouse"
+board = "nex"
+
+[[company]]
+name = "WEP Clinical"
+type = "lever"
+site = "wepclinical"
+
+[[company]]
+name = "TSMG"
+type = "lever"
+site = "tsmg"
+
+[[company]]
+name = "Trainline"
+type = "ashby"
+board = "trainline"
+
+[[company]]
+name = "Epic Games"
+type = "greenhouse"
+board = "epicgames"
+
+[[company]]
+name = "Nubank"
+type = "ashby"
+board = "nubank"
+
+[[company]]
+name = "Ultima Genomics"
+type = "greenhouse"
+board = "ultimagenomics"
+
+[[company]]
+name = "The Nuclear Company"
+type = "greenhouse"
+board = "thenuclearcompany"
+
+[[company]]
+name = "AlphaSense"
+type = "greenhouse"
+board = "alphasense"
+
+[[company]]
+name = "Sirona Medical"
+type = "greenhouse"
+board = "sironamedical"
+
+[[company]]
+name = "Toshiba Global Commerce Solutions - External"
+type = "greenhouse"
+board = "toshibaglobalcommercesolutions"
+
+[[company]]
+name = "Edmentum"
+type = "greenhouse"
+board = "edmentum"
+
+[[company]]
+name = "Per Scholas"
+type = "greenhouse"
+board = "perscholashires"
+
+[[company]]
+name = "Myriad360"
+type = "greenhouse"
+board = "myriad360"
+
+[[company]]
+name = "Veeda AI"
+type = "ashby"
+board = "veeda-ai"
+
+[[company]]
+name = "Parasail"
+type = "ashby"
+board = "parasail"
+
+[[company]]
+name = "Koddi"
+type = "greenhouse"
+board = "koddi"
+
+[[company]]
+name = "Transcend Inc."
+type = "greenhouse"
+board = "transcendinc"
+
+[[company]]
+name = "Cook Systems"
+type = "greenhouse"
+board = "cooksys"
+
+[[company]]
+name = "Civis Analytics"
+type = "greenhouse"
+board = "civisanalytics"
+
+[[company]]
+name = "Commvault"
+type = "greenhouse"
+board = "commvault"
+
+[[company]]
+name = "Locus Robotics"
+type = "greenhouse"
+board = "locusrobotics"
+
+[[company]]
+name = "Liberis"
+type = "greenhouse"
+board = "liberis"
+
+[[company]]
+name = "DataDome"
+type = "greenhouse"
+board = "ddome"
+
+[[company]]
+name = "Tenstorrent"
+type = "greenhouse"
+board = "tenstorrent"
+
+[[company]]
+name = "GenScript"
+type = "greenhouse"
+board = "genscript"
+
+[[company]]
+name = "Boomi"
+type = "greenhouse"
+board = "boomilp"
+
+[[company]]
+name = "E-Space"
+type = "lever"
+site = "espace"
+
+[[company]]
+name = "10a Labs"
+type = "greenhouse"
+board = "10alabs"
+
+[[company]]
+name = "Spruce Systems, Inc."
+type = "ashby"
+board = "spruceid"
+
+[[company]]
+name = "Horace Mann"
+type = "greenhouse"
+board = "horacemannservicecorporation"
+
+[[company]]
+name = "APCON"
+type = "greenhouse"
+board = "apcon"
+
+[[company]]
+name = "Rhoda AI"
+type = "ashby"
+board = "rhoda-ai"
+
+[[company]]
+name = "Comstock"
+type = "greenhouse"
+board = "comstock"
+
+[[company]]
+name = "Further Early Career Opportunities"
+type = "greenhouse"
+board = "furtherearlycareer"
+
+[[company]]
+name = "Garner Health"
+type = "greenhouse"
+board = "garnerhealth"
+
+[[company]]
+name = "Shield"
+type = "ashby"
+board = "shield"
+
+[[company]]
+name = "Clearway Energy"
+type = "greenhouse"
+board = "clearwayjobs"
+
+[[company]]
+name = "Catapult Sports"
+type = "greenhouse"
+board = "catapultsports"
+
+[[company]]
+name = "Alchemi"
+type = "ashby"
+board = "alchemi"
+
+[[company]]
+name = "Horizon Industries"
+type = "greenhouse"
+board = "horizonindustrieslimited"
+
+[[company]]
+name = "BGE, Inc"
+type = "greenhouse"
+board = "bgeinc"
+
+[[company]]
+name = "Fashion Nova"
+type = "greenhouse"
+board = "fashionnova"
+
+[[company]]
+name = "Reach3 Insights"
+type = "greenhouse"
+board = "reach3insights"
+
+[[company]]
+name = "Tenet3"
+type = "greenhouse"
+board = "tenet3"
+
+[[company]]
+name = "ParetoHealth"
+type = "greenhouse"
+board = "paretocaptiveservicesllc"
+
+[[company]]
+name = "Kasa"
+type = "greenhouse"
+board = "kasa"
+
+[[company]]
+name = "AEVEX"
+type = "greenhouse"
+board = "aevexaerospace"
+
+[[company]]
+name = "Eight Sleep"
+type = "ashby"
+board = "eightsleep"
+
+[[company]]
+name = "STR"
+type = "greenhouse"
+board = "systemstechnologyresearch"
+
+[[company]]
+name = "PredictX"
+type = "lever"
+site = "pibenchmark"
+
+[[company]]
+name = "think-cell Software"
+type = "greenhouse"
+board = "thinkcellsoftware"
+
+[[company]]
+name = "Infinitum"
+type = "greenhouse"
+board = "infinitumelectric"
+
+[[company]]
+name = "SQA Services"
+type = "lever"
+site = "sqaservices"
+
+[[company]]
+name = "CHAOS Industries"
+type = "greenhouse"
+board = "chaosindustries"
+
+[[company]]
+name = "Trener"
+type = "ashby"
+board = "trener-robotics"
+
+[[company]]
+name = "Solid Power"
+type = "greenhouse"
+board = "solidpower"
+
+[[company]]
+name = "Proconex"
+type = "greenhouse"
+board = "proconex"
+
+[[company]]
+name = "Galaxy"
+type = "greenhouse"
+board = "galaxydigitalservices"
