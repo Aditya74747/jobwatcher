@@ -79,3 +79,5 @@ GBH News | https://publicmedia.wd1.myworkdayjobs.com/WGBH_Careers | workday
 pro-micron GmbH | https://sandvik.wd3.myworkdayjobs.com/de-DE/sandvik-jobs | workday
 ARGES GmbH | https://novanta.wd5.myworkdayjobs.com/Novanta-Careers | workday
 NorSea Wind | https://wilhelmsen.wd3.myworkdayjobs.com/Norsea_Norway | workday
+PSG (Paris Saint-Germain) | https://parissaintgermain.wd3.myworkdayjobs.com/rejoigneznous | workday
+Hitachi | https://hitachi.wd1.myworkdayjobs.com/hitachi | workday

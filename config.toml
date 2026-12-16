@@ -12017,16 +12017,6 @@ type = "recruitee"
 account = "kws"
 
 [[company]]
-name = "PSG"
-type = "workday"
-url = "https://parissaintgermain.wd3.myworkdayjobs.com/rejoigneznous"
-
-[[company]]
-name = "Shift4"
-type = "workday"
-url = "https://shift4payments.wd108.myworkdayjobs.com/Shift4_External_CareerSite"
-
-[[company]]
 name = "Optimal HR"
 type = "workable"
 account = "optimal-hr"
