@@ -37,7 +37,7 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Puma | https://about.puma.com/en/careers/job-openings | opens | |
 | Bertelsmann / RTL | https://createyourowncareer.com/students | | |
 | 1&1 | https://www.1und1.net/karriere | | |
-| Evonik, Zeiss, Covestro, Kion, GEA, Qiagen, Novartis, Brenntag | | | Workday boards found; to be added once Workday's rate limit has cooled down |
+| Evonik, Zeiss, Covestro, Kion, GEA, Qiagen, Novartis, Brenntag | | | Workday checks are paused. Use the employer's own alert option where available. |
 
 ## Big international companies: Germany-filtered pages
 
@@ -53,18 +53,22 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Organisation | Careers page | Checked | Notes |
 |---|---|---|---|
 | Fraunhofer | watched automatically | | See COMPANIES.md |
+| FZI Forschungszentrum Informatik | https://karriere.fzi.de/Jobs/1?lang=ger | first page watched | Look beyond the first ten posts for older thesis and HiWi openings in Karlsruhe. |
+| DFKI | https://jobs.dfki.de/ausschreibungen.html | check manually | The page offers a Job-Alarm for saved criteria. |
+| fortiss München | https://www.fortiss.org/karriere/stellenangebote | check manually | Look under Masterarbeit for machine learning, AI and network research. |
+| Universität Duisburg-Essen | https://www.uni-due.de/stellenmarkt/werkstudenten.shtml | RSS watched | SHK and WHK postings can link directly to PDFs. |
 
 ## Other places to look
 
 | Site | Link | Checked | Notes |
 |---|---|---|---|
-| TUM job portal | https://portal.mytum.de/jobboerse | opens | Your university's portal is often the best source of HiWi jobs |
+| TUM Jobportal | https://jobs.tum.de/stellen | RSS watched | The German feed covers public posts including HiWi jobs. Check other university channels separately for internal notices. |
 | Stepstone | https://www.stepstone.de/jobs/werkstudent | opens | |
 | Jobvalley | https://www.jobvalley.com/ | opens | |
 
 ## Your additions
 
-Add companies here as you find them. If a company's job links start with `boards.greenhouse.io`, `jobs.lever.co`, `jobs.ashbyhq.com`, `*.jobs.personio.de`, `jobs.smartrecruiters.com`, `*.recruitee.com`, `apply.workable.com` or `*.myworkdayjobs.com`, it can be watched automatically:
+Add companies here as you find them. Supported boards include Greenhouse, Lever, Ashby, Personio (.de and .com), SmartRecruiters, Recruitee and Workable. Check the site's rules and the notes in [NOT-WATCHED.md](NOT-WATCHED.md) before using the command below. Leave Workday paused.
 
 ```powershell
 uv run jobwatcher add <careers page or job link> --name "Company"

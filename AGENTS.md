@@ -185,7 +185,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 
 **As of 2026-12-15 (evening):**
 
-- **Companies:** 3558 watched (2026-12-16, evening). The workflow skips the 39 paused Workday boards.
+- **Companies:** 3,684 watched (2026-12-16, night). The workflow skips the 39 paused Workday boards.
 - **SAP** is watched via `embedded` (75 student jobs in Europe at check time).
 - **Workday batch:** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis, Brenntag, Volvo, John Deere, P&G, AstraZeneca and Swiss Re. It was being added through the 5 s Workday lane when this was written; check `config.toml` for which made it.
 - **Harvests:** employer names from Agency postings over 90 days. Tech/AI/data postings gave 650 employers, all sectors with 3+ postings gave 438. They ran through `discover`, the careers-page probe and JOIN discovery. Many Mittelstand misses use rexx, coveto (asks for a login, 401) or umantis. A bug in `discover` guessed "storch-and" for "Storch GmbH & Co. KG" until 2026-12-15; those names and 1,560 employers never tried are being searched again.
@@ -219,3 +219,17 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 - **HDI Group (Talanx):** SuccessFactors RSS on `job.hdi.group`. The former "HDI" entry was one HDI sales agency on JOIN.
 - **FAU Erlangen-Nürnberg:** `html` on `jobs.fau.de/jobs/` (first page only: `/page/2/` answers 410).
 - **Not possible:** Ørsted and Forvia/Hella answer 403; LMU, DESY and Otto Group load their lists by script from an address not found; TU Dresden lists only a few student posts with generic titles.
+
+### Germany expansion, Codex, 16 December 2026
+
+- Codex worked on this batch alongside Claude, starting from `1f4d543` (3,558 companies); Claude reviewed and pushed it. "Omterra (Siemens Energy)" was a second, shorter entry for the Siemens Energy student list and was removed.
+- Targeted checks on Personio and softgarden have finished. Recruitee discovery stopped after Walter360, and Workday stays paused. The checks used public employer boards and a sample job link. No scheduled tasks or real alerts.
+- Added 43 Personio, 31 softgarden and 5 d.vinci boards after checking employers and duplicates. The VDI group and VDI Wissensforum published the same job under different IDs. Keep only the group. Do not add the AGA board as a separate employer, it is AGAPLESION.
+- **New public university feeds** supersede the TUM note above. The [TUM Jobportal](https://jobs.tum.de/stellen) publishes `/stellen/feed.xml?lang=de` with 50 recent jobs across campuses. [Duisburg-Essen](https://www.uni-due.de/stellenmarkt/werkstudenten.shtml) publishes separate SHK and WHK feeds, combined using `more_urls`. Its links may be PDFs. Both universities use hourly RSS checks. Münster WI requires a 10-second delay and was left out.
+- Three more German Onlyfy boards use the two-page cap. Their towns include Rietberg, Öhringen and Waldbreitbach. A missing recognised city in discovery is inconclusive. Do not infer an empty feed from that result.
+- **SuccessFactors RSS** needs site-specific permission. Nine candidate hosts ruled out the check in robots.txt. WITRON returned 403 on its feed, so this batch stopped. No retries, no new SuccessFactors boards. See NOT-WATCHED.md for the six untested employers.
+- **FZI Forschungszentrum Informatik** publishes a stable public umantis list at `https://karriere.fzi.de/Jobs/1?lang=ger`. The HTML reader accepts only `/Vacancies/<number>/Description/1` links, all at the German institute. The first ten posts are checked every 30 minutes. No session tokens, login links or pagination requests. Seven passed the filters during verification.
+- Added 13 more softgarden boards, including Siltronic in Freiberg, HME Brass in Berlin, IFW Hannover and Elmos in Dortmund. Nine more feeds linked to different job hosts. Those were not opened or added. See NOT-WATCHED.md.
+- The last 29 boards use `domain = "jobs.personio.com"`. VMT's XML listed Bruchsal, which was missing from the discovery city list. The public board and its IT Werkstudent posting confirmed the match. Keep the .com domain.
+- **Totals for this Germany search** are 159 boards, including 32 in the earlier commits and 127 additions after `1f4d543`. Of those 159, 57 returned 84 counted German matches before deduplication. A snapshot with one example per board is in `build/germany-student-jobs-2026-12-16.html` (local, ignored by Git).
+- **Timing** is 30 minutes for FZI, 60 minutes for 79 boards and 90 minutes for 79 boards. Production still starts rounds every 15 minutes. A network-free simulation with all sources due and on trial reached every new board by round three under the per-site budgets. Real queues also depend on response times, active companies and the round deadline. The first successful check per new board saves existing jobs silently. Check the load and refusals in the state report.

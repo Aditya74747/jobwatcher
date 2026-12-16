@@ -3336,13 +3336,6 @@ type = "softgarden"
 url = "https://dpg-gruppe.career.softgarden.de"
 
 [[company]]
-name = "Omterra (Siemens Energy)"
-type = "html"
-url = "https://jobs.omterra.com/en_US/jobs/SearchJobsStudents/?folderRecordsPerPage=20&folderOffset={search}"
-link_pattern = "/FolderDetail/"
-search = ["0", "20"]
-
-[[company]]
 name = "Lafim-Diakonie"
 type = "softgarden"
 url = "https://lafim.softgarden.io"
@@ -18498,3 +18491,810 @@ company = "ZuhlkeEngineeringAG"
 name = "esurance AG"
 type = "personio"
 account = "esurance"
+
+[[company]]
+name = "PROMOS consult"
+type = "personio"
+account = "promos-consult-gmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "PCS Systemtechnik"
+type = "personio"
+account = "pcs-systemtechnik-gmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "zvoove"
+type = "personio"
+account = "zvoove"
+check_every_minutes = 60
+
+[[company]]
+name = "XITASO"
+type = "personio"
+account = "xitaso"
+check_every_minutes = 60
+
+[[company]]
+name = "C1 Green Chemicals"
+type = "personio"
+account = "c1-green-chemicals-ag"
+check_every_minutes = 60
+
+[[company]]
+name = "Knick GmbH"
+type = "personio"
+account = "knick-gmbh"
+check_every_minutes = 90
+
+[[company]]
+name = "Techpilot"
+type = "personio"
+account = "techpilot"
+check_every_minutes = 90
+
+[[company]]
+name = "LOGSOL"
+type = "personio"
+account = "logsol"
+check_every_minutes = 90
+
+[[company]]
+name = "Bliq"
+type = "personio"
+account = "bliq"
+check_every_minutes = 90
+
+[[company]]
+name = "One Data"
+type = "personio"
+account = "one-data"
+check_every_minutes = 60
+
+[[company]]
+name = "appliedAI"
+type = "personio"
+account = "appliedai"
+check_every_minutes = 90
+
+[[company]]
+name = "Spanflug Technologies"
+type = "personio"
+account = "spanflug"
+check_every_minutes = 60
+
+[[company]]
+name = "sewts"
+type = "personio"
+account = "sewts"
+check_every_minutes = 60
+
+[[company]]
+name = "OMR"
+type = "personio"
+account = "ramp106-gmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "empit"
+type = "personio"
+account = "empit"
+check_every_minutes = 60
+
+[[company]]
+name = "NVBW"
+type = "personio"
+account = "nvbw-mbh"
+check_every_minutes = 60
+
+[[company]]
+name = "DGNB"
+type = "personio"
+account = "dgnb"
+check_every_minutes = 60
+
+[[company]]
+name = "HWS"
+type = "personio"
+account = "hws"
+check_every_minutes = 90
+
+[[company]]
+name = "Mensch und Maschine"
+type = "personio"
+account = "mum"
+check_every_minutes = 60
+
+[[company]]
+name = "IPG Automotive"
+type = "personio"
+account = "ipg-automotive-gmbh"
+check_every_minutes = 90
+
+[[company]]
+name = "Omikron Systemhaus"
+type = "personio"
+account = "omikron"
+check_every_minutes = 60
+
+[[company]]
+name = "DMRZ"
+type = "personio"
+account = "dmrz"
+check_every_minutes = 60
+
+[[company]]
+name = "reltix"
+type = "personio"
+account = "reltix"
+check_every_minutes = 90
+
+[[company]]
+name = "SMIGHT"
+type = "personio"
+account = "smight-gmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "Wildstyle Network"
+type = "personio"
+account = "wildstyle"
+check_every_minutes = 90
+
+[[company]]
+name = "Bauer + Kirch"
+type = "personio"
+account = "bauer-kirch"
+check_every_minutes = 90
+
+[[company]]
+name = "Schiederwerk"
+type = "personio"
+account = "schiederwerk-gmbh"
+check_every_minutes = 90
+
+[[company]]
+name = "CargoBeamer"
+type = "personio"
+account = "cargobeamer"
+check_every_minutes = 60
+
+[[company]]
+name = "Leipziger Foren Services"
+type = "personio"
+account = "lfgruppe"
+check_every_minutes = 90
+
+[[company]]
+name = "SYNAOS"
+type = "personio"
+account = "synaos-gmbh"
+check_every_minutes = 90
+
+[[company]]
+name = "Dr. Kleeberg & Partner"
+type = "personio"
+account = "dr-kleeberg-partner-gmbh-wpg-stbg"
+check_every_minutes = 60
+
+[[company]]
+name = "PMMG Group"
+type = "personio"
+account = "pmgholding"
+check_every_minutes = 60
+
+[[company]]
+name = "Becker Büttner Held"
+type = "personio"
+account = "becker-buettner-held-partgmbb-1"
+check_every_minutes = 90
+
+[[company]]
+name = "Karriere Tutor"
+type = "personio"
+account = "karrieretutor-de"
+check_every_minutes = 90
+
+[[company]]
+name = "MENSINGER"
+type = "personio"
+account = "mensinger-gmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "eurorad"
+type = "personio"
+account = "eurorad-deutschland-gmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "CERTA Immobiliengutachten"
+type = "personio"
+account = "certa-gmbh"
+check_every_minutes = 90
+
+[[company]]
+name = "NAGASE Europe"
+type = "personio"
+account = "nagase-europa-gmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "zebra group"
+type = "personio"
+account = "zebragroup"
+check_every_minutes = 90
+
+[[company]]
+name = "JOBLINGE"
+type = "personio"
+account = "joblinge"
+check_every_minutes = 90
+
+[[company]]
+name = "APC AG"
+type = "personio"
+account = "apc-ag"
+check_every_minutes = 90
+
+[[company]]
+name = "Adragos Pharma Leipzig"
+type = "personio"
+account = "adragos-leipzig"
+check_every_minutes = 90
+
+[[company]]
+name = "Laverana"
+type = "personio"
+account = "lavera"
+check_every_minutes = 60
+
+[[company]]
+name = "Universal Music Germany"
+type = "softgarden"
+url = "https://universalmusic.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "LV 1871"
+type = "softgarden"
+url = "https://lv1871.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Mediaplus Gruppe"
+type = "softgarden"
+url = "https://mediaplus.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Vinzenzmurr"
+type = "softgarden"
+url = "https://vinzenzmurr.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Campana & Schott"
+type = "softgarden"
+url = "https://campana-schott.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "Riedel Communications"
+type = "softgarden"
+url = "https://riedelcommunications.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "CQSE"
+type = "softgarden"
+url = "https://cqse.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "Nect"
+type = "softgarden"
+url = "https://nect.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "Quest One"
+type = "softgarden"
+url = "https://questone.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "Sehner Unternehmensberatung"
+type = "softgarden"
+url = "https://sehner-unternehmensberatung.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "DPS Engineering"
+type = "softgarden"
+url = "https://dps.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "PLATH Group"
+type = "softgarden"
+url = "https://careerplathgroup.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "L-Bank"
+type = "softgarden"
+url = "https://lbank.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "AEB"
+type = "softgarden"
+url = "https://aebjobs.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "andrena objects"
+type = "softgarden"
+url = "https://andrena.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "VR Payment"
+type = "softgarden"
+url = "https://vr-payment.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Uniplan"
+type = "softgarden"
+url = "https://uniplan.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "WIIT"
+type = "softgarden"
+url = "https://wiit.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "DAS Environmental Expert"
+type = "softgarden"
+url = "https://das-ee.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "citadelle systems"
+type = "softgarden"
+url = "https://citadelle.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "Treysta Ingenieure Holding"
+type = "softgarden"
+url = "https://treysta.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Güntner"
+type = "softgarden"
+url = "https://guentner.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Wilhelm Layher"
+type = "softgarden"
+url = "https://layher.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "ARI-Armaturen"
+type = "softgarden"
+url = "https://ari-armaturen.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Kraftanlagen"
+type = "softgarden"
+url = "https://kraftanlagen.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Landesanstalt für Medien NRW"
+type = "softgarden"
+url = "https://medienanstalt-nrw.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "VDI"
+type = "softgarden"
+url = "https://vdijobs.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Linamar Casting Solutions"
+type = "softgarden"
+url = "https://linamar-casting-solutions.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Semmel Concerts"
+type = "softgarden"
+url = "https://semmelconcertsentertainmentgmbh.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Hoffmann Leichter"
+type = "softgarden"
+url = "https://hoffmann-leichter.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "B&O Bau"
+type = "softgarden"
+url = "https://buojobs.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "Wanzl"
+type = "dvinci"
+url = "https://wanzl-karriere.dvinci-hr.com"
+careers_url = "https://wanzl-karriere.dvinci-hr.com/de/jobs/iframe"
+check_every_minutes = 60
+
+[[company]]
+name = "Enrichment Technology Company"
+type = "dvinci"
+url = "https://de-enritec.dvinci-hr.com"
+careers_url = "https://de-enritec.dvinci-hr.com/de/jobs/iframe"
+check_every_minutes = 60
+
+[[company]]
+name = "Algeco"
+type = "dvinci"
+url = "https://algeco-karriere.dvinci-hr.com"
+careers_url = "https://algeco-karriere.dvinci-hr.com/de/jobs/iframe"
+check_every_minutes = 60
+
+[[company]]
+name = "REINTJES"
+type = "dvinci"
+url = "https://reintjes-gears.dvinci-hr.com"
+careers_url = "https://reintjes-gears.dvinci-hr.com/de/jobs/iframe"
+check_every_minutes = 60
+
+[[company]]
+name = "REIFF Reifen"
+type = "dvinci"
+url = "https://reiff-reifen.dvinci-hr.com"
+careers_url = "https://reiff-reifen.dvinci-hr.com/de/jobs/iframe"
+check_every_minutes = 60
+
+[[company]]
+name = "Technische Universität München"
+type = "rss"
+url = "https://jobs.tum.de/stellen/feed.xml?lang=de"
+careers_url = "https://jobs.tum.de/stellen"
+check_every_minutes = 60
+
+[[company]]
+name = "Universität Duisburg-Essen"
+type = "rss"
+url = "https://www.uni-due.de/stellenmarkt/shk_an_der_ude.rss"
+more_urls = ["https://www.uni-due.de/stellenmarkt/wissenschaftliche_hilfskraefte.rss"]
+careers_url = "https://www.uni-due.de/stellenmarkt/werkstudenten.shtml"
+check_every_minutes = 60
+
+[[company]]
+name = "Marienhaus Klinikum"
+type = "onlyfy"
+url = "https://marienhaus-klinikum.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://marienhaus-klinikum.onlyfy.jobs/de?page=1"
+check_every_minutes = 90
+
+[[company]]
+name = "G. Kraft Maschinenbau"
+type = "onlyfy"
+url = "https://kraft-maschinenbau.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://kraft-maschinenbau.onlyfy.jobs/de?page=1"
+check_every_minutes = 90
+
+[[company]]
+name = "Schäfer + Peters"
+type = "onlyfy"
+url = "https://schaefer-peters.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://schaefer-peters.onlyfy.jobs/de?page=1"
+check_every_minutes = 90
+
+[[company]]
+name = "FZI Forschungszentrum Informatik"
+type = "html"
+url = "https://karriere.fzi.de/Jobs/1?lang=ger"
+location = "Germany"
+link_pattern = "^https://karriere[.]fzi[.]de/Vacancies/[0-9]+/Description/1$"
+check_every_minutes = 30
+
+[[company]]
+name = "Siltronic"
+type = "softgarden"
+url = "https://siltronic.career.softgarden.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Consortium Gastronomie"
+type = "softgarden"
+url = "https://consortium.career.softgarden.de"
+check_every_minutes = 60
+
+[[company]]
+name = "HME Brass Germany"
+type = "softgarden"
+url = "https://hmemetal.career.softgarden.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Shimadzu Deutschland"
+type = "softgarden"
+url = "https://shimadzu-de.career.softgarden.de"
+check_every_minutes = 60
+
+[[company]]
+name = "PULS GmbH"
+type = "softgarden"
+url = "https://pulspower.career.softgarden.de"
+check_every_minutes = 90
+
+[[company]]
+name = "Thüga AG"
+type = "softgarden"
+url = "https://thuegaaktiengesellschaft.career.softgarden.de"
+check_every_minutes = 90
+
+[[company]]
+name = "WEMAG"
+type = "softgarden"
+url = "https://wemag.career.softgarden.de"
+check_every_minutes = 90
+
+[[company]]
+name = "Leibniz Universität Hannover IFW"
+type = "softgarden"
+url = "https://ifwuni-hannover.career.softgarden.de"
+check_every_minutes = 90
+
+[[company]]
+name = "Libri"
+type = "softgarden"
+url = "https://libri.career.softgarden.de"
+check_every_minutes = 90
+
+[[company]]
+name = "Crown Gabelstapler"
+type = "softgarden"
+url = "https://crown.career.softgarden.de"
+check_every_minutes = 90
+
+[[company]]
+name = "Einhell Germany"
+type = "softgarden"
+url = "https://einhell.career.softgarden.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Elmos Semiconductor"
+type = "softgarden"
+url = "https://elmos.career.softgarden.de"
+check_every_minutes = 90
+
+[[company]]
+name = "AEG Power Solutions"
+type = "softgarden"
+url = "https://aegps.career.softgarden.de"
+check_every_minutes = 90
+
+[[company]]
+name = "VMT GmbH"
+type = "personio"
+account = "vmt-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Satellite Office"
+type = "personio"
+account = "satellite-office-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "revel8"
+type = "personio"
+account = "revel8"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Twentyfour Industries"
+type = "personio"
+account = "twentyfour-industries"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "qbees"
+type = "personio"
+account = "qbees-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "Holy Technologies"
+type = "personio"
+account = "holy-technologies-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "ECDB"
+type = "personio"
+account = "ecdb-gmbh-latest"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "suena"
+type = "personio"
+account = "suena-energy"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "Stiftung Polytechnische Gesellschaft"
+type = "personio"
+account = "sptg"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "CKM Group"
+type = "personio"
+account = "ckm-group"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "ONIQ"
+type = "personio"
+account = "oniq"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "Cofinity-X"
+type = "personio"
+account = "cofinity-x-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "ISCC System"
+type = "personio"
+account = "iscc-system-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "ECONSOR"
+type = "personio"
+account = "econsor-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "Swissbit"
+type = "personio"
+account = "swissbit"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "vrame consult"
+type = "personio"
+account = "vrame-consult-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Arndt Automobile"
+type = "personio"
+account = "arndt-automobile-gmbh-1"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "Sportec Solutions"
+type = "personio"
+account = "sportec-solutions"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "aixigo"
+type = "personio"
+account = "aixigo-ag"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "meteoviva"
+type = "personio"
+account = "meteoviva-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "Daimler Buses Solutions"
+type = "personio"
+account = "dbs"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "Eve by Eraneos"
+type = "personio"
+account = "smp-ag-strategy-consulting"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "engomo"
+type = "personio"
+account = "engomo"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Empira Group"
+type = "personio"
+account = "empira"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "CODE Education"
+type = "personio"
+account = "code"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "LeitWerk"
+type = "personio"
+account = "leitwerk-ag"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Hoppe Marine"
+type = "personio"
+account = "hoppe-marine-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "deltaVision"
+type = "personio"
+account = "deltavision"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "arconsis"
+type = "personio"
+account = "arconsis"
+domain = "jobs.personio.com"
+check_every_minutes = 60

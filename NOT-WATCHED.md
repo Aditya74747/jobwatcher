@@ -202,7 +202,6 @@ These sites allow programs, but their job lists are built in the browser. They m
 | OHB | https://www.ohb.de/karriere/studierende | The student information page did not expose a usable vacancy list. |
 | Jenoptik | https://www.jenoptik.com/career | References SuccessFactors. No verified vacancy feed yet. |
 | Eberspächer | https://www.eberspaecher.com/en/career | |
-| Siltronic | https://www.siltronic.com/en/careers | |
 | Cancom | https://www.cancom.com/karriere | |
 | Hella (Forvia) | https://www.forvia.com/en/careers | |
 | Ørsted | https://orsted.com/en/careers/vacancies-list | |
@@ -247,11 +246,14 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | University | Notes |
 |---|---|
 | LMU München | Its job list loads by script |
+| [fortiss München](https://www.fortiss.org/karriere/stellenangebote) | The Masterarbeit label is outside the job link. Reading only linked titles would miss the student status. |
+| [DFKI](https://jobs.dfki.de/ausschreibungen.html) | The page has a script-driven list and offers its own Job-Alarm. |
 | TU Dresden | Readable, but only a few student posts with generic titles |
-| Bonn, Saarland, Bochum (RUB), Göttingen, Paderborn, TU Hamburg, Würzburg, KIT, TUM | They list jobs by script or send students to Stellenwerk, which refuses automated visits |
+| Bonn, Saarland, Bochum (RUB), Göttingen, Paderborn, TU Hamburg, Würzburg, KIT | They list jobs by script or send students to Stellenwerk, which refuses automated visits |
 | HWR Berlin, UdK Berlin, TH Brandenburg, HTWK Leipzig, EAH Jena, Dresden-concept | Their Stellenticket feeds kept answering 429 |
 | HU Berlin | Its feed isn't valid XML |
-| TUM job portal | https://portal.mytum.de/jobboerse (needs a login) |
+| TUM legacy portal | The old portal required a login. The public [TUM Jobportal](https://jobs.tum.de/stellen) is now covered through its German RSS feed. |
+| Universität Münster, Wirtschaftsinformatik | [Department job offers](https://www.wi.uni-muenster.de/de/karriere/jobangebote) include external employers. Its robots file specifies a 10-second gap. No feed request was made. Set up that delay and verify employer attribution before enabling. |
 
 ## Germany city search, 16 December 2026
 
@@ -262,3 +264,40 @@ These employer pages remain **unverified** after that stop. There is no indicati
 ### Other German leads
 
 [Impact Hub Berlin](https://impacthubberlin.teamtailor.com/jobs) and [Apex.AI](https://jobs.lever.co/apex-ai) had no listings on the checked feeds. [Jomigo](https://jomigo.teamtailor.com/jobs) advertised a role for a different employer, so direct company boards remain preferable.
+
+### Germany follow-up, 16 December 2026
+
+- **The listing address returned HTTP 404** — [Finanztip](https://finanztip.jobs.personio.de/), [Gini](https://gini.jobs.personio.de/), [Barrabytes](https://barra-technologies.jobs.personio.de/), [Legal OS](https://legalos-gmbh.jobs.personio.de/), [Reservix](https://reservix-gmbh.jobs.personio.de/), [Cofinpro](https://cofinproag.jobs.personio.de/), [coconet](https://coconet.jobs.personio.de/), [DWI Leibniz-Institut für Interaktive Materialien](https://dwi.jobs.personio.de/), [Eye-Able](https://eye-able.jobs.personio.de/), [WAVELABS Eternal Sun](https://wavelabs.jobs.personio.de/), [weinor](https://weinor.jobs.personio.de/), [oli.k](https://okluge.jobs.personio.de/), [Bertrandt](https://bertrandtgroup.onlyfy.jobs/).
+- **No jobs appeared in the feed** — [fulfin](https://fulfin.jobs.personio.de/), [GREENPEAK Partners](https://greenpeak.jobs.personio.de/), [EssilorLuxottica Germany](https://essilorluxottica.dvinci-hr.com/de/jobs), [HR Group](https://hrg-hotels.onlyfy.jobs/).
+- **Site rules exclude this request. Do not automate** — [Arteus Energy](https://arteus-energy.jobs.personio.de/).
+- **Could not confirm a German location from the listing data** — [Bitkom](https://bitkomev.softgarden.io/de/vacancies), [Sunfire](https://sunfire.softgarden.io/de/vacancies), [Gräfe und Unzer](https://graefe-und-unzer.softgarden.io/de/vacancies), [Hertener Stadtwerke](https://hertenerstadtwerke-karriere.dvinci-hr.com/de/jobs), [Samsung SDI](https://samsungsdi.onlyfy.jobs/).
+- **The page lacked the expected softgarden job list** — [Interone](https://interone-jobs.softgarden.io/de/vacancies).
+- **Could not verify a public careers or job link after a redirect** — [Generali Deutschland](https://generali-gruppe.dvinci-hr.com/de/jobs), [Lotto Baden-Württemberg](https://lotto-bw-karriere.dvinci-hr.com/de/jobs), [CENIT](https://cenit.dvinci-hr.com/de/jobs), [HUSEMANN](https://husemannpartner-karriere.dvinci-hr.com/de/jobs), [DHC](https://dhc.dvinci-hr.com/de/jobs), [INTERMED](https://intermed-karriere.dvinci-hr.com/de/jobs), [DOLL Fahrzeugbau](https://doll-jobs.dvinci-hr.com/de/jobs), [Kayser Automotive](https://kayser-karriere.dvinci-hr.com/de/jobs).
+- **Overlapping boards** — use the VDI group listing instead of also polling VDI Wissensforum. The same Düsseldorf role appeared under two different IDs. The short name AGA led to AGAPLESION, whose group board is already covered.
+
+### Employer RSS checks, 16 December 2026
+
+- The site rules ruled out the RSS check at [Jenoptik](https://careers.jenoptik.com/), [SICK](https://jobs.sick.com/), [LEW Gruppe](https://jobs.lew.de/), [SIGNAL IDUNA](https://jobs.signal-iduna.de/), [SMA Solar Technology](https://sma.jobs/), [Clariant](https://careers.clariant.com/), [Körber](https://jobs.koerber.com/), [DEUTZ AG](https://career.deutz.com/), [Provinzial](https://karriere.provinzial.com/). Only the robots files were read. Do not enable these feeds.
+- [WITRON](https://jobs.witron.com/) returned HTTP 403 for its RSS feed. The batch stopped immediately without a retry.
+- These employer sites remain unverified after the stop at WITRON. [KARL STORZ](https://career.karlstorz.com/), [EDAG](https://careers.edag.com/), [DKMS](https://jobs.dkms.de/), [Ferrero](https://jobs.ferrero.com/), [Pirelli](https://jobs.pirelli.com/), [Thomas Group](https://jobs.thomas-group.com/).
+
+### German softgarden feeds with separate job hosts, 16 December 2026
+
+The feed listed German openings. Each sample job pointed to a different host. These checks stopped before visiting that host, so the links remain unverified. This does not indicate a refusal.
+
+| Manual employer page | Host named by its job link |
+|---|---|
+| [Merz Pharma](https://merz-pharma.career.softgarden.de/) | `merz-pharma.softgarden.io` |
+| [Verlag Der Tagesspiegel](https://verlagdertagesspiegelgmbh.career.softgarden.de/) | `verlagdertagesspiegelgmbh.softgarden.io` |
+| [IKA Werke](https://trainee-ikajobs.career.softgarden.de/) | `ikajobs.career.softgarden.de` |
+| [Schütz Studierende](https://studierende-absolventen-schuetz.career.softgarden.de/) | `karriere.schuetz.net` |
+| [Schoeller Werk](https://nachwuchs-schoellerwerk.career.softgarden.de/) | `schoellerwerk.softgarden.io` |
+| [GRAF Unternehmensgruppe](https://degraf.career.softgarden.de/) | `degraf.softgarden.io` |
+| [Karl Simon](https://betek-simon.career.softgarden.de/) | `simon.career.softgarden.de` |
+| [EOS Studierende](https://praktiundstudi-deeos-solutions.career.softgarden.de/) | `jobs.eos-karriere.de` |
+| [Wasserverband Eifel-Rur](https://wver.career.softgarden.de/) | `wver.softgarden.io` |
+
+### German Personio boards on jobs.personio.com, 16 December 2026
+
+- **The listing address returned HTTP 404** — [e-mobilio](https://e-mobilio.jobs.personio.com/), [SCOUTASTIC](https://scoutastic.jobs.personio.com/), [JAAI Group](https://justaddai.jobs.personio.com/), [SmartStep Consulting](https://smartstep.jobs.personio.com/), [STARFACE](https://starface-gmbh.jobs.personio.com/), [moovin](https://moovin.jobs.personio.com/), [rewoso](https://rewoso.jobs.personio.com/).
+- **Site rules exclude this request. Do not automate** — [velio](https://velio.jobs.personio.com/).
