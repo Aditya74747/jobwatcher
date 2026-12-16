@@ -10629,3 +10629,398 @@ board = "bliro"
 name = "Castrol"
 type = "greenhouse"
 board = "castrol"
+
+[[company]]
+name = "Checkatrade"
+type = "ashby"
+board = "checkatrade"
+
+[[company]]
+name = "Caya"
+type = "join"
+company = "caya"
+
+[[company]]
+name = "CBRE Germany"
+type = "join"
+company = "cbre"
+
+[[company]]
+name = "ClearBank"
+type = "ashby"
+board = "clearbank"
+
+[[company]]
+name = "Clipboard"
+type = "ashby"
+board = "clipboard"
+
+[[company]]
+name = "Coursera"
+type = "greenhouse"
+board = "coursera"
+
+[[company]]
+name = "OMMAX"
+type = "personio"
+account = "ommax"
+
+[[company]]
+name = "D2L"
+type = "greenhouse"
+board = "d2l"
+
+[[company]]
+name = "Dandy"
+type = "ashby"
+board = "dandy"
+
+[[company]]
+name = "DDN"
+type = "ashby"
+board = "ddn"
+
+[[company]]
+name = "Duco"
+type = "greenhouse"
+board = "duco"
+
+[[company]]
+name = "Hitachi Solutions Germany"
+type = "smartrecruiters"
+company = "HitachiSolutions"
+
+[[company]]
+name = "Easygenerator"
+type = "ashby"
+board = "easygenerator"
+
+[[company]]
+name = "EDB"
+type = "greenhouse"
+board = "edb"
+
+[[company]]
+name = "Eidra"
+type = "rss"
+url = "https://eidra.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Enhesa"
+type = "greenhouse"
+board = "enhesa"
+
+[[company]]
+name = "Equal Experts"
+type = "greenhouse"
+board = "equalexperts"
+
+[[company]]
+name = "Esker"
+type = "rss"
+url = "https://esker.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ETL-Gruppe"
+type = "rss"
+url = "https://etl.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Keenfinity Group"
+type = "smartrecruiters"
+company = "Keenfinity"
+
+[[company]]
+name = "KPN"
+type = "smartrecruiters"
+company = "KPN"
+
+[[company]]
+name = "Fireblocks"
+type = "greenhouse"
+board = "fireblocks"
+
+[[company]]
+name = "Flexport"
+type = "greenhouse"
+board = "flexport"
+
+[[company]]
+name = "Flow Traders"
+type = "greenhouse"
+board = "flowtraders"
+
+[[company]]
+name = "ZF BKK"
+type = "personio"
+account = "zfbkk"
+
+[[company]]
+name = "Geotab"
+type = "greenhouse"
+board = "geotab"
+
+[[company]]
+name = "Hudl"
+type = "greenhouse"
+board = "hudl"
+
+[[company]]
+name = "Revalize"
+type = "smartrecruiters"
+company = "Revalize"
+
+[[company]]
+name = "ICEYE"
+type = "ashby"
+board = "iceye"
+
+[[company]]
+name = "Indy"
+type = "rss"
+url = "https://indy.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "INCO"
+type = "ashby"
+board = "inco"
+
+[[company]]
+name = "InterSystems"
+type = "greenhouse"
+board = "intersystems"
+
+[[company]]
+name = "Telefónica Tech"
+type = "smartrecruiters"
+company = "TelefonicaTech"
+
+[[company]]
+name = "Klee Group"
+type = "rss"
+url = "https://klee.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "LG Electronics"
+type = "greenhouse"
+board = "lgelectronics"
+
+[[company]]
+name = "LotusWorks"
+type = "greenhouse"
+board = "lotusworks"
+
+[[company]]
+name = "LAUDO"
+type = "join"
+company = "laudo"
+
+[[company]]
+name = "MKS Inc."
+type = "rss"
+url = "https://mks.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Mitratech"
+type = "greenhouse"
+board = "mitratech"
+
+[[company]]
+name = "neno"
+type = "ashby"
+board = "neno"
+
+[[company]]
+name = "NETGEAR"
+type = "ashby"
+board = "netgear"
+
+[[company]]
+name = "Neural Concept"
+type = "ashby"
+board = "neuralconcept"
+
+[[company]]
+name = "NinjaOne"
+type = "greenhouse"
+board = "ninjaone"
+
+[[company]]
+name = "Nmbrs"
+type = "recruitee"
+account = "nmbrs"
+
+[[company]]
+name = "Odigo"
+type = "rss"
+url = "https://odigo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "OneSpan"
+type = "greenhouse"
+board = "onespan"
+
+[[company]]
+name = "Pharmanovia"
+type = "rss"
+url = "https://pharmanovia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Perk"
+type = "ashby"
+board = "perk"
+
+[[company]]
+name = "qlub"
+type = "ashby"
+board = "qlub"
+
+[[company]]
+name = "Quantcast"
+type = "ashby"
+board = "quantcast"
+
+[[company]]
+name = "Salsify"
+type = "greenhouse"
+board = "salsify"
+
+[[company]]
+name = "Seccl"
+type = "ashby"
+board = "seccl"
+
+[[company]]
+name = "Simac"
+type = "rss"
+url = "https://simac.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "e2n"
+type = "personio"
+account = "e2n"
+
+[[company]]
+name = "SmartBear"
+type = "greenhouse"
+board = "smartbear"
+
+[[company]]
+name = "Tebi"
+type = "ashby"
+board = "tebi"
+
+[[company]]
+name = "telli"
+type = "ashby"
+board = "telli"
+
+[[company]]
+name = "Thunes"
+type = "greenhouse"
+board = "thunes"
+
+[[company]]
+name = "Tigera"
+type = "greenhouse"
+board = "tigera"
+
+[[company]]
+name = "Tremendous"
+type = "ashby"
+board = "tremendous"
+
+[[company]]
+name = "Tylko"
+type = "recruitee"
+account = "tylko"
+
+[[company]]
+name = "Vibe.co"
+type = "ashby"
+board = "vibe"
+
+[[company]]
+name = "GBTEC Group"
+type = "personio"
+account = "gbtec"
+
+[[company]]
+name = "Xsens"
+type = "recruitee"
+account = "xsens"
+
+[[company]]
+name = "Yubo"
+type = "ashby"
+board = "yubo"
+
+[[company]]
+name = "Zowie"
+type = "ashby"
+board = "zowie"
+
+[[company]]
+name = "Xylem"
+type = "join"
+company = "xylem"
+
+[[company]]
+name = "TELUS Digital"
+type = "ashby"
+board = "telus-digital"
+
+[[company]]
+name = "Ohpen"
+type = "personio"
+account = "ohpen"
+
+[[company]]
+name = "Pepco Deutschland"
+type = "personio"
+account = "pepco"
+
+[[company]]
+name = "Joom"
+type = "smartrecruiters"
+company = "Joom"
+
+[[company]]
+name = "Snke"
+type = "personio"
+account = "snke"
+
+[[company]]
+name = "MUFG Investor Services"
+type = "smartrecruiters"
+company = "MUFGInvestorServices"
+
+[[company]]
+name = "QIMA"
+type = "smartrecruiters"
+company = "QIMA"
+
+[[company]]
+name = "Santen"
+type = "smartrecruiters"
+company = "Santen"
+
+[[company]]
+name = "Semji"
+type = "smartrecruiters"
+company = "Semji"
+
+[[company]]
+name = "Nexia GmbH"
+type = "personio"
+account = "nexia"
+
+[[company]]
+name = "TAPI"
+type = "smartrecruiters"
+company = "TAPI"
+
+[[company]]
+name = "RepRisk Germany GmbH"
+type = "smartrecruiters"
+company = "RepRiskAG"
