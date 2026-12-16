@@ -11990,3 +11990,88 @@ company = "HRDpt"
 name = "KULT - OLYMP & HADES"
 type = "recruitee"
 account = "kultolymphades"
+
+[[company]]
+name = "MY Humancapital GmbH"
+type = "join"
+company = "my-humancapital"
+
+[[company]]
+name = "Greenvolt Group"
+type = "workable"
+account = "greenvolt"
+
+[[company]]
+name = "United Media"
+type = "greenhouse"
+board = "unitedmedia"
+
+[[company]]
+name = "Esallia"
+type = "recruitee"
+account = "esallia"
+
+[[company]]
+name = "KWS Infra"
+type = "recruitee"
+account = "kws"
+
+[[company]]
+name = "PSG"
+type = "workday"
+url = "https://parissaintgermain.wd3.myworkdayjobs.com/rejoigneznous"
+
+[[company]]
+name = "Shift4"
+type = "workday"
+url = "https://shift4payments.wd108.myworkdayjobs.com/Shift4_External_CareerSite"
+
+[[company]]
+name = "Optimal HR"
+type = "workable"
+account = "optimal-hr"
+
+[[company]]
+name = "Labor 28 MVZ GmbH"
+type = "softgarden"
+url = "https://labor28.career.softgarden.de"
+
+[[company]]
+name = "ECOVACS EMEA"
+type = "personio"
+account = "ecovacs-europe-gmbh"
+
+[[company]]
+name = "Colisée"
+type = "smartrecruiters"
+company = "ColiseeFrance"
+
+[[company]]
+name = "Magellan"
+type = "smartrecruiters"
+company = "Magellan"
+
+[[company]]
+name = "Agaplesion Konzern"
+type = "softgarden"
+url = "https://agaplesion-jobs.softgarden.io"
+
+[[company]]
+name = "knowmad mood"
+type = "rss"
+url = "https://knowmadmood.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "flexxicare New Generation GmbH"
+type = "softgarden"
+url = "https://flexxicare12.softgarden.io"
+
+[[company]]
+name = "Hanse Haus GmbH"
+type = "softgarden"
+url = "https://hanse-haus-karriere.softgarden.io"
+
+[[company]]
+name = "ARX Robotics"
+type = "greenhouse"
+board = "arxroboticsgmbh"
