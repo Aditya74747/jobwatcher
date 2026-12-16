@@ -15276,3 +15276,518 @@ url = "https://jobs.ecolab.com/global/en"
 name = "HPE"
 type = "phenom"
 url = "https://careers.hpe.com/ca/fr"
+
+[[company]]
+name = "1KOMMA5˚"
+type = "rss"
+url = "https://1komma5.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "2Care"
+type = "rss"
+url = "https://2care.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "21bitcoin"
+type = "join"
+company = "21bitcoin"
+
+[[company]]
+name = "8tree"
+type = "join"
+company = "8tree"
+
+[[company]]
+name = "A-hub"
+type = "rss"
+url = "https://ahub.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ABGi"
+type = "rss"
+url = "https://abgi.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "AED GROUPE"
+type = "rss"
+url = "https://aedgroupe.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "AFTRAL"
+type = "rss"
+url = "https://aftral.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ADVITOS GmbH"
+type = "join"
+company = "advitos"
+
+[[company]]
+name = "AIDADOMI"
+type = "rss"
+url = "https://aidadomi.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "AITAD GmbH"
+type = "join"
+company = "aitad"
+
+[[company]]
+name = "ASSIFEP"
+type = "recruitee"
+account = "assifep"
+
+[[company]]
+name = "ASBI"
+type = "join"
+company = "asbi"
+
+[[company]]
+name = "Actic Sverige"
+type = "rss"
+url = "https://acticsverige.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Agile Lab"
+type = "rss"
+url = "https://agilelab.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Alsema"
+type = "rss"
+url = "https://alsema.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Alimentiv 2"
+type = "lever"
+site = "alimentiv-2"
+
+[[company]]
+name = "Amendo"
+type = "rss"
+url = "https://amendo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Amili"
+type = "rss"
+url = "https://amili.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ATEXIS"
+type = "smartrecruiters"
+company = "ATEXIS"
+
+[[company]]
+name = "AVANCOGmbH"
+type = "smartrecruiters"
+company = "AVANCOGmbH"
+
+[[company]]
+name = "AniCura France"
+type = "rss"
+url = "https://anicurafrance.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Api Restauration"
+type = "rss"
+url = "https://apirestauration.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Aqua Dental"
+type = "rss"
+url = "https://aquadental.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Aramaz Digital"
+type = "recruitee"
+account = "aramazdigital"
+
+[[company]]
+name = "Assessit"
+type = "rss"
+url = "https://assessit.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Asten Santé"
+type = "recruitee"
+account = "astensante"
+
+[[company]]
+name = "Attendo Sverige"
+type = "rss"
+url = "https://attendosverige.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Atolls"
+type = "greenhouse"
+board = "atolls"
+
+[[company]]
+name = "Arvana"
+type = "join"
+company = "arvana"
+
+[[company]]
+name = "Assecor GmbH"
+type = "join"
+company = "assecor"
+
+[[company]]
+name = "Aveco de Bondt"
+type = "recruitee"
+account = "avecodebondt"
+
+[[company]]
+name = "Awaze"
+type = "rss"
+url = "https://awaze.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Augletics GmbH"
+type = "join"
+company = "augletics"
+
+[[company]]
+name = "B3 Consulting Poland"
+type = "rss"
+url = "https://b3consultingpoland.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "BETC"
+type = "rss"
+url = "https://betc.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "BAUHAUS Nederland C.V."
+type = "recruitee"
+account = "bauhausnederlandcv"
+
+[[company]]
+name = "BOYLE Sports"
+type = "rss"
+url = "https://boylesports.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "B1 Medical"
+type = "join"
+company = "b1-medical"
+
+[[company]]
+name = "Bankdata"
+type = "rss"
+url = "https://bankdata.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Beaumarly"
+type = "rss"
+url = "https://beaumarly.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Better Collective"
+type = "recruitee"
+account = "bettercollective"
+
+[[company]]
+name = "Betsson Group"
+type = "greenhouse"
+board = "betsson"
+
+[[company]]
+name = "Beweging 3.0"
+type = "recruitee"
+account = "beweging30"
+
+[[company]]
+name = "Beglaubigt.de"
+type = "join"
+company = "beglaubigtde"
+
+[[company]]
+name = "Biisoni"
+type = "rss"
+url = "https://biisoni.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Bela Aqua GmbH"
+type = "join"
+company = "bela-aqua"
+
+[[company]]
+name = "Birn+Partners"
+type = "rss"
+url = "https://birnpartners.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Boggi Milano"
+type = "recruitee"
+account = "boggimilano"
+
+[[company]]
+name = "Boss Business Partner"
+type = "rss"
+url = "https://bossbusinesspartner.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Asifr"
+type = "smartrecruiters"
+company = "Asifr"
+
+[[company]]
+name = "Boulangerie Feuillette Wattignies"
+type = "rss"
+url = "https://boulangeriefeuillettewattignies.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Boulangerie Ange"
+type = "recruitee"
+account = "boulangerieange"
+
+[[company]]
+name = "Boxflow"
+type = "rss"
+url = "https://boxflow.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "BrabantZorg"
+type = "recruitee"
+account = "brabantzorg"
+
+[[company]]
+name = "Bling"
+type = "join"
+company = "bling"
+
+[[company]]
+name = "Bobcat"
+type = "join"
+company = "bobcat"
+
+[[company]]
+name = "Brut. France"
+type = "rss"
+url = "https://brutfrance.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "CA Business Digital"
+type = "rss"
+url = "https://cabusinessdigital.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "CARTERCASH"
+type = "rss"
+url = "https://cartercash.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "CERTEGO Sverige"
+type = "rss"
+url = "https://certegosverige.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "CLF SATREM"
+type = "rss"
+url = "https://clfsatrem.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "COGEP"
+type = "rss"
+url = "https://cogep.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Buro Happold"
+type = "join"
+company = "burohappold"
+
+[[company]]
+name = "Busch PROtective Germany GmbH & Co. KG"
+type = "join"
+company = "busch-protective"
+
+[[company]]
+name = "BRUNNER + CO"
+type = "personio"
+account = "brunner"
+
+[[company]]
+name = "Carebrook Ireland"
+type = "rss"
+url = "https://carebrookireland.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Careyn"
+type = "recruitee"
+account = "careyn"
+
+[[company]]
+name = "CONCAPE"
+type = "join"
+company = "concape"
+
+[[company]]
+name = "CTG Consulting GmbH"
+type = "join"
+company = "ctgconsulting"
+
+[[company]]
+name = "Cityz Media"
+type = "rss"
+url = "https://cityzmedia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Clinisys"
+type = "rss"
+url = "https://clinisys.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Cofoco"
+type = "rss"
+url = "https://cofoco.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Cartonplast Group GmbH"
+type = "join"
+company = "cartonplast"
+
+[[company]]
+name = "Coolbet"
+type = "rss"
+url = "https://coolbet.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Complir"
+type = "ashby"
+board = "complir"
+
+[[company]]
+name = "Checkmyguest"
+type = "join"
+company = "checkmyguest"
+
+[[company]]
+name = "CrazyGames"
+type = "recruitee"
+account = "crazygames"
+
+[[company]]
+name = "Cronimet Envirotec GmbH"
+type = "recruitee"
+account = "cronimetenvirotec"
+
+[[company]]
+name = "Barrière Group"
+type = "smartrecruiters"
+company = "Barriere"
+
+[[company]]
+name = "Crisp"
+type = "greenhouse"
+board = "crisp"
+
+[[company]]
+name = "Concular"
+type = "join"
+company = "concular"
+
+[[company]]
+name = "Current Global"
+type = "greenhouse"
+board = "currentglobal"
+
+[[company]]
+name = "DKB Code Factory"
+type = "greenhouse"
+board = "dkbcodefactory"
+
+[[company]]
+name = "Delasport"
+type = "rss"
+url = "https://delasport.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Dentalum"
+type = "rss"
+url = "https://dentalum.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "DIHAG Holding GmbH"
+type = "join"
+company = "dihag"
+
+[[company]]
+name = "Die Kolping Akademie"
+type = "recruitee"
+account = "diekolpingakademie"
+
+[[company]]
+name = "Drivmedelsstation Preem AB"
+type = "rss"
+url = "https://drivmedelsstationpreemab.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Dura Vermeer"
+type = "recruitee"
+account = "duravermeer"
+
+[[company]]
+name = "Dragos"
+type = "greenhouse"
+board = "dragos"
+
+[[company]]
+name = "ELIQUO KGSTULZ"
+type = "rss"
+url = "https://eliquokgstulz.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Boccard"
+type = "smartrecruiters"
+company = "Boccard"
+
+[[company]]
+name = "ESTREEM"
+type = "rss"
+url = "https://estreem.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Digizt GmbH"
+type = "join"
+company = "digizt"
+
+[[company]]
+name = "Ecura Bo og Habilitering"
+type = "rss"
+url = "https://ecurabooghabilitering.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Doopic GmbH"
+type = "join"
+company = "doopic"
+
+[[company]]
+name = "Element Logic"
+type = "rss"
+url = "https://elementlogic.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "DuDeChem GmbH"
+type = "join"
+company = "dudechem"
+
+[[company]]
+name = "Ela Games"
+type = "greenhouse"
+board = "elagames"
+
+[[company]]
+name = "Endivo Consulting"
+type = "rss"
+url = "https://endivoconsulting.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Enteractive"
+type = "rss"
+url = "https://enteractive.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Bureau Janssen"
+type = "smartrecruiters"
+company = "BureauJanssen"
