@@ -18,7 +18,7 @@ max_parallel = 24
 # stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
 # Workday refuses GitHub's shared servers ("too many requests") almost every time, so it is
 # only tried every 4 hours: one request per attempt, and alerts still come if it gets through.
-check_every_minutes = { workday = 240, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30 }
+check_every_minutes = { workday = 240, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30 }
 
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the
@@ -156,7 +156,7 @@ locations = [
   # Germany
   "germany", "deutschland", "deu", "remote germany", "germany remote",
   # "City, BY, DE" style (state + DE); a bare ", DE" would also match Delaware, USA.
-  ", bw, de", ", by, de", ", be, de", ", bb, de", ", hb, de", ", hh, de", ", he, de", ", mv, de", ", ni, de", ", nw, de", ", rp, de", ", sl, de", ", sn, de", ", st, de", ", sh, de", ", th, de",
+  ", bw, de", ", by, de", ", be, de", ", bb, de", ", hb, de", ", hh, de", ", he, de", ", mv, de", ", ni, de", ", nw, de", ", nrw, de", ", nds, de", ", rp, de", ", sl, de", ", sn, de", ", st, de", ", sh, de", ", th, de",
   "berlin", "munich", "munchen", "muenchen", "hamburg", "frankfurt", "cologne", "koln", "koeln",
   "stuttgart", "dusseldorf", "duesseldorf", "leipzig", "dresden", "hannover", 
   "nuremberg", "nurnberg", "nuernberg", "erlangen", "furth", "bremen", "essen", "dortmund", "duisburg",
@@ -1678,11 +1678,6 @@ type = "greenhouse"
 board = "pinterest"
 
 [[company]]
-name = "Amazon"
-type = "personio"
-account = "amazon"
-
-[[company]]
 name = "plancraft"
 type = "ashby"
 board = "plancraft"
@@ -2816,6 +2811,34 @@ search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit", "Workin
           "Werkstudent KI", "Werkstudent Data", "Praktikum KI", "Praktikum Data",
           # part-time jobs meant for students are often listed under these words instead
           "Studentenjob", "Studentische Hilfskraft", "Studierende", "Bachelorarbeit"]
+
+# EURES, the EU's own job portal: the public employment services of the EU/EEA and Switzerland.
+# Germany is left out (the Agency above covers it). Words are searched in titles; robots.txt asks for
+# 10 s between requests, so it is checked hourly. Only jobs created in the last 3 days count.
+[[company]]
+name = "EURES (EU job portal)"
+type = "eures"
+only_field = true
+published_days = 3
+check_every_minutes = 60
+search = ["internship", "intern", "working student", "werkstudent", "praktikum", "thesis", "stage", "stagiaire",
+          "stagiair", "afstudeer", "tirocinio", "practicas", "becario", "estagio", "praktyka", "staz", "praktik",
+          "harjoittelija", "trainee"]
+
+# Booking.com's own career site (iCIMS Jibe): newest 50 jobs; robots.txt asks for 5 s between requests.
+[[company]]
+name = "Booking.com"
+type = "jibe"
+url = "https://jobs.booking.com/booking/jobs"
+
+# Deutsche Telekom: its main career site loads jobs from /api, which its robots.txt forbids. Its
+# Eightfold site (telekom-growthhub) is allowed and lists part of its jobs (congstar, T-Systems, ...).
+[[company]]
+name = "Deutsche Telekom"
+type = "eightfold"
+url = "https://telekom-growthhub.eightfold.ai"
+domain = "telekom-growthhub.com"
+location = ["Germany", "Hungary", "Poland", "Czech Republic", "Slovakia", "Netherlands"]
 
 [[company]]
 name = "Slack"

@@ -16,7 +16,7 @@ from . import http
 from .config import Company, Config
 from .models import Job
 from .notify import Notifier, send_all
-from .sources import fetch_jobs, page_location
+from .sources import fetch_jobs, page_description, page_location
 from .store import Store
 
 log = logging.getLogger(__name__)
@@ -121,6 +121,20 @@ def is_due(company: Company, cfg: Config, last_checked: float | None, now: float
     return now - last_checked >= (every - cfg.interval_minutes / 2) * 60
 
 
+# Generic titles ("Werkstudent (m/w/d)") name no field; their pages are read for the description,
+# at most this many per run so a big new batch cannot cost hundreds of requests.
+DESCRIPTION_PAGES_PER_RUN = 30
+
+
+def _with_description(job: Job) -> Job:
+    """The job with its page's description as its category (so the field check can read it)."""
+    try:
+        text = page_description(job.url)
+    except Exception:  # noqa: BLE001 - a page that cannot be read leaves the job as it was
+        return job
+    return replace(job, category=text) if text else job
+
+
 def _with_page_location(job: Job) -> Job:
     """A new job with no location (some career sites list none) gets the one stated on its own page,
     so a job in the US is not sent as if it might be in Europe. One request, only for new matching jobs;
@@ -136,7 +150,7 @@ def _with_page_location(job: Job) -> Job:
 
 # These sources show only the newest jobs (20 per word in a SuccessFactors feed, 300 on SmartRecruiters).
 # When a job closes, an older one moves up into view: never seen by us, but not new.
-CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded"}
+CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded", "jibe"}
 OLD_JOB_DAYS = 21
 
 
@@ -166,7 +180,7 @@ def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> b
 # long ago, the job is likely a ghost job (always open, rarely filled), so it is not alerted.
 REPOST_MAX_DAYS = 30
 # Boards listing many employers: the same title there is usually another employer's job.
-MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow"}
+MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures"}
 
 
 def repost_age_days(store: Store, company: Company, job: Job, skip_ids: set[str],
@@ -189,7 +203,8 @@ LANE_BUDGET_SECONDS = 9 * 60
 _API_HOSTS = {"greenhouse": "boards-api.greenhouse.io", "lever": "api.lever.co", "ashby": "api.ashbyhq.com",
               "smartrecruiters": "api.smartrecruiters.com", "join": "join.com", "personio": "x.jobs.personio.de",
               "recruitee": "x.recruitee.com", "workable": "apply.workable.com",
-              "arbeitsagentur": "rest.arbeitsagentur.de", "arbeitnow": "www.arbeitnow.com"}
+              "arbeitsagentur": "rest.arbeitsagentur.de", "arbeitnow": "www.arbeitnow.com",
+              "eures": "europa.eu"}
 
 
 def company_lane(company: Company) -> tuple[str, float]:
@@ -215,6 +230,9 @@ def check_cost(company: Company) -> int:
         return terms * 2
     feeds = 1 + len([u for u in (o.get("more_urls") or []) if u])
     searched = "{search}" in str(o.get("url") or "") + str(o.get("payload") or "")
+    if t == "jibe":
+        from .sources import JIBE_PAGES
+        return int(o.get("max_pages") or JIBE_PAGES)
     pages = int(o.get("max_pages") or 10) if t == "embedded" and o.get("page_param") else 1
     return feeds * (terms if searched else 1) * pages
 
@@ -263,6 +281,7 @@ def company_groups(companies: list[Company], store: Store) -> dict[str, str]:
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                backoff: Backoff | None = None, force_all: bool = False) -> CheckResult:
     result = CheckResult()
+    pages_left = [DESCRIPTION_PAGES_PER_RUN]
     http.set_min_gap(cfg.request_gap_seconds)
     companies = [c for c in cfg.companies if c.enabled]
     if not companies:
@@ -335,6 +354,14 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                     continue
 
             matching = [j for j in new if company.filters.matches(j) and not is_old_posting(company, j)]
+            for j in new:
+                if (pages_left[0] > 0 and j.url and company.filters.needs_description(j)
+                        and not is_old_posting(company, j)):
+                    pages_left[0] -= 1
+                    described = _with_description(j)
+                    if company.filters.matches(described):
+                        log.info("Field found in the description: %s | %s", company.name, j.title)
+                        matching.append(described)
             matching = [j for j in (_with_page_location(j) for j in matching) if company.filters.location_ok(j.location)]
             new_ids = {j.id for j in new}
             fresh = []

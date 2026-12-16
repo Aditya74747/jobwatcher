@@ -106,6 +106,12 @@ def _detect_platform_page(url: str, page: str) -> Detected | None:
     origin = f"{parsed.scheme}://{parsed.netloc}"
     if re.search(r"pcw-(?:font)?cdn\.softgarden\.de", page):   # a career site built with softgarden
         return Detected("softgarden", "url", origin)
+    if "jibecdn.com" in page:   # an iCIMS Jibe career site; its job list is /<client>/jobs
+        m = re.search(r'href="(?:https?://[^/"]+)?/([a-z0-9-]+)/jobs"', page)
+        path = parsed.path.rstrip("/")
+        if not path.endswith("/jobs"):
+            path = f"/{m.group(1)}/jobs" if m else "/jobs"
+        return Detected("jibe", "url", origin + path)
     if "pcsx-data" in page:
         m = re.search(_Q + r"domain" + _Q + r"\s*:\s*" + _Q + r"([a-z0-9.\-]+)", page)
         if m:

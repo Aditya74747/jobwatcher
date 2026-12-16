@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -465,6 +466,58 @@ def test_eightfold(monkeypatch):
     assert jobs[0].url == "https://jobs.acme.com/careers/job/0" and jobs[0].location == "Munich, BY, DE"
 
 
+def test_jibe(monkeypatch):
+    urls = []
+    def fake(url):
+        urls.append(url)
+        page = int(url.split("page=")[1].split("&")[0])
+        items = [{"data": {"slug": str(page * 100 + i), "title": f"Intern {i}", "full_location": "Amsterdam, Netherlands",
+                           "posted_date": "2026-12-16T14:35:00+0000"}} for i in range(10 if page == 1 else 3)]
+        return {"totalCount": 13, "jobs": items}
+    monkeypatch.setattr(sources, "get_json", fake)
+    jobs = sources.fetch_jobs(company("jibe", url="https://jobs.booking.com/booking/jobs"))
+    assert len(jobs) == 13 and len(urls) == 2
+    assert urls[0].startswith("https://jobs.booking.com/api/jobs?page=1&sortBy=posted_date&descending=true")
+    assert jobs[0].url == "https://jobs.booking.com/booking/jobs/100" and jobs[0].location == "Amsterdam, Netherlands"
+
+
+def test_eures_keeps_only_jobs_created_lately_outside_germany(monkeypatch):
+    import time as _t
+    sent = []
+    now = _t.time() * 1000
+    def fake(url, payload):
+        sent.append(payload)
+        return {"numberRecords": 3, "jvs": [
+            {"id": "A1", "title": "Werkstudent", "creationDate": str(now - 3600_000), "locationMap": {"NL": ["NL32B"]},
+             "employer": "None", "description": "<p>Python &amp; machine learning team.</p>"},
+            {"id": "B2", "title": "Internship HR", "creationDate": str(now - 40 * 86_400_000),   # edited, not new
+             "locationMap": {"NL": [None]}, "employer": None, "description": ""},
+            {"id": "C3", "title": "Stage Data", "creationDate": str(now - 86_400_000), "locationMap": {"FR": []},
+             "employer": {"name": "Acme SA"}, "description": ""}]}
+    monkeypatch.setattr(sources, "post_json", fake)
+    jobs = sources.fetch_jobs(company("eures", search=["werkstudent"], published_days=3))
+    assert [j.id for j in jobs] == ["A1", "C3"]
+    assert "de" not in sent[0]["locationCodes"] and sent[0]["keywords"][0]["specificSearchCode"] == "TITLE"
+    assert jobs[0].location == "Netherlands" and jobs[0].employer == "" and "machine learning" in jobs[0].category
+    assert jobs[1].employer == "Acme SA" and jobs[1].url.endswith("/jv-details/C3?lang=en")
+
+
+def test_generic_titles_are_judged_by_their_description(monkeypatch):
+    # Item 5 (owner, 2026-12-16): "Werkstudent (m/w/d)" names no field; its description may.
+    page = """<script type="application/ld+json">{"@type": "JobPosting", "title": "Werkstudent (m/w/d)",
+      "description": "<p>Du entwickelst Machine-Learning-Modelle in Python.</p> Wir verarbeiten
+      personenbezogene Daten gemäß DSGVO."}</script><nav>Software Data Cloud</nav>"""
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    text = sources.page_description("https://x/job/1")
+    assert "Machine-Learning" in text and "personenbezogene" not in text and "Cloud" not in text
+    f = Filters(include=["werkstudent"], field=["machine learning", "data"], only_field=True)
+    generic = Job("1", "Werkstudent (m/w/d)", "https://x/job/1", "Berlin")
+    assert not f.matches(generic) and f.needs_description(generic)
+    assert f.matches(replace(generic, category=text))
+    assert not f.needs_description(Job("2", "Werkstudent Marketing", "u"))   # names its field: no page read
+    assert not f.needs_description(Job("3", "Senior Engineer", "u"))          # not a student job
+
+
 def test_phenom(monkeypatch):
     def page(jobs, total):
         import json as _j
@@ -675,7 +728,7 @@ NOT_STUDENT_TITLES = [
     "Senior Data Engineer", "Lehrling Elektrotechnik", "Apprentice Engineer", "Clinical Stage Lead",
     "Dualer Student Informatik", "Specialist Finance",
 ]
-EUROPE = ["München, Bayern", "Regensburg, BY, DE", "Berlin, DEU", "Wien, Österreich", "Zürich, Switzerland",
+EUROPE = ["München, Bayern", "Regensburg, BY, DE", "Oberhausen, NRW, DE", "Berlin, DEU", "Wien, Österreich", "Zürich, Switzerland",
           "Genève", "Amsterdam, Netherlands", "Paris, France", "Milano, Italia", "Madrid, Spain", "Kraków, Polska",
           "Praha, Česko", "Stockholm, Sverige", "København", "Remote", "Remote - EU", "Europe",
           "Lisboa, Portugal", "Bucharest, RO", "Porto, Portugal", "Athens, Greece", "Hannover"]

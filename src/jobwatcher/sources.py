@@ -892,6 +892,35 @@ def page_location(url: str) -> str:
     return ""
 
 
+_PRIVACY = re.compile(r"[^.!?]*(personal data|personenbezogen|datenschutz|data protection|privacy|gdpr|dsgvo"
+                      r"|donnees personnelles|cookies?)[^.!?]*[.!?]?", re.I)
+
+
+def page_description(url: str) -> str:
+    """The job's own description, read from its page: schema.org JobPosting data, else the page's
+    summary (meta description). Menus and footers are not read: they name fields on every page.
+    Sentences about data protection are dropped ("we process your personal data")."""
+    page = get_text(url)
+    text = ""
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            data = json.loads(block.strip(), strict=False)   # pages often break lines inside texts
+        except ValueError:
+            continue
+        for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
+            if isinstance(item, dict) and "JobPosting" in str(item.get("@type")):
+                text = " ".join(str(item.get(k) or "") for k in ("description", "qualifications", "responsibilities",
+                                                                   "skills", "occupationalCategory", "industry"))
+                break
+        if text:
+            break
+    if not text:
+        m = re.search(r'<meta[^>]+(?:name|property)="(?:og:)?description"[^>]+content="([^"]*)"', page, re.I)
+        text = m.group(1) if m else ""
+    text = html_lib.unescape(re.sub(r"<[^>]+>", " ", html_lib.unescape(text)))
+    return re.sub(r"\s+", " ", _PRIVACY.sub(" ", text)).strip()[:3000]
+
+
 # --- Any other page: collect links that look like job postings ------------
 
 DEFAULT_LINK_PATTERN = (
@@ -975,6 +1004,104 @@ def html(c: Company) -> list[Job]:
     return jobs
 
 
+# --- EURES: the EU's own job portal (public employment services of 31 countries) -------------------
+
+EURES_API = "https://europa.eu/eures/api/jv-searchengine/public/jv-search/search"
+EURES_JOB = "https://europa.eu/eures/portal/jv-se/jv-details/{id}?lang=en"
+# Germany is left out by default: nearly all its EURES jobs come from the Federal Employment Agency,
+# which is read directly (type "arbeitsagentur").
+EURES_COUNTRIES = ["at", "be", "bg", "hr", "cy", "cz", "dk", "ee", "fi", "fr", "gr", "hu", "ie", "is", "it",
+                   "lv", "li", "lt", "lu", "mt", "nl", "no", "pl", "pt", "ro", "sk", "si", "es", "se", "ch"]
+COUNTRY_NAMES = {"at": "Austria", "be": "Belgium", "bg": "Bulgaria", "hr": "Croatia", "cy": "Cyprus",
+                 "cz": "Czechia", "dk": "Denmark", "ee": "Estonia", "fi": "Finland", "fr": "France",
+                 "de": "Germany", "gr": "Greece", "el": "Greece", "hu": "Hungary", "ie": "Ireland",
+                 "is": "Iceland", "it": "Italy", "lv": "Latvia", "li": "Liechtenstein", "lt": "Lithuania",
+                 "lu": "Luxembourg", "mt": "Malta", "nl": "Netherlands", "no": "Norway", "pl": "Poland",
+                 "pt": "Portugal", "ro": "Romania", "sk": "Slovakia", "si": "Slovenia", "es": "Spain",
+                 "se": "Sweden", "ch": "Switzerland"}
+
+
+def eures(c: Company) -> list[Job]:
+    """Search words in job titles, newest first, in `countries` (default: the EU/EEA and Switzerland
+    without Germany). EURES re-dates old jobs when they are edited, so only jobs created in the last
+    `published_days` count. The description is kept as the job's category, so a generic title
+    ("Internship") can still match on its field. Its robots.txt asks for 10 s between requests."""
+    countries = [x for x in _as_list(c.options.get("countries")) if x] or EURES_COUNTRIES
+    days = float(c.options.get("published_days") or 3)
+    newest = datetime.now(timezone.utc).timestamp() * 1000 - days * 86_400_000
+    jobs: dict[str, Job] = {}
+    for term in [t for t in _search_terms(c) if t]:
+        payload = {"resultsPerPage": 50, "page": 1, "sortSearch": "MOST_RECENT",
+                   "keywords": [{"keyword": term, "specificSearchCode": "TITLE"}],
+                   "publicationPeriod": "LAST_WEEK" if days > 1 else "LAST_DAY",
+                   "occupationUris": [], "skillUris": [], "requiredExperienceCodes": [],
+                   "positionScheduleCodes": [], "sectorCodes": [], "educationAndQualificationLevelCodes": [],
+                   "positionOfferingCodes": [], "locationCodes": countries, "euresFlagCodes": [],
+                   "otherBenefitsCodes": [], "requiredLanguages": [], "minNumberPost": None,
+                   "sessionId": "jobwatcher"}
+        data = post_json(EURES_API, payload)
+        if not isinstance(data, dict) or "jvs" not in data:
+            raise FetchError("EURES answered without a job list (has the search moved?)")
+        for j in data.get("jvs") or []:
+            jid, created = str(j.get("id") or ""), j.get("creationDate")
+            try:
+                created = float(created)
+            except (TypeError, ValueError):
+                created = None
+            if not jid or jid in jobs or (created is not None and created < newest):
+                continue
+            places = []
+            for country in j.get("locationMap") or {}:
+                name = COUNTRY_NAMES.get(str(country).lower(), str(country))
+                if name not in places:
+                    places.append(name)
+            employer = j.get("employer")
+            if isinstance(employer, dict):
+                employer = employer.get("name") or ""
+            description = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", str(j.get("description") or ""))))
+            jobs[jid] = Job(id=jid, title=str(j.get("title") or "").strip(), url=EURES_JOB.format(id=jid),
+                            location=", ".join(places),
+                            posted=datetime.fromtimestamp(created / 1000, tz=timezone.utc).isoformat()
+                            if created else "",
+                            employer="" if re.fullmatch(r"(?i)\s*(none|null|n/?a|non renseign\w*|not specified|"
+                                                        r"nicht angegeben|onbekend|-)?\s*", str(employer or ""))
+                            else str(employer),
+                            category=description[:600], tags=term)
+    return list(jobs.values())
+
+
+# --- Jibe (iCIMS career sites: Booking.com, ...) ---------------------------------
+
+JIBE_PAGES = 5
+
+
+def jibe(c: Company) -> list[Job]:
+    """`url` is the site's job list, e.g. https://jobs.booking.com/booking/jobs; a job opens at
+    `url`/<slug>. The site's own /api/jobs lists the newest first, 10 per page."""
+    base = c.require("url").rstrip("/")
+    parts = urlparse(base)
+    api = f"{parts.scheme}://{parts.netloc}/api/jobs"
+    extra = str(c.options.get("params") or "")
+    jobs: list[Job] = []
+    for page in range(1, int(c.options.get("max_pages") or JIBE_PAGES) + 1):
+        data = get_json(f"{api}?page={page}&sortBy=posted_date&descending=true&internal=false"
+                        + (f"&{extra}" if extra else ""))
+        if not isinstance(data, dict) or "jobs" not in data:
+            raise FetchError(f"{api} is not a Jibe job list (has the site moved?)")
+        items = [j.get("data") or {} for j in data.get("jobs") or []]
+        for d in items:
+            slug = str(d.get("slug") or d.get("req_id") or "")
+            if not slug:
+                continue
+            place = str(d.get("full_location") or "") or ", ".join(
+                str(d[k]) for k in ("city", "state", "country") if d.get(k))
+            jobs.append(Job(id=slug, title=str(d.get("title") or "").strip(), url=f"{base}/{slug}",
+                            location=place, posted=str(d.get("posted_date") or "")))
+        if len(items) < 10 or page * 10 >= int(data.get("totalCount") or 0):
+            break
+    return jobs
+
+
 READERS = {
     "greenhouse": greenhouse,
     "lever": lever,
@@ -996,4 +1123,6 @@ READERS = {
     "onlyfy": onlyfy,
     "beesite": beesite,
     "html": html,
+    "jibe": jibe,
+    "eures": eures,
 }

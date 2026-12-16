@@ -251,6 +251,8 @@ def careers_link(company: Company) -> str:
         return "https://www.arbeitsagentur.de/jobsuche/suche?angebotsart=1&was=Werkstudent%20Informatik"
     if t == "phenom":
         return f"{str(o['url']).rstrip('/')}/search-results?keywords=Werkstudent"
+    if t == "eures":
+        return "https://europa.eu/eures/portal/jv-se/search?lang=en&keywordsEverywhere=internship"
     url = str(o.get("url", ""))
     if t == "beesite":   # the search address is an API; the jobs themselves open on the career site
         return "https://" + re.sub(r"^https?://", "", url).split("/")[0]

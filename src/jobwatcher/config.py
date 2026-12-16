@@ -17,11 +17,11 @@ from .models import Job
 DEFAULT_CONFIG = "config.toml"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "join",
-                "softgarden", "dvinci", "onlyfy", "beesite", "html")
+                "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).
-SEARCHABLE = ("workday", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur")
+SEARCHABLE = ("workday", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
 
 
 class ConfigError(Exception):
@@ -148,6 +148,18 @@ class Filters:
         if self._outside:
             return not self._outside.search(place)
         return False
+
+    def needs_description(self, job: Job) -> bool:
+        """True for a job that fails only because its title names no field ("Werkstudent (m/w/d)",
+        "Internship"): its description may show it is a data or software job."""
+        title = fold(job.title)
+        if not self.only_field or job.category or not self._field:
+            return False
+        if self._include and not self._include.search(title):
+            return False
+        if (self._exclude and self._exclude.search(title)) or (self._avoid and self._avoid.search(title)):
+            return False
+        return _is_generic(title, self._include) and not self.in_field(job) and self.location_ok(job.location)
 
     def matches(self, job: Job) -> bool:
         title = fold(job.title)

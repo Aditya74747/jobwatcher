@@ -29,7 +29,7 @@ Two goals rank above everything else:
 |---|---|
 | `cli.py` | All commands: `init add add-many remove detect discover verify companies-md check watch list export status test-notify` |
 | `config.py` | Loads `config.toml`; `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
-| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, join, softgarden, dvinci, onlyfy, beesite, html |
+| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, softgarden, dvinci, onlyfy, beesite, jibe, html |
 | `detect.py` | Works out the platform from a careers URL or page |
 | `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
 | `report.py` | `verify_company` (jobs load, jobs in Europe, a job link opens), run summary Markdown, `COMPANIES.md` |
@@ -39,7 +39,7 @@ Two goals rank above everything else:
 | `alert_text.py` | What each alert says, made to be read in two seconds by someone applying in a sprint: title `<kind emoji> <kind> · <employer>` (🎓 Thesis, 🔬 HiWi, 🧪 Internship, 💼 Werkstudent, 📌 other), then the job title, field (🤖 AI · 📊 Data · 💻 Software), 📍 place · 🏠 remote · 🕒 age, 🗓 start · ⏳ duration, 👥 openings, ⚠️ mandatory internship, ↻ recent repost. No "New job" wording (owner's choice) |
 | `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
 
-Tests: `uv run pytest` (about 127 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
+Tests: `uv run pytest` (about 130 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
 
 ## Data files
 
@@ -72,7 +72,14 @@ Tests: `uv run pytest` (about 127 tests, no network). Lint: `uvx ruff check src 
     - **Teamtailor:** `type = "rss"` with `https://NAME.teamtailor.com/jobs.rss`.
     - **Job search APIs that need a POST** (Schwarz Digits): `type = "embedded"` with `payload = '{"term":"{search}",...}'`.
     - **Not built:** umantis (no locations), coveto (its sites answer 401). **rexx:** its robots.txt disallows scripted clients, so don't read it unless the owner decides otherwise. BITE refuses with 403.
+9b. **EURES** (the EU's own job portal, all public employment services of the EU/EEA and Switzerland): `type = "eures"`, one company "EURES (EU job portal)". Public search API, no key: `POST https://europa.eu/eures/api/jv-searchengine/public/jv-search/search` (found in the portal's own scripts, 2026-12-16; 2.6 million jobs). Words are searched in titles (`specificSearchCode = "TITLE"`), newest first, 50 per word. EURES re-dates jobs when they're edited, so only jobs *created* in the last `published_days` count. Germany is left out (`countries` default): 96% of its EURES student jobs come from the Agency, which is read directly. robots.txt: `Crawl-delay: 10`, so it has its own 10 s lane and runs hourly. Europa content may be reused with the source credited; alerts link to the job on EURES. The description is kept as the job's category, so a generic title can match on its field. First test: 138 student jobs created in 3 days, 5 tech/data.
+9c. **Jibe** (iCIMS career sites, e.g. Booking.com): `type = "jibe"`, `url` = the site's job list (`https://jobs.booking.com/booking/jobs`). Its own `/api/jobs` lists the newest first, 10 per page; the newest 5 pages are read. `detect` recognises Jibe sites (`jibecdn.com` on the page). Booking's robots.txt asks for 5 s between requests: `http.SHARED_LANES` gives it its own lane. Put any other `crawl-delay` the same way.
 12. **Big commercial job boards** (StepStone, Indeed, LinkedIn, XING, Glassdoor): their terms forbid automated reading, so don't scrape them, not even for company names.
+12b. **Big employers checked on 2026-12-16** (owner's request: find free ways to their jobs):
+    - **Deutsche Telekom:** its main site loads jobs from `/api`, which robots.txt forbids. Its Eightfold site `telekom-growthhub.eightfold.ai` (domain `telekom-growthhub.com`) is allowed and lists part of its jobs (congstar, T-Systems, AI internships): watched as "Deutsche Telekom".
+    - **Not possible:** Google (robots.txt forbids its job search and job pages), Meta (robots.txt forbids any automated collection), Amazon (`amazon.jobs` robots.txt: `Disallow: /`), Spotify (its API is disallowed; its Lever board is empty), Microsoft (its Eightfold API answers "Please try again later", a refusal: leave it alone).
+    - **Netflix** answers only Eightfold's older `/api/apply/v2/jobs` (allowed) and has few EU jobs, none for students: not added.
+    - The "Amazon" Personio board was another company (3 London jobs) and was removed.
 13. **Sites that refuse or can't be read** (Bayer 403, Airbus and IBM bot checks, Microsoft 429, Telekom) are left alone. List them in `CAREER-SITES.md`.
 
 14. **Universities (HiWi jobs):** each runs its own site, so look for a feed first.
@@ -145,7 +152,8 @@ A round lasts as long as its **longest single-site queue**, because each site ge
   - `broad`: digital, tech/technology, e-commerce, SEO, CRM, simulation, modelling, optimization, automation, reporting, robotics, embedded, quantum… They count for `only_field` but do **not** rescue an `avoid` job, so "Production Technology Assembly" and "HR Digital Transformation" stay out.
   - Measured on one day of the `state` DB: 475 more student jobs in Europe pass (e.g. "Stage Ingénieur – Solutions IA", "Salesforce Center of Excellence", "Tech Advisory", "Quantum Compilation Intern"). To find new missing words, list the jobs `matches` drops and count their title words.
 - **German compounds** (owner's report, 2026-12-16): AI and data hide inside longer words: Stammdatenmanagement, Geodaten, Sensordaten, Sprachmodelle, Multi-Agenten, "mit Künstlicher Intelligenz", "maschinelles Lernen". They're listed one by one in `field`; never use "*daten" (matches Kandidaten, Soldaten) or "daten*" (matches Datenschutz, a legal job).
-- **Part-time student jobs:** a title needs a student word; "studienbegleitend" counts. Plain "Teilzeit", "Aushilfe" or "Minijob" don't: in the data those were regular staff jobs ("Senior Data Architect, part-time"). The Agency is also searched for "Studentenjob", "Studentische Hilfskraft", "Studierende" and "Bachelorarbeit", which is how part-time jobs for students are often listed there. Job descriptions aren't read: most sources list titles only, and opening every job would multiply requests.
+- **Generic titles** (owner's request, 2026-12-16): a student job whose title names no field ("Werkstudent (m/w/d)", "Internship") and fails `only_field` gets its page opened once (`page_description`): the description from the page's schema.org `JobPosting` data, else its meta description. Menus and footers are never read, and sentences about data protection are dropped, because they name "data" and "software" on every page. At most `DESCRIPTION_PAGES_PER_RUN` = 30 pages per run. EURES gives the description in its results, so no page is opened there.
+- **Part-time student jobs:** a title needs a student word; "studienbegleitend" counts. Plain "Teilzeit", "Aushilfe" or "Minijob" don't: in the data those were regular staff jobs ("Senior Data Architect, part-time"). The Agency is also searched for "Studentenjob", "Studentische Hilfskraft", "Studierende" and "Bachelorarbeit", which is how part-time jobs for students are often listed there. Descriptions are read only for generic titles (see above): opening every job would multiply requests.
 - **A company's own name is not a field word:** "sap" is a field word, so every SAP title used to pass. `Filters.own_name` removes the name from the title before the field check.
 - **Agency search words** (`tags`) count as a field match only when neither title nor occupation is in `avoid`.
 - **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").

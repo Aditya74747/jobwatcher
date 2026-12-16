@@ -121,6 +121,9 @@ SHARED_LANES = {
     ".onlyfy.jobs": ("onlyfy", None),
     ".teamtailor.com": ("teamtailor", None),
     ".app.beesite.de": ("beesite", None),
+    # Sites whose robots.txt asks for a longer gap (crawl-delay).
+    "jobs.booking.com": ("jobs.booking.com", 5.0),
+    "europa.eu": ("eures", 10.0),
     # Stellenticket: one server behind about 20 university job portals; parallel requests to
     # several of them earned HTTP 429 on 2026-12-15. One lane, 5 s apart.
     "stellenticket.de": ("stellenticket", 5.0),
