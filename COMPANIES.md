@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-16 12:33 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-16 12:54 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -945,6 +945,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Howspace | rss | [howspace.teamtailor.com/jobs.rss](https://howspace.teamtailor.com/jobs.rss) |  |
 | HpH Institut für Pathologie und Hämatopathologie Hamburg | personio | [mvz-hph.jobs.personio.de](https://mvz-hph.jobs.personio.de) |  |
 | HQ Capital | personio | [hq-capital-deutschland-gmbh.jobs.personio.de](https://hq-capital-deutschland-gmbh.jobs.personio.de) |  |
+| HR Dpt. | smartrecruiters | [jobs.smartrecruiters.com/HRDpt](https://jobs.smartrecruiters.com/HRDpt) |  |
 | HR WORKS | recruitee | [hrworks.recruitee.com](https://hrworks.recruitee.com) |  |
 | HSE | recruitee | [hse.recruitee.com](https://hse.recruitee.com) |  |
 | Huawei Europe | rss | [huaweidusseldorf-1719303222.teamtailor.com/jobs.rss](https://huaweidusseldorf-1719303222.teamtailor.com/jobs.rss) |  |
@@ -1169,6 +1170,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | KS Large Bore Pistons Group | softgarden | [ks-lbp.softgarden.io/de/vacancies](https://ks-lbp.softgarden.io/de/vacancies) |  |
 | Kubota Brabender Technologie GmbH | softgarden | [brabender-tech.softgarden.io/de/vacancies](https://brabender-tech.softgarden.io/de/vacancies) |  |
 | KUKA | rss | [jobs.kuka.com/search/?q=Werkstudent](https://jobs.kuka.com/search/?q=Werkstudent) |  |
+| KULT - OLYMP & HADES | recruitee | [kultolymphades.recruitee.com](https://kultolymphades.recruitee.com) |  |
 | kununu | greenhouse | [job-boards.greenhouse.io/kununu](https://job-boards.greenhouse.io/kununu) |  |
 | Kuro | ashby | [jobs.ashbyhq.com/kuro](https://jobs.ashbyhq.com/kuro) |  |
 | KWS Group | rss | [jobs.kws.com/search/?q=Werkstudent](https://jobs.kws.com/search/?q=Werkstudent) |  |

@@ -11980,3 +11980,13 @@ account = "millerundmeier"
 name = "Bugenhagen Berufsbildungswerk"
 type = "softgarden"
 url = "https://bugenhagen.softgarden.io"
+
+[[company]]
+name = "HR Dpt."
+type = "smartrecruiters"
+company = "HRDpt"
+
+[[company]]
+name = "KULT - OLYMP & HADES"
+type = "recruitee"
+account = "kultolymphades"
