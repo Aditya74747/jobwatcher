@@ -201,7 +201,7 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         lines += ["", f"Retired, not checked (no matching student job in 60 days; `jobwatcher prune` removes them): "
                       f"{', '.join(result.retired)}"]
     if getattr(result, "deferred", None):
-        lines += ["", f"Waiting for the next round (each site gets at most 9 minutes per round): {len(result.deferred)} companies"]
+        lines += ["", f"Waiting for the next round (each site gets at most 9 minutes per round, and no new check starts after 10½ minutes): {len(result.deferred)} companies"]
     if getattr(result, "not_due", None):
         lines += ["", f"Checked less often (heavy sites), not due this round: {len(result.not_due)} companies"]
     requests, refusals = http_stats()

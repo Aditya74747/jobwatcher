@@ -237,6 +237,16 @@ def check_cost(company: Company) -> int:
     return feeds * (terms if searched else 1) * pages
 
 
+# A hard stop for the whole round, whatever slows it (slow or timing-out sites, location and
+# description pages): past this share of the interval, companies not yet started wait for the next
+# round, where they go first. On 2026-12-16 one round's check took 20 minutes despite the budgets.
+ROUND_LIMIT_SHARE = 0.7
+
+
+class _TooLate(Exception):
+    """The round's time is up; this company is checked next round."""
+
+
 def within_budget(companies: list[Company], groups: dict[str, str], last: dict[str, float],
                   budget: float = LANE_BUDGET_SECONDS) -> tuple[list[Company], list[Company]]:
     """Split due companies into (check now, next round): per lane, active companies first, then the
@@ -307,12 +317,22 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
     last_seen = store.last_checked()
     # Shuffle so no site is always first in line; fetch in parallel, save and alert one at a time.
     random.shuffle(companies)
+    deadline = None if force_all else time.monotonic() + cfg.interval_minutes * 60 * ROUND_LIMIT_SHARE
+
+    def fetch_in_time(c: Company) -> list[Job]:
+        if deadline is not None and time.monotonic() > deadline:
+            raise _TooLate()
+        return fetch_jobs(c)
+
     with ThreadPoolExecutor(max_workers=min(cfg.max_parallel, len(companies))) as pool:
-        futures = {pool.submit(fetch_jobs, c): c for c in companies}
+        futures = {pool.submit(fetch_in_time, c): c for c in companies}
         for fut in as_completed(futures):
             company = futures[fut]
             try:
                 jobs = fut.result()
+            except _TooLate:
+                result.deferred.append(company.name)   # not marked checked: first in line next round
+                continue
             except Exception as e:  # noqa: BLE001 - one broken site must not stop the rest
                 # Count the attempt too, so a failing heavy site is still tried only every N minutes.
                 store.mark_checked(company.name, time.time())

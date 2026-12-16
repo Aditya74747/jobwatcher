@@ -282,6 +282,22 @@ def test_failing_site_does_not_stop_others(tmp_path, monkeypatch):
     store.close()
 
 
+def test_a_round_stops_starting_checks_when_its_time_is_up(tmp_path, monkeypatch):
+    # 2026-12-16: one round took 20 minutes despite the per-site budgets (slow replies aren't counted).
+    import jobwatcher.watcher as w
+    path = write_config(tmp_path)
+    path.write_text(path.read_text() + '\n[[company]]\nname = "Beta"\ntype = "lever"\nsite = "beta"\n')
+    cfg = load(path)
+    store = Store(cfg.database)
+    monkeypatch.setattr(w, "ROUND_LIMIT_SHARE", 0.0)            # time is up at once
+    monkeypatch.setattr(w, "fetch_jobs", lambda c: [Job("x", "Dev", "u")])
+    result = check_once(cfg, store, [])
+    assert sorted(result.deferred) == ["Acme", "Beta"] and result.baselined == {}
+    assert store.last_checked() == {}                              # still due: first in line next round
+    assert check_once(cfg, store, [], force_all=True).baselined == {"Acme": 1, "Beta": 1}  # no limit
+    store.close()
+
+
 def test_config_errors(tmp_path):
     path = tmp_path / "c.toml"
     path.write_text('[[company]]\nname = "X"\ntype = "monster"\n')
