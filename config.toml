@@ -9324,3 +9324,438 @@ company = "Advens"
 name = "carbmee"
 type = "personio"
 account = "carbmee"
+
+[[company]]
+name = "Munich Electrification"
+type = "ashby"
+board = "munich-electrification"
+
+[[company]]
+name = "Neural Frames"
+type = "ashby"
+board = "neuralframes"
+
+[[company]]
+name = "NieuweStroom"
+type = "rss"
+url = "https://nieuwestroom.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "MORE MONEY MORE LOVE"
+type = "join"
+company = "moremoneymorelove"
+
+[[company]]
+name = "No Isolation"
+type = "rss"
+url = "https://noisolation.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "NOBEARS"
+type = "recruitee"
+account = "nobears"
+
+[[company]]
+name = "Nuitée"
+type = "greenhouse"
+board = "nuitee"
+
+[[company]]
+name = "OCA GLOBAL"
+type = "rss"
+url = "https://ocaglobal.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Chrono24"
+type = "personio"
+account = "chrono24"
+
+[[company]]
+name = "Orcrist Technologies GmbH"
+type = "greenhouse"
+board = "orcristtechnologies"
+
+[[company]]
+name = "Nickel"
+type = "join"
+company = "nickel"
+
+[[company]]
+name = "Pasqal"
+type = "rss"
+url = "https://pasqal.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Payplug"
+type = "rss"
+url = "https://payplug.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "PcComponentes"
+type = "rss"
+url = "https://pccomponentes.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Pelico"
+type = "ashby"
+board = "pelico"
+
+[[company]]
+name = "Omnisent"
+type = "join"
+company = "omnisent"
+
+[[company]]
+name = "COMPREDICT"
+type = "personio"
+account = "compredict"
+
+[[company]]
+name = "PharmaPartners"
+type = "recruitee"
+account = "pharmapartners"
+
+[[company]]
+name = "Organifarms"
+type = "join"
+company = "organifarms"
+
+[[company]]
+name = "Powens Group"
+type = "rss"
+url = "https://powens.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Powerdot"
+type = "greenhouse"
+board = "powerdot"
+
+[[company]]
+name = "Polène Paris"
+type = "ashby"
+board = "polene-paris"
+
+[[company]]
+name = "Premista"
+type = "rss"
+url = "https://premista.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Prisma Media"
+type = "rss"
+url = "https://prismamedia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Artelia"
+type = "smartrecruiters"
+company = "Artelia"
+
+[[company]]
+name = "Propelling Tech"
+type = "rss"
+url = "https://propellingtech.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "PubNub"
+type = "greenhouse"
+board = "pubnub"
+
+[[company]]
+name = "PVcase"
+type = "recruitee"
+account = "pvcase"
+
+[[company]]
+name = "Placetel"
+type = "join"
+company = "placetel"
+
+[[company]]
+name = "Plantura"
+type = "join"
+company = "plantura"
+
+[[company]]
+name = "Quooker"
+type = "recruitee"
+account = "quooker"
+
+[[company]]
+name = "RebelsAI"
+type = "recruitee"
+account = "rebelsai"
+
+[[company]]
+name = "Rewire"
+type = "recruitee"
+account = "rewire"
+
+[[company]]
+name = "Rentman"
+type = "ashby"
+board = "rentman"
+
+[[company]]
+name = "Ridder"
+type = "rss"
+url = "https://ridder.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Predium"
+type = "join"
+company = "predium"
+
+[[company]]
+name = "Rhythm Pharmaceuticals Inc."
+type = "greenhouse"
+board = "rhythmpharmaceuticals"
+
+[[company]]
+name = "Prenomics"
+type = "join"
+company = "prenomics"
+
+[[company]]
+name = "RTB House"
+type = "greenhouse"
+board = "rtbhouse"
+
+[[company]]
+name = "Rubix France"
+type = "rss"
+url = "https://rubixfrance.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Réseau DEF"
+type = "rss"
+url = "https://reseau-def.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "PureLink GmbH"
+type = "join"
+company = "purelink"
+
+[[company]]
+name = "Ayming"
+type = "smartrecruiters"
+company = "Ayming"
+
+[[company]]
+name = "deveritec GmbH"
+type = "personio"
+account = "deveritec-gmbh"
+
+[[company]]
+name = "Sanitas"
+type = "rss"
+url = "https://sanitas.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Samlino Group"
+type = "greenhouse"
+board = "samlino"
+
+[[company]]
+name = "SARAWAK FRANCE"
+type = "rss"
+url = "https://sarawakfrance.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "relyon AG"
+type = "join"
+company = "relyon"
+
+[[company]]
+name = "Schuberg Philis"
+type = "greenhouse"
+board = "schubergphilis"
+
+[[company]]
+name = "Right Search"
+type = "join"
+company = "right-search"
+
+[[company]]
+name = "Seedtag"
+type = "rss"
+url = "https://seedtag.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Believe"
+type = "smartrecruiters"
+company = "Believe"
+
+[[company]]
+name = "S.M.A.R.T.S Engineering GmbH"
+type = "join"
+company = "smarts-engineering"
+
+[[company]]
+name = "ShiftKey"
+type = "ashby"
+board = "shiftkey"
+
+[[company]]
+name = "Smart Santé Conseil"
+type = "rss"
+url = "https://smartsanteconseil.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "SKR Reisen"
+type = "ashby"
+board = "skr-reisen"
+
+[[company]]
+name = "SmartFaster"
+type = "recruitee"
+account = "smartfaster"
+
+[[company]]
+name = "Sparteo"
+type = "rss"
+url = "https://sparteo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Seppelec"
+type = "join"
+company = "seppelec"
+
+[[company]]
+name = "Stratio"
+type = "rss"
+url = "https://stratio.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Strukton"
+type = "rss"
+url = "https://strukton.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "SYCLEF"
+type = "rss"
+url = "https://syclef.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Sunday Natural"
+type = "ashby"
+board = "sunday-natural"
+
+[[company]]
+name = "Surfshark"
+type = "ashby"
+board = "surfshark"
+
+[[company]]
+name = "Entrix"
+type = "personio"
+account = "entrix"
+
+[[company]]
+name = "TensorOps"
+type = "greenhouse"
+board = "tensorops"
+
+[[company]]
+name = "Thinkwise"
+type = "recruitee"
+account = "thinkwise"
+
+[[company]]
+name = "exmox"
+type = "personio"
+account = "exmox-gmbh"
+
+[[company]]
+name = "Timeleft"
+type = "greenhouse"
+board = "timeleft"
+
+[[company]]
+name = "Top Doctors"
+type = "rss"
+url = "https://topdoctors.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Touch in Touch"
+type = "rss"
+url = "https://touchintouch.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Training Orchestra"
+type = "rss"
+url = "https://trainingorchestra.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Trustpair"
+type = "rss"
+url = "https://trustpair.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Turba Labs"
+type = "greenhouse"
+board = "turbalabs"
+
+[[company]]
+name = "Ubiquiti Inc."
+type = "greenhouse"
+board = "ubiquiti"
+
+[[company]]
+name = "Universe"
+type = "ashby"
+board = "universe"
+
+[[company]]
+name = "Uriach"
+type = "rss"
+url = "https://uriach.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Superside"
+type = "lever"
+site = "superside"
+
+[[company]]
+name = "Van Oers"
+type = "recruitee"
+account = "vanoers"
+
+[[company]]
+name = "TradeLink"
+type = "join"
+company = "tradelink"
+
+[[company]]
+name = "Vonage"
+type = "greenhouse"
+board = "vonage"
+
+[[company]]
+name = "WAM Global"
+type = "rss"
+url = "https://wamglobal.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Fourvenues"
+type = "personio"
+account = "fourvenues"
+
+[[company]]
+name = "Whitevision"
+type = "recruitee"
+account = "whitevision"
+
+[[company]]
+name = "WeScale"
+type = "ashby"
+board = "wescale"
+
+[[company]]
+name = "Valcon"
+type = "join"
+company = "valcon"
+
+[[company]]
+name = "Young Colfield"
+type = "recruitee"
+account = "youngcolfield"
