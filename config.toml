@@ -12075,3 +12075,428 @@ url = "https://hanse-haus-karriere.softgarden.io"
 name = "ARX Robotics"
 type = "greenhouse"
 board = "arxroboticsgmbh"
+
+[[company]]
+name = "KOSTAL Group"
+type = "smartrecruiters"
+company = "KOSTALGroup"
+
+[[company]]
+name = "Woven by Toyota"
+type = "lever"
+site = "woven-by-toyota"
+
+[[company]]
+name = "Alpaca"
+type = "greenhouse"
+board = "alpaca"
+
+[[company]]
+name = "OpenSesame"
+type = "greenhouse"
+board = "opensesame"
+
+[[company]]
+name = "The Trade Desk"
+type = "greenhouse"
+board = "thetradedesk"
+
+[[company]]
+name = "Oscar Health"
+type = "greenhouse"
+board = "oscar"
+
+[[company]]
+name = "Sleep Doctor"
+type = "greenhouse"
+board = "sleepdoctor"
+
+[[company]]
+name = "SK hynix memory solutions America Inc."
+type = "greenhouse"
+board = "skhynixmemorysolutionsamericainc"
+
+[[company]]
+name = "Sono Bello"
+type = "greenhouse"
+board = "sonobello"
+
+[[company]]
+name = "ALTEN Technology USA"
+type = "greenhouse"
+board = "altentechnologyusa"
+
+[[company]]
+name = "Voyager Technologies, Inc."
+type = "greenhouse"
+board = "voyagertechnologiesinc"
+
+[[company]]
+name = "Cadence Solutions"
+type = "greenhouse"
+board = "solutions"
+
+[[company]]
+name = "LeoLabs, Inc."
+type = "greenhouse"
+board = "leolabsinc"
+
+[[company]]
+name = "Sparksoft Corporation"
+type = "greenhouse"
+board = "sparksoftcorporation"
+
+[[company]]
+name = "Horizon Trading Solutions"
+type = "greenhouse"
+board = "horizontradingsolutions"
+
+[[company]]
+name = "Cortica - Neurodevelopmental"
+type = "greenhouse"
+board = "allcareers"
+
+[[company]]
+name = "Baltimore Orioles"
+type = "greenhouse"
+board = "baltimoreorioles"
+
+[[company]]
+name = "Pathward, N.A."
+type = "greenhouse"
+board = "pathward"
+
+[[company]]
+name = "DH Pace"
+type = "greenhouse"
+board = "dhpace"
+
+[[company]]
+name = "Muon Space"
+type = "greenhouse"
+board = "muonspace"
+
+[[company]]
+name = "Compeer Financial"
+type = "greenhouse"
+board = "compeerfinancial"
+
+[[company]]
+name = "Podium"
+type = "greenhouse"
+board = "podium81"
+
+[[company]]
+name = "United Talent Agency"
+type = "ashby"
+board = "united-talent-agency"
+
+[[company]]
+name = "F. Schumacher & Co."
+type = "greenhouse"
+board = "fschumacherco"
+
+[[company]]
+name = "Testlio"
+type = "greenhouse"
+board = "testlio"
+
+[[company]]
+name = "EōS Fitness"
+type = "greenhouse"
+board = "eosfitness"
+
+[[company]]
+name = "GuidePoint Security"
+type = "greenhouse"
+board = "guidepointsecurity"
+
+[[company]]
+name = "PagerDuty"
+type = "greenhouse"
+board = "pagerduty"
+
+[[company]]
+name = "BTI360 Website"
+type = "greenhouse"
+board = "bti36021"
+
+[[company]]
+name = "Gotion, Inc."
+type = "greenhouse"
+board = "gotion"
+
+[[company]]
+name = "Astro Mechanica"
+type = "ashby"
+board = "astro-mechanica"
+
+[[company]]
+name = "Mill"
+type = "greenhouse"
+board = "mill"
+
+[[company]]
+name = "LILT (Production)"
+type = "ashby"
+board = "lilt-production"
+
+[[company]]
+name = "Two Six Technologies"
+type = "greenhouse"
+board = "twosixtechnologies"
+
+[[company]]
+name = "Rocket Lab Corporation"
+type = "greenhouse"
+board = "rocketlab"
+
+[[company]]
+name = "Bluestaq US External"
+type = "greenhouse"
+board = "bluestaq"
+
+[[company]]
+name = "Illumio"
+type = "ashby"
+board = "illumio"
+
+[[company]]
+name = "Rothera"
+type = "greenhouse"
+board = "rotheramarketsllc"
+
+[[company]]
+name = "Rise8"
+type = "greenhouse"
+board = "rise8"
+
+[[company]]
+name = "Alarm.com"
+type = "greenhouse"
+board = "alarmcom"
+
+[[company]]
+name = "Anduril Industries"
+type = "greenhouse"
+board = "andurilindustries"
+
+[[company]]
+name = "Keyfactor, Inc."
+type = "greenhouse"
+board = "keyfactorinc"
+
+[[company]]
+name = "Sandstone Care"
+type = "greenhouse"
+board = "sandstonecare"
+
+[[company]]
+name = "Mistral"
+type = "ashby"
+board = "mistral.ai"
+
+[[company]]
+name = "Focused"
+type = "ashby"
+board = "focused"
+
+[[company]]
+name = "Critical Mass"
+type = "greenhouse"
+board = "criticalmass"
+
+[[company]]
+name = "Instead"
+type = "greenhouse"
+board = "instead"
+
+[[company]]
+name = "Riverside Natural Foods Ltd."
+type = "greenhouse"
+board = "riversidenaturalfoodsltd"
+
+[[company]]
+name = "QuEra Computing, Inc."
+type = "greenhouse"
+board = "queracomputinginc"
+
+[[company]]
+name = "Veeam Software"
+type = "greenhouse"
+board = "veeamsoftware"
+
+[[company]]
+name = "VSC Fire & Security"
+type = "greenhouse"
+board = "vscfiresecurityinc"
+
+[[company]]
+name = "Horizon3"
+type = "ashby"
+board = "horizon3ai"
+
+[[company]]
+name = "Lumos"
+type = "greenhouse"
+board = "lumosfiber"
+
+[[company]]
+name = "EQT Corporation"
+type = "greenhouse"
+board = "eqtcorporation"
+
+[[company]]
+name = "Real-Time Innovations"
+type = "greenhouse"
+board = "rti"
+
+[[company]]
+name = "WorldStrides"
+type = "greenhouse"
+board = "world4822stri986des"
+
+[[company]]
+name = "Teya"
+type = "ashby"
+board = "teya"
+
+[[company]]
+name = "Butternut Box"
+type = "greenhouse"
+board = "butternutbox"
+
+[[company]]
+name = "Point72"
+type = "greenhouse"
+board = "point72"
+
+[[company]]
+name = "Duetto Research"
+type = "greenhouse"
+board = "duettoresearch"
+
+[[company]]
+name = "Zilch"
+type = "ashby"
+board = "zilch"
+
+[[company]]
+name = "Sierra"
+type = "ashby"
+board = "sierra"
+
+[[company]]
+name = "Trading212"
+type = "ashby"
+board = "trading212"
+
+[[company]]
+name = "AMAROK"
+type = "greenhouse"
+board = "amarok"
+
+[[company]]
+name = "Man Group"
+type = "greenhouse"
+board = "mangroup"
+
+[[company]]
+name = "Klaviyo"
+type = "ashby"
+board = "f40d14d9-07f4-403d-802b-37453deccf0a"
+
+[[company]]
+name = "impact.com"
+type = "greenhouse"
+board = "impact"
+
+[[company]]
+name = "iCapital"
+type = "greenhouse"
+board = "icapitalnetwork"
+
+[[company]]
+name = "Workstream"
+type = "greenhouse"
+board = "workstream"
+
+[[company]]
+name = "Rivian and Volkswagen Group Technologies"
+type = "ashby"
+board = "rivianvw.tech"
+
+[[company]]
+name = "Baringa"
+type = "greenhouse"
+board = "baringa"
+
+[[company]]
+name = "Onapsis"
+type = "greenhouse"
+board = "onapsis"
+
+[[company]]
+name = "IonQ"
+type = "greenhouse"
+board = "ionq"
+
+[[company]]
+name = "Lucid Motors"
+type = "greenhouse"
+board = "lucidmotors"
+
+[[company]]
+name = "WPP"
+type = "greenhouse"
+board = "wpp"
+
+[[company]]
+name = "Signifyd"
+type = "greenhouse"
+board = "signifyd95"
+
+[[company]]
+name = "Blueprint Technologies"
+type = "greenhouse"
+board = "bpcs"
+
+[[company]]
+name = "Zone 5 Technologies"
+type = "greenhouse"
+board = "zone5technologies"
+
+[[company]]
+name = "Generate"
+type = "ashby"
+board = "generate"
+
+[[company]]
+name = "Uber Freight"
+type = "greenhouse"
+board = "uberfreight"
+
+[[company]]
+name = "Justworks"
+type = "greenhouse"
+board = "justworks"
+
+[[company]]
+name = "Geospatial Consulting Group International (geocgi)"
+type = "greenhouse"
+board = "geocgi"
+
+[[company]]
+name = "Vailexa"
+type = "greenhouse"
+board = "vailexa"
+
+[[company]]
+name = "Path Robotics"
+type = "greenhouse"
+board = "pathrobotics"
+
+[[company]]
+name = "Unlimited Technology"
+type = "greenhouse"
+board = "unlimitedtechnology"
