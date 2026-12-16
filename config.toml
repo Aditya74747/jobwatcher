@@ -9759,3 +9759,428 @@ company = "valcon"
 name = "Young Colfield"
 type = "recruitee"
 account = "youngcolfield"
+
+[[company]]
+name = "Zenseact"
+type = "rss"
+url = "https://zenseact.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ZEAL Network SE"
+type = "ashby"
+board = "zeal-network"
+
+[[company]]
+name = "WE BUILD AI"
+type = "join"
+company = "we-build-ai"
+
+[[company]]
+name = "WEEWOO"
+type = "join"
+company = "weewoo"
+
+[[company]]
+name = "Werfen"
+type = "join"
+company = "werfen"
+
+[[company]]
+name = "Altruan GmbH"
+type = "join"
+company = "altruan"
+
+[[company]]
+name = "EasyVista"
+type = "smartrecruiters"
+company = "EasyVista"
+
+[[company]]
+name = "Endava"
+type = "smartrecruiters"
+company = "Endava"
+
+[[company]]
+name = "IP Dynamics GmbH"
+type = "personio"
+account = "ip-dynamics-gmbh"
+
+[[company]]
+name = "Jung von Matt"
+type = "personio"
+account = "jungvonmatt"
+
+[[company]]
+name = "EMnify GmbH"
+type = "greenhouse"
+board = "emnify"
+
+[[company]]
+name = "KlickPiloten"
+type = "personio"
+account = "klickpiloten"
+
+[[company]]
+name = "Markant Gruppe"
+type = "rss"
+url = "https://markant.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "PAUL Tech AG"
+type = "join"
+company = "paul-tech"
+
+[[company]]
+name = "Legalhero"
+type = "personio"
+account = "legalhero"
+
+[[company]]
+name = "Legartis"
+type = "personio"
+account = "legartis"
+
+[[company]]
+name = "Niologic GmbH"
+type = "join"
+company = "niologic"
+
+[[company]]
+name = "Meetingselect"
+type = "personio"
+account = "meetingselect"
+
+[[company]]
+name = "Merantix Momentum"
+type = "personio"
+account = "merantix-momentum"
+
+[[company]]
+name = "Messe Friedrichshafen GmbH"
+type = "personio"
+account = "messe-friedrichshafen-gmbh"
+
+[[company]]
+name = "MESSRING GmbH"
+type = "personio"
+account = "messring"
+
+[[company]]
+name = "twomynds GmbH"
+type = "join"
+company = "twomynds"
+
+[[company]]
+name = "Omnora"
+type = "personio"
+account = "omnora"
+
+[[company]]
+name = "Outdooractive"
+type = "personio"
+account = "outdooractive"
+
+[[company]]
+name = "P3 Security GmbH"
+type = "personio"
+account = "p3-security"
+
+[[company]]
+name = "Infinity Quest"
+type = "smartrecruiters"
+company = "InfinityQuest"
+
+[[company]]
+name = "Peter Park"
+type = "personio"
+account = "peter-park"
+
+[[company]]
+name = "Prosperity"
+type = "personio"
+account = "prosperity"
+
+[[company]]
+name = "Revelane"
+type = "personio"
+account = "revelane"
+
+[[company]]
+name = "Rottendorf Pharma"
+type = "personio"
+account = "rottendorf-pharma-gmbh"
+
+[[company]]
+name = "Le Collectionist"
+type = "smartrecruiters"
+company = "LeCollectionist"
+
+[[company]]
+name = "Scholt Energy"
+type = "personio"
+account = "scholtenergy"
+
+[[company]]
+name = "segmenta"
+type = "personio"
+account = "segmenta"
+
+[[company]]
+name = "Soltec"
+type = "personio"
+account = "soltec"
+
+[[company]]
+name = "Natixis in Portugal"
+type = "smartrecruiters"
+company = "NatixisInPortugal"
+
+[[company]]
+name = "New-slot Recrutement"
+type = "smartrecruiters"
+company = "NewslotRecrutement"
+
+[[company]]
+name = "Nexity"
+type = "smartrecruiters"
+company = "Nexity"
+
+[[company]]
+name = "WaveSix"
+type = "personio"
+account = "wavesix"
+
+[[company]]
+name = "Yarowa"
+type = "personio"
+account = "yarowa"
+
+[[company]]
+name = "LaVita"
+type = "personio"
+account = "lavita-gmbh"
+
+[[company]]
+name = "BCM Solutions GmbH"
+type = "personio"
+account = "bcm-solutions-gmbh"
+
+[[company]]
+name = "Salomon"
+type = "smartrecruiters"
+company = "Salomon"
+
+[[company]]
+name = "SEPTEO"
+type = "smartrecruiters"
+company = "SEPTEO"
+
+[[company]]
+name = "MODULAT LEASING AG"
+type = "personio"
+account = "modulat-leasing"
+
+[[company]]
+name = "SOCOTEC"
+type = "smartrecruiters"
+company = "SOCOTEC"
+
+[[company]]
+name = "Software Mind"
+type = "smartrecruiters"
+company = "SoftwareMind"
+
+[[company]]
+name = "NAVAX Software"
+type = "personio"
+account = "navax-software"
+
+[[company]]
+name = "emvion"
+type = "personio"
+account = "emvion"
+
+[[company]]
+name = "FELD M GmbH"
+type = "personio"
+account = "feld-m"
+
+[[company]]
+name = "UNOWHY"
+type = "smartrecruiters"
+company = "UNOWHY"
+
+[[company]]
+name = "Finetech GmbH & Co. KG"
+type = "personio"
+account = "finetech"
+
+[[company]]
+name = "YOGI TEA GmbH"
+type = "personio"
+account = "yogi-tea-gmbh"
+
+[[company]]
+name = "Variosystems"
+type = "smartrecruiters"
+company = "VariosystemsAG"
+
+[[company]]
+name = "DYMATRIX GmbH"
+type = "personio"
+account = "dymatrix"
+
+[[company]]
+name = "Vyoma GmbH"
+type = "personio"
+account = "vyoma-gmbh"
+
+[[company]]
+name = "Deinzer + Weyland GmbH"
+type = "personio"
+account = "deinzer-weyland-gmbh"
+
+[[company]]
+name = "Peak Ace AG"
+type = "personio"
+account = "peakace"
+
+[[company]]
+name = "credium GmbH"
+type = "personio"
+account = "credium"
+
+[[company]]
+name = "OKAPI:Orbits GmbH"
+type = "personio"
+account = "okapiorbits"
+
+[[company]]
+name = "Toptal"
+type = "lever"
+site = "toptal"
+
+[[company]]
+name = "Perplexity"
+type = "ashby"
+board = "perplexity"
+
+[[company]]
+name = "Sia"
+type = "smartrecruiters"
+company = "Sia"
+
+[[company]]
+name = "Niji"
+type = "rss"
+url = "https://niji.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Anaplan"
+type = "greenhouse"
+board = "anaplan"
+
+[[company]]
+name = "The Flex"
+type = "ashby"
+board = "the-flex"
+
+[[company]]
+name = "Version 1"
+type = "smartrecruiters"
+company = "Version1"
+
+[[company]]
+name = "Wrike"
+type = "greenhouse"
+board = "wrike"
+
+[[company]]
+name = "Airwallex"
+type = "ashby"
+board = "airwallex"
+
+[[company]]
+name = "Pragmatike"
+type = "ashby"
+board = "pragmatike"
+
+[[company]]
+name = "Shine"
+type = "rss"
+url = "https://shine.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "voize"
+type = "ashby"
+board = "voize"
+
+[[company]]
+name = "CoreWeave"
+type = "greenhouse"
+board = "coreweave"
+
+[[company]]
+name = "Finom"
+type = "greenhouse"
+board = "finom"
+
+[[company]]
+name = "Hopper"
+type = "ashby"
+board = "hopper"
+
+[[company]]
+name = "TRM Labs"
+type = "ashby"
+board = "trm-labs"
+
+[[company]]
+name = "NiCE"
+type = "greenhouse"
+board = "nice"
+
+[[company]]
+name = "Roboyo"
+type = "greenhouse"
+board = "roboyo"
+
+[[company]]
+name = "Mendix"
+type = "lever"
+site = "mendix"
+
+[[company]]
+name = "Crowe"
+type = "rss"
+url = "https://crowe.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Ebury"
+type = "greenhouse"
+board = "ebury"
+
+[[company]]
+name = "Iterable"
+type = "ashby"
+board = "iterable"
+
+[[company]]
+name = "Relativity"
+type = "greenhouse"
+board = "relativity"
+
+[[company]]
+name = "Together AI"
+type = "greenhouse"
+board = "togetherai"
+
+[[company]]
+name = "Axon"
+type = "greenhouse"
+board = "axon"
+
+[[company]]
+name = "Aduna Global"
+type = "lever"
+site = "adunaglobal"
