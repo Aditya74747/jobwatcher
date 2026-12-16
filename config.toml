@@ -11024,3 +11024,343 @@ company = "TAPI"
 name = "RepRisk Germany GmbH"
 type = "smartrecruiters"
 company = "RepRiskAG"
+
+[[company]]
+name = "falkemedia Gruppe"
+type = "personio"
+account = "falkemedia"
+
+[[company]]
+name = "W. MÜLLER EBM Technology"
+type = "personio"
+account = "mueller-ebm"
+
+[[company]]
+name = "Fischer Panda GmbH"
+type = "softgarden"
+url = "https://fischerpanda.softgarden.io"
+
+[[company]]
+name = "Canify AG"
+type = "personio"
+account = "canify"
+
+[[company]]
+name = "hameln pharma gmbh"
+type = "personio"
+account = "hameln-pharma"
+
+[[company]]
+name = "Imagion AG"
+type = "softgarden"
+url = "https://imagion.softgarden.io"
+
+[[company]]
+name = "Jungenthal Wehrtechnik GmbH (JWT)"
+type = "onlyfy"
+url = "https://ffg-flensburger-fahrzeugbau-gesellschaft-mbh.onlyfy.jobs"
+
+[[company]]
+name = "Weber & Weber GmbH, Biologische Arzneimittel"
+type = "personio"
+account = "weber-und-weber-arzneimittel"
+
+[[company]]
+name = "E.CA Economics"
+type = "personio"
+account = "e-ca"
+
+[[company]]
+name = "ROMAN KLIS GmbH"
+type = "personio"
+account = "roman-klis-design-gmbh"
+
+[[company]]
+name = "hep global GmbH"
+type = "personio"
+account = "hep-global-gmbh"
+
+[[company]]
+name = "NLG - Next Level Globalization (a Welocalize company)"
+type = "lever"
+site = "weloglobal"
+
+[[company]]
+name = "UNIVERSUM Inkasso GmbH"
+type = "lever"
+site = "unzer"
+region = "eu"
+
+[[company]]
+name = "AEQUITA"
+type = "personio"
+account = "aequita-management-se"
+
+[[company]]
+name = "DR. BERGMANN GROUP GmbH"
+type = "softgarden"
+url = "https://dr-bergmann-group.softgarden.io"
+
+[[company]]
+name = "Krankenhaus Nordwest GmbH"
+type = "softgarden"
+url = "https://krankenhaus-nordwest.career.softgarden.de"
+
+[[company]]
+name = "ELATEC POWER DISTRIBUTION GmbH"
+type = "personio"
+account = "elatec-power-distribution-gmbh"
+
+[[company]]
+name = "Landvolk Niedersachsen Kreisverband Lüneburger Heide e. V."
+type = "softgarden"
+url = "https://lv-lueneburger-heide-ev.softgarden.io"
+
+[[company]]
+name = "Gasversorgung Main-Kinzig GmbH"
+type = "personio"
+account = "mkg"
+
+[[company]]
+name = "VOIGT Ingenieure"
+type = "softgarden"
+url = "https://voigt-ingenieure-treysta.career.softgarden.de"
+
+[[company]]
+name = "Absolventa"
+type = "personio"
+account = "funkeworks"
+
+[[company]]
+name = "MVZ AR Augenblick Rheinland GmbH"
+type = "personio"
+account = "augenblick-rheinland"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "WELDING GmbH & Co. KG"
+type = "dvinci"
+url = "https://welding-bewerbung.dvinci-hr.com"
+
+[[company]]
+name = "XU sustainable"
+type = "personio"
+account = "xu-de"
+
+[[company]]
+name = "compact Kältetechnik GmbH"
+type = "softgarden"
+url = "https://compact-kaeltetechnik.softgarden.io"
+
+[[company]]
+name = "biogeen GmbH"
+type = "personio"
+account = "biogeen"
+
+[[company]]
+name = "Payment Service"
+type = "personio"
+account = "haenjes-gruppe"
+
+[[company]]
+name = "Butenschön und Partner Steuerberatungsgesellschaft mbB"
+type = "softgarden"
+url = "https://butenschoenundpartner.softgarden.io"
+
+[[company]]
+name = "komm.passion - Team Farner"
+type = "personio"
+account = "komm-passion"
+
+[[company]]
+name = "LogiTel.de"
+type = "personio"
+account = "logitel"
+
+[[company]]
+name = "Dömer GmbH"
+type = "personio"
+account = "doemergmbh"
+
+[[company]]
+name = "anvajo"
+type = "personio"
+account = "anvajo"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Brainpool"
+type = "softgarden"
+url = "https://brainpool.softgarden.io"
+
+[[company]]
+name = "Mediascale GmbH & Co. KG"
+type = "softgarden"
+url = "https://mediascale.softgarden.io"
+
+[[company]]
+name = "BALT GERMANY GmbH"
+type = "greenhouse"
+board = "baltgroup"
+
+[[company]]
+name = "BBQ Baumann Bildung & Qualifizierung"
+type = "join"
+company = "bbq"
+
+[[company]]
+name = "ZIM Aircraft Seating"
+type = "personio"
+account = "zim-aircraft-seating-gmbh"
+
+[[company]]
+name = "StWB Stadtwerke Brandenburg an der Havel GmbH & Co. KG"
+type = "personio"
+account = "stwb"
+
+[[company]]
+name = "Korn Recycling GmbH"
+type = "personio"
+account = "korn-recycling"
+
+[[company]]
+name = "Medien.Bayern"
+type = "personio"
+account = "medien-bayern"
+
+[[company]]
+name = "Meckatzer Löwenbräu"
+type = "softgarden"
+url = "https://meckatzer.softgarden.io"
+
+[[company]]
+name = "SYSTEMIQ Deutschland GmbH"
+type = "greenhouse"
+board = "systemiq"
+
+[[company]]
+name = "ALLERGIKA Pharma GmbH"
+type = "softgarden"
+url = "https://avia.softgarden.io"
+
+[[company]]
+name = "AB-CT - Advanced Breast-CT"
+type = "personio"
+account = "ab-ct-gmbh"
+
+[[company]]
+name = "PharmaSGP Holding SE"
+type = "personio"
+account = "pharmasgpgroup"
+
+[[company]]
+name = "m3 management consulting GmbH"
+type = "dvinci"
+url = "https://m3maco.dvinci-hr.com"
+
+[[company]]
+name = "Goetel GmbH"
+type = "personio"
+account = "goetel-gmbh"
+
+[[company]]
+name = "Lauterbach GmbH"
+type = "softgarden"
+url = "https://lauterbach.softgarden.io"
+
+[[company]]
+name = "IHK Akademie Schwaben"
+type = "dvinci"
+url = "https://ihk-schwaben.dvinci-hr.com"
+
+[[company]]
+name = "Bond-Laminates GmbH"
+type = "workable"
+account = "envalior"
+
+[[company]]
+name = "Kerkhoff Consulting GmbH"
+type = "workable"
+account = "interpath-advisory"
+
+[[company]]
+name = "aucuron AG"
+type = "personio"
+account = "aucuron-pa"
+
+[[company]]
+name = "ifa systems AG"
+type = "rss"
+url = "https://careers.nexus-ag.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Goodlife Company"
+type = "personio"
+account = "goodlife"
+
+[[company]]
+name = "Jentner Group Leading in Surface"
+type = "personio"
+account = "jentner"
+
+[[company]]
+name = "The Nunatak Group"
+type = "personio"
+account = "nunatak"
+
+[[company]]
+name = "PEAKPLAN"
+type = "personio"
+account = "memodo-gmbh"
+
+[[company]]
+name = "nonplusultra"
+type = "personio"
+account = "nonplusultra"
+
+[[company]]
+name = "EME Electrical Mechanical Engineering GmbH"
+type = "softgarden"
+url = "https://hamacherelektrotechnik.career.softgarden.de"
+
+[[company]]
+name = "IMAP GmbH"
+type = "personio"
+account = "imap-gmbh-1"
+
+[[company]]
+name = "Autohaus Timmer GmbH"
+type = "softgarden"
+url = "https://auto-timmer.softgarden.io"
+
+[[company]]
+name = "YOKOHAMA Europe GmbH"
+type = "rss"
+url = "https://yokohama.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Zentrum ÜBERLEBEN gGmbH"
+type = "personio"
+account = "zentrum-ueberleben-ggmbh"
+
+[[company]]
+name = "Stadtwerke Schwedt GmbH"
+type = "onlyfy"
+url = "https://stadtwerke-schwedt-gmbh.onlyfy.jobs"
+
+[[company]]
+name = "Cara Care"
+type = "workable"
+account = "cara-care"
+
+[[company]]
+name = "CUBOS"
+type = "personio"
+account = "cubosgroup"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "H&H Elektrobau GmbH"
+type = "personio"
+account = "egruppe"
+domain = "jobs.personio.com"
