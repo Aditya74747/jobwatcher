@@ -94,7 +94,7 @@ Workday refuses GitHub's servers with HTTP 429: only 2 of 39 Workday companies e
 | Vossloh | https://vossloh.wd3.myworkdayjobs.com/Vossloh_External_Careers |
 | Zeppelin | https://zeppelin.wd3.myworkdayjobs.com/de-DE/careers |
 
-### Found, not yet added (82, from workday-queue.txt)
+### Found, not yet added (85, from workday-queue.txt)
 
 | Company | Careers page |
 |---|---|
@@ -140,6 +140,7 @@ Workday refuses GitHub's servers with HTTP 429: only 2 of 39 Workday companies e
 | GLP Deutschland | https://aresmgmt.wd1.myworkdayjobs.com/External |
 | Greenberg Traurig Germany, LLP | https://gtlaw.wd1.myworkdayjobs.com/GTLAW |
 | GROUPE MEAC S.A.S. | https://omya.wd3.myworkdayjobs.com/Omya |
+| Hellmann Worldwide Logistics SE & Co. KG | https://hellmann.wd103.myworkdayjobs.com/en-US/hellmannexternaljobs |
 | HiKOKI Power Tools Europe | https://metabo.wd3.myworkdayjobs.com/de-DE/kokicareers |
 | Hitachi | https://hitachi.wd1.myworkdayjobs.com/hitachi |
 | IFCO SYSTEMS | https://ifcosystems.wd3.myworkdayjobs.com/WorkingatIFCO |
@@ -177,6 +178,8 @@ Workday refuses GitHub's servers with HTTP 429: only 2 of 39 Workday companies e
 | UPM Biochemicals | https://upm.wd103.myworkdayjobs.com/Careers |
 | Vantage Leuna GmbH | https://vantage.wd1.myworkdayjobs.com/Vantage_Careers |
 | Vectron Systems AG | https://shift4payments.wd108.myworkdayjobs.com/Shift4_External_CareerSite |
+| Viatris Germany GmbH | https://viatris.wd5.myworkdayjobs.com/External |
+| VISHAY BCcomponents BEYSCHLAG GmbH | https://vishay.wd3.myworkdayjobs.com/en-US/VishayCareers |
 | Vontobel | https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career |
 | Xylem Water Solutions Deutschland GmbH | https://xylem.wd5.myworkdayjobs.com/de-DE/xylem-careers |
 | Zebra Enterprise Solutions GmbH | https://zebra.wd501.myworkdayjobs.com/en-US/Zebra_careers |

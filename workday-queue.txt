@@ -83,3 +83,6 @@ Nike | https://nike.wd1.myworkdayjobs.com/nke | workday
 Children's Minnesota | https://ensemblehp.wd5.myworkdayjobs.com/en-US/EnsembleHealthPartnersCareers | workday
 Children’s Hospital of Philadelphia | https://chop.wd108.myworkdayjobs.com/CHOPExternalCareers | workday
 Borr Drilling | https://borrdrilling.wd103.myworkdayjobs.com/Borr_Career_Site | workday
+Hellmann Worldwide Logistics SE & Co. KG | https://hellmann.wd103.myworkdayjobs.com/en-US/hellmannexternaljobs | workday
+VISHAY BCcomponents BEYSCHLAG GmbH | https://vishay.wd3.myworkdayjobs.com/en-US/VishayCareers | workday
+Viatris Germany GmbH | https://viatris.wd5.myworkdayjobs.com/External | workday

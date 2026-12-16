@@ -17296,3 +17296,178 @@ company = "zchocolat"
 name = "NEMERA"
 type = "smartrecruiters"
 company = "NEMERA"
+
+[[company]]
+name = "sachs engineering GmbH"
+type = "onlyfy"
+url = "https://sachs-engineering.onlyfy.jobs"
+
+[[company]]
+name = "Witty GmbH & Co. KG"
+type = "onlyfy"
+url = "https://witty-karriere.onlyfy.jobs"
+
+[[company]]
+name = "amexus Informationstechnik GmbH & Co. KG"
+type = "softgarden"
+url = "https://amexus.softgarden.io"
+
+[[company]]
+name = "NewTec GmbH"
+type = "softgarden"
+url = "https://newtec.softgarden.io"
+
+[[company]]
+name = "brainchild GmbH"
+type = "personio"
+account = "brainchild"
+
+[[company]]
+name = "Deutsche Wertpapier- Service Bank AG"
+type = "softgarden"
+url = "https://dwpbank.softgarden.io"
+
+[[company]]
+name = "Venios GmbH"
+type = "softgarden"
+url = "https://venios.softgarden.io"
+
+[[company]]
+name = "FEGA & Schmitt Elektrogroßhandel GmbH"
+type = "softgarden"
+url = "https://fega-schmitt-jobs.career.softgarden.de"
+
+[[company]]
+name = "HeiGIT gGmbH"
+type = "softgarden"
+url = "https://kta-jobs.softgarden.io"
+
+[[company]]
+name = "Axolabs GmbH"
+type = "smartrecruiters"
+company = "LGCGroup"
+
+[[company]]
+name = "REHAU Industries SE & Co. KG"
+type = "rss"
+url = "https://www.rehau.jobs/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "spotixx GmbH"
+type = "join"
+company = "spotixxcom"
+
+[[company]]
+name = "Mittelrhein Verlag GmbH"
+type = "recruitee"
+account = "karriererheinzeitung"
+
+[[company]]
+name = "eurodata AG"
+type = "softgarden"
+url = "https://eurodata.career.softgarden.de"
+
+[[company]]
+name = "Stiftung Hamburger Öffentliche Bücherhallen"
+type = "softgarden"
+url = "https://buecherhallen.softgarden.io"
+
+[[company]]
+name = "Verlag C.H.Beck GmbH & Co. KG"
+type = "softgarden"
+url = "https://beck.softgarden.io"
+
+[[company]]
+name = "TANTIVE GmbH"
+type = "personio"
+account = "tantive"
+
+[[company]]
+name = "uniVersa Lebensversicherung a. G."
+type = "softgarden"
+url = "https://ausbildung-universa.career.softgarden.de"
+
+[[company]]
+name = "L.N. Schaffrath DigitalMedien GmbH"
+type = "onlyfy"
+url = "https://schaffrath.onlyfy.jobs"
+
+[[company]]
+name = "Thüringer Aufbaubank"
+type = "onlyfy"
+url = "https://aufbaubank.onlyfy.jobs"
+
+[[company]]
+name = "Continum AG"
+type = "personio"
+account = "continum"
+
+[[company]]
+name = "JAM Software GmbH"
+type = "personio"
+account = "jam-software-gmbh"
+
+[[company]]
+name = "operational services GmbH & Co. KG"
+type = "onlyfy"
+url = "https://operational-services-gmbh-co-kg.onlyfy.jobs"
+
+[[company]]
+name = "Schnebel IT-Systemhaus GmbH"
+type = "personio"
+account = "schnebel-it-systemhaus-gmbh"
+
+[[company]]
+name = "Deutsches Spionage Museum DSM GmbH"
+type = "softgarden"
+url = "https://deutsches-spionagemuseum.softgarden.io"
+
+[[company]]
+name = "Diakonie München und Oberbayern gGmbH"
+type = "softgarden"
+url = "https://diakonie-muenchen.career.softgarden.de"
+
+[[company]]
+name = "Starnberger Kliniken  GmbH"
+type = "softgarden"
+url = "https://starnberger-kliniken-karriereportalmein-check-in.career.softgarden.de"
+
+[[company]]
+name = "Marienhaus Dienstleistungen Gm bH"
+type = "onlyfy"
+url = "https://marienhaus.onlyfy.jobs"
+
+[[company]]
+name = "Prosystems IT GmbH Bonn"
+type = "softgarden"
+url = "https://prosystemsit.softgarden.io"
+
+[[company]]
+name = "Verein Oberlinhaus gGmbH"
+type = "onlyfy"
+url = "https://verein-oberlinhaus.onlyfy.jobs"
+
+[[company]]
+name = "Berentzen-Gruppe Aktiengesellschaft"
+type = "softgarden"
+url = "https://berentzen-gruppe.softgarden.io"
+
+[[company]]
+name = "Lutz Pumpen GmbH"
+type = "softgarden"
+url = "https://lutz-pumpen.softgarden.io"
+
+[[company]]
+name = "Axxum GmbH"
+type = "softgarden"
+url = "https://axxum.career.softgarden.de"
+
+[[company]]
+name = "Junghans Wollversand GmbH & Co. KG"
+type = "softgarden"
+url = "https://pro-idee.softgarden.io"
+
+[[company]]
+name = "Excelitas Deutschland GmbH Kelheim"
+type = "rss"
+url = "https://jobs.excelitas.com/services/rss/job/?keywords=({search})"
