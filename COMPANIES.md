@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-16 22:53 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-16 23:17 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -677,8 +677,6 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | CheckCars24 | personio | [checkcars24.jobs.personio.de](https://checkcars24.jobs.personio.de) |  |
 | Checkmyguest | join | [join.com/companies/checkmyguest](https://join.com/companies/checkmyguest) |  |
 | Checkout.com | ashby | [jobs.ashbyhq.com/checkout.com](https://jobs.ashbyhq.com/checkout.com) |  |
-| Children's Minnesota | workday | [ensemblehp.wd5.myworkdayjobs.com/en-US/EnsembleHealthPartner](https://ensemblehp.wd5.myworkdayjobs.com/en-US/EnsembleHealthPartnersCareers) |  |
-| Children’s Hospital of Philadelphia | workday | [chop.wd108.myworkdayjobs.com/CHOPExternalCareers](https://chop.wd108.myworkdayjobs.com/CHOPExternalCareers) |  |
 | Chowbus | greenhouse | [job-boards.greenhouse.io/chowbus](https://job-boards.greenhouse.io/chowbus) |  |
 | Christian Koenen Group | personio | [christian-koenen-gmbh.jobs.personio.de](https://christian-koenen-gmbh.jobs.personio.de) |  |
 | Christliches Kinderhospital Osnabrück GmbH | softgarden | [christliches-kinderhospital.softgarden.io/de/vacancies](https://christliches-kinderhospital.softgarden.io/de/vacancies) |  |

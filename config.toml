@@ -19696,16 +19696,6 @@ type = "workday"
 url = "https://nike.wd1.myworkdayjobs.com/nke"
 
 [[company]]
-name = "Children's Minnesota"
-type = "workday"
-url = "https://ensemblehp.wd5.myworkdayjobs.com/en-US/EnsembleHealthPartnersCareers"
-
-[[company]]
-name = "Children’s Hospital of Philadelphia"
-type = "workday"
-url = "https://chop.wd108.myworkdayjobs.com/CHOPExternalCareers"
-
-[[company]]
 name = "Borr Drilling"
 type = "workday"
 url = "https://borrdrilling.wd103.myworkdayjobs.com/Borr_Career_Site"
