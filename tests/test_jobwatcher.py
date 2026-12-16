@@ -1584,6 +1584,29 @@ def test_the_same_job_on_two_watched_sites_alerts_once(tmp_path):
     assert store.seen_elsewhere("B", Job("12", "Werkstudent Data", "u5")) is None      # short ids aren't unique
 
 
+def test_one_job_posted_twice_in_two_languages_alerts_once(tmp_path, monkeypatch):
+    # Owner's report, 2026-12-16: SAP posted the same job in German and English (REF7918Q) 11 min apart.
+    from jobwatcher.store import same_job_key
+    de = "Werkstudent (f/m/d) – Software Developer | Customer Industry Solutions (CIS)"
+    en = "Working Student (f/m/d) – Software Developer | Customer Industry Solutions (CIS)"
+    assert same_job_key(de) == same_job_key(en)
+    assert same_job_key("Praktikum Data Science (m/w/d)") == same_job_key("Internship Data Science (all genders)")
+    assert same_job_key("Werkstudent Data") != same_job_key("Werkstudent Marketing")
+    cfg = load(write_config(tmp_path))
+    store = Store(cfg.database)
+    rec = Recorder()
+    listing = [Job("1", "Engineer", "u1")]
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: list(listing))
+    check_once(cfg, store, [rec], force_all=True)                       # first check: saved silently
+    listing.append(Job("744000167481639", en, "u2", "Walldorf, , Germany"))
+    check_once(cfg, store, [rec], force_all=True)
+    listing.append(Job("744000167484607", de, "u3", "Walldorf, , Germany"))
+    result = check_once(cfg, store, [rec], force_all=True)
+    assert [j.title for _, jobs in rec.sent for j in jobs] == [en]          # one alert, not two
+    assert result.duplicates["Acme"][0][0].title == de
+    store.close()
+
+
 def test_alerts_say_kind_field_place_and_freshness_at_a_glance():
     from datetime import datetime, timezone
 

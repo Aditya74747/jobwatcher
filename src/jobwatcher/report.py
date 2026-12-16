@@ -186,7 +186,7 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
             for j, age in items:
                 lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {age} days ago |")
     if getattr(result, "duplicates", None):
-        lines += ["", "### Same job on two watched sites, alerted once", "",
+        lines += ["", "### Same job listed twice (two sites, or posted again), alerted once", "",
                   "| Company | Job | Already listed by |", "|---|---|---|"]
         for company, items in sorted(result.duplicates.items()):
             for j, first in items:

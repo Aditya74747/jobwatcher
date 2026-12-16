@@ -47,7 +47,15 @@ def same_job_key(text: str) -> str:
     """Title or place reduced for comparing postings: accents, case, punctuation and a
     "Copy of" prefix (left by some job systems when a job is posted again) don't count."""
     text = re.sub(r"\W+", " ", fold(text)).strip()
-    return re.sub(r"^(copy of|kopie von) ", "", text)
+    text = re.sub(r"^(copy of|kopie von) ", "", text)
+    # The same job in two languages, or with other gender tags, is the same job (SAP posted
+    # "Werkstudent (f/m/d) - X" and "Working Student (f/m/d) - X" 11 minutes apart, 2026-12-16).
+    text = re.sub(r"\b[mwfdx] [mwfdx]( [mwfdx])?( [mwfdx])?\b|\b(all genders?|alle geschlechter)\b", " ", text)
+    for words, same in ((r"werkstudent(in|innen|en)?|working students?|student assistant", "werkstudent"),
+                        (r"praktikum|praktikant(in)?|pflichtpraktikum|internship|intern|stage|stagiaire|tirocinio", "intern"),
+                        (r"abschlussarbeit|masterarbeit|bachelorarbeit|(master |bachelor )?thesis", "thesis")):
+        text = re.sub(rf"\b({words})\b", same, text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _now() -> str:

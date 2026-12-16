@@ -179,6 +179,9 @@ def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> b
 # A job taken down and put up again under a new id is a repost. If the first copy went up this
 # long ago, the job is likely a ghost job (always open, rarely filled), so it is not alerted.
 REPOST_MAX_DAYS = 30
+# A copy whose first version went up this recently is the same opening posted twice (another
+# language, a second location entry): the first was alerted already, so the copy is not.
+DUPLICATE_DAYS = 7
 # Boards listing many employers: the same title there is usually another employer's job.
 MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures"}
 
@@ -392,6 +395,11 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                     log.info("SAME JOB (already listed by %s, not alerted)  %s | %s", first, company.name, j.title)
                     continue
                 age = repost_age_days(store, company, j, new_ids)
+                if age is not None and age < DUPLICATE_DAYS:
+                    result.duplicates.setdefault(company.name, []).append((j, f"{company.name} ({age} d earlier)"))
+                    log.info("SAME JOB (same company listed it %d days ago, not alerted)  %s | %s",
+                             age, company.name, j.title)
+                    continue
                 if age is not None and age >= REPOST_MAX_DAYS:
                     result.reposts.setdefault(company.name, []).append((j, age))
                     log.info("REPOST (first up %d days ago, not alerted)  %s | %s", age, company.name, j.title)
