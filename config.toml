@@ -8879,3 +8879,448 @@ account = "corius"
 name = "Coverflex"
 type = "rss"
 url = "https://coverflex.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "CybelAngel"
+type = "rss"
+url = "https://cybelangel.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Customs Support Group"
+type = "recruitee"
+account = "customssupport"
+
+[[company]]
+name = "Convercus"
+type = "join"
+company = "convercus"
+
+[[company]]
+name = "DeepHealth"
+type = "recruitee"
+account = "deephealth"
+
+[[company]]
+name = "Deeploy"
+type = "ashby"
+board = "deeploy"
+
+[[company]]
+name = "DeltaQuad"
+type = "rss"
+url = "https://deltaquad.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Paradigma Digital"
+type = "personio"
+account = "paradigmadigital"
+
+[[company]]
+name = "pasiona"
+type = "personio"
+account = "pasiona"
+
+[[company]]
+name = "Fusion Consulting"
+type = "smartrecruiters"
+company = "FusionConsulting"
+
+[[company]]
+name = "Dialog"
+type = "rss"
+url = "https://dialog.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "DigitalService"
+type = "greenhouse"
+board = "digitalservice"
+
+[[company]]
+name = "DELABO.GROUP GmbH"
+type = "join"
+company = "delabo"
+
+[[company]]
+name = "Easyfairs"
+type = "rss"
+url = "https://easyfairs.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "DocMorris"
+type = "join"
+company = "docmorris"
+
+[[company]]
+name = "SET Management Consulting"
+type = "personio"
+account = "set-management-consulting-gmbh"
+
+[[company]]
+name = "elunic AG"
+type = "rss"
+url = "https://elunic.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Emerton"
+type = "recruitee"
+account = "emerton"
+
+[[company]]
+name = "EPI Company"
+type = "rss"
+url = "https://epicompany.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Edtelligent GmbH"
+type = "join"
+company = "edtelligent"
+
+[[company]]
+name = "IT Search"
+type = "smartrecruiters"
+company = "ITSearch"
+
+[[company]]
+name = "EuraTel GmbH"
+type = "recruitee"
+account = "euratel"
+
+[[company]]
+name = "Fastrack"
+type = "rss"
+url = "https://fastrack.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "VESTIGAS"
+type = "personio"
+account = "vestigas"
+
+[[company]]
+name = "Vicinity"
+type = "personio"
+account = "vicinity"
+
+[[company]]
+name = "Lesaffre"
+type = "smartrecruiters"
+company = "Lesaffre"
+
+[[company]]
+name = "Lingaro"
+type = "smartrecruiters"
+company = "Lingaro"
+
+[[company]]
+name = "FoodLabs"
+type = "recruitee"
+account = "foodlabs"
+
+[[company]]
+name = "fortil"
+type = "rss"
+url = "https://fortil.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Fourthline"
+type = "greenhouse"
+board = "fourthline"
+
+[[company]]
+name = "Frisse Blikken"
+type = "recruitee"
+account = "frisseblikken"
+
+[[company]]
+name = "FUTRUE"
+type = "ashby"
+board = "futrue"
+
+[[company]]
+name = "Gabson"
+type = "recruitee"
+account = "gabson"
+
+[[company]]
+name = "MERITIS"
+type = "smartrecruiters"
+company = "MERITIS"
+
+[[company]]
+name = "GENIUS"
+type = "rss"
+url = "https://genius.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "2Spicy Entertainment"
+type = "personio"
+account = "2spicy-entertainment-gmbh"
+
+[[company]]
+name = "GitGuardian"
+type = "rss"
+url = "https://gitguardian.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "GLS Netherlands"
+type = "recruitee"
+account = "glsnetherlands"
+
+[[company]]
+name = "Gladia"
+type = "ashby"
+board = "gladia"
+
+[[company]]
+name = "Groupon"
+type = "greenhouse"
+board = "groupon"
+
+[[company]]
+name = "Grupo Clave"
+type = "rss"
+url = "https://grupoclave.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "GREEN SHIRTS"
+type = "join"
+company = "green-shirts"
+
+[[company]]
+name = "ADI Solutions GmbH"
+type = "personio"
+account = "adi-solutions-gmbh"
+
+[[company]]
+name = "hairfree GmbH"
+type = "recruitee"
+account = "hairfree"
+
+[[company]]
+name = "Primark"
+type = "smartrecruiters"
+company = "Primark"
+
+[[company]]
+name = "handly"
+type = "join"
+company = "handly"
+
+[[company]]
+name = "Howspace"
+type = "rss"
+url = "https://howspace.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "HR WORKS"
+type = "recruitee"
+account = "hrworks"
+
+[[company]]
+name = "Sani/Ikos Group"
+type = "smartrecruiters"
+company = "SaniIkos"
+
+[[company]]
+name = "Incision"
+type = "rss"
+url = "https://incision.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Infomedics"
+type = "recruitee"
+account = "infomedics"
+
+[[company]]
+name = "Infraspeak"
+type = "rss"
+url = "https://infraspeak.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Innovorder"
+type = "rss"
+url = "https://innovorder.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Instabee"
+type = "rss"
+url = "https://instabee.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "IDEEMATEC"
+type = "join"
+company = "ideematec"
+
+[[company]]
+name = "Inscribe AI"
+type = "ashby"
+board = "inscribeai"
+
+[[company]]
+name = "immocloud GmbH"
+type = "join"
+company = "immocloud"
+
+[[company]]
+name = "atania Group"
+type = "personio"
+account = "atania"
+
+[[company]]
+name = "Ivy Partners"
+type = "recruitee"
+account = "ivypartners"
+
+[[company]]
+name = "Jiliti"
+type = "rss"
+url = "https://jiliti.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Autonomous Teaming"
+type = "personio"
+account = "autonomous-teaming"
+
+[[company]]
+name = "KALHYGE"
+type = "rss"
+url = "https://kalhyge.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Kanbios"
+type = "rss"
+url = "https://kanbios.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Karsten International"
+type = "recruitee"
+account = "karsteninternational"
+
+[[company]]
+name = "Kave Home"
+type = "rss"
+url = "https://kavehome.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Keepit"
+type = "rss"
+url = "https://keepit.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "KBK bouwgroep"
+type = "recruitee"
+account = "kbkbouwgroep"
+
+[[company]]
+name = "Keolis Group"
+type = "recruitee"
+account = "keolis"
+
+[[company]]
+name = "Insify"
+type = "lever"
+site = "insify"
+
+[[company]]
+name = "KPMG Meijburg & Co"
+type = "recruitee"
+account = "kpmgmeijburg"
+
+[[company]]
+name = "La Fabrique by CA"
+type = "rss"
+url = "https://lafabriquebyca.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "BAUER Elektroanlagen"
+type = "personio"
+account = "bauer-elektroanlagen"
+
+[[company]]
+name = "Visian"
+type = "smartrecruiters"
+company = "Visian"
+
+[[company]]
+name = "LABHOUSE"
+type = "ashby"
+board = "labhouse"
+
+[[company]]
+name = "Learned"
+type = "recruitee"
+account = "learned"
+
+[[company]]
+name = "Lighthouse"
+type = "greenhouse"
+board = "lighthouse"
+
+[[company]]
+name = "BISON Polymers GmbH"
+type = "personio"
+account = "bison-polymers-gmbh"
+
+[[company]]
+name = "Loop Earplugs"
+type = "ashby"
+board = "loop-earplugs"
+
+[[company]]
+name = "MAINGAU Energie GmbH"
+type = "recruitee"
+account = "maingauenergie"
+
+[[company]]
+name = "Marktlink"
+type = "recruitee"
+account = "marktlink"
+
+[[company]]
+name = "MERKUR GROUP"
+type = "recruitee"
+account = "merkur"
+
+[[company]]
+name = "Mijndomein"
+type = "recruitee"
+account = "mijndomein"
+
+[[company]]
+name = "marswalk"
+type = "join"
+company = "marswalk"
+
+[[company]]
+name = "medic assist"
+type = "join"
+company = "medicassist"
+
+[[company]]
+name = "Mediform"
+type = "join"
+company = "mediform"
+
+[[company]]
+name = "Medirion"
+type = "join"
+company = "medirion"
+
+[[company]]
+name = "calliora"
+type = "personio"
+account = "calliora"
+
+[[company]]
+name = "MyUnisoft"
+type = "rss"
+url = "https://myunisoft.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Advens"
+type = "smartrecruiters"
+company = "Advens"
+
+[[company]]
+name = "carbmee"
+type = "personio"
+account = "carbmee"
