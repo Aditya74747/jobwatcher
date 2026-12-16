@@ -7,7 +7,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from .config import Company, Filters
-from urllib.parse import quote
+import time
+from urllib.parse import quote, urlsplit
 
 from .http import FetchError, get_json, request
 from .http import paused_sites
@@ -26,6 +27,7 @@ class Verified:
     link_note: str = ""       # what happened when it was opened
     problem: str = ""         # empty when everything is fine
     sample: str = ""          # a matching job title, if any
+    unchecked: str = ""       # why the links were not opened this time (not a problem)
 
     @property
     def ok(self) -> bool:
@@ -107,15 +109,24 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
     return v
 
 
-def quick_verify(company: Company, saved: list, problems: dict[str, str]) -> Verified:
+def quick_verify(company: Company, saved: list, problems: dict[str, str],
+                 deadline: float | None = None) -> Verified:
     """Light daily health check: use the jobs the last check saved (`saved`: rows from
     Store.recent) instead of downloading them again. Opens the newest saved job link and the
-    careers page (at most 2-4 requests)."""
+    careers page (at most 2-4 requests). Past `deadline` (time.monotonic()), nothing is opened:
+    the company is marked as not checked, so the health check always ends in time."""
     v = Verified(company.name)
     if company.name in problems:
         v.problem = problems[company.name]
         return v
     v.jobs = len(saved)
+    if company.type == "workday":
+        # All Workday sites share one strict rate limit; the round itself proves the board works.
+        v.unchecked = "Workday: links not opened (shared rate limit); the last check worked"
+        return v
+    if deadline is not None and time.monotonic() > deadline:
+        v.unchecked = "not reached before the time limit; the last check worked"
+        return v
     if saved:
         tried = []
         for _, _, job in saved:
@@ -128,11 +139,17 @@ def quick_verify(company: Company, saved: list, problems: dict[str, str]) -> Ver
             v.problem = f"job links do not open: {v.link_note} ({', '.join(tried)})"
             return v
     page = careers_link(company)
-    if page and page != v.link:
+    # A job link that opened on the careers page's own site (e.g. a Greenhouse board) shows the
+    # board works: skip the second request, which matters on sites many companies share.
+    if page and page != v.link and not (v.link_note == "opens" and _host(page) == _host(v.link)):
         page_ok, page_note = check_link(page)
         if not page_ok:
             v.problem = f"careers page does not open: {page_note} ({page})"
     return v
+
+
+def _host(url: str) -> str:
+    return urlsplit(url).netloc.lower()
 
 
 def run_summary(result, companies: int, interval_note: str = "") -> str:
@@ -258,7 +275,8 @@ def companies_markdown(companies: list[Company], verified: dict[str, Verified] |
             if v is None:
                 lines.append(f"| {c.name} | {c.type} | {page} |  |  |  | paused |")
                 continue
-            check = "OK" if v.ok else "PROBLEM: " + v.problem.replace("|", "/")[:120]
+            check = ("PROBLEM: " + v.problem.replace("|", "/")[:120] if not v.ok
+                     else f"OK ({v.unchecked})" if v.unchecked else "OK")
             lines.append(f"| {c.name} | {c.type} | {page} | {v.jobs} | {v.in_germany} | {v.matching} | {check} |")
         else:
             lines.append(f"| {c.name} | {c.type} | {page} | {'yes' if not c.enabled else ''} |")

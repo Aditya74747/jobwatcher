@@ -335,9 +335,11 @@ def cmd_companies_md(args: argparse.Namespace) -> int:
                 saved = {c.name: store.recent(3, c.name) for c in enabled}
             finally:
                 store.close()
+            import time
+            deadline = time.monotonic() + args.minutes * 60 if args.minutes else None
             with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
                 verified = {v.name: v for v in pool.map(
-                    lambda c: quick_verify(c, saved[c.name], problems), enabled)}
+                    lambda c: quick_verify(c, saved[c.name], problems, deadline), enabled)}
         else:
             with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
                 verified = {v.name: v for v in pool.map(lambda c: verify_company(c, germany), enabled)}
@@ -616,6 +618,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--verify", action="store_true", help="also check each company now and include live counts")
     s.add_argument("--quick", action="store_true",
                    help="with --verify: use the jobs the last check saved; only open the links (light)")
+    s.add_argument("--minutes", type=float, default=0,
+                   help="with --quick: stop opening links after this many minutes (the rest are marked not checked)")
     s.set_defaults(func=cmd_companies_md)
 
     s = sub.add_parser("verify", help="test every company: jobs load, jobs in Europe, a job link opens")

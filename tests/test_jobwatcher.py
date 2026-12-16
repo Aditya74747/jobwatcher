@@ -1025,6 +1025,23 @@ def test_quick_health_check_uses_saved_links(monkeypatch):
     assert "3x in a row" in failing.problem and len(opened) == 2   # no requests for a known failure
 
 
+def test_quick_health_check_keeps_to_its_time_limit_and_spares_workday(monkeypatch):
+    from jobwatcher import report
+    opened = []
+    monkeypatch.setattr(report, "request", lambda url, timeout=30: opened.append(url) or b"ok")
+    saved = [("2026-12-15", "Acme", Job("1", "Werkstudent", "https://job-boards.greenhouse.io/acme/jobs/1"))]
+    gh = Company("Acme", "greenhouse", {"board": "acme"}, Filters())
+    v = report.quick_verify(gh, saved, {})
+    assert v.ok and opened == ["https://job-boards.greenhouse.io/acme/jobs/1"]   # same site: one request
+    late = report.quick_verify(gh, saved, {}, deadline=0)
+    assert late.ok and "time limit" in late.unchecked and len(opened) == 1
+    wd = Company("Big", "workday", {"url": "https://big.wd3.myworkdayjobs.com/Careers"}, Filters())
+    w = report.quick_verify(wd, saved, {})
+    assert w.ok and "Workday" in w.unchecked and len(opened) == 1
+    md = report.companies_markdown([gh], {"Acme": late})
+    assert "OK (not reached before the time limit" in md
+
+
 def test_smartrecruiters_reads_only_newest_pages(monkeypatch):
     offsets = []
     def fake(url):
