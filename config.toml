@@ -14860,3 +14860,138 @@ site = "parallelwireless"
 name = "Pharo Management"
 type = "greenhouse"
 board = "pharomanagement"
+
+[[company]]
+name = "Institute of Foundation Models"
+type = "lever"
+site = "ifm-us"
+
+[[company]]
+name = "OppFi"
+type = "greenhouse"
+board = "opploans"
+
+[[company]]
+name = "PLS"
+type = "greenhouse"
+board = "plscareers"
+
+[[company]]
+name = "HumanSignal"
+type = "greenhouse"
+board = "humansignal"
+
+[[company]]
+name = "Espa Labs"
+type = "ashby"
+board = "espa"
+
+[[company]]
+name = "Bridgewater Associates LP"
+type = "greenhouse"
+board = "bwaltpostings"
+
+[[company]]
+name = "PlanetScale"
+type = "greenhouse"
+board = "planetscale"
+
+[[company]]
+name = "State Affairs"
+type = "greenhouse"
+board = "stateaffairs"
+
+[[company]]
+name = "Otter"
+type = "greenhouse"
+board = "otter"
+
+[[company]]
+name = "Oldcastle BuildingEnvelope"
+type = "greenhouse"
+board = "oldcastlebuildingenvelope"
+
+[[company]]
+name = "Arcana Analytics"
+type = "greenhouse"
+board = "arcanaanalytics"
+
+[[company]]
+name = "Freedom Technology Solutions Group"
+type = "greenhouse"
+board = "freedomconsulting"
+
+[[company]]
+name = "EliseAI"
+type = "ashby"
+board = "eliseai"
+
+[[company]]
+name = "FS Studio"
+type = "ashby"
+board = "fs-studio"
+
+[[company]]
+name = "Bertram Capital Management"
+type = "greenhouse"
+board = "bertramcapitalmanagement"
+
+[[company]]
+name = "Lumbermen's"
+type = "greenhouse"
+board = "lumbermens"
+
+[[company]]
+name = "MEMX"
+type = "greenhouse"
+board = "memx"
+
+[[company]]
+name = "ExodusPoint"
+type = "greenhouse"
+board = "exoduspoint"
+
+[[company]]
+name = "DoorDash Canada"
+type = "greenhouse"
+board = "doordashcanada"
+
+[[company]]
+name = "Crystal Dynamics"
+type = "greenhouse"
+board = "crystaldynamics"
+
+[[company]]
+name = "Northspyre"
+type = "greenhouse"
+board = "northspyre"
+
+[[company]]
+name = "UJET"
+type = "greenhouse"
+board = "ujet"
+
+[[company]]
+name = "Baidu USA"
+type = "greenhouse"
+board = "baidu"
+
+[[company]]
+name = "Mechanical Licensing Collective"
+type = "greenhouse"
+board = "mechanicallicensingcollective"
+
+[[company]]
+name = "Beauhurst"
+type = "greenhouse"
+board = "beauhurst"
+
+[[company]]
+name = "3Red Partners"
+type = "greenhouse"
+board = "3redpartners"
+
+[[company]]
+name = "Life.Church"
+type = "lever"
+site = "life"
