@@ -16826,3 +16826,473 @@ url = "https://tet.teamtailor.com/jobs.rss"
 name = "SaleLab GmbH"
 type = "join"
 company = "salelab"
+
+[[company]]
+name = "Salesfive GmbH"
+type = "join"
+company = "salesfive"
+
+[[company]]
+name = "The SpitJack"
+type = "rss"
+url = "https://thespitjack.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Schilling Roofbar GmbH & Co. KG"
+type = "join"
+company = "schillingroofbar"
+
+[[company]]
+name = "Schlossgarten Catering"
+type = "join"
+company = "schlossgarten-catering"
+
+[[company]]
+name = "Schmutz + Sohn GmbH & Co. KG"
+type = "join"
+company = "schmutz-sohn"
+
+[[company]]
+name = "Schrankerl GmbH"
+type = "join"
+company = "schrankerl"
+
+[[company]]
+name = "Schulz Digital GmbH"
+type = "join"
+company = "schulz-digital"
+
+[[company]]
+name = "Schußmann Kranservice GmbH"
+type = "join"
+company = "schussmann-kranservice"
+
+[[company]]
+name = "The Super Nice People"
+type = "recruitee"
+account = "thesupernicepeople"
+
+[[company]]
+name = "Transdev"
+type = "rss"
+url = "https://transdev.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Seqana GmbH"
+type = "join"
+company = "seqana"
+
+[[company]]
+name = "Topgeschenken Nederland B.V."
+type = "recruitee"
+account = "topgeschenkennederlandbv"
+
+[[company]]
+name = "Torq Partners"
+type = "recruitee"
+account = "torqpartners"
+
+[[company]]
+name = "Umain"
+type = "rss"
+url = "https://umain.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "LichtBlick EaaS GmbH"
+type = "personio"
+account = "lichtblick-eaas"
+
+[[company]]
+name = "Smarketer Group"
+type = "join"
+company = "smarketer"
+
+[[company]]
+name = "UniLaSalle"
+type = "rss"
+url = "https://unilasalle.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "So Bang"
+type = "join"
+company = "so-bang"
+
+[[company]]
+name = "Solarize"
+type = "join"
+company = "solarize"
+
+[[company]]
+name = "Urbaser"
+type = "rss"
+url = "https://urbaser.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Umane"
+type = "recruitee"
+account = "umane"
+
+[[company]]
+name = "Sparkasse Passau"
+type = "join"
+company = "sparkasse-passau"
+
+[[company]]
+name = "Spedition Zurek GmbH"
+type = "join"
+company = "spedition-zurek"
+
+[[company]]
+name = "Spirit of Liebs"
+type = "join"
+company = "spiritofliebs"
+
+[[company]]
+name = "Université de Technologie de Compiègne"
+type = "recruitee"
+account = "universitedetechnologiedecompiegne"
+
+[[company]]
+name = "Vardaga"
+type = "rss"
+url = "https://vardaga.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "SquareNeo"
+type = "join"
+company = "squareneo"
+
+[[company]]
+name = "Van Cranenbroek"
+type = "recruitee"
+account = "vancranenbroek"
+
+[[company]]
+name = "Van der Valk International"
+type = "recruitee"
+account = "vandervalkinternational"
+
+[[company]]
+name = "Vandelanotte"
+type = "recruitee"
+account = "vandelanotte"
+
+[[company]]
+name = "Ving Sverige"
+type = "rss"
+url = "https://vingsverige.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Stellantis &You Deutschland GmbH"
+type = "join"
+company = "stellantisandyou"
+
+[[company]]
+name = "Voyage Privé"
+type = "rss"
+url = "https://voyageprive.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "VluchtelingenWerk Nederland"
+type = "recruitee"
+account = "vluchtelingenwerknederland"
+
+[[company]]
+name = "Vluchtelingenwerk Stage"
+type = "recruitee"
+account = "vluchtelingenwerkstage"
+
+[[company]]
+name = "Walls Construction"
+type = "rss"
+url = "https://wallsconstruction.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "WeMind"
+type = "rss"
+url = "https://wemind.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Kiabi"
+type = "smartrecruiters"
+company = "Kiabi"
+
+[[company]]
+name = "TEKPOINT GmbH"
+type = "join"
+company = "tekpoint"
+
+[[company]]
+name = "Werksta Sweden"
+type = "rss"
+url = "https://werkstasweden.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Vocca"
+type = "ashby"
+board = "vocca"
+
+[[company]]
+name = "WPP Production"
+type = "greenhouse"
+board = "wppproduction"
+
+[[company]]
+name = "Wibra"
+type = "recruitee"
+account = "wibra"
+
+[[company]]
+name = "YTHS"
+type = "rss"
+url = "https://yths.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "TenMedia GmbH"
+type = "join"
+company = "tenmedia"
+
+[[company]]
+name = "McDonald's"
+type = "personio"
+account = "mcdonalds"
+
+[[company]]
+name = "Zeekr EU"
+type = "rss"
+url = "https://zeekreu.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "The Better Cat"
+type = "join"
+company = "thebettercat"
+
+[[company]]
+name = "The SISS BLISS GmbH"
+type = "join"
+company = "thesissbliss"
+
+[[company]]
+name = "TimeLapse Go"
+type = "join"
+company = "timelapsego"
+
+[[company]]
+name = "Tom&Cherries GmbH"
+type = "join"
+company = "tomandcherries"
+
+[[company]]
+name = "Tomorrow Biostasis GmbH"
+type = "join"
+company = "tomorrowbiostasis"
+
+[[company]]
+name = "Transferdata GmbH"
+type = "join"
+company = "transferdata"
+
+[[company]]
+name = "Triga Consulting GmbH & Co KG"
+type = "join"
+company = "triga-consulting"
+
+[[company]]
+name = "Trinity Music GmbH"
+type = "join"
+company = "trinitymusic"
+
+[[company]]
+name = "Trivium Packaging Germany GmbH"
+type = "join"
+company = "triviumpackaging"
+
+[[company]]
+name = "UNITY Operations AG"
+type = "join"
+company = "unity-operations"
+
+[[company]]
+name = "equal1"
+type = "ashby"
+board = "equal1"
+
+[[company]]
+name = "team.blue Netherlands"
+type = "rss"
+url = "https://teambluenetherlands.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "papperts GmbH"
+type = "recruitee"
+account = "papperts"
+
+[[company]]
+name = "jobber"
+type = "ashby"
+board = "jobber"
+
+[[company]]
+name = "Lely1"
+type = "smartrecruiters"
+company = "Lely1"
+
+[[company]]
+name = "VIVIANUM Holding GmbH"
+type = "join"
+company = "vivianum"
+
+[[company]]
+name = "Valeo Gesundheitszentrum"
+type = "join"
+company = "valeo-gesundheitszentrum"
+
+[[company]]
+name = "optimum GmbH"
+type = "ashby"
+board = "optimum"
+
+[[company]]
+name = "ValuMedia GmbH"
+type = "join"
+company = "valumedia"
+
+[[company]]
+name = "Vivalyx GmbH"
+type = "join"
+company = "vivalyx"
+
+[[company]]
+name = "Wabcon"
+type = "join"
+company = "wabcon"
+
+[[company]]
+name = "Webmatch GmbH"
+type = "join"
+company = "webmatch"
+
+[[company]]
+name = "Unlimit"
+type = "lever"
+site = "unlimit"
+
+[[company]]
+name = "MADIFF Polska"
+type = "smartrecruiters"
+company = "MADIFFPolska"
+
+[[company]]
+name = "Workist GmbH"
+type = "join"
+company = "workist"
+
+[[company]]
+name = "Yummy"
+type = "join"
+company = "yummy"
+
+[[company]]
+name = "addfame GmbH"
+type = "join"
+company = "addfame"
+
+[[company]]
+name = "allaboutHRLaw GmbH"
+type = "join"
+company = "allabouthrlaw"
+
+[[company]]
+name = "alunir"
+type = "join"
+company = "alunir"
+
+[[company]]
+name = "anocus GmbH"
+type = "join"
+company = "anocus"
+
+[[company]]
+name = "WINAMAX"
+type = "lever"
+site = "winamax"
+
+[[company]]
+name = "beckconsult GmbH"
+type = "join"
+company = "beckconsult"
+
+[[company]]
+name = "costdata GmbH"
+type = "join"
+company = "costdata"
+
+[[company]]
+name = "farmconnect"
+type = "join"
+company = "farmconnect"
+
+[[company]]
+name = "fidelis hospitality GmbH"
+type = "join"
+company = "fidelis-hospitality"
+
+[[company]]
+name = "fitbox GmbH"
+type = "join"
+company = "fitbox"
+
+[[company]]
+name = "isento GmbH"
+type = "join"
+company = "isento"
+
+[[company]]
+name = "leakshield GmbH"
+type = "join"
+company = "leakshield"
+
+[[company]]
+name = "meta five GmbH"
+type = "join"
+company = "meta-five"
+
+[[company]]
+name = "oneLOG GmbH"
+type = "join"
+company = "onelog"
+
+[[company]]
+name = "samedi GmbH"
+type = "join"
+company = "samedi"
+
+[[company]]
+name = "starmobile GmbH"
+type = "join"
+company = "starmobile"
+
+[[company]]
+name = "unisite ag"
+type = "join"
+company = "unisite"
+
+[[company]]
+name = "visuSolution GmbH"
+type = "join"
+company = "visusolution"
+
+[[company]]
+name = "xdeck GmbH"
+type = "join"
+company = "xdeck"
+
+[[company]]
+name = "zChocolat"
+type = "join"
+company = "zchocolat"
+
+[[company]]
+name = "NEMERA"
+type = "smartrecruiters"
+company = "NEMERA"
