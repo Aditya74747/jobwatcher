@@ -67,10 +67,11 @@ jobs:
       # careers page open) and keep the result as HEALTH.md on the state branch, so a link that
       # breaks (a company moved its job site) is noticed within a day.
       # It must never make a run fail or run long: the date is written first (a slow check is not
-      # repeated every run), and the check stops opening links after 8 minutes.
+      # repeated every run), and it stops opening links after 3 minutes (random order: over a few
+      # days every company is reached), so this run still ends before the next one starts.
       - name: Daily health check of every company
         if: always() && env.PAUSED != '1'
-        timeout-minutes: 12
+        timeout-minutes: 6
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
         run: |
@@ -80,7 +81,7 @@ jobs:
           fi
           echo "$today" > health-date.txt
           # Light: opens the newest saved job link and the careers page of each company (no re-download).
-          timeout 10m uv run --frozen jobwatcher companies-md --verify --quick --minutes 8 --out HEALTH.md || true
+          timeout 5m uv run --frozen jobwatcher companies-md --verify --quick --minutes 3 --out HEALTH.md || true
           head -n 8 HEALTH.md >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Save the jobs seen

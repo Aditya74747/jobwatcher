@@ -1735,3 +1735,23 @@ def test_check_only_or_skip_platforms_with_own_database(tmp_path, monkeypatch):
     assert cli.main(["-c", str(path), "check", "--only", "workday", "--db", str(tmp_path / "wd.db")]) == 0
     assert calls == ["W"] and (tmp_path / "wd.db").exists()
     assert cli.main(["-c", str(path), "check", "--only", "workdya"]) != 0   # a typo is refused
+
+
+def test_each_site_gets_a_time_budget_per_round():
+    """Many companies on one site: a round checks as many as fit in the site's budget, active ones
+    first, then the longest waiting; the rest go first in the next round. Other sites are unaffected."""
+    from jobwatcher import http
+    from jobwatcher.watcher import within_budget
+    http.set_min_gap(2)
+    gh = [Company(f"G{i}", "greenhouse", {"board": f"g{i}"}, Filters()) for i in range(400)]
+    lv = [Company(f"L{i}", "lever", {"site": f"l{i}"}, Filters()) for i in range(50)]
+    groups = {c.name: "trial" for c in gh + lv} | {"G399": "active"}
+    last = {c.name: float(i) for i, c in enumerate(gh)}          # G0 waited longest
+    now, later = within_budget(gh + lv, groups, last, budget=540)
+    names = [c.name for c in now]
+    assert len([n for n in names if n.startswith("G")]) == 270    # 540 s / 2 s per request
+    assert "G399" in names and "G0" in names and "G398" not in names
+    assert len([n for n in names if n.startswith("L")]) == 50     # Lever has its own queue
+    assert len(later) == 130
+    agency = Company("BA", "arbeitsagentur", {"search": [f"w{i}" for i in range(400)]}, Filters())
+    assert [c.name for c in within_budget([agency], {}, {}, budget=540)[0]] == ["BA"]   # never starved

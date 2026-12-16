@@ -145,6 +145,11 @@ SHARED_LANES = {
 }
 
 
+def lane_of(host: str) -> tuple[str, float]:
+    """The queue a host's requests share, and the gap between them."""
+    return _lane(host)
+
+
 def _lane(host: str) -> tuple[str, float]:
     """The queue a host's requests wait in, and the gap between them."""
     for suffix, (lane, gap) in SHARED_LANES.items():

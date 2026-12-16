@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from urllib.parse import urlsplit
 
 from . import http
 from .config import Company, Config
@@ -33,6 +34,7 @@ class CheckResult:
     reposts: dict[str, list[tuple[Job, int]]] = field(default_factory=dict)  # dropped: (job, days since first copy)
     groups: dict[str, int] = field(default_factory=dict)   # trial / active / quiet / retired: companies in each
     retired: list[str] = field(default_factory=list)       # not checked any more (see `group`)
+    deferred: list[str] = field(default_factory=list)      # due, but over their site's time budget: next round
 
 
 class Backoff:
@@ -178,6 +180,68 @@ def repost_age_days(store: Store, company: Company, job: Job, skip_ids: set[str]
     return ((now or datetime.now(timezone.utc)) - min(dates)).days
 
 
+# Each site (lane) gets at most this much request time per round, so a round always ends well inside
+# the 15 minutes between runs, however many companies share a site (Greenhouse: 671 on 2026-12-16,
+# 22 minutes at one request every 2 s). Companies over the budget go first in the next round.
+LANE_BUDGET_SECONDS = 9 * 60
+
+_API_HOSTS = {"greenhouse": "boards-api.greenhouse.io", "lever": "api.lever.co", "ashby": "api.ashbyhq.com",
+              "smartrecruiters": "api.smartrecruiters.com", "join": "join.com", "personio": "x.jobs.personio.de",
+              "recruitee": "x.recruitee.com", "workable": "apply.workable.com",
+              "arbeitsagentur": "rest.arbeitsagentur.de", "arbeitnow": "www.arbeitnow.com"}
+
+
+def company_lane(company: Company) -> tuple[str, float]:
+    """The lane (site queue) a company's requests go to, and its gap between requests."""
+    host = _API_HOSTS.get(company.type) or urlsplit(str(company.options.get("url") or "")).netloc or company.type
+    return http.lane_of(host)
+
+
+def check_cost(company: Company) -> int:
+    """About how many requests one check of this company sends."""
+    from .sources import _search_terms
+    t, o = company.type, company.options
+    if t == "smartrecruiters":
+        return 2
+    if t == "join":
+        return 3
+    terms = max(1, len([x for x in _search_terms(company) if x]))
+    if t == "eightfold":
+        return terms * 2
+    if t in ("phenom", "workday"):
+        return terms
+    if t == "arbeitsagentur":
+        return terms * 2
+    feeds = 1 + len([u for u in (o.get("more_urls") or []) if u])
+    searched = "{search}" in str(o.get("url") or "") + str(o.get("payload") or "")
+    pages = int(o.get("max_pages") or 10) if t == "embedded" and o.get("page_param") else 1
+    return feeds * (terms if searched else 1) * pages
+
+
+def within_budget(companies: list[Company], groups: dict[str, str], last: dict[str, float],
+                  budget: float = LANE_BUDGET_SECONDS) -> tuple[list[Company], list[Company]]:
+    """Split due companies into (check now, next round): per lane, active companies first, then the
+    longest waiting, until the lane's request time reaches `budget`. Each lane checks at least one."""
+    lanes: dict[str, list[Company]] = {}
+    gaps: dict[str, float] = {}
+    for c in companies:
+        lane, gap = company_lane(c)
+        lanes.setdefault(lane, []).append(c)
+        gaps[lane] = gap
+    now, later = [], []
+    for lane, members in lanes.items():
+        members.sort(key=lambda c: (groups.get(c.name) != "active", last.get(c.name, 0.0)))
+        used = 0.0
+        for c in members:
+            cost = check_cost(c) * gaps[lane]
+            if used and used + cost > budget:
+                later.append(c)
+            else:
+                now.append(c)
+                used += cost
+    return now, later
+
+
 def company_groups(companies: list[Company], store: Store) -> dict[str, str]:
     """Group of each company. The first time (an empty `useful` table), the saved jobs are read
     once to find which companies already listed a matching job."""
@@ -215,7 +279,8 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
         now = time.time()
         due = [c for c in companies if is_due(c, cfg, last.get(c.name), now, groups[c.name] == "quiet")]
         result.not_due = [c.name for c in companies if c not in due]
-        companies = due
+        companies, later = within_budget(due, groups, last)
+        result.deferred = [c.name for c in later]
     if not companies:
         return result
 

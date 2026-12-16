@@ -373,6 +373,9 @@ def cmd_companies_md(args: argparse.Namespace) -> int:
                 store.close()
             import time
             deadline = time.monotonic() + args.minutes * 60 if args.minutes else None
+            if deadline:   # a random order, so over several days every company gets its turn
+                import random
+                enabled = random.sample(enabled, len(enabled))
             with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
                 verified = {v.name: v for v in pool.map(
                     lambda c: quick_verify(c, saved[c.name], problems, deadline), enabled)}
