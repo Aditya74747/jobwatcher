@@ -5095,3 +5095,447 @@ url = "https://sartorius.wd3.myworkdayjobs.com/sartoriuscareers"
 name = "Stryker"
 type = "workday"
 url = "https://stryker.wd1.myworkdayjobs.com/StrykerCareers"
+
+[[company]]
+name = "MEDIA BROADCAST GmbH"
+type = "softgarden"
+url = "https://media-broadcast.softgarden.io"
+
+[[company]]
+name = "Amada GmbH"
+type = "personio"
+account = "amada"
+
+[[company]]
+name = "K2 Systems GmbH"
+type = "personio"
+account = "k2-systems-gmbh"
+
+[[company]]
+name = "GERMANIA Steuerberatungsgesellschaft m.b.H."
+type = "personio"
+account = "germania-steuerberatungsgesellschaft"
+
+[[company]]
+name = "Biodiversity Exploratories"
+type = "softgarden"
+url = "https://senckenberg.softgarden.io"
+
+[[company]]
+name = "Klier Hair Group GmbH"
+type = "softgarden"
+url = "https://klierhairgroup.career.softgarden.de"
+
+[[company]]
+name = "Voltaira group"
+type = "recruitee"
+account = "onemobility"
+
+[[company]]
+name = "AL-KO Vehicle Technology Group"
+type = "dvinci"
+url = "https://alko-tech.dvinci-easy.com"
+
+[[company]]
+name = "Autohaus Timmermanns GmbH"
+type = "personio"
+account = "autohaus-timmermanns"
+
+[[company]]
+name = "Vollack Gruppe"
+type = "personio"
+account = "vollack"
+
+[[company]]
+name = "LöhrGruppe"
+type = "recruitee"
+account = "loehrgruppe"
+
+[[company]]
+name = "HARRY'S Factory"
+type = "softgarden"
+url = "https://feintechnik.career.softgarden.de"
+
+[[company]]
+name = "Makino Europe GmbH"
+type = "softgarden"
+url = "https://makino.career.softgarden.de"
+
+[[company]]
+name = "RAG Aktiengesellschaft"
+type = "softgarden"
+url = "https://ragjobs.softgarden.io"
+
+[[company]]
+name = "Verlagsgruppe Passau GmbH"
+type = "personio"
+account = "mediengruppe-bayern-gmbh"
+
+[[company]]
+name = "ABL-TECHNIC"
+type = "softgarden"
+url = "https://abl-technic1.career.softgarden.de"
+
+[[company]]
+name = "AWO Lankwitzer Werkstätten gGmbH Zweigwerkstatt Behindertenwerkstatt"
+type = "onlyfy"
+url = "https://fsd-lwerk.onlyfy.jobs"
+
+[[company]]
+name = "Regionalverkehr Köln GmbH"
+type = "softgarden"
+url = "https://rvkjobs.career.softgarden.de"
+
+[[company]]
+name = "Universitätsklinikum Carl Gustav Carus Dresden"
+type = "rss"
+url = "https://karriere.ukdd.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "BEWITAL petfood GmbH & Co. KG"
+type = "dvinci"
+url = "https://bewital.dvinci-hr.com"
+
+[[company]]
+name = "Fagus-GreCon Greten GmbH & Co. KG"
+type = "softgarden"
+url = "https://fagus-grecongretengmbhcokg.softgarden.io"
+
+[[company]]
+name = "eins energie in sachsen GmbH & Co. KG"
+type = "softgarden"
+url = "https://menschen-eins-karriere.career.softgarden.de"
+
+[[company]]
+name = "ORPEA Deutschland GmbH"
+type = "softgarden"
+url = "https://emeis.career.softgarden.de"
+
+[[company]]
+name = "TLT-Turbo GmbH"
+type = "softgarden"
+url = "https://tlt-turbo.softgarden.io"
+
+[[company]]
+name = "Volmarstein - die ev. Stiftung"
+type = "softgarden"
+url = "https://esvjobs.career.softgarden.de"
+
+[[company]]
+name = "infodas"
+type = "softgarden"
+url = "https://infodas.softgarden.io"
+
+[[company]]
+name = "ASP Group"
+type = "softgarden"
+url = "https://hai-aluminium.career.softgarden.de"
+
+[[company]]
+name = "Katholische Jugendfürsorge der Diözese Augsburg e.V. (KJF)"
+type = "softgarden"
+url = "https://kjf-augsburg.softgarden.io"
+
+[[company]]
+name = "Autohaus POTTHOFF"
+type = "softgarden"
+url = "https://potti.softgarden.io"
+
+[[company]]
+name = "Aevi"
+type = "lever"
+site = "aevi"
+region = "eu"
+
+[[company]]
+name = "DMI GmbH & Co. KG"
+type = "softgarden"
+url = "https://dmijobs.career.softgarden.de"
+
+[[company]]
+name = "GBS - GESELLSCHAFT FUER BANKSYSTEME GMBH"
+type = "personio"
+account = "gbs-it"
+
+[[company]]
+name = "Dr.med.dent. Reiner Franke Zahnarzt für Kieferorthopädie"
+type = "onlyfy"
+url = "https://krankenhaus-wittmund-ggmbh.onlyfy.jobs"
+
+[[company]]
+name = "G DATA CyberDefense"
+type = "onlyfy"
+url = "https://gdata.onlyfy.jobs"
+
+[[company]]
+name = "CHANGE PAIN"
+type = "rss"
+url = "https://careers.grunenthal.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "KLEUSBERG GmbH & Co. KG"
+type = "dvinci"
+url = "https://kleusberg-karriere.dvinci-hr.com"
+
+[[company]]
+name = "MLS Safety GmbH - ein Unternehmen der HABERKORN Gruppe"
+type = "dvinci"
+url = "https://haberkorn.dvinci-hr.com"
+
+[[company]]
+name = "Scheidt GmbH & Co. KG"
+type = "softgarden"
+url = "https://scheidt.career.softgarden.de"
+
+[[company]]
+name = "Kehr Pharmahandel"
+type = "softgarden"
+url = "https://kehr.softgarden.io"
+
+[[company]]
+name = "Pius-Hospital Oldenburg"
+type = "softgarden"
+url = "https://pius-hospital.softgarden.io"
+
+[[company]]
+name = "TROX GmbH"
+type = "softgarden"
+url = "https://trox.softgarden.io"
+
+[[company]]
+name = "Offergeld Logistik"
+type = "softgarden"
+url = "https://offergeld.career.softgarden.de"
+
+[[company]]
+name = "Stadtwerke Bietigheim-Bissingen"
+type = "softgarden"
+url = "https://sw-bb.softgarden.io"
+
+[[company]]
+name = "Eisenwerk Bassum GmbH"
+type = "softgarden"
+url = "https://eisenwerk-bassum.softgarden.io"
+
+[[company]]
+name = "Maler-Einkauf Rhein-Ruhr eG"
+type = "rss"
+url = "https://karriere.mega.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "rt Revision + Treuhand GmbH & Co. KG"
+type = "softgarden"
+url = "https://rut-kiel1.softgarden.io"
+
+[[company]]
+name = "BAG Allgäu-Oberschwaben eG"
+type = "join"
+company = "bag-bad-waldsee"
+
+[[company]]
+name = "ATLAS Weyhausen GmbH"
+type = "softgarden"
+url = "https://weycor.softgarden.io"
+
+[[company]]
+name = "EDEKA Friedrich Tonscheidt KG"
+type = "personio"
+account = "edeka-tonscheidt"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "SAP Fioneer"
+type = "workable"
+account = "fioneer"
+
+[[company]]
+name = "Rapunzel Naturkost"
+type = "softgarden"
+url = "https://stellenangebote-rapunzel.career.softgarden.de"
+
+[[company]]
+name = "yoummday"
+type = "ashby"
+board = "yoummday"
+
+[[company]]
+name = "Hugo Hamann GmbH & Co. KG"
+type = "softgarden"
+url = "https://buerokompetenz.softgarden.io"
+
+[[company]]
+name = "SIG Sales GmbH & Co. KG"
+type = "softgarden"
+url = "https://sigsales1.career.softgarden.de"
+
+[[company]]
+name = "Lieken GmbH"
+type = "softgarden"
+url = "https://lieken.career.softgarden.de"
+
+[[company]]
+name = "Lantzerath Group Deutschland"
+type = "softgarden"
+url = "https://lantzerath-group.career.softgarden.de"
+
+[[company]]
+name = "Wegatech"
+type = "personio"
+account = "heim-watt"
+
+[[company]]
+name = "Maxcess Europe"
+type = "greenhouse"
+board = "maxcessinternational"
+
+[[company]]
+name = "iGaming.com"
+type = "personio"
+account = "igaming"
+
+[[company]]
+name = "VR Smart Finanz"
+type = "personio"
+account = "smartekarriere"
+
+[[company]]
+name = "Peter Pane Burgergrill & Bar"
+type = "softgarden"
+url = "https://peterpane.softgarden.io"
+
+[[company]]
+name = "GÜLICH GRUPPE Gebäudedienste GmbH & Co.KG"
+type = "softgarden"
+url = "https://guelich-gruppe.softgarden.io"
+
+[[company]]
+name = "Rubetrans Logistics"
+type = "personio"
+account = "runden-group-gmbh-co-kg"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Actemium Deutschland"
+type = "softgarden"
+url = "https://actemium.career.softgarden.de"
+
+[[company]]
+name = "SafeToNet Family Store GmbH"
+type = "personio"
+account = "safetonet-family-store"
+
+[[company]]
+name = "SKE International"
+type = "softgarden"
+url = "https://jobs-vinci-energies-deutschland-building-solutions-gmbh.career.softgarden.de"
+
+[[company]]
+name = "GFOS mbH"
+type = "personio"
+account = "gfos"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Iden Gruppe"
+type = "dvinci"
+url = "https://iden-karriere.dvinci-easy.com"
+
+[[company]]
+name = "STOCKO CONTACT GmbH & Co. KG"
+type = "softgarden"
+url = "https://stocko-contact.softgarden.io"
+
+[[company]]
+name = "Veloconcept GmbH"
+type = "softgarden"
+url = "https://zweirad-stadler.career.softgarden.de"
+
+[[company]]
+name = "BPW Bergische Achsen KG"
+type = "rss"
+url = "https://stellen.bpw.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "gepe Gebäudedienste Peterhoff GmbH"
+type = "softgarden"
+url = "https://gepe-peterhoff.softgarden.io"
+
+[[company]]
+name = "collana IT GmbH"
+type = "personio"
+account = "collana"
+
+[[company]]
+name = "Paul-Gerhardt-Werk e.V."
+type = "softgarden"
+url = "https://paul-gerhardt-werk-offenburg.softgarden.io"
+
+[[company]]
+name = "Gebr. Becker GmbH & Co. KG"
+type = "softgarden"
+url = "https://gebr-becker.softgarden.io"
+
+[[company]]
+name = "KYOCERA AVX Components (Dresden) GmbH"
+type = "softgarden"
+url = "https://kyocera.softgarden.io"
+
+[[company]]
+name = "NOBILIS GROUP GmbH"
+type = "personio"
+account = "nobilis"
+
+[[company]]
+name = "FOCUS Bikes"
+type = "softgarden"
+url = "https://focus-bikes.softgarden.io"
+
+[[company]]
+name = "GBS Gesellschaft für den Betrieb von Sozialeinrichtungen mbH"
+type = "softgarden"
+url = "https://gbs-sozial.career.softgarden.de"
+
+[[company]]
+name = "Q-Park Germany"
+type = "recruitee"
+account = "qparkoperationsgermanygmbhcokg"
+
+[[company]]
+name = "GEBO - FITS BETTER!"
+type = "personio"
+account = "gebo"
+
+[[company]]
+name = "HENNIG ARZNEIMITTEL GmbH & Co. KG"
+type = "softgarden"
+url = "https://hennig-am.career.softgarden.de"
+
+[[company]]
+name = "Omexom GA Süd GmbH"
+type = "softgarden"
+url = "https://omexom.softgarden.io"
+
+[[company]]
+name = "Mplus Germany"
+type = "softgarden"
+url = "https://invitel-unternehmensgruppe.softgarden.io"
+
+[[company]]
+name = "Mediengruppe Deutscher Apotheker Verlag"
+type = "softgarden"
+url = "https://dav-medien.softgarden.io"
+
+[[company]]
+name = "Pflegedienst Meyer & Kratzsch"
+type = "softgarden"
+url = "https://meyer-und-kratzsch.softgarden.io"
+
+[[company]]
+name = "CropEnergies AG"
+type = "dvinci"
+url = "https://suedzucker-gruppe.dvinci-easy.com"
+
+[[company]]
+name = "SINC GmbH"
+type = "softgarden"
+url = "https://sinc.softgarden.io"
