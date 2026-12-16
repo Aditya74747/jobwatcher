@@ -114,21 +114,35 @@ def test_ashby_skips_unlisted_and_marks_remote(monkeypatch):
     assert [(j.id, j.location) for j in jobs] == [("a", "Berlin, Remote")]
 
 
-def test_workday_paginates_and_builds_urls(monkeypatch):
-    pages = []
-    def fake_post(url, payload):
-        pages.append(payload["offset"])
-        assert url == "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/External/jobs"
-        if payload["offset"] == 0:
-            return {"total": 21, "jobPostings": [
-                {"title": f"Job {i}", "externalPath": f"/job/X/Job-{i}_R{i}", "locationsText": "Pune"}
-                for i in range(20)]}
-        return {"total": 0, "jobPostings": [{"title": "Job 20", "externalPath": "/job/X/Job-20_R20"}]}
-    monkeypatch.setattr(sources, "post_json", fake_post)
+def test_workday_reads_the_sitemap(monkeypatch):
+    sitemap = ('<urlset><url><loc>https://acme.wd5.myworkdayjobs.com/External/job/Berlin/Working-Student--Data-Science--m-f-d-_R12</loc>'
+               '<xhtml:link rel="alternate" hreflang="de-DE" href="https://acme.wd5.myworkdayjobs.com/de-DE/External/job/Berlin/x_R12"/></url>'
+               '<url><loc>https://acme.wd5.myworkdayjobs.com/External/job/Multiple-Locations/XMLNAME--Intern-AI_R13-1</loc></url>'
+               '<url><loc>https://acme.wd5.myworkdayjobs.com/Other/job/Pune/Engineer_R14</loc></url></urlset>')
+    urls = []
+    def fake(url, **kw):
+        urls.append(url)
+        return sitemap
+    monkeypatch.setattr(sources, "get_text", fake)
     jobs = sources.fetch_jobs(company("workday", url="https://acme.wd5.myworkdayjobs.com/en-US/External"))
-    assert pages == [0, 20]
-    assert len(jobs) == 21
-    assert jobs[0].url == "https://acme.wd5.myworkdayjobs.com/External/job/X/Job-0_R0"
+    assert urls == ["https://acme.wd5.myworkdayjobs.com/External/siteMap.xml"]   # one request
+    assert [(j.id, j.title, j.location) for j in jobs] == [
+        ("/job/Berlin/Working-Student--Data-Science--m-f-d-_R12", "Working Student Data Science m f d", "Berlin"),
+        ("/job/Multiple-Locations/XMLNAME--Intern-AI_R13-1", "Intern AI", "")]   # another site's job left out
+    assert jobs[0].url == "https://acme.wd5.myworkdayjobs.com/External/job/Berlin/Working-Student--Data-Science--m-f-d-_R12"
+
+
+def test_page_posting_without_type_marker(monkeypatch):
+    page = ('<script type="application/ld+json">{"jobLocation": {"address": {"addressCountry": "Romania",'
+            ' "addressLocality": "Bucharest"}}, "datePosted": "2026-12-16", "title": "Working Student (Data)"}</script>')
+    seen = {}
+    def fake(url, **kw):
+        seen.update(kw)
+        return page
+    monkeypatch.setattr(sources, "get_text", fake)
+    assert sources.page_posting("https://x/job/1") == {"title": "Working Student (Data)",
+                                                       "location": "Bucharest, Romania", "posted": "2026-12-16"}
+    assert "text/html" in seen["headers"]["Accept"]   # Workday answers a JSON request with a redirect stub
 
 
 def test_workday_url_needs_site():
@@ -417,23 +431,6 @@ def test_backoff_rests_failing_sites():
     assert b.due("x")
 
 
-def test_search_terms_sent_to_workday(tmp_path, monkeypatch):
-    path = tmp_path / "c.toml"
-    path.write_text('[settings]\nsearch_terms = ["Werkstudent", "Praktikum"]\n'
-                    '[[company]]\nname = "W"\ntype = "workday"\nurl = "https://w.wd3.myworkdayjobs.com/Ext"\n'
-                    '[[company]]\nname = "G"\ntype = "greenhouse"\nboard = "g"\n', encoding="utf-8")
-    w, g = load(path).companies
-    assert w.options["search"] == ["Werkstudent", "Praktikum"]
-    assert "search" not in g.options
-    terms = []
-    def fake_post(url, payload):
-        terms.append(payload["searchText"])
-        return {"total": 1, "jobPostings": [{"title": "Werkstudent", "externalPath": "/job/1"}]}
-    monkeypatch.setattr(sources, "post_json", fake_post)
-    jobs = sources.fetch_jobs(w)
-    assert terms == ["Werkstudent", "Praktikum"] and len(jobs) == 1   # same job from both searches kept once
-
-
 def test_smartrecruiters_search_and_country(monkeypatch):
     urls = []
     def fake(url):
@@ -632,7 +629,7 @@ def test_generic_titles_are_judged_by_their_description(monkeypatch):
     page = """<script type="application/ld+json">{"@type": "JobPosting", "title": "Werkstudent (m/w/d)",
       "description": "<p>Du entwickelst Machine-Learning-Modelle in Python.</p> Wir verarbeiten
       personenbezogene Daten gemäß DSGVO."}</script><nav>Software Data Cloud</nav>"""
-    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: page)
     text = sources.page_description("https://x/job/1")
     assert "Machine-Learning" in text and "personenbezogene" not in text and "Cloud" not in text
     f = Filters(include=["werkstudent"], field=["machine learning", "data"], only_field=True)
@@ -942,41 +939,6 @@ def test_dropped_connection_retry_can_succeed(monkeypatch):
     assert http.request("https://x") == b"fine"
 
 
-def test_workday_filters_by_country_on_the_site(monkeypatch):
-    calls = []
-    facets = [{"facetParameter": "jobFamilyGroup", "values": [{"descriptor": "Tech", "id": "t1", "count": 3}]},
-              {"facetParameter": "locationMainGroup", "values": [
-                  {"facetParameter": "locationCountry", "descriptor": "Country", "values": [
-                      {"descriptor": "Germany", "id": "de1", "count": 5},
-                      {"descriptor": "India", "id": "in1", "count": 9},
-                      {"descriptor": "Österreich", "id": "at1", "count": 2}]}]}]
-    def fake_post(url, payload):
-        calls.append(payload)
-        if payload["limit"] == 1:
-            return {"total": 16, "facets": facets, "jobPostings": []}
-        return {"total": 2, "jobPostings": [
-            {"title": "Werkstudent", "externalPath": "/job/1", "locationsText": "Berlin"},
-            {"title": "Praktikum", "externalPath": "/job/2", "locationsText": "2 Locations"}]}
-    monkeypatch.setattr(sources, "post_json", fake_post)
-    c = Company("W", "workday", {"url": "https://w.wd3.myworkdayjobs.com/Ext", "search": ["Werkstudent"]},
-                Filters(locations=["germany", "osterreich", "berlin"]))
-    jobs = sources.fetch_jobs(c)
-    assert calls[1]["appliedFacets"] == {"locationCountry": ["de1", "at1"]}
-    assert [j.location for j in jobs] == ["Berlin", ""]     # "2 Locations" becomes unknown, so it is kept
-
-
-def test_workday_without_wanted_countries_returns_nothing(monkeypatch):
-    facets = [{"facetParameter": "Country", "values": [{"descriptor": "India", "id": "in1", "count": 9}]}]
-    calls = []
-    def fake_post(url, payload):
-        calls.append(payload)
-        return {"total": 9, "facets": facets, "jobPostings": []}
-    monkeypatch.setattr(sources, "post_json", fake_post)
-    c = Company("W", "workday", {"url": "https://w.wd3.myworkdayjobs.com/Ext", "search": ["Intern"]},
-                Filters(locations=["germany"]))
-    assert sources.fetch_jobs(c) == [] and len(calls) == 1
-
-
 def test_workday_sites_share_one_slow_lane(monkeypatch):
     from jobwatcher import http
     clock = [100.0]
@@ -1271,11 +1233,13 @@ def test_smartrecruiters_reads_only_newest_pages(monkeypatch):
 
 def test_search_terms_by_platform(tmp_path):
     path = tmp_path / "c.toml"
-    path.write_text('[settings]\nsearch_terms = ["A", "B", "C"]\nsearch_terms_by_type = { workday = ["A"] }\n'
-                    '[[company]]\nname = "W"\ntype = "workday"\nurl = "https://w.wd3.myworkdayjobs.com/Ext"\n'
-                    '[[company]]\nname = "P"\ntype = "phenom"\nurl = "https://p.com/global/en"\n', encoding="utf-8")
-    w, p = load(path).companies
-    assert w.options["search"] == ["A"] and p.options["search"] == ["A", "B", "C"]
+    path.write_text('[settings]\nsearch_terms = ["A", "B", "C"]\nsearch_terms_by_type = { eightfold = ["A"] }\n'
+                    '[[company]]\nname = "E"\ntype = "eightfold"\nurl = "https://e.eightfold.ai"\ndomain = "e.com"\n'
+                    '[[company]]\nname = "P"\ntype = "phenom"\nurl = "https://p.com/global/en"\n'
+                    '[[company]]\nname = "W"\ntype = "workday"\nurl = "https://w.wd3.myworkdayjobs.com/Ext"\n', encoding="utf-8")
+    e, p, w = load(path).companies
+    assert e.options["search"] == ["A"] and p.options["search"] == ["A", "B", "C"]
+    assert "search" not in w.options   # Workday is read from its sitemap, not searched
 
 
 def test_workflow_file_is_strictly_valid():
@@ -1512,7 +1476,7 @@ def test_page_location_from_label_json_ld_and_not_scripts(monkeypatch):
                        '"address": {"addressLocality": "Berlin", "addressCountry": "DE"}}}</script>',
         "https://c/3": '<script>location = "x";</script><p>No place mentioned</p>',
     }
-    monkeypatch.setattr(sources, "get_text", lambda url: pages[url])
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: pages[url])
     assert sources.page_location("https://a/1") == "Costa Mesa - California - United States of America"
     assert sources.page_location("https://b/2") == "Berlin, Germany"
     assert sources.page_location("https://c/3") == ""
@@ -1534,6 +1498,34 @@ def test_us_job_without_location_is_not_alerted(tmp_path, monkeypatch):
     check_once(cfg, store, [rec])
     [(company, sent)] = rec.sent
     assert [(j.id, j.location) for j in sent] == [("3", "Dortmund - Germany"), ("4", "")]   # US dropped, unknown kept
+    store.close()
+
+
+def test_workday_new_job_gets_its_page_details(tmp_path, monkeypatch):
+    cfg = load(write_config(tmp_path))
+    c = cfg.companies[0]
+    c.type, c.options = "workday", {"url": "https://w.wd3.myworkdayjobs.com/Ext"}
+    c.filters = Filters(include=["werkstudent", "working student"], locations=["germany", "berlin"],
+                        outside=["united states"])
+    store = Store(cfg.database)
+    rec = Recorder()
+    listing = [Job("/job/A/Engineer_R1", "Engineer", "https://w/1", "A")]
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: list(listing))
+    check_once(cfg, store, [rec])                        # first check: silent
+    listing += [Job("/job/Berlin/Working-Student-Data_R2", "Working Student Data", "https://w/2", "Berlin"),
+                Job("/job/Remote/Werkstudent-KI_R3", "Werkstudent KI", "https://w/3", "Remote"),
+                Job("/job/Berlin/Sales-Manager_R4", "Sales Manager", "https://w/4", "Berlin")]
+    pages = {"https://w/2": {"title": "Working Student (Data) (f/m/d)", "location": "Berlin, Germany", "posted": "2026-12-16"},
+             "https://w/3": {"title": "Werkstudent KI", "location": "Austin, United States", "posted": "2026-12-16"}}
+    opened = []
+    def fake_page(url):
+        opened.append(url)
+        return pages[url]
+    monkeypatch.setattr("jobwatcher.watcher.page_posting", fake_page)
+    check_once(cfg, store, [rec])
+    [(company, sent)] = rec.sent
+    assert [(j.title, j.location) for j in sent] == [("Working Student (Data) (f/m/d)", "Berlin, Germany")]
+    assert sorted(opened) == ["https://w/2", "https://w/3"]   # only new jobs that passed the filters
     store.close()
 
 

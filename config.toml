@@ -18,7 +18,7 @@ max_parallel = 24
 # stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
 # Workday refuses GitHub's shared servers ("too many requests") almost every time, so it is
 # only tried every 4 hours: one request per attempt, and alerts still come if it gets through.
-check_every_minutes = { workday = 240, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30 }
+check_every_minutes = { workday = 60, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30 }
 
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the
@@ -29,7 +29,7 @@ search_terms = ["Werkstudent", "Working Student", "Praktikum", "Internship", "In
 # so it gets a shorter list.
 # Eightfold (Infineon, Vodafone) searches every word in every country: Infineon refused 8 requests
 # with the full list, so it gets 5 words.
-search_terms_by_type = { workday = ["Werkstudent", "Working Student", "Praktikum", "Intern", "Thesis", "Abschlussarbeit"], eightfold = ["Werkstudent", "Working Student", "Intern", "Praktikum", "Thesis"] }
+search_terms_by_type = { eightfold = ["Werkstudent", "Working Student", "Intern", "Praktikum", "Thesis"] }
 
 
 # How matching works: whole words, upper/lower case and accents ignored ("munchen" = "München",
@@ -19298,3 +19298,470 @@ type = "personio"
 account = "arconsis"
 domain = "jobs.personio.com"
 check_every_minutes = 60
+
+[[company]]
+name = "Aareon"
+type = "workday"
+url = "https://aareon.wd103.myworkdayjobs.com/de-DE/Aareon"
+
+# Workday boards from workday-queue.txt, read from their sitemaps (2026-12-16)
+[[company]]
+name = "Air Products GmbH"
+type = "workday"
+url = "https://airproducts.wd5.myworkdayjobs.com/de-DE/AP0001"
+
+[[company]]
+name = "RACCORDS ET PLASTIQUES NICOLL"
+type = "workday"
+url = "https://aliaxis.wd3.myworkdayjobs.com/Aliaxis_EMEA"
+
+[[company]]
+name = "Simons Voss"
+type = "workday"
+url = "https://allegion.wd5.myworkdayjobs.com/de-DE/careers_SimonsVoss"
+
+[[company]]
+name = "Amor"
+type = "workday"
+url = "https://amor.wd103.myworkdayjobs.com/de-DE/Amor_Careers"
+
+[[company]]
+name = "GLP Deutschland"
+type = "workday"
+url = "https://aresmgmt.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "Aurelius Equity Opportunities SE & Co KGaA"
+type = "workday"
+url = "https://aureliusinvest.wd3.myworkdayjobs.com/en-US/AURELIUS"
+
+[[company]]
+name = "Bavarian Nordic"
+type = "workday"
+url = "https://bavariannordic.wd103.myworkdayjobs.com/en-US/BavarianNordic"
+
+[[company]]
+name = "BlackBerry"
+type = "workday"
+url = "https://bb.wd3.myworkdayjobs.com/en-US/BlackBerry"
+
+[[company]]
+name = "Carglass® Germany"
+type = "workday"
+url = "https://belron.wd3.myworkdayjobs.com/de-DE/Carglass_Deutschland"
+
+[[company]]
+name = "Carhartt WIP (Work In Progress)"
+type = "workday"
+url = "https://carharttwip.wd103.myworkdayjobs.com/en-en"
+
+[[company]]
+name = "Carrier"
+type = "workday"
+url = "https://carrier.wd5.myworkdayjobs.com/jobs"
+
+[[company]]
+name = "Concentrix Solar"
+type = "workday"
+url = "https://cnx.wd1.myworkdayjobs.com/external_global"
+
+[[company]]
+name = "Creditreform"
+type = "workday"
+url = "https://creditreform.wd103.myworkdayjobs.com/de-DE/Verband_Creditreform"
+
+[[company]]
+name = "Aspria Germany"
+type = "workday"
+url = "https://davidlloyd.wd3.myworkdayjobs.com/de-DE/101"
+
+[[company]]
+name = "Dbaudio"
+type = "workday"
+url = "https://dbaudio.wd103.myworkdayjobs.com/en-US/dbaudiotechnik-careers-en"
+
+[[company]]
+name = "Diageo"
+type = "workday"
+url = "https://diageo.wd3.myworkdayjobs.com/en-US/Diageo_Careers"
+
+[[company]]
+name = "Fyber"
+type = "workday"
+url = "https://digitalturbine.wd501.myworkdayjobs.com/Digital_Turbine_External_Careers"
+
+[[company]]
+name = "EMBL Science Education & Public Engagement"
+type = "workday"
+url = "https://embl.wd103.myworkdayjobs.com/EMBL"
+
+[[company]]
+name = "ESET DACH"
+type = "workday"
+url = "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External"
+
+[[company]]
+name = "Europcar Mobility Group"
+type = "workday"
+url = "https://europcar.wd103.myworkdayjobs.com/en-GB/EuropcarCareerPage"
+
+[[company]]
+name = "EWE AG"
+type = "workday"
+url = "https://ewe.wd116.myworkdayjobs.com/de-DE/EWE"
+
+[[company]]
+name = "SevenCs GmbH"
+type = "workday"
+url = "https://flir.wd1.myworkdayjobs.com/en-US/flircareers"
+
+[[company]]
+name = "SurTec Group"
+type = "workday"
+url = "https://freudenberg.wd3.myworkdayjobs.com/freudenberg-group"
+
+[[company]]
+name = "Fugro Germany Land GmbH"
+type = "workday"
+url = "https://fugro.wd3.myworkdayjobs.com/Careers"
+
+[[company]]
+name = "Fujifilm Europe"
+type = "workday"
+url = "https://fujifilm.wd3.myworkdayjobs.com/Regional_External_Career"
+
+[[company]]
+name = "Greenberg Traurig Germany, LLP"
+type = "workday"
+url = "https://gtlaw.wd1.myworkdayjobs.com/GTLAW"
+
+[[company]]
+name = "AixConcept GmbH"
+type = "workday"
+url = "https://harriscomputer.wd3.myworkdayjobs.com/de-DE/SIV"
+
+[[company]]
+name = "ALTATEC GmbH"
+type = "workday"
+url = "https://henryschein.wd1.myworkdayjobs.com/de-DE/External_Careers"
+
+[[company]]
+name = "iPEK International GmbH"
+type = "workday"
+url = "https://idexcorp.wd5.myworkdayjobs.com/en-US/iPEK"
+
+[[company]]
+name = "IFCO SYSTEMS"
+type = "workday"
+url = "https://ifcosystems.wd3.myworkdayjobs.com/WorkingatIFCO"
+
+[[company]]
+name = "Immatics"
+type = "workday"
+url = "https://immatics.wd3.myworkdayjobs.com/immatics_us"
+
+[[company]]
+name = "ista GmbH"
+type = "workday"
+url = "https://ista.wd3.myworkdayjobs.com/en-US/ista"
+
+[[company]]
+name = "Marel TREIF Cutting"
+type = "workday"
+url = "https://jbtm.wd108.myworkdayjobs.com/JBT_Marel_Career_Site"
+
+[[company]]
+name = "JLL Workplace Strategy DACH"
+type = "workday"
+url = "https://jll.wd1.myworkdayjobs.com/jllcareers"
+
+[[company]]
+name = "Kardex"
+type = "workday"
+url = "https://kardex.wd103.myworkdayjobs.com/Kardex"
+
+[[company]]
+name = "KEREIS FRANCE"
+type = "workday"
+url = "https://kereis.wd116.myworkdayjobs.com/fr-FR/Kereis"
+
+[[company]]
+name = "Linde Material Handling Deutschland"
+type = "workday"
+url = "https://kiongroup.wd3.myworkdayjobs.com/de-DE/KIONGroup"
+
+[[company]]
+name = "Kyriba DACH"
+type = "workday"
+url = "https://kyriba.wd5.myworkdayjobs.com/Kyriba-Careers"
+
+[[company]]
+name = "ITG GmbH Internationale Spedition + Logistik"
+type = "workday"
+url = "https://lgigroup.wd3.myworkdayjobs.com/de-DE/LGI"
+
+[[company]]
+name = "Mbda Careers"
+type = "workday"
+url = "https://mbda.wd3.myworkdayjobs.com/MBDA-DE"
+
+[[company]]
+name = "medac GmbH"
+type = "workday"
+url = "https://medac.wd103.myworkdayjobs.com/medac_group"
+
+[[company]]
+name = "HiKOKI Power Tools Europe"
+type = "workday"
+url = "https://metabo.wd3.myworkdayjobs.com/de-DE/kokicareers"
+
+[[company]]
+name = "Unify"
+type = "workday"
+url = "https://mitel.wd3.myworkdayjobs.com/mitelcareers"
+
+[[company]]
+name = "Moog Germany"
+type = "workday"
+url = "https://moog.wd5.myworkdayjobs.com/de-DE/MOOG_External_Career_Site"
+
+[[company]]
+name = "GROUPE MEAC S.A.S."
+type = "workday"
+url = "https://omya.wd3.myworkdayjobs.com/Omya"
+
+[[company]]
+name = "Palo Alto Networks DACH"
+type = "workday"
+url = "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers"
+
+[[company]]
+name = "PROS Germany"
+type = "workday"
+url = "https://pros.wd5.myworkdayjobs.com/PROS_Careers"
+
+[[company]]
+name = "MEDIFOX DAN"
+type = "workday"
+url = "https://resmed.wd3.myworkdayjobs.com/en-US/Resmed_External_Careers"
+
+[[company]]
+name = "Rite-Hite GmbH"
+type = "workday"
+url = "https://ritehite.wd12.myworkdayjobs.com/RHH"
+
+[[company]]
+name = "mtu solutions"
+type = "workday"
+url = "https://rollsroyce.wd3.myworkdayjobs.com/rrpowersystemsapprentice"
+
+[[company]]
+name = "dataline GmbH"
+type = "workday"
+url = "https://selectlinegroup.wd103.myworkdayjobs.com/de-DE/Careers"
+
+[[company]]
+name = "Vectron Systems AG"
+type = "workday"
+url = "https://shift4payments.wd108.myworkdayjobs.com/Shift4_External_CareerSite"
+
+[[company]]
+name = "riskmethods"
+type = "workday"
+url = "https://sphera.wd1.myworkdayjobs.com/careers"
+
+[[company]]
+name = "Schwäbisch Media"
+type = "workday"
+url = "https://svgruppe.wd103.myworkdayjobs.com/karriere"
+
+[[company]]
+name = "TAKKT Group"
+type = "workday"
+url = "https://takkt.wd3.myworkdayjobs.com/de-DE/TAKKT"
+
+[[company]]
+name = "CC Pharma GmbH"
+type = "workday"
+url = "https://tilray.wd3.myworkdayjobs.com/de-DE/Tilray"
+
+[[company]]
+name = "UPM Biochemicals"
+type = "workday"
+url = "https://upm.wd103.myworkdayjobs.com/Careers"
+
+[[company]]
+name = "Vontobel"
+type = "workday"
+url = "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career"
+
+[[company]]
+name = "Xylem Water Solutions Deutschland GmbH"
+type = "workday"
+url = "https://xylem.wd5.myworkdayjobs.com/de-DE/xylem-careers"
+
+[[company]]
+name = "Zebra Enterprise Solutions GmbH"
+type = "workday"
+url = "https://zebra.wd501.myworkdayjobs.com/en-US/Zebra_careers"
+
+[[company]]
+name = "Dr. Ellwanger & Kramm GmbH & Co. KG"
+type = "workday"
+url = "https://ggwgroup.wd103.myworkdayjobs.com/de-DE/GGWGroup"
+
+[[company]]
+name = "Vantage Leuna GmbH"
+type = "workday"
+url = "https://vantage.wd1.myworkdayjobs.com/Vantage_Careers"
+
+[[company]]
+name = "Athora Germany"
+type = "workday"
+url = "https://athora.wd3.myworkdayjobs.com/athora-careers"
+
+[[company]]
+name = "SCIENION"
+type = "workday"
+url = "https://bico.wd103.myworkdayjobs.com/External"
+
+[[company]]
+name = "DUAL Deutschland GmbH"
+type = "workday"
+url = "https://hyperiongrp.wd3.myworkdayjobs.com/de-DE/Hyperion_External"
+
+[[company]]
+name = "FTI-Andersch"
+type = "workday"
+url = "https://fticonsulting.wd108.myworkdayjobs.com/FTIConsultingCareers"
+
+[[company]]
+name = "Canadian Solar EMEA GmbH"
+type = "workday"
+url = "https://canadiansolar.wd5.myworkdayjobs.com/CanadianSolar"
+
+[[company]]
+name = "ASID BONZ GmbH"
+type = "workday"
+url = "https://medline.wd5.myworkdayjobs.com/Medline"
+
+[[company]]
+name = "Alcoa Automotive Gmbh"
+type = "workday"
+url = "https://alcoa.wd5.myworkdayjobs.com/en-US/Careers"
+
+[[company]]
+name = "Car Professional Management"
+type = "workday"
+url = "https://ayvens.wd3.myworkdayjobs.com/AyvensCareers"
+
+[[company]]
+name = "pro-micron GmbH"
+type = "workday"
+url = "https://sandvik.wd3.myworkdayjobs.com/de-DE/sandvik-jobs"
+
+[[company]]
+name = "ARGES GmbH"
+type = "workday"
+url = "https://novanta.wd5.myworkdayjobs.com/Novanta-Careers"
+
+[[company]]
+name = "NorSea Wind"
+type = "workday"
+url = "https://wilhelmsen.wd3.myworkdayjobs.com/Norsea_Norway"
+
+[[company]]
+name = "PSG (Paris Saint-Germain)"
+type = "workday"
+url = "https://parissaintgermain.wd3.myworkdayjobs.com/rejoigneznous"
+
+[[company]]
+name = "Hitachi"
+type = "workday"
+url = "https://hitachi.wd1.myworkdayjobs.com/hitachi"
+
+[[company]]
+name = "GE Vernova"
+type = "workday"
+url = "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite"
+
+[[company]]
+name = "Expedia Group"
+type = "workday"
+url = "https://expedia.wd108.myworkdayjobs.com/en-US/search"
+
+[[company]]
+name = "Nike"
+type = "workday"
+url = "https://nike.wd1.myworkdayjobs.com/nke"
+
+[[company]]
+name = "Children's Minnesota"
+type = "workday"
+url = "https://ensemblehp.wd5.myworkdayjobs.com/en-US/EnsembleHealthPartnersCareers"
+
+[[company]]
+name = "Children’s Hospital of Philadelphia"
+type = "workday"
+url = "https://chop.wd108.myworkdayjobs.com/CHOPExternalCareers"
+
+[[company]]
+name = "Borr Drilling"
+type = "workday"
+url = "https://borrdrilling.wd103.myworkdayjobs.com/Borr_Career_Site"
+
+[[company]]
+name = "Hellmann Worldwide Logistics SE & Co. KG"
+type = "workday"
+url = "https://hellmann.wd103.myworkdayjobs.com/en-US/hellmannexternaljobs"
+
+[[company]]
+name = "VISHAY BCcomponents BEYSCHLAG GmbH"
+type = "workday"
+url = "https://vishay.wd3.myworkdayjobs.com/en-US/VishayCareers"
+
+[[company]]
+name = "Viatris Germany GmbH"
+type = "workday"
+url = "https://viatris.wd5.myworkdayjobs.com/External"
+
+# Big employers on Workday, confirmed in each host's robots.txt (2026-12-16)
+[[company]]
+name = "NVIDIA"
+type = "workday"
+url = "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
+
+[[company]]
+name = "Intel"
+type = "workday"
+url = "https://intel.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "Salesforce"
+type = "workday"
+url = "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"
+
+[[company]]
+name = "Salesforce (Futureforce internships)"
+type = "workday"
+url = "https://salesforce.wd12.myworkdayjobs.com/Futureforce_Internships"
+
+[[company]]
+name = "HP Inc."
+type = "workday"
+url = "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite"
+
+[[company]]
+name = "Shell"
+type = "workday"
+url = "https://shell.wd3.myworkdayjobs.com/ShellCareers"
+
+[[company]]
+name = "Logitech"
+type = "workday"
+url = "https://logitech.wd5.myworkdayjobs.com/Logitech"
+
+[[company]]
+name = "Airbus"
+type = "workday"
+url = "https://ag.wd3.myworkdayjobs.com/Airbus"

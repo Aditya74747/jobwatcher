@@ -13,10 +13,10 @@ import re
 from dataclasses import replace
 from datetime import datetime, timezone
 from html.parser import HTMLParser
-from urllib.parse import quote, urlencode, urljoin, urlparse
+from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 from xml.etree import ElementTree
 
-from .config import Company, ConfigError, Filters
+from .config import Company, ConfigError
 from .http import FetchError, get_json, get_text, post_json, request
 from .models import Job
 
@@ -260,65 +260,55 @@ def workday_endpoint(careers_url: str) -> tuple[str, str, str]:
     return host, site, f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
 
 
-WORKDAY_MAX_PAGES = 10   # per search word: at most 200 results, so one site never gets a flood of requests
-
-
-def _workday_country_facet(facets: list[dict], wanted: Filters) -> tuple[str, list[str]] | None:
-    """Find Workday's country filter and the ids of the countries that pass the location filter."""
-    for f in facets:
-        values = f.get("values") or []
-        param = str(f.get("facetParameter") or "")
-        label = f"{param} {f.get('descriptor') or ''}".lower()
-        if "country" in label:
-            ids = [v["id"] for v in values
-                   if v.get("id") and wanted.matches(Job("", "", "", str(v.get("descriptor") or "")))]
-            if values and "id" in values[0]:
-                return param, ids
-        nested = [v for v in values if "facetParameter" in v]
-        found = _workday_country_facet(nested, wanted) if nested else None
-        if found:
-            return found
-    return None
+def _slug_words(slug: str) -> str:
+    """'Working-Student--Data-Science--m-f-d-' -> 'Working Student Data Science m f d'."""
+    return re.sub(r"\s+", " ", unquote(slug).replace("-", " ")).strip()
 
 
 def workday(c: Company) -> list[Job]:
-    host, site, api = workday_endpoint(c.require("url"))
-    applied: dict[str, list[str]] = {}
-    if c.filters.locations:
-        # One small request for the site's filters, so searches return only jobs in the wanted countries.
-        first = post_json(api, {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
-        facet = _workday_country_facet(first.get("facets") or [], Filters(locations=c.filters.locations))
-        if facet:
-            param, ids = facet
-            if not ids:
-                return []   # the company has no jobs in any wanted country right now
-            applied = {param: ids}
+    """A Workday career site, read from the sitemap its robots.txt names (`/<site>/siteMap.xml`).
+    Workday's job API (/wday/cxs/...) has refused automated readers since November 2026; the sitemap
+    keeps answering. It lists the newest 100 postings (a small site: all of them), each as
+    /<site>/job/<place>/<title>_<id>, so one request per check is enough. Title and place come from
+    the link; a new job that passes the filters gets its own page opened once for the exact title,
+    place and date (watcher.PAGE_DETAIL_TYPES). The id (/job/...) is the same as the job API's."""
+    host, site, _ = workday_endpoint(c.require("url"))
+    text = get_text(f"https://{host}/{site}/siteMap.xml")
+    if "<urlset" not in text:
+        raise FetchError(f"No sitemap at https://{host}/{site}/siteMap.xml")
     jobs: list[Job] = []
-    for term in _search_terms(c):
-        offset, limit, total = 0, 20, None
-        for _ in range(WORKDAY_MAX_PAGES):
-            data = post_json(api, {"appliedFacets": applied, "limit": limit, "offset": offset, "searchText": term})
-            page = data.get("jobPostings", [])
-            if total is None:  # Workday only reports the total reliably on the first page
-                total = int(data.get("total", 0))
-            for j in page:
-                path = j.get("externalPath") or ""
-                if not path:
-                    continue
-                location = j.get("locationsText") or ""
-                if re.fullmatch(r"\d+\s+\w+", location.strip()):
-                    location = ""   # "2 Locations": the places are not listed, so treat as unknown (kept)
-                jobs.append(Job(
-                    id=path,
-                    title=(j.get("title") or "").strip(),
-                    url=f"https://{host}/{site}{path}",
-                    location=location,
-                    posted=j.get("postedOn") or "",
-                ))
-            offset += limit
-            if not page or offset >= total:
-                break
+    prefix = f"https://{host}/{site}"
+    for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text):
+        loc = html_lib.unescape(loc)
+        if not loc.startswith(prefix + "/job/"):
+            continue
+        path = loc[len(prefix):]
+        parts = path.split("/")   # ["", "job", place, title_id]
+        if len(parts) < 4:
+            continue
+        title = _slug_words(parts[-1].rsplit("_", 1)[0])
+        title = re.sub(r"^XMLNAME\s*", "", title)   # a stray prefix some sites put in their slugs
+        place = _slug_words(parts[2]) if len(parts) == 4 else ""
+        if re.fullmatch(r"(?i)(\d+ )?(multiple )?locations?|xmlname.*", place):
+            place = ""   # unknown here; the job's page names it
+        jobs.append(Job(id=path, title=title, url=loc, location=place))
     return jobs
+
+
+def page_posting(url: str) -> dict:
+    """The schema.org JobPosting on a job's own page: {"title", "location", "posted"} (empty if none)."""
+    page = get_text(url, headers=_HTML)
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            data = json.loads(block.strip(), strict=False)
+        except ValueError:
+            continue
+        for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
+            if _is_posting(item):
+                return {"title": html_lib.unescape(str(item.get("title") or "")).strip(),
+                        "location": posting_location(item),
+                        "posted": str(item.get("datePosted") or "")}
+    return {}
 
 
 # --- Eightfold (Infineon, Deutsche Telekom, Vodafone, ...) ------------------
@@ -863,6 +853,17 @@ _LOCATION_LABEL = re.compile(
     re.IGNORECASE)
 
 
+# Job pages are read as HTML: some sites (Workday) answer an "Accept: application/json" request
+# for a page with a small redirect stub instead.
+_HTML = {"Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"}
+
+
+def _is_posting(item: object) -> bool:
+    """A schema.org JobPosting, also when the page leaves out its @type (Workday does)."""
+    return isinstance(item, dict) and ("JobPosting" in str(item.get("@type"))
+                                       or ("title" in item and ("datePosted" in item or "jobLocation" in item)))
+
+
 def posting_location(item: dict) -> str:
     """The places in a schema.org JobPosting."""
     places = item.get("jobLocation") or []
@@ -879,14 +880,14 @@ def posting_location(item: dict) -> str:
 
 def page_location(url: str) -> str:
     """Where a job is, read from its own page: schema.org JobPosting data, else a "Location:" label."""
-    page = get_text(url)
+    page = get_text(url, headers=_HTML)
     for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
         try:
             data = json.loads(block.strip())
         except ValueError:
             continue
         for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
-            if not isinstance(item, dict) or "JobPosting" not in str(item.get("@type")):
+            if not _is_posting(item):
                 continue
             found = posting_location(item)
             if found:
@@ -910,7 +911,7 @@ def page_description(url: str) -> str:
     """The job's own description, read from its page: schema.org JobPosting data, else the page's
     summary (meta description). Menus and footers are not read: they name fields on every page.
     Sentences about data protection are dropped ("we process your personal data")."""
-    page = get_text(url)
+    page = get_text(url, headers=_HTML)
     text = ""
     for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
         try:
@@ -918,7 +919,7 @@ def page_description(url: str) -> str:
         except ValueError:
             continue
         for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
-            if isinstance(item, dict) and "JobPosting" in str(item.get("@type")):
+            if _is_posting(item):
                 text = " ".join(str(item.get(k) or "") for k in ("description", "qualifications", "responsibilities",
                                                                    "skills", "occupationalCategory", "industry"))
                 break

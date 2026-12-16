@@ -22,7 +22,7 @@ SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "w
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).
-SEARCHABLE = ("workday", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
+SEARCHABLE = ("html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
 
 
 class ConfigError(Exception):
@@ -188,9 +188,8 @@ class Company:
         countries), the next check records the jobs it now sees without alerting, like a first check."""
         what = {"type": self.type,
                 "options": {k: v for k, v in self.options.items() if k not in ("check_every_minutes", "careers_url", "keep")}}
-        if self.type == "workday":  # Workday searches only the countries the location filter allows
-            what["locations"] = self.filters.locations
-            what["outside"] = self.filters.outside
+        if self.type == "workday":  # read from its sitemap since 2026-12-16: the first such check saves silently
+            what["reader"] = "sitemap"
         return hashlib.sha256(json.dumps(what, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
     def require(self, key: str) -> str:

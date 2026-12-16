@@ -16,7 +16,7 @@ from . import http
 from .config import Company, Config
 from .models import Job
 from .notify import Notifier, send_all
-from .sources import fetch_jobs, page_description, page_location
+from .sources import fetch_jobs, page_description, page_location, page_posting
 from .store import Store
 
 log = logging.getLogger(__name__)
@@ -135,6 +135,21 @@ def _with_description(job: Job) -> Job:
     return replace(job, category=text) if text else job
 
 
+# Sources whose list gives only a rough title and place (Workday's sitemap: words from the link).
+# A new job that passes the filters gets its own page opened once for the exact title, place and
+# date; the filters then run again on those.
+PAGE_DETAIL_TYPES = {"workday"}
+
+
+def _with_page_details(job: Job) -> Job:
+    try:
+        found = page_posting(job.url)
+    except Exception:  # noqa: BLE001 - keep the job as the list gave it when its page cannot be read
+        return job
+    return replace(job, title=found.get("title") or job.title, location=found.get("location") or job.location,
+                   posted=found.get("posted") or job.posted)
+
+
 def _with_page_location(job: Job) -> Job:
     """A new job with no location (some career sites list none) gets the one stated on its own page,
     so a job in the US is not sent as if it might be in Europe. One request, only for new matching jobs;
@@ -150,7 +165,8 @@ def _with_page_location(job: Job) -> Job:
 
 # These sources show only the newest jobs (20 per word in a SuccessFactors feed, 300 on SmartRecruiters).
 # When a job closes, an older one moves up into view: never seen by us, but not new.
-CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded", "jibe", "oracle", "bsh"}
+CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded", "jibe", "oracle", "bsh",
+                "workday"}
 OLD_JOB_DAYS = 21
 
 
@@ -227,7 +243,9 @@ def check_cost(company: Company) -> int:
     terms = max(1, len([x for x in _search_terms(company) if x]))
     if t == "eightfold":
         return terms * 2
-    if t in ("phenom", "workday"):
+    if t == "workday":
+        return 1   # its sitemap; a new matching job's page is opened separately
+    if t == "phenom":
         return terms
     if t == "arbeitsagentur":
         return terms * 2
@@ -399,6 +417,9 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
                     if company.filters.matches(described):
                         log.info("Field found in the description: %s | %s", company.name, j.title)
                         matching.append(described)
+            if company.type in PAGE_DETAIL_TYPES:
+                matching = [d for d in (_with_page_details(j) for j in matching)
+                            if company.filters.matches(d) and not is_old_posting(company, d)]
             matching = [j for j in (_with_page_location(j) for j in matching) if company.filters.location_ok(j.location)]
             new_ids = {j.id for j in new}
             fresh = []

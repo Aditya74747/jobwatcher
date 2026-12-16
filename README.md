@@ -72,7 +72,7 @@ Words match whole words, ignoring upper/lower case **and accents**: `munchen` ma
 
 A company can have its own `include`, `exclude` or `locations`, which replace the global ones for that company.
 
-`[settings].search_terms` are sent to sites that can search on their side (Workday, SmartRecruiters, Eightfold, Phenom, and search pages with `{search}`). Big employers then return only their student jobs instead of thousands of others, which keeps requests few and small.
+`[settings].search_terms` are sent to sites that can search on their side (SmartRecruiters, Eightfold, Phenom, and search pages with `{search}`). Big employers then return only their student jobs instead of thousands of others, which keeps requests few and small.
 
 ### Finding more companies
 

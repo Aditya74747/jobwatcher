@@ -37,7 +37,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Puma | https://about.puma.com/en/careers/job-openings | opens | |
 | Bertelsmann / RTL | https://createyourowncareer.com/students | | |
 | 1&1 | https://www.1und1.net/karriere | | |
-| Evonik, Zeiss, Covestro, Kion, GEA, Qiagen, Novartis, Brenntag | | | Workday checks are paused. Use the employer's own alert option where available. |
 
 ## Big international companies: Germany-filtered pages
 
@@ -68,7 +67,7 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 
 ## Your additions
 
-Add companies here as you find them. Supported boards include Greenhouse, Lever, Ashby, Personio (.de and .com), SmartRecruiters, Recruitee and Workable. Check the site's rules and the notes in [NOT-WATCHED.md](NOT-WATCHED.md) before using the command below. Leave Workday paused.
+Add companies here as you find them. Supported boards include Greenhouse, Lever, Ashby, Personio (.de and .com), SmartRecruiters, Recruitee and Workable. Check the site's rules and the notes in [NOT-WATCHED.md](NOT-WATCHED.md) before using the command below. Workday boards (`*.myworkdayjobs.com/Site`) work too.
 
 ```powershell
 uv run jobwatcher add <careers page or job link> --name "Company"
