@@ -11364,3 +11364,335 @@ name = "H&H Elektrobau GmbH"
 type = "personio"
 account = "egruppe"
 domain = "jobs.personio.com"
+
+[[company]]
+name = "Drogenhilfe Köln"
+type = "personio"
+account = "drogenhilfe-koeln"
+
+[[company]]
+name = "Heizkurier – Mobil heizen und kühlen"
+type = "softgarden"
+url = "https://heizkurier.softgarden.io"
+
+[[company]]
+name = "Franz Eisele u. Söhne GmbH & Co. KG"
+type = "personio"
+account = "eisele"
+
+[[company]]
+name = "NIBE Systemtechnik GmbH"
+type = "personio"
+account = "nibe-systemtechnik-gmbh"
+
+[[company]]
+name = "My Best Concept"
+type = "personio"
+account = "bv-bestseller-verlag-gmbh"
+
+[[company]]
+name = "Haberland Zerspanungstechnik GmbH"
+type = "recruitee"
+account = "hzt"
+
+[[company]]
+name = "Schöller SI"
+type = "personio"
+account = "schoeller"
+
+[[company]]
+name = "tradias"
+type = "join"
+company = "tradias"
+
+[[company]]
+name = "Interlead GmbH"
+type = "personio"
+account = "interlead"
+
+[[company]]
+name = "Schmidmeier NaturEnergie GmbH"
+type = "personio"
+account = "schmidmeier-naturenergie"
+
+[[company]]
+name = "Lebenszeit Pflege GmbH"
+type = "personio"
+account = "lebenszeit-pflege"
+
+[[company]]
+name = "Stadtwerke Emmendingen GmbH"
+type = "personio"
+account = "stadtwerke-emmendingen-gmbh"
+
+[[company]]
+name = "ROTOP Pharmaka GmbH"
+type = "personio"
+account = "rotop-pharmaka-gmbh"
+
+[[company]]
+name = "MEYER PORT4 GmbH"
+type = "softgarden"
+url = "https://meyerport4-meyerwerft.career.softgarden.de"
+
+[[company]]
+name = "Märkische Revision GmbH Wirtschaftsprüfungsgesellschaft Steuerberatungsgesellschaft"
+type = "recruitee"
+account = "maerkischerevision"
+
+[[company]]
+name = "UNICOR GmbH"
+type = "personio"
+account = "unicor"
+
+[[company]]
+name = "EM-Technik GmbH"
+type = "softgarden"
+url = "https://em-technik.career.softgarden.de"
+
+[[company]]
+name = "Rhein-Erft Akademie GmbH"
+type = "dvinci"
+url = "https://rhein-erft-akademie-karriere.dvinci-hr.com"
+
+[[company]]
+name = "KEYOU"
+type = "personio"
+account = "keyou-gmbh"
+
+[[company]]
+name = "Gläserne Molkerei GmbH"
+type = "softgarden"
+url = "https://glaeserne-molkerei.career.softgarden.de"
+
+[[company]]
+name = "Boyens Medien Gruppe"
+type = "personio"
+account = "boyens-medien"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "FORLIANCE"
+type = "personio"
+account = "forliance-gmbh-1"
+
+[[company]]
+name = "WEW Westerwälder Eisenwerk GmbH"
+type = "onlyfy"
+url = "https://dirks-group.onlyfy.jobs"
+
+[[company]]
+name = "Kfz-Innung Schwaben"
+type = "personio"
+account = "kfzinnungschwaben"
+
+[[company]]
+name = "Aktivbank AG"
+type = "personio"
+account = "aktivbank"
+
+[[company]]
+name = "HumanOptics Holding AG"
+type = "personio"
+account = "humanoptics-ag"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "KBHT"
+type = "personio"
+account = "kbht"
+
+[[company]]
+name = "MÄDLER®"
+type = "recruitee"
+account = "madlergmbh"
+
+[[company]]
+name = "Schäfer Elektronik GmbH"
+type = "softgarden"
+url = "https://schaeferpower.career.softgarden.de"
+
+[[company]]
+name = "NHU EUROPE GmbH"
+type = "personio"
+account = "nhu-europe-gmbh"
+
+[[company]]
+name = "BFL Leasing GmbH"
+type = "rss"
+url = "https://jobs.bawaggroup.at/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Policen Direkt Maklergruppe GmbH"
+type = "personio"
+account = "aventus"
+
+[[company]]
+name = "Syneco Trading GmbH"
+type = "softgarden"
+url = "https://syneco.softgarden.io"
+
+[[company]]
+name = "soNachhaltig GmbH"
+type = "personio"
+account = "sonachhaltig"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Green Wind"
+type = "personio"
+account = "greenwind-group"
+
+[[company]]
+name = "Christian Koenen Group"
+type = "personio"
+account = "christian-koenen-gmbh"
+
+[[company]]
+name = "Cannamedical Pharma"
+type = "personio"
+account = "semdor-pharma-group-gmbh"
+
+[[company]]
+name = "WAYES"
+type = "personio"
+account = "wayes-gmbh-co-kg"
+
+[[company]]
+name = "BLEKER AUTOTEILE"
+type = "personio"
+account = "autohaus-bleker-gmbh"
+
+[[company]]
+name = "MEHR AMPERE GmbH"
+type = "personio"
+account = "mehr-ampere"
+
+[[company]]
+name = "Minihaus München"
+type = "softgarden"
+url = "https://minihaus-muenchen.softgarden.io"
+
+[[company]]
+name = "Hamburg Care HC GmbH"
+type = "recruitee"
+account = "hamburgcare"
+
+[[company]]
+name = "Deko-Light-Elektronik Vertriebs GmbH"
+type = "softgarden"
+url = "https://deko-light.softgarden.io"
+
+[[company]]
+name = "S-Tec Anlagenbau GmbH"
+type = "workable"
+account = "bw-energy"
+
+[[company]]
+name = "Pagestreet - We are hiring!"
+type = "personio"
+account = "pagestreet-legal-solutions-gmbh"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "KMpro - Steuerberatung Wirtschaftsprüfung"
+type = "personio"
+account = "kmpro-muenchen-gmbh-co-kg-stbg"
+
+[[company]]
+name = "Regis24 GmbH"
+type = "personio"
+account = "regis24-gmbh"
+
+[[company]]
+name = "SOLARIS and more GmbH"
+type = "recruitee"
+account = "solarisandmoregmbh"
+
+[[company]]
+name = "SUNTEC Energiesysteme GmbH"
+type = "personio"
+account = "suntec"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "MarketConsultive GmbH"
+type = "personio"
+account = "marketconsultive"
+
+[[company]]
+name = "ADVYCE"
+type = "personio"
+account = "argon-co-deutschland"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "VR Factoring GmbH"
+type = "personio"
+account = "vr-factoring"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "HQ Capital"
+type = "personio"
+account = "hq-capital-deutschland-gmbh"
+
+[[company]]
+name = "buddybrand GmbH"
+type = "personio"
+account = "buddybrand"
+
+[[company]]
+name = "OXG Glasfaser GmbH"
+type = "personio"
+account = "oxg"
+
+[[company]]
+name = "GMK Electronic Design GmbH"
+type = "personio"
+account = "gmk"
+
+[[company]]
+name = "Moore TK"
+type = "personio"
+account = "moore-tk"
+
+[[company]]
+name = "CEE Group"
+type = "personio"
+account = "cycap"
+
+[[company]]
+name = "IPETRONIK"
+type = "softgarden"
+url = "https://ipetronik.softgarden.io"
+
+[[company]]
+name = "MBM Industrie GmbH"
+type = "softgarden"
+url = "https://mbm-industrie.softgarden.io"
+
+[[company]]
+name = "LUIS Technology"
+type = "personio"
+account = "luis-technology"
+
+[[company]]
+name = "enomyc GmbH"
+type = "recruitee"
+account = "enomyc"
+
+[[company]]
+name = "B+B Thermo-Technik GmbH"
+type = "softgarden"
+url = "https://bb-sensors.softgarden.io"
+
+[[company]]
+name = "DFV Deutsche Familienversicherung AG"
+type = "personio"
+account = "dfvag"
+
+[[company]]
+name = "Odendahl & Heise GmbH"
+type = "join"
+company = "odendahl-heise"
