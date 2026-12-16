@@ -6424,3 +6424,443 @@ url = "https://stellenangebote-gewobag.career.softgarden.de"
 name = "New Flag GmbH"
 type = "personio"
 account = "newflag"
+
+[[company]]
+name = "vitagroup"
+type = "personio"
+account = "vitagroup"
+
+[[company]]
+name = "GEL Express Logistik GmbH"
+type = "personio"
+account = "gel-express-logistik"
+
+[[company]]
+name = "scil animal care company GmbH"
+type = "phenom"
+url = "https://careers.antechdiagnostics.com/de/de"
+
+[[company]]
+name = "Serviceplan Group"
+type = "softgarden"
+url = "https://serviceplan.softgarden.io"
+
+[[company]]
+name = "GFT Technologies"
+type = "rss"
+url = "https://jobs.gft.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Hochschule Geisenheim University"
+type = "softgarden"
+url = "https://hs-geisenheim.career.softgarden.de"
+
+[[company]]
+name = "NOW GmbH"
+type = "personio"
+account = "now-gmbh"
+
+[[company]]
+name = "Matrix42"
+type = "personio"
+account = "matrix42"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Biesterfeld Group"
+type = "personio"
+account = "biesterfeld"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "CENTOGENE"
+type = "personio"
+account = "centogene"
+
+[[company]]
+name = "Rocco Forte Hotels Germany_Career"
+type = "rss"
+url = "https://hotelamigo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Culligan Deutschland"
+type = "personio"
+account = "culligan"
+
+[[company]]
+name = "HARKE GROUP"
+type = "personio"
+account = "harke"
+
+[[company]]
+name = "Klinikum Saarbrücken gGmbH"
+type = "rss"
+url = "https://karriere.klinikum-saarbruecken.de/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "EMBRACE"
+type = "personio"
+account = "fitseveneleven"
+
+[[company]]
+name = "SWH Städtische Wirtschaftsbetriebe Hoyerswerda GmbH"
+type = "personio"
+account = "swh-gruppe"
+
+[[company]]
+name = "TNG Stadtnetz GmbH"
+type = "softgarden"
+url = "https://tngjobs1.softgarden.io"
+
+[[company]]
+name = "WM SE"
+type = "softgarden"
+url = "https://wmjobs.softgarden.io"
+
+[[company]]
+name = "Dr. Grandel GmbH"
+type = "personio"
+account = "dr-grandel-gmbh"
+
+[[company]]
+name = "InfraLeuna GmbH"
+type = "softgarden"
+url = "https://infraleuna.softgarden.io"
+
+[[company]]
+name = "Modehaus Zinser GmbH & Co. KG"
+type = "onlyfy"
+url = "https://modehaus-zinser.onlyfy.jobs"
+
+[[company]]
+name = "Nordwasser GmbH"
+type = "softgarden"
+url = "https://nordwasser.softgarden.io"
+
+[[company]]
+name = "Bring GmbH"
+type = "personio"
+account = "bring-labs"
+
+[[company]]
+name = "SPIEL-IN Casino GmbH & Co. KG"
+type = "softgarden"
+url = "https://spiel-in.softgarden.io"
+
+[[company]]
+name = "Schülerhilfe Franchise (ZGS Bildungs-GmbH)"
+type = "softgarden"
+url = "https://schuelerhilfe.softgarden.io"
+
+[[company]]
+name = "ecotel communication ag"
+type = "personio"
+account = "ecotel"
+
+[[company]]
+name = "Lehnen & Partner Steuerberatungsgesellschaft mbB"
+type = "softgarden"
+url = "https://lehnen-partner.softgarden.io"
+
+[[company]]
+name = "FRANK"
+type = "softgarden"
+url = "https://frank.softgarden.io"
+
+[[company]]
+name = "Hülpert Unternehmensgruppe"
+type = "softgarden"
+url = "https://sharedservice.softgarden.io"
+
+[[company]]
+name = "Unternehmensgruppe ATOMA-MULTIPOND"
+type = "dvinci"
+url = "https://atoma-multipond.dvinci-easy.com"
+
+[[company]]
+name = "Peter Kölln GmbH & Co. KGaA"
+type = "personio"
+account = "peter-koelln"
+
+[[company]]
+name = "ACADEMIA Gruppe"
+type = "personio"
+account = "academia-holding-gmbh"
+
+[[company]]
+name = "Blue Ocean Entertainment AG"
+type = "personio"
+account = "blue-ocean-entertainment-ag"
+
+[[company]]
+name = "WebID"
+type = "softgarden"
+url = "https://webid-solutions.career.softgarden.de"
+
+[[company]]
+name = "Marantec Group"
+type = "softgarden"
+url = "https://marantec-group.softgarden.io"
+
+[[company]]
+name = "FIRE Holding GmbH"
+type = "personio"
+account = "firian"
+
+[[company]]
+name = "Plandent GmbH & Co.KG"
+type = "recruitee"
+account = "plandent"
+
+[[company]]
+name = "RAFI Group"
+type = "softgarden"
+url = "https://rafi.softgarden.io"
+
+[[company]]
+name = "Vulcan Energy Resources Deutschland"
+type = "personio"
+account = "vulcan-energie-ressourcen-gmbh"
+
+[[company]]
+name = "ARTUS Bautrocknung- und Sanierungsgruppe"
+type = "softgarden"
+url = "https://artus-bsg.career.softgarden.de"
+
+[[company]]
+name = "Bekum Group"
+type = "smartrecruiters"
+company = "BekumGroup"
+
+[[company]]
+name = "imbus"
+type = "dvinci"
+url = "https://imbus.dvinci-hr.com"
+
+[[company]]
+name = "nexum AG"
+type = "personio"
+account = "nexum-ag"
+
+[[company]]
+name = "Clinton Großhandels-GmbH"
+type = "softgarden"
+url = "https://clinton.softgarden.io"
+
+[[company]]
+name = "HIROTEC - Manufacturing Deutschland GmbH"
+type = "personio"
+account = "hirotec"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "KOCHS GmbH"
+type = "personio"
+account = "kochs-gmbh"
+
+[[company]]
+name = "Hoberg & Driesch GmbH & Co KG"
+type = "softgarden"
+url = "https://hoberg-driesch.softgarden.io"
+
+[[company]]
+name = "Linde Hydraulics"
+type = "softgarden"
+url = "https://linde-hydraulics.softgarden.io"
+
+[[company]]
+name = "Horn & Bauer Group"
+type = "softgarden"
+url = "https://horn-bauer.career.softgarden.de"
+
+[[company]]
+name = "M. JÜRGENSEN GmbH & Co KG"
+type = "dvinci"
+url = "https://m-juergensen.dvinci-hr.com"
+
+[[company]]
+name = "HeimatTBWA\\"
+type = "softgarden"
+url = "https://tbwa.softgarden.io"
+
+[[company]]
+name = "DaVita Deutschland AG"
+type = "join"
+company = "davita"
+
+[[company]]
+name = "Pfannenberg"
+type = "softgarden"
+url = "https://pfannenberg.softgarden.io"
+
+[[company]]
+name = "THE KADEWE GROUP"
+type = "softgarden"
+url = "https://kadewe.softgarden.io"
+
+[[company]]
+name = "KLH Kabel- und Leitungsbau GmbH Hannover"
+type = "personio"
+account = "klh-hannover"
+
+[[company]]
+name = "ESCHBACH"
+type = "personio"
+account = "eschbach-europe"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Klinikum Kulmbach mit Fachklinik Stadtsteinach"
+type = "softgarden"
+url = "https://klinikumkulmbach.softgarden.io"
+
+[[company]]
+name = "Klinikum Siegen"
+type = "softgarden"
+url = "https://klinikum-siegen.softgarden.io"
+
+[[company]]
+name = "iwoca Deutschland"
+type = "ashby"
+board = "iwoca.co.uk"
+
+[[company]]
+name = "WatchGuard Sichersein"
+type = "lever"
+site = "watchguard"
+
+[[company]]
+name = "WWD Dienstleistung GmbH"
+type = "recruitee"
+account = "wwd"
+
+[[company]]
+name = "pilot group"
+type = "rss"
+url = "https://pilotcentralservicesgmbh-1732700099.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Safetec GmbH"
+type = "softgarden"
+url = "https://safetec.career.softgarden.de"
+
+[[company]]
+name = "The Relevance Group"
+type = "personio"
+account = "trg"
+
+[[company]]
+name = "Der Grüne Punkt – Duales System Deutschland GmbH"
+type = "personio"
+account = "gruenerpunkt"
+
+[[company]]
+name = "Kamps GmbH"
+type = "personio"
+account = "kamps-gmbh"
+
+[[company]]
+name = "Crytek"
+type = "lever"
+site = "crytek"
+
+[[company]]
+name = "Advanced UniByte GmbH"
+type = "dvinci"
+url = "https://au-karriere.dvinci-easy.com"
+
+[[company]]
+name = "Baden-Württembergische Spielbanken GmbH & Co. KG"
+type = "softgarden"
+url = "https://bw-spielbanken.softgarden.io"
+
+[[company]]
+name = "iffland.hören. GmbH & Co. KG"
+type = "softgarden"
+url = "https://iffland-hoeren.softgarden.io"
+
+[[company]]
+name = "Marsh Germany"
+type = "phenom"
+url = "https://careers.marsh.com/global/en"
+
+[[company]]
+name = "BestSecret Group"
+type = "rss"
+url = "https://careersportal.bestsecret.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "BeteiligungsHolding Hanau GmbH"
+type = "softgarden"
+url = "https://bhg-hanau.softgarden.io"
+
+[[company]]
+name = "casando"
+type = "join"
+company = "holz-richter"
+
+[[company]]
+name = "Koelnmesse GmbH"
+type = "softgarden"
+url = "https://koelnmesse.softgarden.io"
+
+[[company]]
+name = "Autohaus Rosier GmbH & Co. KG"
+type = "softgarden"
+url = "https://rosier.career.softgarden.de"
+
+[[company]]
+name = "AUTOPSTENHOJ"
+type = "softgarden"
+url = "https://autopstenhoj.softgarden.io"
+
+[[company]]
+name = "Automobile Darmas GmbH"
+type = "personio"
+account = "tiemeyer"
+
+[[company]]
+name = "fair parken GmbH"
+type = "softgarden"
+url = "https://fairparken.softgarden.io"
+
+[[company]]
+name = "HÖRMANN Intralogistics"
+type = "softgarden"
+url = "https://intralogistics-hoermann-gruppe.career.softgarden.de"
+
+[[company]]
+name = "KS Large Bore Pistons Group"
+type = "softgarden"
+url = "https://ks-lbp.softgarden.io"
+
+[[company]]
+name = "Calumet Photo Video"
+type = "personio"
+account = "calumet"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "DiaSys Diagnostic Systems GmbH"
+type = "personio"
+account = "diasys"
+
+[[company]]
+name = "proLogistik GmbH"
+type = "personio"
+account = "prologistik-group"
+
+[[company]]
+name = "Primavera Life GmbH"
+type = "personio"
+account = "primaveralife"
+
+[[company]]
+name = "Naue Group"
+type = "softgarden"
+url = "https://naue.softgarden.io"
+
+[[company]]
+name = "EFA Autoteilewelt GmbH"
+type = "softgarden"
+url = "https://emilfrey.softgarden.io"
