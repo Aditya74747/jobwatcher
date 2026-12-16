@@ -45,6 +45,7 @@ _PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
     ("dvinci", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.dvinci-(?:hr|easy)\.com)")),
     ("onlyfy", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.onlyfy\.jobs)")),
     ("rss", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.teamtailor\.com)")),
+    ("deel", "url", re.compile(r"jobs\.deel\.com/(?:job-boards/)?([a-z0-9][a-z0-9-]*)")),
     ("workday", "url", re.compile(r"https?://[A-Za-z0-9-]+\.wd\d+\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?[A-Za-z0-9_-]+")),
 ]
 
@@ -65,7 +66,11 @@ def _scan(text: str) -> list[Detected]:
             else:
                 value = m.group(1)
             value = unquote(value).rstrip(".")
-            if kind in ("softgarden", "dvinci", "onlyfy", "rss"):   # the setting is the site's address
+            if kind == "deel":
+                if value in ("job-boards", "_next", "api"):
+                    continue
+                value = f"https://jobs.deel.com/{value}"
+            elif kind in ("softgarden", "dvinci", "onlyfy", "rss"):   # the setting is the site's address
                 if value.split(".")[0] in _PLATFORM_HOSTS:
                     continue
                 value = f"https://{value}" + ("/jobs.rss" if kind == "rss" else "")

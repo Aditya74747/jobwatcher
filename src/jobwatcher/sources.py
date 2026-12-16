@@ -1070,6 +1070,30 @@ def eures(c: Company) -> list[Job]:
     return list(jobs.values())
 
 
+# --- Deel job boards (Klarna, ...): https://jobs.deel.com/NAME ------------------------------------
+
+def deel(c: Company) -> list[Job]:
+    """`url` is https://jobs.deel.com/NAME. The page carries every open job as JSON ("jobPostings");
+    robots.txt allows the pages (only /api/ is disallowed). One request per check."""
+    base = c.require("url").rstrip("/")
+    items = embedded_jobs(get_text(base), "jobPostings", need="title")
+    if not items:
+        raise FetchError(f"{base} has no Deel job list (has the board moved?)")
+    jobs = []
+    for j in items:
+        places = []
+        for loc in (j.get("job") or {}).get("jobLocations") or []:
+            where = loc.get("location") or {} if isinstance(loc, dict) else {}
+            country = (where.get("country") or {}).get("name") if isinstance(where.get("country"), dict) else ""
+            place = ", ".join(x for x in (str(where.get("name") or ""), str(country or "")) if x)
+            if place and place not in places:
+                places.append(place)
+        jobs.append(Job(id=str(j["id"]), title=str(j.get("title") or "").strip(),
+                        url=f"{base}/job-details/{j['id']}/overview", location="; ".join(places),
+                        posted=str(j.get("createdAt") or "")))
+    return jobs
+
+
 # --- Jibe (iCIMS career sites: Booking.com, ...) ---------------------------------
 
 JIBE_PAGES = 5
@@ -1125,4 +1149,5 @@ READERS = {
     "html": html,
     "jibe": jibe,
     "eures": eures,
+    "deel": deel,
 }

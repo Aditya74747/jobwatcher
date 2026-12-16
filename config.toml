@@ -2831,6 +2831,22 @@ name = "Booking.com"
 type = "jibe"
 url = "https://jobs.booking.com/booking/jobs"
 
+# Klarna posts its jobs on a Deel job board; the page carries every open job as JSON.
+[[company]]
+name = "Klarna"
+type = "deel"
+url = "https://jobs.deel.com/klarna"
+
+# Siemens Energy (career site jobs.omterra.com, Avature): its student list, 20 per page. {search} holds
+# the page offsets. The list names no places, so each new matching job's page gives its location.
+[[company]]
+name = "Siemens Energy"
+type = "html"
+url = "https://jobs.omterra.com/en_US/jobs/SearchJobsStudents/?folderRecordsPerPage=20&folderOffset={search}"
+search = ["0", "20", "40", "60", "80", "100"]
+link_pattern = "/jobs/FolderDetail/[^/]+/\\d+"
+check_every_minutes = 30
+
 # Deutsche Telekom: its main career site loads jobs from /api, which its robots.txt forbids. Its
 # Eightfold site (telekom-growthhub) is allowed and lists part of its jobs (congstar, T-Systems, ...).
 [[company]]

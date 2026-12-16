@@ -518,6 +518,18 @@ def test_generic_titles_are_judged_by_their_description(monkeypatch):
     assert not f.needs_description(Job("3", "Senior Engineer", "u"))          # not a student job
 
 
+def test_deel(monkeypatch):
+    import json as _j
+    data = {"jobPostings": [{"id": "18d2f158", "jobId": "b06d", "title": "Working Student Data", "createdAt": "2026-12-01T10:00:00Z",
+                             "job": {"jobLocations": [{"location": {"name": "Stockholm", "country": {"name": "Sweden"}}}]}}]}
+    flight = _j.dumps(_j.dumps(data))   # Next.js flight data: the JSON sits escaped inside a string
+    monkeypatch.setattr(sources, "get_text", lambda url: f"<script>self.__next_f.push([1,{flight}])</script>")
+    jobs = sources.fetch_jobs(company("deel", url="https://jobs.deel.com/klarna"))
+    assert [(j.id, j.location) for j in jobs] == [("18d2f158", "Stockholm, Sweden")]
+    assert jobs[0].url == "https://jobs.deel.com/klarna/job-details/18d2f158/overview"
+    assert detect.from_url("https://jobs.deel.com/job-boards/klarna").value == "https://jobs.deel.com/klarna"
+
+
 def test_phenom(monkeypatch):
     def page(jobs, total):
         import json as _j

@@ -29,7 +29,7 @@ Two goals rank above everything else:
 |---|---|
 | `cli.py` | All commands: `init add add-many remove detect discover verify companies-md check watch list export status test-notify` |
 | `config.py` | Loads `config.toml`; `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
-| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, softgarden, dvinci, onlyfy, beesite, jibe, html |
+| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, softgarden, dvinci, onlyfy, beesite, jibe, deel, html |
 | `detect.py` | Works out the platform from a careers URL or page |
 | `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
 | `report.py` | `verify_company` (jobs load, jobs in Europe, a job link opens), run summary Markdown, `COMPANIES.md` |
@@ -39,7 +39,7 @@ Two goals rank above everything else:
 | `alert_text.py` | What each alert says, made to be read in two seconds by someone applying in a sprint: title `<kind emoji> <kind> · <employer>` (🎓 Thesis, 🔬 HiWi, 🧪 Internship, 💼 Werkstudent, 📌 other), then the job title, field (🤖 AI · 📊 Data · 💻 Software), 📍 place · 🏠 remote · 🕒 age, 🗓 start · ⏳ duration, 👥 openings, ⚠️ mandatory internship, ↻ recent repost. No "New job" wording (owner's choice) |
 | `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
 
-Tests: `uv run pytest` (about 130 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
+Tests: `uv run pytest` (about 131 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
 
 ## Data files
 
@@ -75,10 +75,13 @@ Tests: `uv run pytest` (about 130 tests, no network). Lint: `uvx ruff check src 
 9b. **EURES** (the EU's own job portal, all public employment services of the EU/EEA and Switzerland): `type = "eures"`, one company "EURES (EU job portal)". Public search API, no key: `POST https://europa.eu/eures/api/jv-searchengine/public/jv-search/search` (found in the portal's own scripts, 2026-12-16; 2.6 million jobs). Words are searched in titles (`specificSearchCode = "TITLE"`), newest first, 50 per word. EURES re-dates jobs when they're edited, so only jobs *created* in the last `published_days` count. Germany is left out (`countries` default): 96% of its EURES student jobs come from the Agency, which is read directly. robots.txt: `Crawl-delay: 10`, so it has its own 10 s lane and runs hourly. Europa content may be reused with the source credited; alerts link to the job on EURES. The description is kept as the job's category, so a generic title can match on its field. First test: 138 student jobs created in 3 days, 5 tech/data.
 9c. **Jibe** (iCIMS career sites, e.g. Booking.com): `type = "jibe"`, `url` = the site's job list (`https://jobs.booking.com/booking/jobs`). Its own `/api/jobs` lists the newest first, 10 per page; the newest 5 pages are read. `detect` recognises Jibe sites (`jibecdn.com` on the page). Booking's robots.txt asks for 5 s between requests: `http.SHARED_LANES` gives it its own lane. Put any other `crawl-delay` the same way.
 12. **Big commercial job boards** (StepStone, Indeed, LinkedIn, XING, Glassdoor): their terms forbid automated reading, so don't scrape them, not even for company names.
+9d. **Deel job boards** (`jobs.deel.com/NAME`, e.g. Klarna): `type = "deel"`, `url = "https://jobs.deel.com/NAME"`. The page carries every open job as JSON (`jobPostings`, in Next.js flight data); job links are `/NAME/job-details/<id>/overview`. robots.txt disallows only `/api/`. `detect` recognises Deel links (also `/job-boards/NAME`).
 12b. **Big employers checked on 2026-12-16** (owner's request: find free ways to their jobs):
     - **Deutsche Telekom:** its main site loads jobs from `/api`, which robots.txt forbids. Its Eightfold site `telekom-growthhub.eightfold.ai` (domain `telekom-growthhub.com`) is allowed and lists part of its jobs (congstar, T-Systems, AI internships): watched as "Deutsche Telekom".
     - **Not possible:** Google (robots.txt forbids its job search and job pages), Meta (robots.txt forbids any automated collection), Amazon (`amazon.jobs` robots.txt: `Disallow: /`), Spotify (its API is disallowed; its Lever board is empty), Microsoft (its Eightfold API answers "Please try again later", a refusal: leave it alone).
     - **Netflix** answers only Eightfold's older `/api/apply/v2/jobs` (allowed) and has few EU jobs, none for students: not added.
+    - **Klarna:** Deel board (above). **Siemens Energy** (career site `jobs.omterra.com`, Avature): its student folder `SearchJobsStudents`, 20 per page, read as `html` with the page offsets in `search` (23 tech student jobs on day one). Its RSS feed lists the oldest 20 only, so it isn't used.
+    - **ING** (Radancy TalentBrew): robots.txt disallows `/search-jobs/` and there is no sitemap, so it's left out. **Puma**'s jobs come from Workday (on hold). **ASML**, **Dynatrace**: jobs load by script from addresses not yet found.
     - The "Amazon" Personio board was another company (3 London jobs) and was removed.
 13. **Sites that refuse or can't be read** (Bayer 403, Airbus and IBM bot checks, Microsoft 429, Telekom) are left alone. List them in `CAREER-SITES.md`.
 
