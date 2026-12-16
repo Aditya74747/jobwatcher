@@ -15791,3 +15791,528 @@ url = "https://enteractive.teamtailor.com/jobs.rss"
 name = "Bureau Janssen"
 type = "smartrecruiters"
 company = "BureauJanssen"
+
+[[company]]
+name = "Envida"
+type = "recruitee"
+account = "envida"
+
+[[company]]
+name = "ETA PLUS GmbH"
+type = "join"
+company = "etaplus"
+
+[[company]]
+name = "Etam"
+type = "rss"
+url = "https://etam.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Eraneos Iberia"
+type = "recruitee"
+account = "eraneosiberia"
+
+[[company]]
+name = "Ecopals"
+type = "join"
+company = "ecopals"
+
+[[company]]
+name = "EveryMatrix"
+type = "rss"
+url = "https://everymatrix.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Edelmut Media GmbH"
+type = "join"
+company = "edelmutmedia"
+
+[[company]]
+name = "Effizienzpioniere GmbH"
+type = "join"
+company = "effizienzpioniere"
+
+[[company]]
+name = "FAIN"
+type = "rss"
+url = "https://fain.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "CNT Management Consulting"
+type = "smartrecruiters"
+company = "CNTManagementConsultingAG"
+
+[[company]]
+name = "CYCLOTECH"
+type = "smartrecruiters"
+company = "CYCLOTECH"
+
+[[company]]
+name = "Ferm"
+type = "recruitee"
+account = "ferm"
+
+[[company]]
+name = "Fanatics Commerce"
+type = "greenhouse"
+board = "fanaticscommerce"
+
+[[company]]
+name = "Fracttal"
+type = "rss"
+url = "https://fracttal.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Freiheit Media GmbH"
+type = "recruitee"
+account = "freiheitmedia"
+
+[[company]]
+name = "Frösunda Omsorg"
+type = "rss"
+url = "https://frosundaomsorg.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Frösunda Personlig assistans"
+type = "rss"
+url = "https://frosundapersonligassistans.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "FCR Immobilien AG"
+type = "join"
+company = "fcr-immobilien"
+
+[[company]]
+name = "FLS Tax"
+type = "join"
+company = "fls-tax"
+
+[[company]]
+name = "GGZ"
+type = "recruitee"
+account = "ggz"
+
+[[company]]
+name = "Cerfrance Brocéliande"
+type = "smartrecruiters"
+company = "CerfranceBroceliande"
+
+[[company]]
+name = "GGz Centraal"
+type = "recruitee"
+account = "ggzcentraal"
+
+[[company]]
+name = "Fahrengold GmbH"
+type = "join"
+company = "fahrengold"
+
+[[company]]
+name = "GR8 Tech"
+type = "ashby"
+board = "gr8-tech"
+
+[[company]]
+name = "Genius Sports"
+type = "greenhouse"
+board = "geniussports"
+
+[[company]]
+name = "Granlund"
+type = "rss"
+url = "https://granlund.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Greensolver"
+type = "rss"
+url = "https://greensolver.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Groupe Berto"
+type = "rss"
+url = "https://groupeberto.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Goodman"
+type = "greenhouse"
+board = "goodman"
+
+[[company]]
+name = "Greenpeace Belgium"
+type = "recruitee"
+account = "greenpeacebelgium"
+
+[[company]]
+name = "Groupe Grisoni"
+type = "rss"
+url = "https://groupegrisoni.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Groupe METEOR"
+type = "rss"
+url = "https://groupemeteor.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Groupe VALEOR"
+type = "rss"
+url = "https://groupevaleor.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Grupo Hospitalario HLA"
+type = "rss"
+url = "https://grupohospitalariohla.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Groupe Mondial Tissus"
+type = "recruitee"
+account = "groupemondialtissus"
+
+[[company]]
+name = "GECKO mbH"
+type = "join"
+company = "gecko"
+
+[[company]]
+name = "Gyldendal"
+type = "rss"
+url = "https://gyldendal.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Gatcom"
+type = "join"
+company = "gatcom"
+
+[[company]]
+name = "Gillet Baustoffe GmbH"
+type = "join"
+company = "gillet-baustoffe"
+
+[[company]]
+name = "Hall Tabakwaren e.K"
+type = "recruitee"
+account = "halltabakwarenek"
+
+[[company]]
+name = "Hard Rock Digital"
+type = "recruitee"
+account = "hardrockdigital"
+
+[[company]]
+name = "Hemfrid"
+type = "rss"
+url = "https://hemfrid.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Hero Group"
+type = "rss"
+url = "https://hero.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Grupo Ginestar"
+type = "join"
+company = "grupoginestar"
+
+[[company]]
+name = "Hospital Clínic"
+type = "rss"
+url = "https://hospitalclinic.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "HEY HOLY GmbH"
+type = "join"
+company = "heyholy"
+
+[[company]]
+name = "Huntress"
+type = "greenhouse"
+board = "huntress"
+
+[[company]]
+name = "HUMMEL AG"
+type = "join"
+company = "hummel"
+
+[[company]]
+name = "Hyperscale Power"
+type = "ashby"
+board = "hyperscale-power"
+
+[[company]]
+name = "INCO Groep B.V."
+type = "recruitee"
+account = "incogroepbv"
+
+[[company]]
+name = "IVC Evidensia"
+type = "rss"
+url = "https://ivcevidensia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Hartmann JCE GmbH"
+type = "join"
+company = "hartmann-jce"
+
+[[company]]
+name = "Hauptstadtkinder"
+type = "join"
+company = "hauptstadtkinder"
+
+[[company]]
+name = "Inera"
+type = "rss"
+url = "https://inera.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Deloittenordic"
+type = "smartrecruiters"
+company = "Deloittenordic"
+
+[[company]]
+name = "Innoha"
+type = "rss"
+url = "https://innoha.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Hey Little GmbH"
+type = "join"
+company = "heylittle"
+
+[[company]]
+name = "Devexperts"
+type = "smartrecruiters"
+company = "Devexperts"
+
+[[company]]
+name = "Holland Bikes"
+type = "join"
+company = "hollandbikes"
+
+[[company]]
+name = "Hotel Gude GmbH & Co. KG"
+type = "join"
+company = "hotel-gude"
+
+[[company]]
+name = "Jeugdprofessionals Nederland"
+type = "recruitee"
+account = "jeugdprofessionalsnederland"
+
+[[company]]
+name = "Humify GmbH"
+type = "join"
+company = "humify"
+
+[[company]]
+name = "Jost"
+type = "recruitee"
+account = "jost"
+
+[[company]]
+name = "INKLUSIVA Leipzig e. V."
+type = "join"
+company = "inklusiva-leipzig"
+
+[[company]]
+name = "KEYES"
+type = "recruitee"
+account = "keyes"
+
+[[company]]
+name = "IQ Plus AG"
+type = "join"
+company = "iqplus"
+
+[[company]]
+name = "Kambi"
+type = "rss"
+url = "https://kambi.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "IRISO Bau AG"
+type = "join"
+company = "irisobau"
+
+[[company]]
+name = "K.I.T. Group GmbH"
+type = "ashby"
+board = "kit"
+
+[[company]]
+name = "ITM Power"
+type = "join"
+company = "itm-power"
+
+[[company]]
+name = "Everience"
+type = "personio"
+account = "everience"
+
+[[company]]
+name = "Kesko Senukai Lithuania"
+type = "rss"
+url = "https://keskosenukailithuania.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Kids&Us"
+type = "rss"
+url = "https://kidsandus.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "EPSA"
+type = "smartrecruiters"
+company = "EPSA"
+
+[[company]]
+name = "Kitron Lithuania"
+type = "rss"
+url = "https://kitronlithuania.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ERGOMED"
+type = "smartrecruiters"
+company = "ERGOMED"
+
+[[company]]
+name = "Kinly"
+type = "recruitee"
+account = "kinly"
+
+[[company]]
+name = "Italia Marketing GmbH"
+type = "join"
+company = "italia-marketing"
+
+[[company]]
+name = "FELFEL"
+type = "personio"
+account = "felfel"
+
+[[company]]
+name = "LA MAISON KANGOUROU"
+type = "rss"
+url = "https://lamaisonkangourou.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "La Vela Cooperativa Sociale"
+type = "rss"
+url = "https://lavelacooperativasociale.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "LOXAM"
+type = "recruitee"
+account = "loxam"
+
+[[company]]
+name = "Leaseweb"
+type = "rss"
+url = "https://leaseweb.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "KBL GmbH"
+type = "join"
+company = "kbl"
+
+[[company]]
+name = "Leroy Merlin Greece"
+type = "rss"
+url = "https://leroymerlingreece.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Leroy Merlin Italia"
+type = "rss"
+url = "https://leroymerlinitalia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Entain"
+type = "smartrecruiters"
+company = "Entain"
+
+[[company]]
+name = "Lingokids"
+type = "rss"
+url = "https://lingokids.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Lungarno Collection"
+type = "rss"
+url = "https://lungarnocollection.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Louwman Group"
+type = "recruitee"
+account = "louwman"
+
+[[company]]
+name = "Klar Seifen GmbH"
+type = "join"
+company = "klarseifen"
+
+[[company]]
+name = "Kleeblatt Medien GmbH"
+type = "join"
+company = "kleeblatt-medien"
+
+[[company]]
+name = "Etablissementspublicspourlintegration"
+type = "smartrecruiters"
+company = "Etablissementspublicspourlintegration"
+
+[[company]]
+name = "Kokenschmidt GmbH"
+type = "join"
+company = "kokenschmidt"
+
+[[company]]
+name = "KomCon GmbH"
+type = "join"
+company = "komcon"
+
+[[company]]
+name = "M+S Gruppe"
+type = "recruitee"
+account = "ms"
+
+[[company]]
+name = "Kvinne Consulting"
+type = "join"
+company = "kvinneconsulting"
+
+[[company]]
+name = "Evolution"
+type = "smartrecruiters"
+company = "Evolution"
+
+[[company]]
+name = "MAXIMA"
+type = "ashby"
+board = "maxima"
+
+[[company]]
+name = "Maison Options"
+type = "rss"
+url = "https://maisonoptions.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "LEPO Consulting GmbH"
+type = "join"
+company = "lepo-consulting"
+
+[[company]]
+name = "Experian"
+type = "smartrecruiters"
+company = "Experian"
+
+[[company]]
+name = "LIGANOVA GmbH"
+type = "join"
+company = "liganova"
+
+[[company]]
+name = "LPP Deutschland GmbH"
+type = "join"
+company = "lpp"
+
+[[company]]
+name = "Mayflower"
+type = "recruitee"
+account = "mayflower"
