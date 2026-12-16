@@ -40,6 +40,18 @@ def test_rate_limited_site_is_left_alone_for_the_run(monkeypatch):
     http.reset_stats()
 
 
+def test_queued_request_stops_if_another_tenant_is_rate_limited(monkeypatch):
+    from jobwatcher import http
+
+    monkeypatch.setattr(http, "_paused_until", {})
+    monkeypatch.setattr(http, "MIN_GAP", 5.0)
+    monkeypatch.setattr(http, "_last_request", {"oracle": http.time.monotonic()})
+    monkeypatch.setattr(http.time, "sleep", lambda seconds: http._pause_lane("a.fa.oraclecloud.com", 3600))
+    monkeypatch.setattr(http.urllib.request, "urlopen", lambda *a, **kw: pytest.fail("sent while paused"))
+    with pytest.raises(http.FetchError, match="oracle asked for a pause"):
+        http.request("https://b.fa.oraclecloud.com/jobs")
+
+
 def test_busy_server_is_retried(monkeypatch):
     import io
     import urllib.error
@@ -512,6 +524,71 @@ def test_eightfold(monkeypatch):
     assert len(jobs) == 12 and len(urls) == 2
     assert "domain=acme.com" in urls[0] and "location=Germany" in urls[0] and "query=Werkstudent" in urls[0]
     assert jobs[0].url == "https://jobs.acme.com/careers/job/0" and jobs[0].location == "Munich, BY, DE"
+
+
+def test_bsh_list(monkeypatch):
+    from jobwatcher import http
+
+    url = "https://jobs.bsh-group.de/index?count=100&persist_lang=de"
+    page = """<tr><td><a href="/46462-ki/de/job.html">Pflichtpraktikant KI &amp; Data</a></td>
+    <td><span title="Deutschland: Berlin">Berlin</span></td>
+    <td class="index-job-portal-valid-from">16.12.2026</td></tr>"""
+    monkeypatch.setattr(sources, "get_text", lambda u: page)
+    job, = sources.fetch_jobs(company("bsh", url=url))
+    assert job == Job("46462", "Pflichtpraktikant KI & Data", "https://jobs.bsh-group.de/46462-ki/de/job.html",
+                      "Deutschland: Berlin", "2026-12-16")
+    assert http.lane_of("jobs.bsh-group.de")[1] >= 10
+
+
+def test_plone_joboffer(monkeypatch):
+    url = "https://example.org/++api++/jobs"
+    item = {"@type": "Joboffer", "@id": "https://example.org/jobs/01", "title": "Master Thesis AI",
+            "effective": "1969-12-31T00:00:00+00:00"}
+    monkeypatch.setattr(sources, "get_json", lambda u: {
+        "items": [{"@type": "Folder"}, item, {**item, "@id": "https://other.org/job"}]})
+    job, = sources.fetch_jobs(company("embedded", url=url, json_type="Joboffer"))
+    assert job == Job(item["@id"], item["title"], item["@id"])
+
+
+def test_oracle_board(monkeypatch):
+    from jobwatcher import http
+    from jobwatcher.watcher import is_old_posting
+
+    base = "https://a.fa.oraclecloud.com/hcmUI/CandidateExperience/de/sites/"
+    assert detect.from_url(base + "CX_42/job/10").value == base + "CX_42/jobs"
+    monkeypatch.setattr(detect, "get_text", lambda url: '<body data-sitenumber="CX_42">')
+    options = detect.detect(base + "Example/jobs?q=data").options()
+    assert options == {"url": base + "Example/jobs", "site_number": "CX_42"}
+    assert http.lane_of("a.fa.oraclecloud.com") == http.lane_of("b.fa.oraclecloud.com")
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        row = {"Id": 123, "Title": "Intern Data &amp; AI", "PostedDate": "2001-01-01",
+               "PrimaryLocation": "Boston, USA", "secondaryLocations": [{"Name": "Bonn, Germany"}]}
+        return {"items": [{"requisitionList": [row, row, {"Id": 124, "Title": None}]}]}
+
+    monkeypatch.setattr(sources, "get_json", fetch)
+    board = company("oracle", **options)
+    job, = sources.fetch_jobs(board)
+    assert len(calls) == 1
+    assert "siteNumber=CX_42,sortBy=POSTING_DATES_DESC,limit=100,offset=0" in calls[0]
+    assert job.url == base + "Example/job/123"
+    assert job.title == "Intern Data & AI" and job.location == "Boston, USA; Bonn, Germany"
+    assert is_old_posting(board, job)
+    monkeypatch.setattr(sources, "get_json", lambda url: {"items": [{}]})
+    with pytest.raises(sources.FetchError):
+        sources.fetch_jobs(board)
+
+
+def test_dynatrace(monkeypatch):
+    url = "https://www.dynatrace.com/careers/jobs/"
+    row = {"title": "Software Intern", "uri": url + "123/",
+           "raw": {"office_locations": ["Linz"], "country": ["Austria"]}}
+    monkeypatch.setattr(sources, "post_json", lambda u, body: {
+        "results": [row, {"uri": "https://example.com/123/"}, {"uri": url + "overview/"}]})
+    job, = sources.fetch_jobs(company("dynatrace", url=url))
+    assert job == Job("123", "Software Intern", url + "123/", "Linz, Austria")
 
 
 def test_jibe(monkeypatch):
@@ -1064,6 +1141,13 @@ def test_board_without_student_jobs_today_is_accepted(monkeypatch):
     assert "found 0 jobs" in report.verify_company(c, Filters()).problem
     html = Company("H", "html", {"url": "https://h/{search}", "search": ["x"]}, Filters())
     assert "found 0 jobs" in report.verify_company(html, Filters()).problem   # html stays strict
+
+
+def test_embedded_liebherr_city_and_link(monkeypatch):
+    page = '{"jobs":[{"jobId":"42","title":"Werkstudent IT","city":{"label":"Rostock"},"jobDetailPageUrl":"/jobs/42"}]}'
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    job, = sources.fetch_jobs(company("embedded", url="https://example.org/de/jobs"))
+    assert job == Job("42", "Werkstudent IT", "https://example.org/jobs/42", "Rostock")
 
 
 def test_embedded_json_jobs(monkeypatch):
@@ -1743,8 +1827,10 @@ def test_tech_inside_other_jobs_counts_but_does_not_rescue_unwanted_fields(monke
             "Intern Digital Business Development", "Student Trainee Tech Advisory",
             "Werkstudent (w/m/d) Digital Transformation, Process Optimization", "Quantum Compilation Intern M/F",
             "Praktikant (m/w/d) Entwicklung Simulation", "Stage - Analyse des données clients",
-            "Mandatory Internship Simulation & Digital Twin in Manufacturing"]
-    dropped = ["Praktikant*in im Bereich Production Technology Assembly (m/w/d)",
+            "Mandatory Internship Simulation & Digital Twin in Manufacturing", "Werkstudent IT-Anwendungsmanagement",
+            "Pflichtpraktikant KI-Fabrikplanung & Umzugsmanagement (m/w/d)"]
+    dropped = ["Customer Experience Specialist with Italian - Intern (m/f/d)",
+               "Praktikant*in im Bereich Production Technology Assembly (m/w/d)",
                "Werkstudent HR Controlling & Reporting (all genders)", "Praktikant HR Digital Transformation (m/w/d)",
                "Werkstudent Graphic Design & Digital Content Production", "Praktikum Marketing (m/w/d)"]
     assert [t for t in kept if not f.matches(Job("x", t, "u"))] == []

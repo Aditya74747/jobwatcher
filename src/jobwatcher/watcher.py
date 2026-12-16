@@ -150,7 +150,7 @@ def _with_page_location(job: Job) -> Job:
 
 # These sources show only the newest jobs (20 per word in a SuccessFactors feed, 300 on SmartRecruiters).
 # When a job closes, an older one moves up into view: never seen by us, but not new.
-CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded", "jibe"}
+CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded", "jibe", "oracle", "bsh"}
 OLD_JOB_DAYS = 21
 
 

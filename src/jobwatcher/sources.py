@@ -512,7 +512,7 @@ def rss(c: Company) -> list[Job]:
 
 _ID_KEYS = ("id", "jobId", "jobID", "reqId", "requisitionId", "slug")
 _TITLE_KEYS = ("title", "name", "jobTitle")
-_URL_KEYS = ("url", "absoluteUrl", "jobUrl", "jobDetailUrl", "applyUrl", "link", "path")
+_URL_KEYS = ("url", "absoluteUrl", "jobUrl", "jobDetailUrl", "applyUrl", "link", "path", "jobDetailPageUrl")
 _LOCATION_KEYS = ("locations", "location", "city", "locationsText", "place")
 
 
@@ -543,7 +543,8 @@ def _place(value: object) -> str:
         return "; ".join(_place(v) for v in value[:3] if v)
     if isinstance(value, dict):
         country = value.get("country")
-        return _join(value.get("city") or value.get("name"), _COUNTRY_CODES.get(str(country), country))
+        return _join(value.get("city") or value.get("name") or value.get("label"),
+                     _COUNTRY_CODES.get(str(country), country))
     return str(value or "")
 
 
@@ -552,6 +553,15 @@ def embedded(c: Company) -> list[Job]:
     term; `page_param` (e.g. "page") is added to step through result pages until one is empty.
     With `payload` (JSON text, {search} replaced too) the request is a POST, for job search APIs."""
     template = c.require("url")
+    if c.options.get("json_type") == "Joboffer":
+        # Plone lists its public vacancies as direct children. Other "items" lists
+        # contain navigation links. The effective date can be a 1969 placeholder.
+        data = get_json(template)
+        if not isinstance(data.get("items"), list):
+            raise FetchError(f"No Plone items on {template}")
+        return [Job(id=j["@id"], title=j["title"].strip(), url=j["@id"])
+                for j in data["items"] if j.get("@type") == "Joboffer"
+                and urlparse(j["@id"]).netloc == urlparse(template).netloc]
     key = str(c.options.get("json_key") or "jobs")
     page_param = c.options.get("page_param")
     max_pages = int(c.options.get("max_pages") or 10)
@@ -1134,7 +1144,75 @@ def jibe(c: Company) -> list[Job]:
     return jobs
 
 
+def bsh(c: Company) -> list[Job]:
+    """BSH's German list includes dates and locations, saving a visit to each posting."""
+    url = c.require("url")
+    jobs = []
+    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", get_text(url), re.I | re.S):
+        link = re.search(r'href="(/(\d+)-[^"/]+/de/job\.html)"[^>]*>(.*?)</a>', row, re.S)
+        if not link:
+            continue
+        places = re.findall(r'<span\b[^>]*\btitle="([^"]+)"', row)
+        date = re.search(r'index-job-portal-valid-from"[^>]*>\s*(\d{2})\.(\d{2})\.(\d{4})', row)
+        jobs.append(Job(id=link[2], url=urljoin(url, link[1]),
+                        title=html_lib.unescape(re.sub(r"<[^>]+>", "", link[3])).strip(),
+                        location=html_lib.unescape("; ".join(dict.fromkeys(places))),
+                        posted=f"{date[3]}-{date[2]}-{date[1]}" if date else ""))
+    if not jobs:
+        raise FetchError(f"No BSH job rows on {url}")
+    return jobs
+
+
+def oracle(c: Company) -> list[Job]:
+    """Oracle Recruiting's public Candidate Experience board, newest 100 in one request."""
+    board = c.require("url").rstrip("/").removesuffix("/jobs")
+    site = c.options.get("site_number") or board.rsplit("/", 1)[-1]
+    api = urljoin(board, "/hcmRestApi/resources/latest/recruitingCEJobRequisitions")
+    data = get_json(f"{api}?onlyData=true&expand=requisitionList.secondaryLocations"
+                    f"&finder=findReqs;siteNumber={quote(str(site), safe='')},sortBy=POSTING_DATES_DESC,limit=100,offset=0")
+    items = data.get("items") or []
+    if not items or not isinstance(items[0].get("requisitionList"), list):
+        raise FetchError(f"No Oracle requisition list for {c.name}")
+    jobs = []
+    for row in items[0]["requisitionList"]:
+        # Hermès sometimes returns an unpublished title alongside valid postings.
+        # Leave it unseen so it can be matched when the title becomes available.
+        if not row.get("Id") or not (row.get("Title") or "").strip():
+            continue
+        job_id = str(row["Id"])
+        places = [row.get("PrimaryLocation") or row.get("PrimaryLocationCountry")]
+        places.extend(loc.get("Name") or loc.get("CountryCode") for loc in row.get("secondaryLocations") or [])
+        jobs.append(Job(id=job_id, title=html_lib.unescape(row["Title"]).strip(),
+                        url=f"{board}/job/{quote(job_id, safe='')}",
+                        location="; ".join(dict.fromkeys(p for p in places if p)),
+                        posted=row.get("PostedDate") or "", category=row.get("ShortDescriptionStr") or ""))
+    return jobs
+
+
+def dynatrace(c: Company) -> list[Job]:
+    """The career site's own Coveo query. Only accept links to its job pages."""
+    board = c.require("url").rstrip("/") + "/"
+    data = post_json(urljoin(board, "/api/coveo/search/"), {
+        "q": None, "numberOfResults": 1000, "wildcards": True,
+        "fieldsToInclude": ["office_locations", "country", "job_id"], "facets": [],
+    })
+    jobs = []
+    for row in data["results"]:
+        link = row["uri"].rstrip("/")
+        if not link.startswith(board) or not link[len(board):].isdigit():
+            continue
+        raw = row["raw"]
+        places = (raw.get("office_locations") or []) + (raw.get("country") or [])
+        jobs.append(Job(id=link[len(board):], title=row["title"], url=link + "/", location=_join(*places)))
+    if not jobs:
+        raise FetchError("No Dynatrace job links in search response")
+    return jobs
+
+
 READERS = {
+    "bsh": bsh,
+    "oracle": oracle,
+    "dynatrace": dynatrace,
     "greenhouse": greenhouse,
     "lever": lever,
     "ashby": ashby,

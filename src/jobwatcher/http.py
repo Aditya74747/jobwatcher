@@ -134,6 +134,7 @@ def set_min_gap(seconds: float) -> None:
 # Platforms where many companies' sites run on the same servers and share one rate limit:
 # their requests queue in one lane, and Workday (which answers 429 quickly) gets a longer gap.
 SHARED_LANES = {
+    ".oraclecloud.com": ("oracle", None),
     ".myworkdayjobs.com": ("workday", 5.0),
     ".jobs.personio.de": ("personio", None),
     ".jobs.personio.com": ("personio", None),
@@ -146,6 +147,7 @@ SHARED_LANES = {
     ".teamtailor.com": ("teamtailor", None),
     ".app.beesite.de": ("beesite", None),
     # Sites whose robots.txt asks for a longer gap (crawl-delay).
+    "jobs.bsh-group.de": ("jobs.bsh-group.de", 10.0),
     "jobs.booking.com": ("jobs.booking.com", 5.0),
     "europa.eu": ("eures", 10.0),
     # Stellenticket: one server behind about 20 university job portals; parallel requests to
@@ -221,6 +223,11 @@ def _wait_turn(host: str) -> None:
         wait = _last_request.get(lane, 0.0) + gap - time.monotonic()
         if wait > 0:
             time.sleep(wait)
+        # A previous request can receive a 429 while other workers wait in this lane.
+        # Recheck before granting a turn, without advancing the clock for skipped requests.
+        with _stats_lock:
+            if _paused_until.get(lane, 0.0) > time.monotonic():
+                raise FetchError(f"{lane} asked for a pause earlier in this run; not contacting {host}")
         _last_request[lane] = time.monotonic()
 
 

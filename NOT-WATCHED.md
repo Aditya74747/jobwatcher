@@ -4,9 +4,10 @@ These employers' jobs don't reach you automatically. The list is here so you can
 
 Updated 2026-12-16. **This file is yours to edit:** note what you find. If you find a page that lists a company's jobs in a form jobwatcher can read (see "How to add companies" in [AGENTS.md](AGENTS.md)), the company can be added. [CAREER-SITES.md](CAREER-SITES.md) has career pages filtered for student jobs, for checking by hand.
 
-Two free routes work for almost every company below:
+These options can help with gaps in coverage.
 
-- **The companies' own job alerts.** Most big employers let you subscribe to email alerts on their careers site (e.g. "Intern, Germany, Software"). This is allowed, because the company sends them to you. A Gmail filter can forward those emails to your ntfy topic's email address, so they reach your phone like jobwatcher's alerts.
+- **The companies' own job alerts.** For [Google Careers](https://support.google.com/googlecareers/answer/6095419?hl=en), sign in, search for internships by location, and add an alert at the bottom of the results. Daily is the fastest option. [Microsoft Careers](https://careers.microsoft.com/v2/global/en/transparency.html) also supports alerts through a signed-in profile. For employers using Workday, check each employer's own candidate account for an alert option. These subscriptions run separately from jobwatcher.
+- **Phone delivery.** Use email notifications or [ntfy email publishing](https://docs.ntfy.sh/publish/#e-mail-publishing) with a separate private topic and a mail rule limited to job alerts. Forwarded email bypasses the project's filters and duplicate checks. Keep application messages, sign-in links and the production topic private.
 - **Federal Employment Agency and EURES.** jobwatcher already reads both job portals, so any of these companies' jobs posted there do reach you.
 
 ## 1. Not allowed: the site forbids automated reading
@@ -19,7 +20,8 @@ The site's robots.txt (a file in which a site says what programs may read) or it
 | Meta | https://www.metacareers.com/jobs | robots.txt: no automated collection without written permission | Email alerts |
 | Amazon | https://www.amazon.jobs/en/locations/germany | robots.txt disallows the whole site | Email alerts ("Job alerts" on amazon.jobs) |
 | Spotify | https://www.lifeatspotify.com/jobs | robots.txt disallows its job API | Email alerts |
-| Deutsche Telekom (main site) | https://careers.telekom.com/en/jobs | robots.txt disallows `/api`, where the jobs come from | Its second job site (telekom-growthhub.eightfold.ai) **is** watched, as "Deutsche Telekom", but lists only part of its jobs |
+| Deutsche Telekom (main site) | https://careers.telekom.com/en/jobs | robots.txt disallows `/api`. Its sitemap only points to the search page. | Partial coverage through Eightfold and the [Slovak IT subsidiary](https://www.deutschetelekomitsolutions.sk/en/career). |
+| T-Systems Iberia | https://www.t-systems.com/es/es/company/careers/your-entry/students-and-graduates | The page points to SmartRecruiters. Its [API robots file](https://api.smartrecruiters.com/robots.txt) disallows general automated readers. | Check the student page manually. |
 | ING | https://careers.ing.com/en/search-jobs | robots.txt disallows `/search-jobs/`; no sitemap | Email alerts |
 | Companies on **rexx** systems (many German Mittelstand firms) | *(various)* | rexx's robots.txt disallows scripted clients | Their jobs often reach the Agency |
 
@@ -193,18 +195,12 @@ These sites allow programs, but their job lists are built in the browser. They m
 | Company | Careers page | Notes |
 |---|---|---|
 | ASML | https://www.asml.com/en/careers/find-your-job | robots.txt disallows the filter parameters (`?job_country=`…), so a plain list or search is needed |
-| Dynatrace | https://www.dynatrace.com/careers/jobs/ | Not on SmartRecruiters |
-| E.ON | https://jobs.eon.com/ | |
-| Liebherr | https://www.liebherr.com/de-de/karriere/studierende-3364244 | |
-| STIHL | https://career.stihl.com | |
-| Jungheinrich | https://www.jungheinrich.com/karriere | Its Greenhouse board is UK only |
-| Dürr | https://durr.com/en/career/students | |
-| BSH Hausgeräte | https://www.bsh-group.com/careers | |
+| STIHL Germany | https://corporate.stihl.de/de/karriere/stellenangebote?search=Werkstudent | The German search page returned no job cards in the HTML. |
+| Deutsche Telekom IT Solutions Hungary | https://www.deutschetelekomitsolutions.hu/en/open-positions/ | Dynamic search. Look for Gyakornok (intern). The group feed may cover some results. |
+| Magyar Telekom | https://www.telekom.hu/karrier | The internship page loads positions separately. |
 | Würth | https://www.wuerth.de/web/de/awkg/karriere/stellenangebote/stellenangebote.php | |
-| Hapag-Lloyd | https://www.hapag-lloyd.com/en/careers | |
-| OHB | https://www.ohb.de/de/karriere | |
-| Jenoptik | https://www.jenoptik.com/career | |
-| Brose | https://www.brose.com/de-en/career/ | |
+| OHB | https://www.ohb.de/karriere/studierende | The student information page did not expose a usable vacancy list. |
+| Jenoptik | https://www.jenoptik.com/career | References SuccessFactors. No verified vacancy feed yet. |
 | Eberspächer | https://www.eberspaecher.com/en/career | |
 | Siltronic | https://www.siltronic.com/en/careers | |
 | Cancom | https://www.cancom.com/karriere | |
@@ -215,9 +211,38 @@ These sites allow programs, but their job lists are built in the browser. They m
 | dm | https://www.dm-jobs.com/ | A sitemap may list its jobs |
 | 1&1 | https://www.1und1.net/karriere | |
 | Talanx | https://careers.hdi.group/ | "HDI" is watched |
-| DESY | https://www.desy.de/career | Many HiWi and thesis jobs |
-| Forschungszentrum Jülich | https://www.fz-juelich.de/de/karriere/stellenangebote | Many HiWi and thesis jobs |
+| DESY | https://v22.desy.de/ | Check by hand. Its robots file restricts AI crawlers. Also see [IT student jobs](https://it.desy.de/wir_ueber_uns/studentenjobs/). |
 | Netflix | https://explore.jobs.netflix.net/careers | Readable, but no student jobs in Europe, so not added |
+
+## Direct boards awaiting verification (2026-12-16)
+
+| Employer | Direct page | Why it was skipped |
+|---|---|---|
+| Veoneer Germany | https://veoneerde.teamtailor.com/jobs | Empty feed during verification |
+| Quantinuum | https://jobs.eu.lever.co/quantinuum | The location filter mistook Malta, New York for Malta in Europe. No reliable European sample verified. |
+| Cirrus Logic | https://jobs.eu.lever.co/cirrus | No confirmed EU/EEA or Swiss location in the current list |
+| GeoComply | https://jobs.lever.co/geocomply-2 | No confirmed European sample in the 13 listings checked |
+| INSIDE M2M | https://insidem2m.recruitee.com | The robots file redirected. The new host has not been checked. |
+| Robotics and AI Institute | https://jobs.lever.co/rai | No open postings on this board during verification |
+| RoX Health | https://roxhealth.recruitee.com/ | Both openings said remote without a country. Could not confirm European availability. |
+| Netural | https://netural.recruitee.com/ | The employer's career.netural.com link host did not resolve locally. |
+| FieldBuddy | https://fieldbuddy.recruitee.com/ | Job pages use career.fieldbuddy.com. Its robots file redirected, so the destination was left for manual verification. |
+| FNZ Bank SE | https://fnz-bank-se.onlyfy.jobs/ | The job list returned 404. |
+| Disy Informationssysteme | https://disy.onlyfy.jobs/ | The sample posting redirected again after its locale redirect. The final posting could not be verified. |
+| Rubix Germany | https://rubix.onlyfy.jobs/ | The localized sample posting redirected again. Rubix France is monitored separately. |
+| anacision | https://anacision.jobs.personio.de/ | The XML feed returned 404. |
+| LivEye | https://liveye.jobs.personio.de/ | The XML feed returned 404. |
+| Brayn.io | https://brayn.jobs.personio.de/ | The XML feed returned 404. |
+| Entelios | https://entelios.jobs.personio.de/ | The XML feed returned 404. |
+| elaboratum | https://elaboratum.jobs.personio.de/ | The XML feed returned 404. |
+| ramblr.ai | https://ramblr.jobs.personio.com/ | The XML feed returned 404. |
+| IFA Berlin | https://ifa-berlin.jobs.personio.com/ | The XML feed returned 404. |
+| Amperecloud | https://jobs.amperecloud.com/ | The sample job on the employer's domain returned HTTP 307. The destination remains unverified. |
+
+The Ashby API returned 401 on the robots file during research. These employer links came from public search results. No feed requests were made for them. The status of existing Ashby integrations is unchanged.
+
+- Germany-focused leads include [Dataleap](https://jobs.ashbyhq.com/Dataleap), [Manex AI](https://jobs.ashbyhq.com/manex), [Thorit](https://jobs.ashbyhq.com/thorit), [comstruct](https://jobs.ashbyhq.com/comstruct), [Bettermile](https://jobs.ashbyhq.com/bettermile), [Hawk](https://jobs.ashbyhq.com/hawk), [Tools for Humanity](https://jobs.ashbyhq.com/Tools) and [Vertanical](https://jobs.ashbyhq.com/vertanical).
+- Other European leads include [Sonio](https://jobs.ashbyhq.com/Sonio), [Arago](https://jobs.ashbyhq.com/arago), [Zefir](https://jobs.ashbyhq.com/zefir), [Laelaps AI](https://jobs.ashbyhq.com/laelaps) and [Kandou AI](https://jobs.ashbyhq.com/kandou-ai).
 
 ## 5. Universities whose job lists can't be read
 
@@ -228,3 +253,13 @@ These sites allow programs, but their job lists are built in the browser. They m
 | HWR Berlin, UdK Berlin, TH Brandenburg, HTWK Leipzig, EAH Jena, Dresden-concept | Their Stellenticket feeds kept answering 429 |
 | HU Berlin | Its feed isn't valid XML |
 | TUM job portal | https://portal.mytum.de/jobboerse (needs a login) |
+
+## Germany city search, 16 December 2026
+
+[Walter360](https://walter360gmbh.recruitee.com/) returned HTTP 403 on its listing feed. No retry was attempted. The rest of the Recruitee checks were cancelled for this search.
+
+These employer pages remain **unverified** after that stop. There is no indication that they refused access individually. [Eight Advisory](https://8advisory.recruitee.com/), [UP42](https://up42gmbh.recruitee.com/), [share GmbH](https://share.recruitee.com/), [CCM Europe](https://ccmeurope.recruitee.com/), [Foodji](https://foodji.recruitee.com/), [MKH Greenergy Cert](https://mkh.recruitee.com/), [U-Need](https://uneedgmbh.recruitee.com/), [Cefetra Group](https://cefetragroup.recruitee.com/), [LOGEX](https://logex.recruitee.com/), [CAELISTIC Ulm](https://caelisticgroup.recruitee.com/), [Debitos](https://debitosgmbh.recruitee.com/), [TREUREAL](https://trp.recruitee.com/), [Ginmon](https://ginmon.recruitee.com/), [DTE Consult](https://dteconsultgmbh.recruitee.com/), [Digital Beat](https://digitalbeatgmbh.recruitee.com/), [epilot](https://epilot.recruitee.com/), [Intersnack Deutschland](https://intersnackdeutschlandse.recruitee.com/), [Wacom Europe](https://wacomeurope.recruitee.com/), [OnlineDialog](https://onlinedialog.recruitee.com/), [Elephant Digital](https://elephantdigital.recruitee.com/), [ARCUS Planung](https://arcus.recruitee.com/).
+
+### Other German leads
+
+[Impact Hub Berlin](https://impacthubberlin.teamtailor.com/jobs) and [Apex.AI](https://jobs.lever.co/apex-ai) had no listings on the checked feeds. [Jomigo](https://jomigo.teamtailor.com/jobs) advertised a role for a different employer, so direct company boards remain preferable.

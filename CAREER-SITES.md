@@ -14,22 +14,19 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 
 | Company | Careers page | Checked | Notes |
 |---|---|---|---|
-| Deutsche Telekom | https://www.telekom.com/en/careers/jobsearch | opens | Partly watched since 2026-12-16 (its Eightfold site); the main site's jobs aren't |
+| Deutsche Telekom | https://careers.telekom.com/en/jobs | opens | The local config covers Eightfold and Telekom IT Solutions Slovakia. Check the main search here for additional vacancies. |
 | Bayer | https://career.bayer.com/de/jobs | blocks bots | |
 | Boehringer Ingelheim | https://jobs.boehringer-ingelheim.com/ | | Its feed lists mostly US jobs; search "Working Student" in the browser |
 | Fresenius (Kabi, FMC, Helios) | https://karriere.fresenius.de/ | opens | Also https://jobs.freseniusmedicalcare.com/ |
 | Sartorius | https://www.sartorius.com/en/company/careers | | |
-| E.ON | https://jobs.eon.com/ | opens | |
 | Vattenfall | https://careers.vattenfall.com/de/de/ | | Page shows the newest ~10 jobs |
 | Ørsted | https://orsted.com/en/careers/vacancies-list | | German student jobs exist (Norden-Norddeich) |
 | Airbus | https://www.airbus.com/en/careers | opens | Hamburg, Bremen, Munich/Taufkirchen, Toulouse |
 | Deutsche Bahn | https://db.jobs/ | opens | |
-| Liebherr | https://www.liebherr.com/de-de/karriere/studierende-3364244 | | Students page |
+| Liebherr | https://www.liebherr.com/de-de/karriere/studierende-3364244 | opens | The watcher reads only the first 10 German search results. Check older vacancies here. |
 | Freudenberg | https://jobs.freudenberg.com/freudenberg/ | blocks bots | |
 | STIHL | https://career.stihl.com | | |
-| BSH Hausgeräte | https://www.bsh-group.com/careers | | |
-| Jungheinrich | https://www.jungheinrich.com/karriere | | |
-| Dürr | https://durr.com/en/career/students | | |
+| Jungheinrich | https://www.jungheinrich.com/karriere | | The German Onlyfy board is monitored hourly, up to 20 postings. Check here for other divisions. |
 | Trumpf | https://www.trumpf.com/de_DE/karriere/ | blocks bots | |
 | Dräger | https://www.draeger.com/de_de/Careers | blocks bots | |
 | Symrise | https://www.symrise.com/your-career/search-and-apply/ | blocks bots | |
@@ -57,7 +54,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Organisation | Careers page | Checked | Notes |
 |---|---|---|---|
 | Fraunhofer | watched automatically | | See COMPANIES.md |
-| Forschungszentrum Jülich | https://www.fz-juelich.de/de/karriere/stellenangebote | opens | |
 
 ## Other places to look
 

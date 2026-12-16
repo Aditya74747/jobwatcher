@@ -40,7 +40,7 @@ search_terms_by_type = { workday = ["Werkstudent", "Working Student", "Praktikum
 include = [
   # German (Germany, Austria, Switzerland)
   "werkstud*", "studentisch*", "studierend*", "*student*",
-  "*praktikum*", "praktika", "praktikant*", "praxissemester*", "ferialjob*", "ferialpraxis*",
+  "*praktikum*", "praktika", "praktikant*", "pflichtpraktikant*", "praxissemester*", "ferialjob*", "ferialpraxis*",
   "abschlussarbeit*", "masterarbeit*", "bachelorarbeit*", "diplomarbeit*", "studienarbeit*", "semesterarbeit*",
   "masterand*", "bachelorand*", "diplomand*", "hiwi", "studienbegleit*", "*hilfskraft", "*hilfskrafte",
   # English
@@ -99,7 +99,8 @@ only_field = true
 field = [
   "software*", "*software*", "developer*", "entwickler", "entwicklerin*", "softwareentwickl*",
   "webentwickl*", "anwendungsentwickl*", "appentwickl*", "programmier*", "frontend*", "backend*",
-  "full stack", "fullstack*", "web", "informatik*", "*informatik*", "it", "it-*", "ki", "ai",
+  # "it" already matches IT-Anwendungsmanagement. "it-*" also matched Italian and Italy.
+  "full stack", "fullstack*", "web", "informatik*", "*informatik*", "it", "itsm", "itil", "ki", "ai",
   "kunstliche intelligenz", "artificial intelligence", "machine learning", "deep learning", "ml",
   "llm*", "genai", "generative", "nlp", "computer vision", "data*", "*data", "big data", "daten",
   "datenanaly*", "datenbank*", "datenmanagement*", "datenqualit*", "datenwissenschaft*",
@@ -17471,3 +17472,817 @@ url = "https://pro-idee.softgarden.io"
 name = "Excelitas Deutschland GmbH Kelheim"
 type = "rss"
 url = "https://jobs.excelitas.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "Dürr Group"
+type = "oracle"
+url = "https://fa-eurk-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Stellenangebote-Durr-Group/jobs"
+site_number = "CX_2"
+
+[[company]]
+name = "E.ON"
+type = "oracle"
+url = "https://fa-eylc-saasfaeuraprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Atruvia"
+type = "oracle"
+url = "https://fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/de/sites/CX_3/jobs"
+
+[[company]]
+name = "DNV"
+type = "oracle"
+url = "https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Nokia"
+type = "oracle"
+url = "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Emerson"
+type = "oracle"
+url = "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Sana Kliniken"
+type = "oracle"
+url = "https://fa-eycl-saasfaeuraprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/de/sites/CX_4025/jobs"
+
+[[company]]
+name = "ArcelorMittal"
+type = "oracle"
+url = "https://emfg.fa.em4.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/jobs"
+
+[[company]]
+name = "Honeywell"
+type = "oracle"
+url = "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/jobs"
+site_number = "CX_1"
+
+[[company]]
+name = "Kroll"
+type = "oracle"
+url = "https://hcxs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Hapag-Lloyd"
+type = "oracle"
+url = "https://fa-etuy-saasfaeuraprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Diebold Nixdorf"
+type = "oracle"
+url = "https://eeug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs"
+
+[[company]]
+name = "Dynatrace"
+type = "dynatrace"
+url = "https://www.dynatrace.com/careers/jobs/"
+
+[[company]]
+name = "European Space Agency"
+type = "html"
+url = "https://jobs.esa.int/search/?q=Internship&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/[0-9]+/"
+
+[[company]]
+name = "BSH Hausgeräte"
+type = "bsh"
+url = "https://jobs.bsh-group.de/index?count=100&persist_lang=de"
+check_every_minutes = 30
+
+[[company]]
+name = "Forschungszentrum Jülich"
+type = "embedded"
+url = "https://www.fz-juelich.de/++api++/de/karriere/stellenangebote?b_size=150"
+json_type = "Joboffer"
+careers_url = "https://www.fz-juelich.de/de/karriere/stellenangebote"
+
+[[company]]
+name = "Lovehoney Group"
+type = "lever"
+site = "lovehoneygroup"
+region = "eu"
+check_every_minutes = 30
+
+[[company]]
+name = "Xentral"
+type = "lever"
+site = "xentral"
+region = "eu"
+check_every_minutes = 30
+
+[[company]]
+name = "MARKT-PILOT GmbH"
+type = "lever"
+site = "markt-pilot"
+region = "eu"
+check_every_minutes = 30
+
+[[company]]
+name = "Skaylink"
+type = "lever"
+site = "skaylink"
+region = "eu"
+check_every_minutes = 30
+
+[[company]]
+name = "Deutsche Telekom IT Solutions Slovakia"
+type = "html"
+url = "https://www.deutschetelekomitsolutions.sk/en/career"
+link_pattern = "^https://jobs\\.smartrecruiters\\.com/DeutscheTelekomITSolutionsSlovakia/[0-9]+-"
+location = "Slovakia"
+check_every_minutes = 30
+
+[[company]]
+name = "Kaiko"
+type = "lever"
+site = "kaiko"
+region = "eu"
+check_every_minutes = 30
+
+[[company]]
+name = "Karl Lagerfeld"
+type = "lever"
+site = "karllagerfeld"
+region = "eu"
+check_every_minutes = 30
+
+[[company]]
+name = "Socomec"
+type = "oracle"
+url = "https://iahxgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Coherent Switzerland"
+type = "oracle"
+url = "https://hcwp.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Texas Instruments"
+type = "oracle"
+url = "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Arcadis"
+type = "oracle"
+url = "https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Lazard Student Careers"
+type = "oracle"
+url = "https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LazardStudentCareers/jobs"
+site_number = "CX_2"
+check_every_minutes = 30
+
+[[company]]
+name = "American Express"
+type = "oracle"
+url = "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Oracle"
+type = "oracle"
+url = "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/jobs"
+site_number = "CX_45001"
+check_every_minutes = 30
+
+[[company]]
+name = "Schroders"
+type = "oracle"
+url = "https://ekbq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Schroders-Careers/jobs"
+site_number = "CX_2"
+check_every_minutes = 30
+
+[[company]]
+name = "coac GmbH"
+type = "rss"
+url = "https://coacgmbh-1728891424.teamtailor.com/jobs.rss"
+careers_url = "https://coacgmbh-1728891424.teamtailor.com/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Nextlane"
+type = "rss"
+url = "https://nextlane.teamtailor.com/jobs.rss"
+careers_url = "https://nextlane.teamtailor.com/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "neuefische GmbH"
+type = "rss"
+url = "https://hrneuefische.teamtailor.com/jobs.rss"
+careers_url = "https://hrneuefische.teamtailor.com/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "heyData GmbH"
+type = "rss"
+url = "https://heydata.teamtailor.com/jobs.rss"
+careers_url = "https://heydata.teamtailor.com/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Huawei Research Center Germany"
+type = "rss"
+url = "https://huaweiresearchcentergermanyaustria.teamtailor.com/jobs.rss"
+careers_url = "https://huaweiresearchcentergermanyaustria.teamtailor.com/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Raidboxes"
+type = "rss"
+url = "https://raidboxes.teamtailor.com/jobs.rss"
+careers_url = "https://raidboxes.teamtailor.com/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "SEW-EURODRIVE"
+type = "oracle"
+url = "https://fa-erav-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/de/sites/SEW-jobs-and-career/jobs"
+site_number = "CX_3001"
+check_every_minutes = 30
+
+[[company]]
+name = "SEB"
+type = "lever"
+site = "seb"
+region = "eu"
+check_every_minutes = 30
+
+[[company]]
+name = "IRCA Group"
+type = "lever"
+site = "ircagroup"
+check_every_minutes = 30
+
+[[company]]
+name = "Bigblue"
+type = "lever"
+site = "bigblue"
+check_every_minutes = 30
+
+[[company]]
+name = "Safran.AI"
+type = "lever"
+site = "safran-ai"
+check_every_minutes = 30
+
+[[company]]
+name = "Liebherr Germany"
+type = "embedded"
+url = "https://www.liebherr.com/de-de/karriere/offene-stellen-3364212"
+check_every_minutes = 15
+
+[[company]]
+name = "Brose"
+type = "html"
+url = "https://www.brose.com/de-de/jobs-studenten-automotive/"
+link_pattern = "^https://www\\.brose\\.com/de-de/karriere/job-[^/]+-[0-9]+\\.html$"
+title_end = " Deutschland, "
+check_every_minutes = 30
+
+[[company]]
+name = "ManoMotion"
+type = "rss"
+url = "https://manomotion.teamtailor.com/jobs.rss"
+careers_url = "https://manomotion.teamtailor.com/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "Huawei Sweden R&D"
+type = "rss"
+url = "https://huaweisweden.teamtailor.com/jobs.rss"
+careers_url = "https://huaweisweden.teamtailor.com/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "Combine"
+type = "rss"
+url = "https://combine.teamtailor.com/jobs.rss"
+careers_url = "https://combine.teamtailor.com/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "Humblebee"
+type = "rss"
+url = "https://humblebee.teamtailor.com/jobs.rss"
+careers_url = "https://humblebee.teamtailor.com/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "group one DE"
+type = "rss"
+url = "https://grouponede.teamtailor.com/jobs.rss"
+careers_url = "https://grouponede.teamtailor.com/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "BearingPoint Austria"
+type = "rss"
+url = "https://bearingpointgmbh.teamtailor.com/jobs.rss"
+careers_url = "https://bearingpointgmbh.teamtailor.com/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "VARM GmbH"
+type = "rss"
+url = "https://varm.teamtailor.com/jobs.rss"
+careers_url = "https://varm.teamtailor.com/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "Wiremind"
+type = "rss"
+url = "https://wiremind-1714146283.teamtailor.com/jobs.rss"
+careers_url = "https://wiremind-1714146283.teamtailor.com/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "CURRENTA GRUPPE"
+type = "recruitee"
+account = "currentagruppe"
+check_every_minutes = 60
+
+[[company]]
+name = "SOLVIN information management GmbH"
+type = "recruitee"
+account = "solvin"
+check_every_minutes = 60
+
+[[company]]
+name = "status C AG"
+type = "recruitee"
+account = "statuscag"
+check_every_minutes = 60
+
+[[company]]
+name = "Starkstrom-Gerätebau GmbH"
+type = "recruitee"
+account = "sgb"
+check_every_minutes = 60
+
+[[company]]
+name = "SCHAEFER GmbH"
+type = "recruitee"
+account = "schaefergmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "Werner Gießler GmbH"
+type = "recruitee"
+account = "wernergiessler"
+check_every_minutes = 60
+
+[[company]]
+name = "Natuvion GmbH"
+type = "recruitee"
+account = "natuvion"
+check_every_minutes = 60
+
+[[company]]
+name = "BRL Risk Consulting GmbH & Co. KG"
+type = "recruitee"
+account = "brlriskconsulting"
+check_every_minutes = 60
+
+[[company]]
+name = "BSI Software"
+type = "recruitee"
+account = "bsisoftware"
+check_every_minutes = 60
+
+[[company]]
+name = "Compliance Champs"
+type = "recruitee"
+account = "compliancechamps"
+check_every_minutes = 60
+
+[[company]]
+name = "Sunrock Investments B.V."
+type = "recruitee"
+account = "sunrock"
+check_every_minutes = 60
+
+[[company]]
+name = "Metyis AG"
+type = "recruitee"
+account = "metyisag"
+check_every_minutes = 60
+
+[[company]]
+name = "Koninklijk Nederlands Lucht- en Ruimtevaartcentrum"
+type = "recruitee"
+account = "werkenbijnlr"
+check_every_minutes = 60
+
+[[company]]
+name = "Riverflex"
+type = "recruitee"
+account = "riverflex"
+check_every_minutes = 60
+
+[[company]]
+name = "Jungheinrich"
+type = "onlyfy"
+url = "https://jungheinrich.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://jungheinrich.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "New Work SE"
+type = "onlyfy"
+url = "https://new-work-se.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://new-work-se.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "Insta GmbH"
+type = "onlyfy"
+url = "https://insta.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://insta.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "SNIPES"
+type = "onlyfy"
+url = "https://snipes.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://snipes.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "PLATO AG"
+type = "onlyfy"
+url = "https://plato-ag.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://plato-ag.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "SNP Schneider-Neureither & Partner"
+type = "onlyfy"
+url = "https://snp-schneider-neureither-partner.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://snp-schneider-neureither-partner.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "Sovendus"
+type = "onlyfy"
+url = "https://sovendus.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://sovendus.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "Julius Blum GmbH"
+type = "onlyfy"
+url = "https://julius-blum-gmbh.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://julius-blum-gmbh.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "Winterhalter"
+type = "onlyfy"
+url = "https://winterhalter.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://winterhalter.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "THOST Projektmanagement"
+type = "onlyfy"
+url = "https://thost.onlyfy.jobs"
+max_pages = 2
+careers_url = "https://thost.onlyfy.jobs/de?page=1"
+check_every_minutes = 60
+
+[[company]]
+name = "SYNLAB"
+type = "oracle"
+url = "https://fa-eugp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/de/sites/career-synlab/jobs"
+site_number = "CX_3001"
+check_every_minutes = 30
+
+[[company]]
+name = "Canon EMEA"
+type = "oracle"
+url = "https://ejqe.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "University of Southern Denmark"
+type = "oracle"
+url = "https://fa-eosd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/da/sites/CX_1001/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Technical University of Denmark"
+type = "oracle"
+url = "https://efzu.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/da/sites/CX_2001/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Expleo"
+type = "oracle"
+url = "https://iacfgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Expleo/jobs"
+site_number = "CX_1001"
+check_every_minutes = 30
+
+[[company]]
+name = "BIP"
+type = "oracle"
+url = "https://fa-etjb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Ipsos"
+type = "oracle"
+url = "https://ecqf.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/IpsosCareers/jobs"
+site_number = "CX_2001"
+check_every_minutes = 30
+
+[[company]]
+name = "UNDP"
+type = "oracle"
+url = "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Gruppo Hera"
+type = "oracle"
+url = "https://hdbj.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/it/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Unipol"
+type = "oracle"
+url = "https://hdix.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/it/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Tiffany & Co."
+type = "oracle"
+url = "https://eljs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "ELCA"
+type = "oracle"
+url = "https://iaaras.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Hermès"
+type = "oracle"
+url = "https://fa-eoic-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_18001/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "GESIS - Leibniz-Institut für Sozialwissenschaften"
+type = "personio"
+account = "gesis"
+check_every_minutes = 60
+
+[[company]]
+name = "g.a.s.t. e.V."
+type = "personio"
+account = "gast-ev"
+check_every_minutes = 60
+
+[[company]]
+name = "RWTH International Academy"
+type = "personio"
+account = "rwth-international-academy"
+check_every_minutes = 60
+
+[[company]]
+name = "dida"
+type = "personio"
+account = "dida"
+check_every_minutes = 60
+
+[[company]]
+name = "Highberg"
+type = "personio"
+account = "schickler"
+check_every_minutes = 60
+
+[[company]]
+name = "BetterDoc"
+type = "personio"
+account = "betterdoc"
+check_every_minutes = 60
+
+[[company]]
+name = "smartvillage"
+type = "personio"
+account = "smartvillage"
+check_every_minutes = 60
+
+[[company]]
+name = "casavi"
+type = "personio"
+account = "casavi"
+check_every_minutes = 90
+
+[[company]]
+name = "IMMOWAY"
+type = "personio"
+account = "immoway"
+check_every_minutes = 60
+
+[[company]]
+name = "Dataciders"
+type = "personio"
+account = "dataciders"
+check_every_minutes = 60
+
+[[company]]
+name = "Welectron"
+type = "personio"
+account = "welectron"
+check_every_minutes = 60
+
+[[company]]
+name = "Ailo-IT"
+type = "personio"
+account = "ailo-it"
+check_every_minutes = 90
+
+[[company]]
+name = "metergrid"
+type = "personio"
+account = "metergrid"
+check_every_minutes = 60
+
+[[company]]
+name = "EVEX Group"
+type = "personio"
+account = "evex-group"
+check_every_minutes = 90
+
+[[company]]
+name = "pco GmbH"
+type = "personio"
+account = "pco-online"
+check_every_minutes = 90
+
+[[company]]
+name = "AVAT"
+type = "personio"
+account = "avat"
+check_every_minutes = 60
+
+[[company]]
+name = "Haeger Consulting"
+type = "personio"
+account = "haeger-consulting"
+check_every_minutes = 90
+
+[[company]]
+name = "OPASCA"
+type = "personio"
+account = "opasca"
+check_every_minutes = 90
+
+[[company]]
+name = "M&M Software"
+type = "personio"
+account = "mm-software-gmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "Deutscher Fußball-Bund"
+type = "personio"
+account = "dfb"
+check_every_minutes = 60
+
+[[company]]
+name = "dotbase medical"
+type = "personio"
+account = "dotbase"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "ImFusion"
+type = "personio"
+account = "imfusion"
+domain = "jobs.personio.com"
+check_every_minutes = 90
+
+[[company]]
+name = "ProCom Automation"
+type = "personio"
+account = "procom-automation"
+check_every_minutes = 90
+
+[[company]]
+name = "Opera"
+type = "rss"
+url = "https://operanorway.teamtailor.com/jobs.rss"
+careers_url = "https://operanorway.teamtailor.com/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "CM.com"
+type = "recruitee"
+account = "cmcom"
+check_every_minutes = 60
+
+[[company]]
+name = "Andres Industries AG"
+type = "recruitee"
+account = "andresindustriesag"
+check_every_minutes = 60
+
+[[company]]
+name = "eGroup"
+type = "recruitee"
+account = "egroup"
+check_every_minutes = 60
+
+[[company]]
+name = "Eat the World"
+type = "recruitee"
+account = "eattheworldgmbh"
+check_every_minutes = 60
+
+[[company]]
+name = "Sammer Malereibetrieb"
+type = "recruitee"
+account = "malersammerjobs"
+check_every_minutes = 60
+
+[[company]]
+name = "everdrop"
+type = "recruitee"
+account = "everdrop"
+check_every_minutes = 60
+
+[[company]]
+name = "encoway"
+type = "rss"
+url = "https://encoway.teamtailor.com/jobs.rss"
+careers_url = "https://encoway.teamtailor.com/jobs"
+check_every_minutes = 90
+
+[[company]]
+name = "EIT RawMaterials"
+type = "rss"
+url = "https://eitrawmaterialsgmbh.teamtailor.com/jobs.rss"
+careers_url = "https://eitrawmaterialsgmbh.teamtailor.com/jobs"
+check_every_minutes = 90
+
+[[company]]
+name = "Front Row Group"
+type = "rss"
+url = "https://frontrowgroup.teamtailor.com/jobs.rss"
+careers_url = "https://frontrowgroup.teamtailor.com/jobs"
+check_every_minutes = 90
+
+[[company]]
+name = "Doktor.De"
+type = "rss"
+url = "https://doktorde.teamtailor.com/jobs.rss"
+careers_url = "https://doktorde.teamtailor.com/jobs"
+check_every_minutes = 90
+
+[[company]]
+name = "Leyton Germany"
+type = "rss"
+url = "https://leytonglobal-germany.teamtailor.com/jobs.rss"
+careers_url = "https://leytonglobal-germany.teamtailor.com/jobs"
+check_every_minutes = 90
+
+[[company]]
+name = "TEAM LEWIS"
+type = "rss"
+url = "https://teamlewis.teamtailor.com/jobs.rss"
+careers_url = "https://teamlewis.teamtailor.com/jobs"
+check_every_minutes = 90
+
+[[company]]
+name = "Truvio"
+type = "rss"
+url = "https://truvio.teamtailor.com/jobs.rss"
+careers_url = "https://truvio.teamtailor.com/jobs"
+check_every_minutes = 90
+
+[[company]]
+name = "Novaspace"
+type = "lever"
+site = "novaspace"
+check_every_minutes = 60

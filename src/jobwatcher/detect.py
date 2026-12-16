@@ -29,6 +29,8 @@ _PLATFORM_HOSTS = {"www", "app", "api", "certificate", "matomo", "static", "stat
                    "support", "career", "scripts", "images", "tracking", "docs", "status", "media", "login"}
 
 _PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
+    ("oracle", "url", re.compile(r"(https://[a-z0-9.-]+\.oraclecloud\.com/hcmUI/CandidateExperience/"
+                                r"[a-zA-Z-]+/sites/CX(?:_\d+)?)(?![\w-])")),
     ("greenhouse", "board", re.compile(r"greenhouse\.io/embed/job_board(?:/js)?\?(?:[^\"'\s<>]*&(?:amp;)?)?for=([A-Za-z0-9_-]+)")),
     ("greenhouse", "board", re.compile(r"boards-api\.greenhouse\.io/v1/boards/([A-Za-z0-9_-]+)")),
     ("greenhouse", "board", re.compile(r"(?:job-)?boards(?:\.eu)?\.greenhouse\.io/([A-Za-z0-9_-]+)")),
@@ -66,7 +68,9 @@ def _scan(text: str) -> list[Detected]:
             else:
                 value = m.group(1)
             value = unquote(value).rstrip(".")
-            if kind == "deel":
+            if kind == "oracle":
+                value += "/jobs"
+            elif kind == "deel":
                 if value in ("job-boards", "_next", "api"):
                     continue
                 value = f"https://jobs.deel.com/{value}"
@@ -109,6 +113,11 @@ def _detect_platform_page(url: str, page: str) -> Detected | None:
     """Career sites that are themselves an Eightfold or Phenom site."""
     parsed = urlparse(url)
     origin = f"{parsed.scheme}://{parsed.netloc}"
+    # Branded Oracle URLs can use a name instead of the site number required by the API.
+    board = re.match(r"/hcmUI/CandidateExperience/[a-zA-Z-]+/sites/[\w-]+", parsed.path)
+    site = re.search(r'data-sitenumber="(CX(?:_\d+)?)"', page)
+    if board and site and (parsed.hostname or "").endswith(".oraclecloud.com"):
+        return Detected("oracle", "url", origin + board.group() + "/jobs", (("site_number", site[1]),))
     if re.search(r"pcw-(?:font)?cdn\.softgarden\.de", page):   # a career site built with softgarden
         return Detected("softgarden", "url", origin)
     if "jibecdn.com" in page:   # an iCIMS Jibe career site; its job list is /<client>/jobs
