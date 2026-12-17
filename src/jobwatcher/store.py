@@ -43,6 +43,15 @@ CREATE TABLE IF NOT EXISTS backoff (
 """
 
 
+def name_key(name: str) -> str:
+    """An employer's name without legal form, country or group words, for comparing names:
+    "Telefónica Germany GmbH & Co. OHG" and "Telefonica Germany" both become "telefonica"."""
+    text = re.sub(r"\b(gmbh|ag|se|kgaa|kg|co|ohg|ug|mbh|ggmbh|e ?v|inc|ltd|llc|plc|bv|nv|sa|sas|srl|spa|ab|as|oy"
+                  r"|holding|deutschland|germany|group|gruppe|international|haftungsbeschrankt)\b", " ",
+                  re.sub(r"[^a-z0-9]+", " ", fold(name)))
+    return re.sub(r"[^a-z0-9]", "", text)
+
+
 def same_job_key(text: str) -> str:
     """Title or place reduced for comparing postings: accents, case, punctuation and a
     "Copy of" prefix (left by some job systems when a job is posted again) don't count."""
@@ -118,6 +127,25 @@ class Store:
             "SELECT company, title FROM jobs WHERE job_id = ? AND company != ?", (job.id, company)
         ):
             if same_job_key(t) == title:
+                return other
+        return None
+
+    def listed_by_employer(self, company: str, job: Job, days: int = 60) -> str | None:
+        """A watched company whose own site listed this job (same title) in the last `days`, when a
+        job board names it as the employer. The Agency gives every job its own id, so its copy of a
+        Telefónica or BMW job alerted again (owner's report, 2026-12-17)."""
+        employer = name_key(job.employer)
+        title = same_job_key(job.title)
+        words = sorted((w for w in re.findall(r"[a-z0-9]{4,}", title)), key=len, reverse=True)
+        if len(employer) < 3 or not words:
+            return None
+        since = datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - days * 86400, timezone.utc).isoformat()
+        for other, t in self.db.execute(
+            "SELECT company, title FROM jobs WHERE company != ? AND first_seen >= ? AND title LIKE ?",
+            (company, since, f"%{words[0]}%"),
+        ):
+            own = name_key(other)
+            if len(own) >= 3 and (own in employer or employer in own) and same_job_key(t) == title:
                 return other
         return None
 

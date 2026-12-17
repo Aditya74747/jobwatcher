@@ -1694,6 +1694,23 @@ def test_jobs_posted_again_long_after_the_first_copy_are_ghost_jobs(tmp_path):
     assert repost_age_days(store, agency, again, {"4"}, now) is None               # many employers share titles
 
 
+def test_agency_copy_of_a_watched_employers_job_alerts_once(tmp_path):
+    # Owner's report, 2026-12-17: Telefónica's own site alerted "Werkstudent Data Analytics (m/w/d)",
+    # then the Agency's copy (its own id, employer named) alerted again.
+    store = Store(tmp_path / "jobs.db")
+    store.record("Telefonica Germany", [Job("https://jobs.telefonica.com/x/1466757433", "Werkstudent Data Analytics (m/w/d)",
+                                            "u1", "München, Germany")])
+    copy = Job("16470-44636055-1216-S", "Werkstudent Data Analytics (w/m/d)", "u2", "Teltow, Germany",
+               employer="Telefónica Germany GmbH & Co. OHG")
+    assert store.listed_by_employer("Jobbörse Arbeitsagentur", copy) == "Telefonica Germany"
+    other = Job("1-S", "Werkstudent Data Analytics (m/w/d)", "u3", employer="Kleine Firma GmbH")
+    assert store.listed_by_employer("Jobbörse Arbeitsagentur", other) is None    # same title, other employer
+    assert store.listed_by_employer("Jobbörse Arbeitsagentur",
+                                    Job("2-S", "Werkstudent Marketing", "u4", employer="Telefónica Germany")) is None
+    assert store.listed_by_employer("Jobbörse Arbeitsagentur", Job("3-S", copy.title, "u5")) is None   # no employer
+    store.close()
+
+
 def test_the_same_job_on_two_watched_sites_alerts_once(tmp_path):
     # Owner's report, 2026-12-16: SAP's own site and SAP's SmartRecruiters board both alerted
     # "Working Student - Industry AI - Energy and Natural Resources" (same id 744000167450517).
