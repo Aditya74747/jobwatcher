@@ -939,6 +939,14 @@ def test_dropped_connection_retry_can_succeed(monkeypatch):
     assert http.request("https://x") == b"fine"
 
 
+def test_workday_hosts_get_openssl_standard_ciphers():
+    from jobwatcher import http
+    ctx = http._context_for("acme.wd3.myworkdayjobs.com")
+    assert ctx is not None and len(ctx.get_ciphers()) > len(__import__("ssl").create_default_context().get_ciphers())
+    assert ctx.verify_mode == __import__("ssl").CERT_REQUIRED   # certificates still checked
+    assert http._context_for("boards-api.greenhouse.io") is None   # every other site: Python's default
+
+
 def test_workday_sites_share_one_slow_lane(monkeypatch):
     from jobwatcher import http
     clock = [100.0]
@@ -950,11 +958,11 @@ def test_workday_sites_share_one_slow_lane(monkeypatch):
         waits.append(round(s, 2)); clock[0] += s
     monkeypatch.setattr(http.time, "sleep", fake_sleep)
     http._wait_turn("db.wd3.myworkdayjobs.com")
-    http._wait_turn("accenture.wd103.myworkdayjobs.com")   # another company, same Workday lane: waits 5 s
+    http._wait_turn("accenture.wd103.myworkdayjobs.com")   # another company, same Workday lane: waits 15 s
     http._wait_turn("acme.jobs.personio.de")
     http._wait_turn("beta.jobs.personio.de")                # shared Personio lane: waits 2 s
     http._wait_turn("boards-api.greenhouse.io")              # its own lane: no wait
-    assert waits == [5.0, 2.0]
+    assert waits == [15.0, 2.0]
 
 
 def test_changed_settings_record_silently(tmp_path, monkeypatch):
@@ -998,7 +1006,7 @@ def test_request_stats_count_per_site_and_refusals(monkeypatch):
     monkeypatch.setattr(http, "SHARED_LANES", {".myworkdayjobs.com": ("workday", 0.0)})
     monkeypatch.setattr(http.time, "sleep", lambda s: None)
     http.reset_stats()
-    def fake(req, timeout):
+    def fake(req, timeout, **kw):
         if "blocked" in req.full_url:
             raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
         return io.BytesIO(b"{}")
@@ -1331,7 +1339,7 @@ def test_workday_lane_stops_after_first_refusal(monkeypatch):
     import urllib.error
     from jobwatcher import http
     calls = []
-    def refuse(req, timeout):
+    def refuse(req, timeout, **kw):
         calls.append(req.full_url)
         raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {}, None)
     monkeypatch.setattr(http, "MIN_GAP", 0.0)

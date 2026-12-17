@@ -18,7 +18,7 @@ max_parallel = 24
 # stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
 # Workday refuses GitHub's shared servers ("too many requests") almost every time, so it is
 # only tried every 4 hours: one request per attempt, and alerts still come if it gets through.
-check_every_minutes = { workday = 60, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30 }
+check_every_minutes = { workday = 120, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30 }
 
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the

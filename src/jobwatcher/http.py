@@ -27,6 +27,24 @@ USER_AGENT = (
 )
 TIMEOUT = 30
 
+# Workday's career sites (behind Cloudflare) refuse a client offering Python's short TLS cipher list
+# (17 ciphers) from about its second request, but answer one offering OpenSSL's standard list (60).
+# Owner's decision, 2026-12-17: use OpenSSL's standard list for Workday only. The client stays a
+# plain script with its own name and user agent: no browser imitation, no other addresses.
+WIDE_CIPHER_HOSTS = (".myworkdayjobs.com",)
+_wide_ctx: ssl.SSLContext | None = None
+
+
+def _context_for(host: str) -> ssl.SSLContext | None:
+    global _wide_ctx
+    if not host.endswith(WIDE_CIPHER_HOSTS):
+        return None
+    if _wide_ctx is None:
+        ctx = ssl.create_default_context()   # certificates checked as usual (truststore)
+        ctx.set_ciphers("DEFAULT")
+        _wide_ctx = ctx
+    return _wide_ctx
+
 
 _round_deadline: list[float | None] = [None]   # time.monotonic() after which no request is sent
 
@@ -85,7 +103,8 @@ def request(
         _count(host)
         req = urllib.request.Request(url, data=body, headers=hdrs)
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            ctx = _context_for(host)
+            with urllib.request.urlopen(req, timeout=timeout, **({"context": ctx} if ctx else {})) as resp:
                 return resp.read()
         except urllib.error.HTTPError as e:
             if e.code in (403, 429):
@@ -135,7 +154,7 @@ def set_min_gap(seconds: float) -> None:
 # their requests queue in one lane, and Workday (which answers 429 quickly) gets a longer gap.
 SHARED_LANES = {
     ".oraclecloud.com": ("oracle", None),
-    ".myworkdayjobs.com": ("workday", 5.0),
+    ".myworkdayjobs.com": ("workday", 15.0),   # Cloudflare refused 12 a minute (2026-12-17)
     ".jobs.personio.de": ("personio", None),
     ".jobs.personio.com": ("personio", None),
     ".recruitee.com": ("recruitee", None),
