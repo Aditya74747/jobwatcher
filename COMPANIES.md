@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-17 00:03 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-17 01:36 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -31,8 +31,10 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | 50Hertz | html | [career.50hertz.com/search](https://career.50hertz.com/search) |  |
 | 60 seconds to napoli Holding GmbH | recruitee | [60secondstonapoli.recruitee.com](https://60secondstonapoli.recruitee.com) |  |
 | 7Nxt Gmbh | join | [join.com/companies/7nxt](https://join.com/companies/7nxt) |  |
+| 84674Th44Metrea9999 | greenhouse | [job-boards.greenhouse.io/84674th44metrea9999](https://job-boards.greenhouse.io/84674th44metrea9999) |  |
 | 8returns | ashby | [jobs.ashbyhq.com/8returns](https://jobs.ashbyhq.com/8returns) |  |
 | 8tree | join | [join.com/companies/8tree](https://join.com/companies/8tree) |  |
+| 9Fin | ashby | [jobs.ashbyhq.com/9fin](https://jobs.ashbyhq.com/9fin) |  |
 | :em engineering methods AG | personio | [avelion-group.jobs.personio.com](https://avelion-group.jobs.personio.com) |  |
 | ]init[ AG | personio | [init-ag.jobs.personio.com](https://init-ag.jobs.personio.com) |  |
 | A-hub | rss | [ahub.teamtailor.com/jobs.rss](https://ahub.teamtailor.com/jobs.rss) |  |
@@ -81,6 +83,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | adidas | rss | [jobs.adidas-group.com/search/?q=Werkstudent](https://jobs.adidas-group.com/search/?q=Werkstudent) |  |
 | adjoe | ashby | [jobs.ashbyhq.com/adjoe](https://jobs.ashbyhq.com/adjoe) |  |
 | ADJUVARIS Partnerschaft mbB | personio | [adjuvaris-partnerschaft-mbb.jobs.personio.de](https://adjuvaris-partnerschaft-mbb.jobs.personio.de) |  |
+| AdKochMarketing GmbH | join | [join.com/companies/adkochmarketing](https://join.com/companies/adkochmarketing) |  |
 | ADLER Werbegeschenke | softgarden | [adlerjobs.career.softgarden.de](https://adlerjobs.career.softgarden.de) |  |
 | Adobe | phenom | [careers.adobe.com/us/en/search-results?keywords=Werkstudent](https://careers.adobe.com/us/en/search-results?keywords=Werkstudent) |  |
 | adorsys GmbH & Co. KG | personio | [adorsys.jobs.personio.de](https://adorsys.jobs.personio.de) |  |
@@ -134,6 +137,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Air Products GmbH | workday | [airproducts.wd5.myworkdayjobs.com/de-DE/AP0001](https://airproducts.wd5.myworkdayjobs.com/de-DE/AP0001) |  |
 | Airbnb | greenhouse | [job-boards.greenhouse.io/airbnb](https://job-boards.greenhouse.io/airbnb) |  |
 | Airbus | workday | [ag.wd3.myworkdayjobs.com/Airbus](https://ag.wd3.myworkdayjobs.com/Airbus) |  |
+| Aircallioinc | greenhouse | [job-boards.greenhouse.io/aircallioinc](https://job-boards.greenhouse.io/aircallioinc) |  |
 | airSlate | lever | [jobs.lever.co/airslate](https://jobs.lever.co/airslate) |  |
 | Airwallex | ashby | [jobs.ashbyhq.com/airwallex](https://jobs.ashbyhq.com/airwallex) |  |
 | AITAD GmbH | join | [join.com/companies/aitad](https://join.com/companies/aitad) |  |
@@ -170,7 +174,9 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Alma | ashby | [jobs.ashbyhq.com/alma](https://jobs.ashbyhq.com/alma) |  |
 | Almedia | ashby | [jobs.ashbyhq.com/almedia](https://jobs.ashbyhq.com/almedia) |  |
 | Almetra | ashby | [jobs.ashbyhq.com/almetra](https://jobs.ashbyhq.com/almetra) |  |
+| Alnylampharmaceuticals | greenhouse | [job-boards.greenhouse.io/alnylampharmaceuticals](https://job-boards.greenhouse.io/alnylampharmaceuticals) |  |
 | ALOHAS | rss | [alohas.teamtailor.com/jobs.rss](https://alohas.teamtailor.com/jobs.rss) |  |
+| Aloyoga | greenhouse | [job-boards.greenhouse.io/aloyoga](https://job-boards.greenhouse.io/aloyoga) |  |
 | Alpaca | greenhouse | [job-boards.greenhouse.io/alpaca](https://job-boards.greenhouse.io/alpaca) |  |
 | ALPADIA Language Schools SA | smartrecruiters | [jobs.smartrecruiters.com/AlpadiaLanguageSchoolsSA](https://jobs.smartrecruiters.com/AlpadiaLanguageSchoolsSA) |  |
 | Alpes 2030 | rss | [alpes2030.teamtailor.com/jobs.rss](https://alpes2030.teamtailor.com/jobs.rss) |  |
@@ -192,6 +198,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | alunir | join | [join.com/companies/alunir](https://join.com/companies/alunir) |  |
 | Amada GmbH | personio | [amada.jobs.personio.de](https://amada.jobs.personio.de) |  |
 | Amadeus | workday | [amadeus.wd502.myworkdayjobs.com/jobs](https://amadeus.wd502.myworkdayjobs.com/jobs) |  |
+| Amapharm GmbH | join | [join.com/companies/amapharm](https://join.com/companies/amapharm) |  |
 | AMAROK | greenhouse | [job-boards.greenhouse.io/amarok](https://job-boards.greenhouse.io/amarok) |  |
 | amber | ashby | [jobs.ashbyhq.com/amber](https://jobs.ashbyhq.com/amber) |  |
 | Ambos Security | personio | [ambos-security-gmbh.jobs.personio.de](https://ambos-security-gmbh.jobs.personio.de) |  |
@@ -212,6 +219,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Analytic Partners | lever | [jobs.lever.co/analyticpartners](https://jobs.lever.co/analyticpartners) |  |
 | Anaplan | greenhouse | [job-boards.greenhouse.io/anaplan](https://job-boards.greenhouse.io/anaplan) |  |
 | Anchorage Digital | lever | [jobs.lever.co/anchorage](https://jobs.lever.co/anchorage) |  |
+| Anchr | recruitee | [anchr.recruitee.com](https://anchr.recruitee.com) |  |
 | Andercore | ashby | [jobs.ashbyhq.com/andercore](https://jobs.ashbyhq.com/andercore) |  |
 | Andermatt Music | join | [join.com/companies/andermattmusic](https://join.com/companies/andermattmusic) |  |
 | Anderson MacGyver | personio | [andersonmacgyver.jobs.personio.de](https://andersonmacgyver.jobs.personio.de) |  |
@@ -234,6 +242,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | ANYbotics | lever | [jobs.lever.co/anybotics](https://jobs.lever.co/anybotics) |  |
 | Anydesk | greenhouse | [job-boards.greenhouse.io/anydesk](https://job-boards.greenhouse.io/anydesk) |  |
 | Anyline | personio | [anyline-gmbh.jobs.personio.de](https://anyline-gmbh.jobs.personio.de) |  |
+| AnywhereNow | recruitee | [anywherenow.recruitee.com](https://anywherenow.recruitee.com) |  |
 | Apaleo | greenhouse | [job-boards.greenhouse.io/apaleo](https://job-boards.greenhouse.io/apaleo) |  |
 | APC AG | personio | [apc-ag.jobs.personio.de](https://apc-ag.jobs.personio.de) |  |
 | APCON | greenhouse | [job-boards.greenhouse.io/apcon](https://job-boards.greenhouse.io/apcon) |  |
@@ -253,12 +262,14 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Appsfactory | rss | [appsfactory.teamtailor.com/jobs.rss](https://appsfactory.teamtailor.com/jobs.rss) |  |
 | AppXite | smartrecruiters | [jobs.smartrecruiters.com/AppXite](https://jobs.smartrecruiters.com/AppXite) |  |
 | apraxon GmbH | personio | [apraxon.jobs.personio.com](https://apraxon.jobs.personio.com) |  |
+| Apryse | lever | [jobs.lever.co/apryse](https://jobs.lever.co/apryse) |  |
 | Aptura | ashby | [jobs.ashbyhq.com/aptura](https://jobs.ashbyhq.com/aptura) |  |
 | Aqseptence Group | softgarden | [aqseptence.softgarden.io/de/vacancies](https://aqseptence.softgarden.io/de/vacancies) |  |
 | Aqua Dental | rss | [aquadental.teamtailor.com/jobs.rss](https://aquadental.teamtailor.com/jobs.rss) |  |
 | Aquablu | recruitee | [aquablu.recruitee.com](https://aquablu.recruitee.com) |  |
 | Aquabyte | lever | [jobs.lever.co/aquabyte](https://jobs.lever.co/aquabyte) |  |
 | AraCom Software | personio | [aracom.jobs.personio.com](https://aracom.jobs.personio.com) |  |
+| Arago | ashby | [jobs.ashbyhq.com/arago](https://jobs.ashbyhq.com/arago) |  |
 | Aramark Deutschland | smartrecruiters | [jobs.smartrecruiters.com/Aramark](https://jobs.smartrecruiters.com/Aramark) |  |
 | Aramaz Digital | recruitee | [aramazdigital.recruitee.com](https://aramazdigital.recruitee.com) |  |
 | Arbeiterwohlfahrt Soziale Dienste Chemnitz und Umgebung gGmbH | softgarden | [awo-chemnitz.career.softgarden.de](https://awo-chemnitz.career.softgarden.de) |  |
@@ -288,6 +299,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Artefact | greenhouse | [job-boards.greenhouse.io/artefactjobs](https://job-boards.greenhouse.io/artefactjobs) |  |
 | Artelia | smartrecruiters | [jobs.smartrecruiters.com/Artelia](https://jobs.smartrecruiters.com/Artelia) |  |
 | Artemed SE | smartrecruiters | [jobs.smartrecruiters.com/ArtemedSE](https://jobs.smartrecruiters.com/ArtemedSE) |  |
+| Artemis | ashby | [jobs.ashbyhq.com/artemis](https://jobs.ashbyhq.com/artemis) |  |
 | ARTUS Bautrocknung- und Sanierungsgruppe | softgarden | [artus-bsg.career.softgarden.de](https://artus-bsg.career.softgarden.de) |  |
 | Arvana | join | [join.com/companies/arvana](https://join.com/companies/arvana) |  |
 | ARX Robotics | greenhouse | [job-boards.greenhouse.io/arxroboticsgmbh](https://job-boards.greenhouse.io/arxroboticsgmbh) |  |
@@ -302,6 +314,8 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | ASM | greenhouse | [job-boards.greenhouse.io/asm](https://job-boards.greenhouse.io/asm) |  |
 | Asobo Studio | lever | [jobs.eu.lever.co/asobostudio](https://jobs.eu.lever.co/asobostudio) |  |
 | ASP Group | softgarden | [hai-aluminium.career.softgarden.de](https://hai-aluminium.career.softgarden.de) |  |
+| aspaara AG | join | [join.com/companies/aspaara](https://join.com/companies/aspaara) |  |
+| Aspora | ashby | [jobs.ashbyhq.com/aspora](https://jobs.ashbyhq.com/aspora) |  |
 | Aspria Germany | workday | [davidlloyd.wd3.myworkdayjobs.com/de-DE/101](https://davidlloyd.wd3.myworkdayjobs.com/de-DE/101) |  |
 | Assecor GmbH | join | [join.com/companies/assecor](https://join.com/companies/assecor) |  |
 | AssemblyAI | greenhouse | [job-boards.greenhouse.io/assemblyai](https://job-boards.greenhouse.io/assemblyai) |  |
@@ -345,6 +359,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Audiens | rss | [audiens.teamtailor.com/jobs.rss](https://audiens.teamtailor.com/jobs.rss) |  |
 | Augletics GmbH | join | [join.com/companies/augletics](https://join.com/companies/augletics) |  |
 | Augsburger Lehmbaugruppe GmbH | softgarden | [lehmbau.softgarden.io/de/vacancies](https://lehmbau.softgarden.io/de/vacancies) |  |
+| Augustus | ashby | [jobs.ashbyhq.com/augustus](https://jobs.ashbyhq.com/augustus) |  |
 | Aumovio | smartrecruiters | [jobs.smartrecruiters.com/Aumovio](https://jobs.smartrecruiters.com/Aumovio) |  |
 | Aurelius Equity Opportunities SE & Co KGaA | workday | [aureliusinvest.wd3.myworkdayjobs.com/en-US/AURELIUS](https://aureliusinvest.wd3.myworkdayjobs.com/en-US/AURELIUS) |  |
 | Autarcenergy | personio | [autarcenergy.jobs.personio.de](https://autarcenergy.jobs.personio.de) |  |
@@ -372,11 +387,14 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Avantgarde Group | personio | [avantgarde.jobs.personio.de](https://avantgarde.jobs.personio.de) |  |
 | AVAT | personio | [avat.jobs.personio.de](https://avat.jobs.personio.de) |  |
 | Aveco de Bondt | recruitee | [avecodebondt.recruitee.com](https://avecodebondt.recruitee.com) |  |
+| Avedo - Eine Marke der Ströer X GmbH | smartrecruiters | [jobs.smartrecruiters.com/AvedoEineMarkeDerStroerXGmbH](https://jobs.smartrecruiters.com/AvedoEineMarkeDerStroerXGmbH) |  |
 | Avelios | ashby | [jobs.ashbyhq.com/avelios-medical](https://jobs.ashbyhq.com/avelios-medical) |  |
 | Aveniq Ag | recruitee | [aveniq.recruitee.com](https://aveniq.recruitee.com) |  |
 | AvePoint | greenhouse | [job-boards.greenhouse.io/avepoint](https://job-boards.greenhouse.io/avepoint) |  |
 | Avi Medical | greenhouse | [job-boards.greenhouse.io/avimedical](https://job-boards.greenhouse.io/avimedical) |  |
 | AvidXchange, Inc. | greenhouse | [job-boards.greenhouse.io/avidxchangeinc](https://job-boards.greenhouse.io/avidxchangeinc) |  |
+| AviloX GmbH | join | [join.com/companies/avilox](https://join.com/companies/avilox) |  |
+| AVISIA | recruitee | [avisia.recruitee.com](https://avisia.recruitee.com) |  |
 | AVISTA OIL AG | softgarden | [avista-oil1.softgarden.io/de/vacancies](https://avista-oil1.softgarden.io/de/vacancies) |  |
 | Avk | ashby | [jobs.ashbyhq.com/avk](https://jobs.ashbyhq.com/avk) |  |
 | AVL SET GmbH | rss | [jobs.avl.com/search/?q=Werkstudent](https://jobs.avl.com/search/?q=Werkstudent) |  |
@@ -396,6 +414,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Axxum GmbH | softgarden | [axxum.career.softgarden.de](https://axxum.career.softgarden.de) |  |
 | Ayming | smartrecruiters | [jobs.smartrecruiters.com/Ayming](https://jobs.smartrecruiters.com/Ayming) |  |
 | Azul | lever | [jobs.lever.co/azul](https://jobs.lever.co/azul) |  |
+| AzureAgency GmbH | join | [join.com/companies/azureagency](https://join.com/companies/azureagency) |  |
 | B Works | join | [join.com/companies/b-works](https://join.com/companies/b-works) |  |
 | B&O Bau | softgarden | [buojobs.softgarden.io/de/vacancies](https://buojobs.softgarden.io/de/vacancies) |  |
 | B+B Thermo-Technik GmbH | softgarden | [bb-sensors.softgarden.io/de/vacancies](https://bb-sensors.softgarden.io/de/vacancies) |  |
@@ -409,6 +428,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Babbel | ashby | [jobs.ashbyhq.com/babbel](https://jobs.ashbyhq.com/babbel) |  |
 | BACHMANN Group | softgarden | [bachmann-karriere.softgarden.io/de/vacancies](https://bachmann-karriere.softgarden.io/de/vacancies) |  |
 | Back Market | ashby | [jobs.ashbyhq.com/backmarket](https://jobs.ashbyhq.com/backmarket) |  |
+| BACKHAUS SCHRÖER GmbH | recruitee | [backhausschroer.recruitee.com](https://backhausschroer.recruitee.com) |  |
 | Baden-Württembergische Spielbanken GmbH & Co. KG | softgarden | [bw-spielbanken.softgarden.io/de/vacancies](https://bw-spielbanken.softgarden.io/de/vacancies) |  |
 | BaehrBots GmbH | join | [join.com/companies/baehrbots](https://join.com/companies/baehrbots) |  |
 | BAG Allgäu-Oberschwaben eG | join | [join.com/companies/bag-bad-waldsee](https://join.com/companies/bag-bad-waldsee) |  |
@@ -461,6 +481,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Believe | smartrecruiters | [jobs.smartrecruiters.com/Believe](https://jobs.smartrecruiters.com/Believe) |  |
 | Benchling | ashby | [jobs.ashbyhq.com/benchling](https://jobs.ashbyhq.com/benchling) |  |
 | Benefit Holding GmbH | softgarden | [benefit-fitness.softgarden.io/de/vacancies](https://benefit-fitness.softgarden.io/de/vacancies) |  |
+| Beo Energy | ashby | [jobs.ashbyhq.com/beo-energy](https://jobs.ashbyhq.com/beo-energy) |  |
 | BeReal. | ashby | [jobs.ashbyhq.com/bereal](https://jobs.ashbyhq.com/bereal) |  |
 | Berentzen-Gruppe Aktiengesellschaft | softgarden | [berentzen-gruppe.softgarden.io/de/vacancies](https://berentzen-gruppe.softgarden.io/de/vacancies) |  |
 | Berghof Membrane Technology GmbH | softgarden | [berghof.softgarden.io/de/vacancies](https://berghof.softgarden.io/de/vacancies) |  |
@@ -482,6 +503,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | BettercallPaul | personio | [bettercallpaul.jobs.personio.de](https://bettercallpaul.jobs.personio.de) |  |
 | BetterDoc | personio | [betterdoc.jobs.personio.de](https://betterdoc.jobs.personio.de) |  |
 | Bettermile | ashby | [jobs.ashbyhq.com/bettermile](https://jobs.ashbyhq.com/bettermile) |  |
+| bettervest GmbH | join | [join.com/companies/bettervest](https://join.com/companies/bettervest) |  |
 | BEUMER Group | smartrecruiters | [jobs.smartrecruiters.com/BEUMERGroup1](https://jobs.smartrecruiters.com/BEUMERGroup1) |  |
 | Bevi | greenhouse | [job-boards.greenhouse.io/bevicareers](https://job-boards.greenhouse.io/bevicareers) |  |
 | BEW Berliner Energie und Wärme GmbH | smartrecruiters | [jobs.smartrecruiters.com/bew](https://jobs.smartrecruiters.com/bew) |  |
@@ -514,10 +536,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Bitpanda | greenhouse | [job-boards.greenhouse.io/bitpanda](https://job-boards.greenhouse.io/bitpanda) |  |
 | Bittner+Krull Softwaresysteme GmbH | personio | [bittner.jobs.personio.de](https://bittner.jobs.personio.de) |  |
 | Bitvavo | ashby | [jobs.ashbyhq.com/bitvavo](https://jobs.ashbyhq.com/bitvavo) |  |
+| Bitwarden | greenhouse | [job-boards.greenhouse.io/bitwarden](https://job-boards.greenhouse.io/bitwarden) |  |
 | Bjak | ashby | [jobs.ashbyhq.com/bjakcareer](https://jobs.ashbyhq.com/bjakcareer) |  |
 | BK International | softgarden | [karriere.bk-international.com](https://karriere.bk-international.com) |  |
 | BlaBlaCar | lever | [jobs.lever.co/blablacar](https://jobs.lever.co/blablacar) |  |
 | Black Forest Labs | ashby | [jobs.ashbyhq.com/black-forest-labs](https://jobs.ashbyhq.com/black-forest-labs) |  |
+| Black Semiconductor GmbH | ashby | [jobs.ashbyhq.com/blacksemiconductor](https://jobs.ashbyhq.com/blacksemiconductor) |  |
 | BlackBerry | workday | [bb.wd3.myworkdayjobs.com/en-US/BlackBerry](https://bb.wd3.myworkdayjobs.com/en-US/BlackBerry) |  |
 | Blackwave | personio | [blackwave.jobs.personio.de](https://blackwave.jobs.personio.de) |  |
 | blau direkt | personio | [blaudirekt.jobs.personio.de](https://blaudirekt.jobs.personio.de) |  |
@@ -541,8 +565,10 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | BMW Group | rss | [jobs.bmwgroup.com/search/?q=Werkstudent](https://jobs.bmwgroup.com/search/?q=Werkstudent) |  |
 | Bobcat | join | [join.com/companies/bobcat](https://join.com/companies/bobcat) |  |
 | Boccard | smartrecruiters | [jobs.smartrecruiters.com/Boccard](https://jobs.smartrecruiters.com/Boccard) |  |
+| BodyFast GmbH | join | [join.com/companies/bodyfast](https://join.com/companies/bodyfast) |  |
 | Boggi Milano | recruitee | [boggimilano.recruitee.com](https://boggimilano.recruitee.com) |  |
 | Bohnen It Gmbh | personio | [bohnen-it-gmbh.jobs.personio.de](https://bohnen-it-gmbh.jobs.personio.de) |  |
+| BOLD & EPIC GmbH | join | [join.com/companies/boldandepic](https://join.com/companies/boldandepic) |  |
 | Bolt | personio | [bolt.jobs.personio.de](https://bolt.jobs.personio.de) |  |
 | Bond-Laminates GmbH | workable | [apply.workable.com/envalior](https://apply.workable.com/envalior) |  |
 | Bonial | recruitee | [bonial.recruitee.com](https://bonial.recruitee.com) |  |
@@ -560,6 +586,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Boulangerie Ange | recruitee | [boulangerieange.recruitee.com](https://boulangerieange.recruitee.com) |  |
 | Boulangerie Feuillette Wattignies | rss | [boulangeriefeuillettewattignies.teamtailor.com/jobs.rss](https://boulangeriefeuillettewattignies.teamtailor.com/jobs.rss) |  |
 | Bounce | ashby | [jobs.ashbyhq.com/bounce](https://jobs.ashbyhq.com/bounce) |  |
+| Bounteous | lever | [jobs.lever.co/bounteous](https://jobs.lever.co/bounteous) |  |
 | BoWatt | ashby | [jobs.ashbyhq.com/bowatt](https://jobs.ashbyhq.com/bowatt) |  |
 | Box | greenhouse | [job-boards.greenhouse.io/boxinc](https://job-boards.greenhouse.io/boxinc) |  |
 | Boxflow | rss | [boxflow.teamtailor.com/jobs.rss](https://boxflow.teamtailor.com/jobs.rss) |  |
@@ -568,11 +595,14 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | bp4b personaldienstleistung gmbh | recruitee | [bestpeople.recruitee.com](https://bestpeople.recruitee.com) |  |
 | BPW Bergische Achsen KG | rss | [stellen.bpw.de/search/?q=Werkstudent](https://stellen.bpw.de/search/?q=Werkstudent) |  |
 | BrabantZorg | recruitee | [brabantzorg.recruitee.com](https://brabantzorg.recruitee.com) |  |
+| bradzel GmbH | join | [join.com/companies/bradzel](https://join.com/companies/bradzel) |  |
 | brainchild GmbH | personio | [brainchild.jobs.personio.de](https://brainchild.jobs.personio.de) |  |
 | Brainlab | smartrecruiters | [jobs.smartrecruiters.com/Brainlab](https://jobs.smartrecruiters.com/Brainlab) |  |
 | Brainly | ashby | [jobs.ashbyhq.com/brainly](https://jobs.ashbyhq.com/brainly) |  |
 | Brainpool | softgarden | [brainpool.softgarden.io/de/vacancies](https://brainpool.softgarden.io/de/vacancies) |  |
+| Brand Upgrade GmbH | join | [join.com/companies/brandupgrade](https://join.com/companies/brandupgrade) |  |
 | BRANDAD Group AG | softgarden | [brandad.softgarden.io/de/vacancies](https://brandad.softgarden.io/de/vacancies) |  |
+| brandneo GmbH | join | [join.com/companies/brandneo](https://join.com/companies/brandneo) |  |
 | Brandung Gmbh | personio | [brandung.jobs.personio.de](https://brandung.jobs.personio.de) |  |
 | BRAUN Auftragsfertigung | personio | [braun-feinwerktechnik-gmbh.jobs.personio.de](https://braun-feinwerktechnik-gmbh.jobs.personio.de) |  |
 | Brave | greenhouse | [job-boards.greenhouse.io/brave](https://job-boards.greenhouse.io/brave) |  |
@@ -587,6 +617,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Briloner Leuchten GmbH | personio | [briloner.jobs.personio.de](https://briloner.jobs.personio.de) |  |
 | Bring GmbH | personio | [bring-labs.jobs.personio.de](https://bring-labs.jobs.personio.de) |  |
 | BRL Risk Consulting GmbH & Co. KG | recruitee | [brlriskconsulting.recruitee.com](https://brlriskconsulting.recruitee.com) |  |
+| Bromcom Computers Plc | recruitee | [bromcomcomputersplc.recruitee.com](https://bromcomcomputersplc.recruitee.com) |  |
 | Brooks Running | lever | [jobs.lever.co/brooksrunning](https://jobs.lever.co/brooksrunning) |  |
 | Brose | html | [www.brose.com/de-de/jobs-studenten-automotive/](https://www.brose.com/de-de/jobs-studenten-automotive/) |  |
 | BRP | phenom | [careers.brp.com/global/en/search-results?keywords=Werkstuden](https://careers.brp.com/global/en/search-results?keywords=Werkstudent) |  |
@@ -630,6 +661,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | calliora | personio | [calliora.jobs.personio.de](https://calliora.jobs.personio.de) |  |
 | Callista Group Ag | recruitee | [callista.recruitee.com](https://callista.recruitee.com) |  |
 | Calumet Photo Video | personio | [calumet.jobs.personio.com](https://calumet.jobs.personio.com) |  |
+| Cambridge Aerospace | ashby | [jobs.ashbyhq.com/cambridge-aerospace](https://jobs.ashbyhq.com/cambridge-aerospace) |  |
 | Campana & Schott | softgarden | [campana-schott.softgarden.io/de/vacancies](https://campana-schott.softgarden.io/de/vacancies) |  |
 | Camper | rss | [camper.teamtailor.com/jobs.rss](https://camper.teamtailor.com/jobs.rss) |  |
 | Camunda | ashby | [jobs.ashbyhq.com/camunda](https://jobs.ashbyhq.com/camunda) |  |
@@ -670,11 +702,13 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | casando | join | [join.com/companies/holz-richter](https://join.com/companies/holz-richter) |  |
 | casavi | personio | [casavi.jobs.personio.de](https://casavi.jobs.personio.de) |  |
 | CaseGuard | greenhouse | [job-boards.greenhouse.io/caseguard](https://job-boards.greenhouse.io/caseguard) |  |
+| Caseware | lever | [jobs.lever.co/caseware](https://jobs.lever.co/caseware) |  |
 | cashlink | personio | [cashlink.jobs.personio.de](https://cashlink.jobs.personio.de) |  |
 | Castrol | greenhouse | [job-boards.greenhouse.io/castrol](https://job-boards.greenhouse.io/castrol) |  |
 | Catalent | phenom | [careers.catalent.com/de/de/search-results?keywords=Werkstude](https://careers.catalent.com/de/de/search-results?keywords=Werkstudent) |  |
 | Catapult Sports | greenhouse | [job-boards.greenhouse.io/catapultsports](https://job-boards.greenhouse.io/catapultsports) |  |
 | Catawiki | greenhouse | [job-boards.greenhouse.io/catawiki](https://job-boards.greenhouse.io/catawiki) |  |
+| Catonetworks | greenhouse | [job-boards.greenhouse.io/catonetworks](https://job-boards.greenhouse.io/catonetworks) |  |
 | Causa Prima | ashby | [jobs.ashbyhq.com/causaprima](https://jobs.ashbyhq.com/causaprima) |  |
 | Caya | join | [join.com/companies/caya](https://join.com/companies/caya) |  |
 | CBRE Germany | join | [join.com/companies/cbre](https://join.com/companies/cbre) |  |
@@ -689,6 +723,8 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Centerfield | ashby | [jobs.ashbyhq.com/centerfield](https://jobs.ashbyhq.com/centerfield) |  |
 | CENTOGENE | personio | [centogene.jobs.personio.de](https://centogene.jobs.personio.de) |  |
 | Centraal Bureau Voor De Statistiek | recruitee | [centraalbureauvoordestatistiek.recruitee.com](https://centraalbureauvoordestatistiek.recruitee.com) |  |
+| Centreforeffectivealtruism | ashby | [jobs.ashbyhq.com/centreforeffectivealtruism](https://jobs.ashbyhq.com/centreforeffectivealtruism) |  |
+| CENTREON | recruitee | [centreon.recruitee.com](https://centreon.recruitee.com) |  |
 | Centric | recruitee | [centric.recruitee.com](https://centric.recruitee.com) |  |
 | Cerebras Systems | ashby | [jobs.ashbyhq.com/cerebras](https://jobs.ashbyhq.com/cerebras) |  |
 | Cerfrance Brocéliande | smartrecruiters | [jobs.smartrecruiters.com/CerfranceBroceliande](https://jobs.smartrecruiters.com/CerfranceBroceliande) |  |
@@ -698,6 +734,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | CERTEGO Sverige | rss | [certegosverige.teamtailor.com/jobs.rss](https://certegosverige.teamtailor.com/jobs.rss) |  |
 | CertiK | lever | [jobs.lever.co/certik](https://jobs.lever.co/certik) |  |
 | Certivity | personio | [certivity.jobs.personio.de](https://certivity.jobs.personio.de) |  |
+| CESI | recruitee | [cesi.recruitee.com](https://cesi.recruitee.com) |  |
 | CGS Immersive | greenhouse | [job-boards.greenhouse.io/immersive](https://job-boards.greenhouse.io/immersive) |  |
 | CH Media | recruitee | [chmedia.recruitee.com](https://chmedia.recruitee.com) |  |
 | Chainguard | greenhouse | [job-boards.greenhouse.io/chainguard](https://job-boards.greenhouse.io/chainguard) |  |
@@ -714,6 +751,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Charles River Associates | greenhouse | [job-boards.greenhouse.io/charlesriverassociates](https://job-boards.greenhouse.io/charlesriverassociates) |  |
 | Charta Health | ashby | [jobs.ashbyhq.com/chartahealth](https://jobs.ashbyhq.com/chartahealth) |  |
 | CharterUP | greenhouse | [job-boards.greenhouse.io/charterup](https://job-boards.greenhouse.io/charterup) |  |
+| chatmarks GmbH | join | [join.com/companies/chatmarks](https://join.com/companies/chatmarks) |  |
 | Check Point Software Technologies | smartrecruiters | [jobs.smartrecruiters.com/CheckPointSoftwareTechnologies2](https://jobs.smartrecruiters.com/CheckPointSoftwareTechnologies2) |  |
 | CHECK24 | html | [jobs.check24.de/de/jobs/?career_levels=studentin](https://jobs.check24.de/de/jobs/?career_levels=studentin) |  |
 | Checkatrade | ashby | [jobs.ashbyhq.com/checkatrade](https://jobs.ashbyhq.com/checkatrade) |  |
@@ -726,6 +764,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Christundcompany | personio | [christundcompany.jobs.personio.de](https://christundcompany.jobs.personio.de) |  |
 | Chrono24 | personio | [chrono24.jobs.personio.de](https://chrono24.jobs.personio.de) |  |
 | cigus GmbH | recruitee | [cigusgmbh.recruitee.com](https://cigusgmbh.recruitee.com) |  |
+| Cinder | ashby | [jobs.ashbyhq.com/cinder](https://jobs.ashbyhq.com/cinder) |  |
 | Cint | ashby | [jobs.ashbyhq.com/cint](https://jobs.ashbyhq.com/cint) |  |
 | cip marketing GmbH | smartrecruiters | [jobs.smartrecruiters.com/CipMarketingGmbH1](https://jobs.smartrecruiters.com/CipMarketingGmbH1) |  |
 | CircuitHub | ashby | [jobs.ashbyhq.com/circuithub](https://jobs.ashbyhq.com/circuithub) |  |
@@ -740,12 +779,14 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | CKM Group | personio | [ckm-group.jobs.personio.com](https://ckm-group.jobs.personio.com) |  |
 | CKW | rss | [ckw.teamtailor.com/jobs.rss](https://ckw.teamtailor.com/jobs.rss) |  |
 | Claas | rss | [recruiting.claas.com/search/?q=Werkstudent](https://recruiting.claas.com/search/?q=Werkstudent) |  |
+| Claneo GmbH | personio | [claneo.jobs.personio.de](https://claneo.jobs.personio.de) |  |
 | CLAR AI | ashby | [jobs.ashbyhq.com/clar](https://jobs.ashbyhq.com/clar) |  |
 | Clariness | greenhouse | [job-boards.greenhouse.io/clariness](https://job-boards.greenhouse.io/clariness) |  |
 | Clarios | workday | [clarios.wd5.myworkdayjobs.com/clarioscareers](https://clarios.wd5.myworkdayjobs.com/clarioscareers) |  |
 | Clarity Innovations | greenhouse | [job-boards.greenhouse.io/clarityinnovates](https://job-boards.greenhouse.io/clarityinnovates) |  |
 | Clark | personio | [clark.jobs.personio.de](https://clark.jobs.personio.de) |  |
 | Classpass | ashby | [jobs.ashbyhq.com/classpass](https://jobs.ashbyhq.com/classpass) |  |
+| Claus Group | recruitee | [claus.recruitee.com](https://claus.recruitee.com) |  |
 | ClearBank | ashby | [jobs.ashbyhq.com/clearbank](https://jobs.ashbyhq.com/clearbank) |  |
 | Clearway Energy | greenhouse | [job-boards.greenhouse.io/clearwayjobs](https://job-boards.greenhouse.io/clearwayjobs) |  |
 | Clera | ashby | [jobs.ashbyhq.com/clera](https://jobs.ashbyhq.com/clera) |  |
@@ -777,11 +818,13 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Code Red. | personio | [codered.jobs.personio.de](https://codered.jobs.personio.de) |  |
 | Code17 GmbH | join | [join.com/companies/code17](https://join.com/companies/code17) |  |
 | Codecentric | personio | [codecentric.jobs.personio.de](https://codecentric.jobs.personio.de) |  |
+| Codefy GmbH | join | [join.com/companies/codefy](https://join.com/companies/codefy) |  |
 | Coder | ashby | [jobs.ashbyhq.com/coder](https://jobs.ashbyhq.com/coder) |  |
 | CodeRabbit | ashby | [jobs.ashbyhq.com/coderabbit](https://jobs.ashbyhq.com/coderabbit) |  |
 | Codeway | ashby | [jobs.ashbyhq.com/codeway](https://jobs.ashbyhq.com/codeway) |  |
 | coepto GmbH | personio | [coepto-gmbh.jobs.personio.de](https://coepto-gmbh.jobs.personio.de) |  |
 | Coface | smartrecruiters | [jobs.smartrecruiters.com/Coface](https://jobs.smartrecruiters.com/Coface) |  |
+| Coffee Circle | join | [join.com/companies/coffeecircle](https://join.com/companies/coffeecircle) |  |
 | Cofinity-X | personio | [cofinity-x-gmbh.jobs.personio.com](https://cofinity-x-gmbh.jobs.personio.com) |  |
 | Cofoco | rss | [cofoco.teamtailor.com/jobs.rss](https://cofoco.teamtailor.com/jobs.rss) |  |
 | COFRA Holding | greenhouse | [job-boards.greenhouse.io/cofraholding](https://job-boards.greenhouse.io/cofraholding) |  |
@@ -793,12 +836,14 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Cohere Health | greenhouse | [job-boards.greenhouse.io/coherehealth](https://job-boards.greenhouse.io/coherehealth) |  |
 | Coherent Solutions | greenhouse | [job-boards.greenhouse.io/coherentsolutions](https://job-boards.greenhouse.io/coherentsolutions) |  |
 | Coherent Switzerland | oracle | [hcwp.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sit](https://hcwp.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/jobs) |  |
+| Coinbase | greenhouse | [job-boards.greenhouse.io/coinbase](https://job-boards.greenhouse.io/coinbase) |  |
 | Colisée | smartrecruiters | [jobs.smartrecruiters.com/ColiseeFrance](https://jobs.smartrecruiters.com/ColiseeFrance) |  |
 | collana IT GmbH | personio | [collana.jobs.personio.de](https://collana.jobs.personio.de) |  |
 | Colliers International | smartrecruiters | [jobs.smartrecruiters.com/ColliersInternationalEMEA](https://jobs.smartrecruiters.com/ColliersInternationalEMEA) |  |
 | Comand Ai | ashby | [jobs.ashbyhq.com/comand-ai](https://jobs.ashbyhq.com/comand-ai) |  |
 | Combine | rss | [combine.teamtailor.com/jobs](https://combine.teamtailor.com/jobs) |  |
 | Comdesk | personio | [comdesk-gmbh.jobs.personio.de](https://comdesk-gmbh.jobs.personio.de) |  |
+| Comena | ashby | [jobs.ashbyhq.com/comena](https://jobs.ashbyhq.com/comena) |  |
 | Comma Soft | personio | [comma-soft.jobs.personio.de](https://comma-soft.jobs.personio.de) |  |
 | commercetools | greenhouse | [job-boards.greenhouse.io/commercetools](https://job-boards.greenhouse.io/commercetools) |  |
 | Commerzbank | beesite | [jobs.commerzbank.com](https://jobs.commerzbank.com) |  |
@@ -817,7 +862,10 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Concentric | greenhouse | [job-boards.greenhouse.io/concentric](https://job-boards.greenhouse.io/concentric) |  |
 | Concentrix Solar | workday | [cnx.wd1.myworkdayjobs.com/external_global](https://cnx.wd1.myworkdayjobs.com/external_global) |  |
 | Concular | join | [join.com/companies/concular](https://join.com/companies/concular) |  |
+| Conflux | recruitee | [conflux.recruitee.com](https://conflux.recruitee.com) |  |
+| conga | greenhouse | [job-boards.greenhouse.io/conga](https://job-boards.greenhouse.io/conga) |  |
 | Connect2 Cleaning | softgarden | [connect2.softgarden.io/de/vacancies](https://connect2.softgarden.io/de/vacancies) |  |
+| Connectwise | greenhouse | [job-boards.greenhouse.io/connectwise](https://job-boards.greenhouse.io/connectwise) |  |
 | Consileon | personio | [consileon.jobs.personio.de](https://consileon.jobs.personio.de) |  |
 | Consortium Gastronomie | softgarden | [consortium.career.softgarden.de](https://consortium.career.softgarden.de) |  |
 | constellr | greenhouse | [job-boards.greenhouse.io/constellrgmbh](https://job-boards.greenhouse.io/constellrgmbh) |  |
@@ -842,7 +890,9 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Coolbet | rss | [coolbet.teamtailor.com/jobs.rss](https://coolbet.teamtailor.com/jobs.rss) |  |
 | Coolblue | smartrecruiters | [jobs.smartrecruiters.com/Coolblue](https://jobs.smartrecruiters.com/Coolblue) |  |
 | Cordaan | recruitee | [cordaan.recruitee.com](https://cordaan.recruitee.com) |  |
+| Cordes Consulting GmbH | recruitee | [cordesconsulting.recruitee.com](https://cordesconsulting.recruitee.com) |  |
 | CoreWeave | greenhouse | [job-boards.greenhouse.io/coreweave](https://job-boards.greenhouse.io/coreweave) |  |
+| Coreweaveu | greenhouse | [job-boards.greenhouse.io/coreweaveu](https://job-boards.greenhouse.io/coreweaveu) |  |
 | CORIUS Gruppe | recruitee | [corius.recruitee.com](https://corius.recruitee.com) |  |
 | Corning | phenom | [careers.corning.com/fr/fr/search-results?keywords=Werkstuden](https://careers.corning.com/fr/fr/search-results?keywords=Werkstudent) |  |
 | Cortica - Neurodevelopmental | greenhouse | [job-boards.greenhouse.io/allcareers](https://job-boards.greenhouse.io/allcareers) |  |
@@ -854,10 +904,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Coupang | greenhouse | [job-boards.greenhouse.io/coupang](https://job-boards.greenhouse.io/coupang) |  |
 | Coursera | greenhouse | [job-boards.greenhouse.io/coursera](https://job-boards.greenhouse.io/coursera) |  |
 | CoVar | greenhouse | [job-boards.greenhouse.io/covar](https://job-boards.greenhouse.io/covar) |  |
+| Coveoen | greenhouse | [job-boards.greenhouse.io/coveoen](https://job-boards.greenhouse.io/coveoen) |  |
 | Coverflex | rss | [coverflex.teamtailor.com/jobs.rss](https://coverflex.teamtailor.com/jobs.rss) |  |
 | Covestro | workday | [covestro.wd3.myworkdayjobs.com/cov_external](https://covestro.wd3.myworkdayjobs.com/cov_external) |  |
 | Covivio | softgarden | [covivio.softgarden.io/de/vacancies](https://covivio.softgarden.io/de/vacancies) |  |
 | CQSE | softgarden | [cqse.softgarden.io/de/vacancies](https://cqse.softgarden.io/de/vacancies) |  |
+| Cradlebio | ashby | [jobs.ashbyhq.com/cradlebio](https://jobs.ashbyhq.com/cradlebio) |  |
 | CrazyGames | recruitee | [crazygames.recruitee.com](https://crazygames.recruitee.com) |  |
 | creativestyle GmbH | join | [join.com/companies/creativestyle](https://join.com/companies/creativestyle) |  |
 | CreatorIQ | ashby | [jobs.ashbyhq.com/creatoriq](https://jobs.ashbyhq.com/creatoriq) |  |
@@ -905,6 +957,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Dark Wolf Solutions | greenhouse | [job-boards.greenhouse.io/darkwolfsolutions](https://job-boards.greenhouse.io/darkwolfsolutions) |  |
 | DAS Environmental Expert | softgarden | [das-ee.softgarden.io/de/vacancies](https://das-ee.softgarden.io/de/vacancies) |  |
 | Dash0 | ashby | [jobs.ashbyhq.com/dash0](https://jobs.ashbyhq.com/dash0) |  |
+| Dashlane | greenhouse | [job-boards.greenhouse.io/dashlane](https://job-boards.greenhouse.io/dashlane) |  |
 | Data Systems Analysts, Inc. | greenhouse | [job-boards.greenhouse.io/datasystemsanalystsinc](https://job-boards.greenhouse.io/datasystemsanalystsinc) |  |
 | Databento | greenhouse | [job-boards.greenhouse.io/databento](https://job-boards.greenhouse.io/databento) |  |
 | Databricks | greenhouse | [job-boards.greenhouse.io/databricks](https://job-boards.greenhouse.io/databricks) |  |
@@ -914,6 +967,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Datadog | greenhouse | [job-boards.greenhouse.io/datadog](https://job-boards.greenhouse.io/datadog) |  |
 | DataDome | greenhouse | [job-boards.greenhouse.io/ddome](https://job-boards.greenhouse.io/ddome) |  |
 | DATAGROUP | join | [join.com/companies/datagroup](https://join.com/companies/datagroup) |  |
+| Dataguard | ashby | [jobs.ashbyhq.com/dataguard](https://jobs.ashbyhq.com/dataguard) |  |
 | Dataiku | greenhouse | [job-boards.greenhouse.io/dataiku](https://job-boards.greenhouse.io/dataiku) |  |
 | dataline GmbH | workday | [selectlinegroup.wd103.myworkdayjobs.com/de-DE/Careers](https://selectlinegroup.wd103.myworkdayjobs.com/de-DE/Careers) |  |
 | Datapao | greenhouse | [job-boards.greenhouse.io/datapao](https://job-boards.greenhouse.io/datapao) |  |
@@ -952,6 +1006,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Deloitte | smartrecruiters | [jobs.smartrecruiters.com/DeloitteAT](https://jobs.smartrecruiters.com/DeloitteAT) |  |
 | Deloitte Germany | html | [job.deloitte.com/search?search=Werkstudent](https://job.deloitte.com/search?search=Werkstudent) |  |
 | Deloittenordic | smartrecruiters | [jobs.smartrecruiters.com/Deloittenordic](https://jobs.smartrecruiters.com/Deloittenordic) |  |
+| Delos Data | ashby | [jobs.ashbyhq.com/delos-data](https://jobs.ashbyhq.com/delos-data) |  |
 | Delta Electronics | smartrecruiters | [jobs.smartrecruiters.com/DeltaElectronics](https://jobs.smartrecruiters.com/DeltaElectronics) |  |
 | DeltaQuad | rss | [deltaquad.teamtailor.com/jobs.rss](https://deltaquad.teamtailor.com/jobs.rss) |  |
 | deltaVision | personio | [deltavision.jobs.personio.com](https://deltavision.jobs.personio.com) |  |
@@ -974,6 +1029,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Deutsche Telekom IT Solutions Slovakia | html | [www.deutschetelekomitsolutions.sk/en/career](https://www.deutschetelekomitsolutions.sk/en/career) |  |
 | Deutsche Wertpapier- Service Bank AG | softgarden | [dwpbank.softgarden.io/de/vacancies](https://dwpbank.softgarden.io/de/vacancies) |  |
 | Deutsche Windtechnik KG | softgarden | [jobs.deutsche-windtechnik.com](https://jobs.deutsche-windtechnik.com) |  |
+| Deutscher Bauservice GmbH | join | [join.com/companies/deutscher-bauservice](https://join.com/companies/deutscher-bauservice) |  |
 | Deutscher Fußball-Bund | personio | [dfb.jobs.personio.de](https://dfb.jobs.personio.de) |  |
 | Deutscher Landwirtschaftsverlag GmbH | softgarden | [dlvjobs.softgarden.io/de/vacancies](https://dlvjobs.softgarden.io/de/vacancies) |  |
 | Deutsches Spionage Museum DSM GmbH | softgarden | [deutsches-spionagemuseum.softgarden.io/de/vacancies](https://deutsches-spionagemuseum.softgarden.io/de/vacancies) |  |
@@ -999,6 +1055,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Diebold Nixdorf | oracle | [eeug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sit](https://eeug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs) |  |
 | Diehl | html | [new.diehl.com/career/de/jobs-bewerbung/stellenboerse?q=Werks](https://new.diehl.com/career/de/jobs-bewerbung/stellenboerse?q=Werkstudent) |  |
 | Digistore24 | recruitee | [digistore24.recruitee.com](https://digistore24.recruitee.com) |  |
+| Digitalagentur1 GmbH | recruitee | [digitalagentur1.recruitee.com](https://digitalagentur1.recruitee.com) |  |
 | DigitalService | greenhouse | [job-boards.greenhouse.io/digitalservice](https://job-boards.greenhouse.io/digitalservice) |  |
 | Digizt GmbH | join | [join.com/companies/digizt](https://join.com/companies/digizt) |  |
 | DIHAG Holding GmbH | join | [join.com/companies/dihag](https://join.com/companies/dihag) |  |
@@ -1026,10 +1083,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Doktor.De | rss | [doktorde.teamtailor.com/jobs](https://doktorde.teamtailor.com/jobs) |  |
 | Doo | personio | [doo.jobs.personio.de](https://doo.jobs.personio.de) |  |
 | Doodle | rss | [doodle.teamtailor.com/jobs.rss](https://doodle.teamtailor.com/jobs.rss) |  |
+| Doonails | lever | [jobs.lever.co/doonails](https://jobs.lever.co/doonails) |  |
 | Doopic GmbH | join | [join.com/companies/doopic](https://join.com/companies/doopic) |  |
 | DoorDash Canada | greenhouse | [job-boards.greenhouse.io/doordashcanada](https://job-boards.greenhouse.io/doordashcanada) |  |
 | DoorDash USA | greenhouse | [job-boards.greenhouse.io/doordashusa](https://job-boards.greenhouse.io/doordashusa) |  |
 | dotbase medical | personio | [dotbase.jobs.personio.com](https://dotbase.jobs.personio.com) |  |
+| Dotfile | ashby | [jobs.ashbyhq.com/dotfile](https://jobs.ashbyhq.com/dotfile) |  |
 | Dotmatics | greenhouse | [job-boards.greenhouse.io/dotmatics](https://job-boards.greenhouse.io/dotmatics) |  |
 | Douglas | rss | [jobs.douglas.group/search/?q=Werkstudent](https://jobs.douglas.group/search/?q=Werkstudent) |  |
 | dpa | personio | [dpa.jobs.personio.de](https://dpa.jobs.personio.de) |  |
@@ -1047,6 +1106,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Drees & Sommer | smartrecruiters | [jobs.smartrecruiters.com/DreesSommerSE](https://jobs.smartrecruiters.com/DreesSommerSE) |  |
 | Dressel Immobilien GmbH | recruitee | [dresselimmobiliengmbh.recruitee.com](https://dresselimmobiliengmbh.recruitee.com) |  |
 | Driveblocks | personio | [driveblocks.jobs.personio.de](https://driveblocks.jobs.personio.de) |  |
+| DriveCon GmbH | join | [join.com/companies/drivecon](https://join.com/companies/drivecon) |  |
 | Drivmedelsstation Preem AB | rss | [drivmedelsstationpreemab.teamtailor.com/jobs.rss](https://drivmedelsstationpreemab.teamtailor.com/jobs.rss) |  |
 | DRK Kreisverband Bad Doberan e.V. | softgarden | [drk-dbr.softgarden.io/de/vacancies](https://drk-dbr.softgarden.io/de/vacancies) |  |
 | DRK-Region Hannover e.V. | dvinci | [drkjobs.dvinci-hr.com](https://drkjobs.dvinci-hr.com) |  |
@@ -1153,12 +1213,14 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | EME Electrical Mechanical Engineering GmbH | softgarden | [hamacherelektrotechnik.career.softgarden.de](https://hamacherelektrotechnik.career.softgarden.de) |  |
 | Emerson | oracle | [hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sit](https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs) |  |
 | Emerton | recruitee | [emerton.recruitee.com](https://emerton.recruitee.com) |  |
+| emetriq GmbH | recruitee | [emetriq.recruitee.com](https://emetriq.recruitee.com) |  |
 | EMIL Group | personio | [emil-group-gmbh.jobs.personio.de](https://emil-group-gmbh.jobs.personio.de) |  |
 | Emma - The Sleep Company | lever | [jobs.lever.co/emma-sleep](https://jobs.lever.co/emma-sleep) |  |
 | EMnify GmbH | greenhouse | [job-boards.greenhouse.io/emnify](https://job-boards.greenhouse.io/emnify) |  |
 | Emp 1 | personio | [emp-1.jobs.personio.de](https://emp-1.jobs.personio.de) |  |
 | Empira Group | personio | [empira.jobs.personio.com](https://empira.jobs.personio.com) |  |
 | empit | personio | [empit.jobs.personio.de](https://empit.jobs.personio.de) |  |
+| Emplyfy | recruitee | [emplyfy.recruitee.com](https://emplyfy.recruitee.com) |  |
 | EMS PreCab GmbH | softgarden | [emsprecab-meyerwerft.career.softgarden.de](https://emsprecab-meyerwerft.career.softgarden.de) |  |
 | emvion | personio | [emvion.jobs.personio.de](https://emvion.jobs.personio.de) |  |
 | EnBW | phenom | [careers.enbw.com/de/de/search-results?keywords=Werkstudent](https://careers.enbw.com/de/de/search-results?keywords=Werkstudent) |  |
@@ -1171,15 +1233,18 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Enercon | rss | [career.enercon.de/search/?q=Werkstudent](https://career.enercon.de/search/?q=Werkstudent) |  |
 | Energieversorgung Mittelrhein (evm-Gruppe) | softgarden | [jobs-evm-gruppe.career.softgarden.de](https://jobs-evm-gruppe.career.softgarden.de) |  |
 | ENERTRAG | smartrecruiters | [jobs.smartrecruiters.com/ENERTRAG](https://jobs.smartrecruiters.com/ENERTRAG) |  |
+| Engagedmd | ashby | [jobs.ashbyhq.com/engagedmd](https://jobs.ashbyhq.com/engagedmd) |  |
 | Enginy | greenhouse | [job-boards.greenhouse.io/enginy](https://job-boards.greenhouse.io/enginy) |  |
 | engomo | personio | [engomo.jobs.personio.com](https://engomo.jobs.personio.com) |  |
 | engram GmbH | personio | [finnofleet.jobs.personio.de](https://finnofleet.jobs.personio.de) |  |
 | Enhesa | greenhouse | [job-boards.greenhouse.io/enhesa](https://job-boards.greenhouse.io/enhesa) |  |
 | enmacc | greenhouse | [job-boards.greenhouse.io/enmacc](https://job-boards.greenhouse.io/enmacc) |  |
+| EnnovationHUB | recruitee | [ennovationhub.recruitee.com](https://ennovationhub.recruitee.com) |  |
 | enomyc GmbH | recruitee | [enomyc.recruitee.com](https://enomyc.recruitee.com) |  |
 | Enpal | ashby | [jobs.ashbyhq.com/enpal](https://jobs.ashbyhq.com/enpal) |  |
 | Enrichment Technology Company | dvinci | [de-enritec.dvinci-hr.com/de/jobs/iframe](https://de-enritec.dvinci-hr.com/de/jobs/iframe) |  |
 | Enshift Ag | join | [join.com/companies/enshift](https://join.com/companies/enshift) |  |
+| Ensono | greenhouse | [job-boards.greenhouse.io/ensono](https://job-boards.greenhouse.io/ensono) |  |
 | Entain | smartrecruiters | [jobs.smartrecruiters.com/Entain](https://jobs.smartrecruiters.com/Entain) |  |
 | Enteractive | rss | [enteractive.teamtailor.com/jobs.rss](https://enteractive.teamtailor.com/jobs.rss) |  |
 | Entrix | personio | [entrix.jobs.personio.de](https://entrix.jobs.personio.de) |  |
@@ -1192,6 +1257,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Epic Brands Gmbh | smartrecruiters | [jobs.smartrecruiters.com/EpicBrands](https://jobs.smartrecruiters.com/EpicBrands) |  |
 | Epic Games | greenhouse | [job-boards.greenhouse.io/epicgames](https://job-boards.greenhouse.io/epicgames) |  |
 | Epidemic Sound | ashby | [jobs.ashbyhq.com/epidemic-sound](https://jobs.ashbyhq.com/epidemic-sound) |  |
+| epilot GmbH | recruitee | [epilot.recruitee.com](https://epilot.recruitee.com) |  |
 | EPSA | smartrecruiters | [jobs.smartrecruiters.com/EPSA](https://jobs.smartrecruiters.com/EPSA) |  |
 | EQT Corporation | greenhouse | [job-boards.greenhouse.io/eqtcorporation](https://job-boards.greenhouse.io/eqtcorporation) |  |
 | Equal Experts | greenhouse | [job-boards.greenhouse.io/equalexperts](https://job-boards.greenhouse.io/equalexperts) |  |
@@ -1239,12 +1305,15 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Eve by Eraneos | personio | [smp-ag-strategy-consulting.jobs.personio.com](https://smp-ag-strategy-consulting.jobs.personio.com) |  |
 | EverAI | ashby | [jobs.ashbyhq.com/everai](https://jobs.ashbyhq.com/everai) |  |
 | everdrop | recruitee | [everdrop.recruitee.com](https://everdrop.recruitee.com) |  |
+| Everfield | ashby | [jobs.ashbyhq.com/everfield](https://jobs.ashbyhq.com/everfield) |  |
 | Everience | personio | [everience.jobs.personio.de](https://everience.jobs.personio.de) |  |
 | Everphone | personio | [everphone.jobs.personio.de](https://everphone.jobs.personio.de) |  |
 | Everpure | greenhouse | [job-boards.greenhouse.io/purestorage](https://job-boards.greenhouse.io/purestorage) |  |
 | EveryMatrix | rss | [everymatrix.teamtailor.com/jobs.rss](https://everymatrix.teamtailor.com/jobs.rss) |  |
 | EVEX Group | personio | [evex-group.jobs.personio.de](https://evex-group.jobs.personio.de) |  |
+| eviit GmbH | join | [join.com/companies/eviit](https://join.com/companies/eviit) |  |
 | Evolution | smartrecruiters | [jobs.smartrecruiters.com/Evolution](https://jobs.smartrecruiters.com/Evolution) |  |
+| Evolve Digital GmbH | recruitee | [evolvedigital.recruitee.com](https://evolvedigital.recruitee.com) |  |
 | Evolver | greenhouse | [job-boards.greenhouse.io/evolver](https://job-boards.greenhouse.io/evolver) |  |
 | Evonik | workday | [evonik.wd3.myworkdayjobs.com/External_Careers](https://evonik.wd3.myworkdayjobs.com/External_Careers) |  |
 | Evotec | workday | [evotecgroup.wd3.myworkdayjobs.com/en-US/Evotec_Career_Site](https://evotecgroup.wd3.myworkdayjobs.com/en-US/Evotec_Career_Site) |  |
@@ -1269,6 +1338,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | F. Schumacher & Co. | greenhouse | [job-boards.greenhouse.io/fschumacherco](https://job-boards.greenhouse.io/fschumacherco) |  |
 | F.C. Hansa Rostock | personio | [f-c-hansa-rostock.jobs.personio.de](https://f-c-hansa-rostock.jobs.personio.de) |  |
 | Fable Security | ashby | [jobs.ashbyhq.com/fable](https://jobs.ashbyhq.com/fable) |  |
+| Factor | lever | [jobs.lever.co/factor](https://jobs.lever.co/factor) |  |
 | Faculty Fellowship | ashby | [jobs.ashbyhq.com/faculty-fellowship](https://jobs.ashbyhq.com/faculty-fellowship) |  |
 | Faculty of Engineering | join | [join.com/companies/twk](https://join.com/companies/twk) |  |
 | Fagus-GreCon Greten GmbH & Co. KG | softgarden | [fagus-grecongretengmbhcokg.softgarden.io/de/vacancies](https://fagus-grecongretengmbhcokg.softgarden.io/de/vacancies) |  |
@@ -1276,6 +1346,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | FAIN | rss | [fain.teamtailor.com/jobs.rss](https://fain.teamtailor.com/jobs.rss) |  |
 | fair parken GmbH | softgarden | [fairparken.softgarden.io/de/vacancies](https://fairparken.softgarden.io/de/vacancies) |  |
 | Fairmat | lever | [jobs.lever.co/Fairmat](https://jobs.lever.co/Fairmat) |  |
+| Fal Ai | ashby | [jobs.ashbyhq.com/fal-ai](https://jobs.ashbyhq.com/fal-ai) |  |
 | falkemedia Gruppe | personio | [falkemedia.jobs.personio.de](https://falkemedia.jobs.personio.de) |  |
 | Familienbäckerei Kistenpfennig GmbH & Co. KG | softgarden | [karriere.kistenpfennig.net](https://karriere.kistenpfennig.net) |  |
 | Fanatics Betting & Gaming | greenhouse | [job-boards.greenhouse.io/fanaticsfbg](https://job-boards.greenhouse.io/fanaticsfbg) |  |
@@ -1309,10 +1380,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Fhunziker Co Ag | join | [join.com/companies/fhunziker](https://join.com/companies/fhunziker) |  |
 | fidelis hospitality GmbH | join | [join.com/companies/fidelis-hospitality](https://join.com/companies/fidelis-hospitality) |  |
 | Fideres | greenhouse | [job-boards.greenhouse.io/fideres](https://job-boards.greenhouse.io/fideres) |  |
+| Fieldguide | ashby | [jobs.ashbyhq.com/fieldguide](https://jobs.ashbyhq.com/fieldguide) |  |
 | Figma | greenhouse | [job-boards.greenhouse.io/figma](https://job-boards.greenhouse.io/figma) |  |
 | Figure | greenhouse | [job-boards.greenhouse.io/figureai](https://job-boards.greenhouse.io/figureai) |  |
 | Figure Lending | greenhouse | [job-boards.greenhouse.io/figure](https://job-boards.greenhouse.io/figure) |  |
 | Filevine | lever | [jobs.lever.co/filevine](https://jobs.lever.co/filevine) |  |
+| Filigran | ashby | [jobs.ashbyhq.com/filigran](https://jobs.ashbyhq.com/filigran) |  |
 | Finance active | smartrecruiters | [jobs.smartrecruiters.com/Financeactive](https://jobs.smartrecruiters.com/Financeactive) |  |
 | Financial Times | greenhouse | [job-boards.greenhouse.io/financialtimes33](https://job-boards.greenhouse.io/financialtimes33) |  |
 | financial.com | personio | [financialcom.jobs.personio.de](https://financialcom.jobs.personio.de) |  |
@@ -1320,6 +1393,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | finAPI | personio | [finapi-gmbh.jobs.personio.de](https://finapi-gmbh.jobs.personio.de) |  |
 | Fincite | personio | [fincite-gmbh.jobs.personio.de](https://fincite-gmbh.jobs.personio.de) |  |
 | Fincompare | join | [join.com/companies/fincompare](https://join.com/companies/fincompare) |  |
+| findling GmbH | join | [join.com/companies/findling](https://join.com/companies/findling) |  |
 | Finetech GmbH & Co. KG | personio | [finetech.jobs.personio.de](https://finetech.jobs.personio.de) |  |
 | Finn | lever | [jobs.lever.co/finn](https://jobs.lever.co/finn) |  |
 | Finom | greenhouse | [job-boards.greenhouse.io/finom](https://job-boards.greenhouse.io/finom) |  |
@@ -1331,6 +1405,8 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Fireblocks | greenhouse | [job-boards.greenhouse.io/fireblocks](https://job-boards.greenhouse.io/fireblocks) |  |
 | FireMon | lever | [jobs.lever.co/firemon](https://jobs.lever.co/firemon) |  |
 | Firework | lever | [jobs.lever.co/fireworkhq](https://jobs.lever.co/fireworkhq) |  |
+| Fireworks | ashby | [jobs.ashbyhq.com/fireworks](https://jobs.ashbyhq.com/fireworks) |  |
+| Firmus | greenhouse | [job-boards.greenhouse.io/firmus](https://job-boards.greenhouse.io/firmus) |  |
 | Fischbach Gruppe | personio | [fischbach-gruppe.jobs.personio.de](https://fischbach-gruppe.jobs.personio.de) |  |
 | Fischer Panda GmbH | softgarden | [fischerpanda.softgarden.io/de/vacancies](https://fischerpanda.softgarden.io/de/vacancies) |  |
 | FISHBULL Franz Fischer SE & Co. KG | dvinci | [fishbull.dvinci-easy.com](https://fishbull.dvinci-easy.com) |  |
@@ -1340,6 +1416,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Fivetran | greenhouse | [job-boards.greenhouse.io/fivetran](https://job-boards.greenhouse.io/fivetran) |  |
 | Flaconi | greenhouse | [job-boards.greenhouse.io/flaconi](https://job-boards.greenhouse.io/flaconi) |  |
 | Flemming Dental | personio | [flemming-dental.jobs.personio.com](https://flemming-dental.jobs.personio.com) |  |
+| FLEURY MICHON | recruitee | [fleurymichon.recruitee.com](https://fleurymichon.recruitee.com) |  |
 | Flexit Consulting Gmbh | join | [join.com/companies/flexit-consulting](https://join.com/companies/flexit-consulting) |  |
 | flexlog | smartrecruiters | [jobs.smartrecruiters.com/FlexlogGmbH](https://jobs.smartrecruiters.com/FlexlogGmbH) |  |
 | Flexport | greenhouse | [job-boards.greenhouse.io/flexport](https://job-boards.greenhouse.io/flexport) |  |
@@ -1352,6 +1429,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | FLS Tax | join | [join.com/companies/fls-tax](https://join.com/companies/fls-tax) |  |
 | Fluidstack | ashby | [jobs.ashbyhq.com/fluidstack](https://jobs.ashbyhq.com/fluidstack) |  |
 | Fluvius | rss | [jobs.fluvius.be/search/?q=Werkstudent](https://jobs.fluvius.be/search/?q=Werkstudent) |  |
+| FMI | personio | [fmi.jobs.personio.de](https://fmi.jobs.personio.de) |  |
 | Focal Systems | greenhouse | [job-boards.greenhouse.io/focalsystems](https://job-boards.greenhouse.io/focalsystems) |  |
 | FOCUS Bikes | softgarden | [focus-bikes.softgarden.io/de/vacancies](https://focus-bikes.softgarden.io/de/vacancies) |  |
 | Focused | ashby | [jobs.ashbyhq.com/focused](https://jobs.ashbyhq.com/focused) |  |
@@ -1369,6 +1447,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Founders Factory | ashby | [jobs.ashbyhq.com/founders-factory](https://jobs.ashbyhq.com/founders-factory) |  |
 | Four 20 Pharma GmbH | personio | [420pharma.jobs.personio.de](https://420pharma.jobs.personio.de) |  |
 | Four Hands | greenhouse | [job-boards.greenhouse.io/fourhands](https://job-boards.greenhouse.io/fourhands) |  |
+| FourEnergy GmbH | join | [join.com/companies/fourenergy](https://join.com/companies/fourenergy) |  |
 | Fourthline | greenhouse | [job-boards.greenhouse.io/fourthline](https://job-boards.greenhouse.io/fourthline) |  |
 | Fourvenues | personio | [fourvenues.jobs.personio.de](https://fourvenues.jobs.personio.de) |  |
 | Foxglove | ashby | [jobs.ashbyhq.com/foxglove](https://jobs.ashbyhq.com/foxglove) |  |
@@ -1377,6 +1456,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Fractal | rss | [fractal.teamtailor.com/jobs.rss](https://fractal.teamtailor.com/jobs.rss) |  |
 | Fracttal | rss | [fracttal.teamtailor.com/jobs.rss](https://fracttal.teamtailor.com/jobs.rss) |  |
 | Framestore | recruitee | [framestore.recruitee.com](https://framestore.recruitee.com) |  |
+| France d'Or | join | [join.com/companies/francedor](https://join.com/companies/francedor) |  |
 | FRANK | softgarden | [frank.softgarden.io/de/vacancies](https://frank.softgarden.io/de/vacancies) |  |
 | FRANK-SIEM GmbH | softgarden | [frank-siem.softgarden.io/de/vacancies](https://frank-siem.softgarden.io/de/vacancies) |  |
 | Franka Robotics | personio | [franka-robotics.jobs.personio.de](https://franka-robotics.jobs.personio.de) |  |
@@ -1470,9 +1550,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | GESIS - Leibniz-Institut für Sozialwissenschaften | personio | [gesis.jobs.personio.de](https://gesis.jobs.personio.de) |  |
 | Gesundheit Nord gGmbH | softgarden | [gesundheitnord1.career.softgarden.de](https://gesundheitnord1.career.softgarden.de) |  |
 | Gesundheitsforen | personio | [gesundheitsforen-leipzig-gmbh.jobs.personio.de](https://gesundheitsforen-leipzig-gmbh.jobs.personio.de) |  |
+| GETAWAY | join | [join.com/companies/getaway](https://join.com/companies/getaway) |  |
 | GETEC net GmbH | personio | [getec-holding.jobs.personio.de](https://getec-holding.jobs.personio.de) |  |
 | Getlink | recruitee | [getlink.recruitee.com](https://getlink.recruitee.com) |  |
+| getmomo | join | [join.com/companies/getmomo](https://join.com/companies/getmomo) |  |
 | getquin | personio | [getquin.jobs.personio.de](https://getquin.jobs.personio.de) |  |
+| getspecialfasteners.com | join | [join.com/companies/getspecialfastenerscom](https://join.com/companies/getspecialfastenerscom) |  |
 | Getyourguide | ashby | [jobs.ashbyhq.com/getyourguide](https://jobs.ashbyhq.com/getyourguide) |  |
 | Gewandhaus Gruber | personio | [gruber.jobs.personio.com](https://gruber.jobs.personio.com) |  |
 | Gewobag Wohnungsbau-Aktiengesellschaft Berlin | softgarden | [stellenangebote-gewobag.career.softgarden.de](https://stellenangebote-gewobag.career.softgarden.de) |  |
@@ -1507,9 +1590,11 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | GONDER Group | join | [join.com/companies/gonder](https://join.com/companies/gonder) |  |
 | Goodlife Company | personio | [goodlife.jobs.personio.de](https://goodlife.jobs.personio.de) |  |
 | Goodman | greenhouse | [job-boards.greenhouse.io/goodman](https://job-boards.greenhouse.io/goodman) |  |
+| Gorgias | ashby | [jobs.ashbyhq.com/gorgias](https://jobs.ashbyhq.com/gorgias) |  |
 | Gornation Gmbh | join | [join.com/companies/gornation](https://join.com/companies/gornation) |  |
 | Gostudent | greenhouse | [www.gostudent.org/de-de/karriere](https://www.gostudent.org/de-de/karriere) |  |
 | Gotion, Inc. | greenhouse | [job-boards.greenhouse.io/gotion](https://job-boards.greenhouse.io/gotion) |  |
+| Gotphoto | ashby | [jobs.ashbyhq.com/gotphoto](https://jobs.ashbyhq.com/gotphoto) |  |
 | Gowago Ag | join | [join.com/companies/gowago](https://join.com/companies/gowago) |  |
 | Gqs Gmbh | join | [join.com/companies/gqs](https://join.com/companies/gqs) |  |
 | GR8 Tech | ashby | [jobs.ashbyhq.com/gr8-tech](https://jobs.ashbyhq.com/gr8-tech) |  |
@@ -1525,9 +1610,11 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Green Wind | personio | [greenwind-group.jobs.personio.de](https://greenwind-group.jobs.personio.de) |  |
 | Greenberg Traurig Germany, LLP | workday | [gtlaw.wd1.myworkdayjobs.com/GTLAW](https://gtlaw.wd1.myworkdayjobs.com/GTLAW) |  |
 | Greenfield Technology | personio | [greenfieldtechnology.jobs.personio.com](https://greenfieldtechnology.jobs.personio.com) |  |
+| GreenFlux | recruitee | [greenflux.recruitee.com](https://greenflux.recruitee.com) |  |
 | Greenhouse | greenhouse | [job-boards.greenhouse.io/greenhouse](https://job-boards.greenhouse.io/greenhouse) |  |
 | Greenpeace Belgium | recruitee | [greenpeacebelgium.recruitee.com](https://greenpeacebelgium.recruitee.com) |  |
 | Greensolver | rss | [greensolver.teamtailor.com/jobs.rss](https://greensolver.teamtailor.com/jobs.rss) |  |
+| greenventory GmbH | join | [join.com/companies/greenventory](https://join.com/companies/greenventory) |  |
 | Greenvolt Group | workable | [apply.workable.com/greenvolt](https://apply.workable.com/greenvolt) |  |
 | Greenworks | greenhouse | [job-boards.greenhouse.io/greenworkssunriseglobalmarketing](https://job-boards.greenhouse.io/greenworkssunriseglobalmarketing) |  |
 | Gridx | personio | [gridx.jobs.personio.de](https://gridx.jobs.personio.de) |  |
@@ -1535,6 +1622,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | GRN Gesundheitszentren Rhein-Neckar gGmbH Zentrale Geschäftsführung | softgarden | [grnjobs.softgarden.io/de/vacancies](https://grnjobs.softgarden.io/de/vacancies) |  |
 | GROHE | softgarden | [grohe.softgarden.io/de/vacancies](https://grohe.softgarden.io/de/vacancies) |  |
 | group one DE | rss | [grouponede.teamtailor.com/jobs](https://grouponede.teamtailor.com/jobs) |  |
+| group24 AG | join | [join.com/companies/group24](https://join.com/companies/group24) |  |
 | Groupe Berto | rss | [groupeberto.teamtailor.com/jobs.rss](https://groupeberto.teamtailor.com/jobs.rss) |  |
 | Groupe Grisoni | rss | [groupegrisoni.teamtailor.com/jobs.rss](https://groupegrisoni.teamtailor.com/jobs.rss) |  |
 | GROUPE LR TECHNOLOGIES | rss | [groupelrtechnologies.teamtailor.com/jobs.rss](https://groupelrtechnologies.teamtailor.com/jobs.rss) |  |
@@ -1571,6 +1659,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | H Company | ashby | [jobs.ashbyhq.com/hcompany](https://jobs.ashbyhq.com/hcompany) |  |
 | H&H Elektrobau GmbH | personio | [egruppe.jobs.personio.com](https://egruppe.jobs.personio.com) |  |
 | H&M Group | smartrecruiters | [jobs.smartrecruiters.com/HMGroup](https://jobs.smartrecruiters.com/HMGroup) |  |
+| H55 | ashby | [jobs.ashbyhq.com/h55](https://jobs.ashbyhq.com/h55) |  |
 | HA-BE Gehäusebau GmbH | personio | [habe.jobs.personio.de](https://habe.jobs.personio.de) |  |
 | Haberland Zerspanungstechnik GmbH | recruitee | [hzt.recruitee.com](https://hzt.recruitee.com) |  |
 | HADDAD BRANDS EUROPE | rss | [haddadbrandseurope.teamtailor.com/jobs.rss](https://haddadbrandseurope.teamtailor.com/jobs.rss) |  |
@@ -1586,6 +1675,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Handshake | ashby | [jobs.ashbyhq.com/handshake](https://jobs.ashbyhq.com/handshake) |  |
 | Hannover Re | html | [jobs.hannover-re.com/search/?q=Werkstudent&locationsearch=Ge](https://jobs.hannover-re.com/search/?q=Werkstudent&locationsearch=Germany&sortColumn=referencedate&sortDirection=desc) |  |
 | Hanover Communications | greenhouse | [job-boards.greenhouse.io/hanover](https://job-boards.greenhouse.io/hanover) |  |
+| HANS Brainfood GmbH | join | [join.com/companies/hans-brainfood](https://join.com/companies/hans-brainfood) |  |
 | Hanse Haus GmbH | softgarden | [hanse-haus-karriere.softgarden.io/de/vacancies](https://hanse-haus-karriere.softgarden.io/de/vacancies) |  |
 | Hapag-Lloyd | oracle | [fa-etuy-saasfaeuraprod1.fa.ocs.oraclecloud.com/hcmUI/Candida](https://fa-etuy-saasfaeuraprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs) |  |
 | Happyrobot Inc. | ashby | [jobs.ashbyhq.com/happyrobot.ai](https://jobs.ashbyhq.com/happyrobot.ai) |  |
@@ -1605,6 +1695,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | HDI Group (Talanx) | rss | [job.hdi.group/search/?q=Werkstudent](https://job.hdi.group/search/?q=Werkstudent) |  |
 | HeadFirst Group | recruitee | [headfirst.recruitee.com](https://headfirst.recruitee.com) |  |
 | Headlands Technologies LLC | greenhouse | [job-boards.greenhouse.io/headlandstechnologiesllc](https://job-boards.greenhouse.io/headlandstechnologiesllc) |  |
+| Headsquare | join | [join.com/companies/headsquare](https://join.com/companies/headsquare) |  |
 | Hearst | greenhouse | [job-boards.greenhouse.io/hearst](https://job-boards.greenhouse.io/hearst) |  |
 | Heartflow | greenhouse | [job-boards.greenhouse.io/heartflowinc](https://job-boards.greenhouse.io/heartflowinc) |  |
 | Heetch | lever | [jobs.lever.co/heetch](https://jobs.lever.co/heetch) |  |
@@ -1637,6 +1728,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Heumann Pharma GmbH & Co. Generica KG | softgarden | [heumannpharmagmbhcogenericakg.career.softgarden.de](https://heumannpharmagmbhcogenericakg.career.softgarden.de) |  |
 | Heven AeroTech | greenhouse | [job-boards.greenhouse.io/hevenaerotech](https://job-boards.greenhouse.io/hevenaerotech) |  |
 | Hexagon Agility GmbH | dvinci | [hexagonagility.dvinci-hr.com](https://hexagonagility.dvinci-hr.com) |  |
+| hey contact heroes GmbH | join | [join.com/companies/hey-contact-heroes](https://join.com/companies/hey-contact-heroes) |  |
 | HEY HOLY GmbH | join | [join.com/companies/heyholy](https://join.com/companies/heyholy) |  |
 | Hey Little GmbH | join | [join.com/companies/heylittle](https://join.com/companies/heylittle) |  |
 | heycater! | smartrecruiters | [jobs.smartrecruiters.com/heycater](https://jobs.smartrecruiters.com/heycater) |  |
@@ -1646,6 +1738,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Hikma | phenom | [talents.hikma.com/gb/en/search-results?keywords=Werkstudent](https://talents.hikma.com/gb/en/search-results?keywords=Werkstudent) |  |
 | HiKOKI Power Tools Europe | workday | [metabo.wd3.myworkdayjobs.com/de-DE/kokicareers](https://metabo.wd3.myworkdayjobs.com/de-DE/kokicareers) |  |
 | Hire Hangar | ashby | [jobs.ashbyhq.com/hirehangar](https://jobs.ashbyhq.com/hirehangar) |  |
+| Hirehire | ashby | [jobs.ashbyhq.com/hirehire](https://jobs.ashbyhq.com/hirehire) |  |
 | HIROTEC - Manufacturing Deutschland GmbH | personio | [hirotec.jobs.personio.com](https://hirotec.jobs.personio.com) |  |
 | Hitachi | workday | [hitachi.wd1.myworkdayjobs.com/hitachi](https://hitachi.wd1.myworkdayjobs.com/hitachi) |  |
 | Hitachi Solutions Germany | smartrecruiters | [jobs.smartrecruiters.com/HitachiSolutions](https://jobs.smartrecruiters.com/HitachiSolutions) |  |
@@ -1669,6 +1762,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Home24 | smartrecruiters | [jobs.smartrecruiters.com/Home24](https://jobs.smartrecruiters.com/Home24) |  |
 | Homeday | personio | [homeday.jobs.personio.de](https://homeday.jobs.personio.de) |  |
 | Hone Health | greenhouse | [job-boards.greenhouse.io/honehealth](https://job-boards.greenhouse.io/honehealth) |  |
+| Honeycomb | greenhouse | [job-boards.greenhouse.io/honeycomb](https://job-boards.greenhouse.io/honeycomb) |  |
 | Honeywell | oracle | [ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/s](https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/jobs) |  |
 | Hootsuite | greenhouse | [job-boards.greenhouse.io/hootsuite](https://job-boards.greenhouse.io/hootsuite) |  |
 | Hoppe Marine | personio | [hoppe-marine-gmbh.jobs.personio.com](https://hoppe-marine-gmbh.jobs.personio.com) |  |
@@ -1693,6 +1787,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | HQ Capital | personio | [hq-capital-deutschland-gmbh.jobs.personio.de](https://hq-capital-deutschland-gmbh.jobs.personio.de) |  |
 | HR Dpt. | smartrecruiters | [jobs.smartrecruiters.com/HRDpt](https://jobs.smartrecruiters.com/HRDpt) |  |
 | HR WORKS | recruitee | [hrworks.recruitee.com](https://hrworks.recruitee.com) |  |
+| Hrmony GmbH | join | [join.com/companies/hrmony](https://join.com/companies/hrmony) |  |
 | HSE | recruitee | [hse.recruitee.com](https://hse.recruitee.com) |  |
 | Huawei Europe | rss | [huaweidusseldorf-1719303222.teamtailor.com/jobs.rss](https://huaweidusseldorf-1719303222.teamtailor.com/jobs.rss) |  |
 | Huawei Research Center Germany | rss | [huaweiresearchcentergermanyaustria.teamtailor.com/jobs](https://huaweiresearchcentergermanyaustria.teamtailor.com/jobs) |  |
@@ -1706,6 +1801,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Hugo Hamann GmbH & Co. KG | softgarden | [buerokompetenz.softgarden.io/de/vacancies](https://buerokompetenz.softgarden.io/de/vacancies) |  |
 | Humanoid | ashby | [jobs.ashbyhq.com/humanoid](https://jobs.ashbyhq.com/humanoid) |  |
 | HumanOptics Holding AG | personio | [humanoptics-ag.jobs.personio.com](https://humanoptics-ag.jobs.personio.com) |  |
+| humanrightswatch | greenhouse | [job-boards.greenhouse.io/humanrightswatch](https://job-boards.greenhouse.io/humanrightswatch) |  |
 | HumanSignal | greenhouse | [job-boards.greenhouse.io/humansignal](https://job-boards.greenhouse.io/humansignal) |  |
 | Humblebee | rss | [humblebee.teamtailor.com/jobs](https://humblebee.teamtailor.com/jobs) |  |
 | Humify GmbH | join | [join.com/companies/humify](https://join.com/companies/humify) |  |
@@ -1731,11 +1827,13 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | IBYKUS AG Für Informationstechnologie | dvinci | [ibykus.dvinci-hr.com](https://ibykus.dvinci-hr.com) |  |
 | iCapital | greenhouse | [job-boards.greenhouse.io/icapitalnetwork](https://job-boards.greenhouse.io/icapitalnetwork) |  |
 | ICEYE | ashby | [jobs.ashbyhq.com/iceye](https://jobs.ashbyhq.com/iceye) |  |
+| Iconic Heads | join | [join.com/companies/iconic-heads](https://join.com/companies/iconic-heads) |  |
 | Ideals | ashby | [jobs.ashbyhq.com/ideals](https://jobs.ashbyhq.com/ideals) |  |
 | idealworks | personio | [idealworks.jobs.personio.de](https://idealworks.jobs.personio.de) |  |
 | IDEEMATEC | join | [join.com/companies/ideematec](https://join.com/companies/ideematec) |  |
 | Iden Gruppe | dvinci | [iden-karriere.dvinci-easy.com](https://iden-karriere.dvinci-easy.com) |  |
 | IDEXX | phenom | [careers.idexx.com/global/de/search-results?keywords=Werkstud](https://careers.idexx.com/global/de/search-results?keywords=Werkstudent) |  |
+| IDIMEX | join | [join.com/companies/idimex](https://join.com/companies/idimex) |  |
 | IDMe | greenhouse | [job-boards.greenhouse.io/idme](https://job-boards.greenhouse.io/idme) |  |
 | IDnow | greenhouse | [job-boards.greenhouse.io/idnow](https://job-boards.greenhouse.io/idnow) |  |
 | ifa systems AG | rss | [careers.nexus-ag.de/search/?q=Werkstudent](https://careers.nexus-ag.de/search/?q=Werkstudent) |  |
@@ -1784,13 +1882,16 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Infomedics | recruitee | [infomedics.recruitee.com](https://infomedics.recruitee.com) |  |
 | Infometis Ag | join | [join.com/companies/infometis](https://join.com/companies/infometis) |  |
 | INFORM GmbH | softgarden | [career.inform-software.com](https://career.inform-software.com) |  |
+| Information Factory | recruitee | [informationfactory.recruitee.com](https://informationfactory.recruitee.com) |  |
 | Infotree Global Solutions | rss | [infotreeglobalsolutions.teamtailor.com/jobs.rss](https://infotreeglobalsolutions.teamtailor.com/jobs.rss) |  |
 | InfraLeuna GmbH | softgarden | [infraleuna.softgarden.io/de/vacancies](https://infraleuna.softgarden.io/de/vacancies) |  |
+| Infraneo Deutschland GmbH | rss | [infraneo.teamtailor.com/jobs.rss](https://infraneo.teamtailor.com/jobs.rss) |  |
 | Infraspeak | rss | [infraspeak.teamtailor.com/jobs.rss](https://infraspeak.teamtailor.com/jobs.rss) |  |
 | InfraTec | personio | [infratec-gmbh.jobs.personio.de](https://infratec-gmbh.jobs.personio.de) |  |
 | Infront | rss | [infrontsportsmediaag.teamtailor.com/jobs.rss](https://infrontsportsmediaag.teamtailor.com/jobs.rss) |  |
 | Ingenieurbüros der agc-gruppe | join | [join.com/companies/agc-gruppe](https://join.com/companies/agc-gruppe) |  |
 | Ingentis | onlyfy | [ingentis.onlyfy.jobs](https://ingentis.onlyfy.jobs) |  |
+| Ingestro | recruitee | [ingestro.recruitee.com](https://ingestro.recruitee.com) |  |
 | Inheco | personio | [inheco.jobs.personio.de](https://inheco.jobs.personio.de) |  |
 | Inizio | greenhouse | [job-boards.greenhouse.io/inizio](https://job-boards.greenhouse.io/inizio) |  |
 | Inizio Ignite | greenhouse | [job-boards.greenhouse.io/ashfieldadvisory](https://job-boards.greenhouse.io/ashfieldadvisory) |  |
@@ -1819,7 +1920,9 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Institut Mines Telecom | recruitee | [institutminestelecom.recruitee.com](https://institutminestelecom.recruitee.com) |  |
 | Institute of Foundation Models | lever | [jobs.lever.co/ifm-us](https://jobs.lever.co/ifm-us) |  |
 | Instructure | ashby | [jobs.ashbyhq.com/instructure](https://jobs.ashbyhq.com/instructure) |  |
+| Insurgo GmbH | join | [join.com/companies/insurgo](https://join.com/companies/insurgo) |  |
 | Insurify | greenhouse | [job-boards.greenhouse.io/insurify](https://job-boards.greenhouse.io/insurify) |  |
+| Integral De | ashby | [jobs.ashbyhq.com/integral-de](https://jobs.ashbyhq.com/integral-de) |  |
 | Intel | workday | [intel.wd1.myworkdayjobs.com/External](https://intel.wd1.myworkdayjobs.com/External) |  |
 | Intercom | greenhouse | [job-boards.greenhouse.io/intercom](https://job-boards.greenhouse.io/intercom) |  |
 | Interlead GmbH | personio | [interlead.jobs.personio.de](https://interlead.jobs.personio.de) |  |
@@ -1880,16 +1983,19 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Jack Link's Protein Snacks | smartrecruiters | [jobs.smartrecruiters.com/jacklinksproteinsnacks](https://jobs.smartrecruiters.com/jacklinksproteinsnacks) |  |
 | JAM Software GmbH | personio | [jam-software-gmbh.jobs.personio.de](https://jam-software-gmbh.jobs.personio.de) |  |
 | Jameda | ashby | [jobs.ashbyhq.com/jameda](https://jobs.ashbyhq.com/jameda) |  |
+| Janes | greenhouse | [job-boards.greenhouse.io/janes](https://job-boards.greenhouse.io/janes) |  |
 | JCDecaux | greenhouse | [job-boards.greenhouse.io/jcdecaux](https://job-boards.greenhouse.io/jcdecaux) |  |
 | JDE Peet's | smartrecruiters | [jobs.smartrecruiters.com/JACOBSDOUWEEGBERTS](https://jobs.smartrecruiters.com/JACOBSDOUWEEGBERTS) |  |
 | Jedox Gmbh | personio | [jedox.jobs.personio.de](https://jedox.jobs.personio.de) |  |
 | Jeeves | recruitee | [jeeves.recruitee.com](https://jeeves.recruitee.com) |  |
 | Jencap | greenhouse | [job-boards.greenhouse.io/jencapinc](https://job-boards.greenhouse.io/jencapinc) |  |
+| Jenpix GmbH | join | [join.com/companies/jenpix](https://join.com/companies/jenpix) |  |
 | Jensenhughes | greenhouse | [job-boards.greenhouse.io/jensenhughes](https://job-boards.greenhouse.io/jensenhughes) |  |
 | Jentner Group Leading in Surface | personio | [jentner.jobs.personio.de](https://jentner.jobs.personio.de) |  |
 | JENZ GmbH | onlyfy | [jenz.onlyfy.jobs](https://jenz.onlyfy.jobs) |  |
 | JetBrains | greenhouse | [job-boards.greenhouse.io/jetbrains](https://job-boards.greenhouse.io/jetbrains) |  |
 | Jeugdprofessionals Nederland | recruitee | [jeugdprofessionalsnederland.recruitee.com](https://jeugdprofessionalsnederland.recruitee.com) |  |
+| Jfrog | greenhouse | [job-boards.greenhouse.io/jfrog](https://job-boards.greenhouse.io/jfrog) |  |
 | Jiliti | rss | [jiliti.teamtailor.com/jobs.rss](https://jiliti.teamtailor.com/jobs.rss) |  |
 | Jitter Video | ashby | [jobs.ashbyhq.com/jitter-video](https://jobs.ashbyhq.com/jitter-video) |  |
 | JLL Workplace Strategy DACH | workday | [jll.wd1.myworkdayjobs.com/jllcareers](https://jll.wd1.myworkdayjobs.com/jllcareers) |  |
@@ -1898,6 +2004,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Jobbörse Arbeitsagentur | arbeitsagentur | [www.arbeitsagentur.de/jobsuche/suche?angebotsart=1&was=Werks](https://www.arbeitsagentur.de/jobsuche/suche?angebotsart=1&was=Werkstudent%20Informatik) |  |
 | JOBLINGE | personio | [joblinge.jobs.personio.de](https://joblinge.jobs.personio.de) |  |
 | Join GmbH | personio | [join.jobs.personio.de](https://join.jobs.personio.de) |  |
+| Joivy | recruitee | [joivy.recruitee.com](https://joivy.recruitee.com) |  |
 | Joko | ashby | [jobs.ashbyhq.com/joko](https://jobs.ashbyhq.com/joko) |  |
 | JOM Group | personio | [jom-group.jobs.personio.de](https://jom-group.jobs.personio.de) |  |
 | Joom | smartrecruiters | [jobs.smartrecruiters.com/Joom](https://jobs.smartrecruiters.com/Joom) |  |
@@ -1926,6 +2033,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Kaia Health | smartrecruiters | [jobs.smartrecruiters.com/KaiaHealth](https://jobs.smartrecruiters.com/KaiaHealth) |  |
 | Kaiko | lever | [jobs.eu.lever.co/kaiko](https://jobs.eu.lever.co/kaiko) |  |
 | Kairos Power | greenhouse | [job-boards.greenhouse.io/kairospower](https://job-boards.greenhouse.io/kairospower) |  |
+| Kairos Project | ashby | [jobs.ashbyhq.com/kairos-project](https://jobs.ashbyhq.com/kairos-project) |  |
 | Kaiserswerther Diakonie e.V. | softgarden | [ausbildung-kaiserswerther-diakonie.career.softgarden.de](https://ausbildung-kaiserswerther-diakonie.career.softgarden.de) |  |
 | KALHYGE | rss | [kalhyge.teamtailor.com/jobs.rss](https://kalhyge.teamtailor.com/jobs.rss) |  |
 | Kaluza | ashby | [jobs.ashbyhq.com/kaluza](https://jobs.ashbyhq.com/kaluza) |  |
@@ -1939,8 +2047,10 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Kardex | workday | [kardex.wd103.myworkdayjobs.com/Kardex](https://kardex.wd103.myworkdayjobs.com/Kardex) |  |
 | Karl Lagerfeld | lever | [jobs.eu.lever.co/karllagerfeld](https://jobs.eu.lever.co/karllagerfeld) |  |
 | Karriere Tutor | personio | [karrieretutor-de.jobs.personio.de](https://karrieretutor-de.jobs.personio.de) |  |
+| Karriereweg GmbH | join | [join.com/companies/karriereweg](https://join.com/companies/karriereweg) |  |
 | Karsten International | recruitee | [karsteninternational.recruitee.com](https://karsteninternational.recruitee.com) |  |
 | Kasa | greenhouse | [job-boards.greenhouse.io/kasa](https://job-boards.greenhouse.io/kasa) |  |
+| KassenKompass GmbH | join | [join.com/companies/kassenkompass](https://join.com/companies/kassenkompass) |  |
 | Kastle | ashby | [jobs.ashbyhq.com/kastle](https://jobs.ashbyhq.com/kastle) |  |
 | KATHARINENHOF Seniorenwohn- und Pflegeanlage Betriebs-GmbH | softgarden | [alloheim.career.softgarden.de](https://alloheim.career.softgarden.de) |  |
 | Katholische Jugendfürsorge der Diözese Augsburg e.V. (KJF) | softgarden | [kjf-augsburg.softgarden.io/de/vacancies](https://kjf-augsburg.softgarden.io/de/vacancies) |  |
@@ -1965,6 +2075,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Kerkhoff Consulting GmbH | workable | [apply.workable.com/interpath-advisory](https://apply.workable.com/interpath-advisory) |  |
 | Kertos | ashby | [jobs.ashbyhq.com/kertos](https://jobs.ashbyhq.com/kertos) |  |
 | Kesko Senukai Lithuania | rss | [keskosenukailithuania.teamtailor.com/jobs.rss](https://keskosenukailithuania.teamtailor.com/jobs.rss) |  |
+| Ketch | greenhouse | [job-boards.greenhouse.io/ketch](https://job-boards.greenhouse.io/ketch) |  |
 | KEYES | recruitee | [keyes.recruitee.com](https://keyes.recruitee.com) |  |
 | Keyfactor, Inc. | greenhouse | [job-boards.greenhouse.io/keyfactorinc](https://job-boards.greenhouse.io/keyfactorinc) |  |
 | KEYLENS Management Consultants | greenhouse | [job-boards.greenhouse.io/prophet](https://job-boards.greenhouse.io/prophet) |  |
@@ -1989,6 +2100,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Kion | recruitee | [kion.recruitee.com](https://kion.recruitee.com) |  |
 | Kipu Quantum | personio | [kipu-quantum.jobs.personio.de](https://kipu-quantum.jobs.personio.de) |  |
 | Kira | ashby | [jobs.ashbyhq.com/kira](https://jobs.ashbyhq.com/kira) |  |
+| Kirbygroupengineering | greenhouse | [job-boards.greenhouse.io/kirbygroupengineering](https://job-boards.greenhouse.io/kirbygroupengineering) |  |
 | KIT | html | [jobs.pse.kit.edu/de/jobs](https://jobs.pse.kit.edu/de/jobs) |  |
 | Kitron Lithuania | rss | [kitronlithuania.teamtailor.com/jobs.rss](https://kitronlithuania.teamtailor.com/jobs.rss) |  |
 | Kiva.org | greenhouse | [job-boards.greenhouse.io/kivaorg](https://job-boards.greenhouse.io/kivaorg) |  |
@@ -2016,6 +2128,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Knorr-Bremse | rss | [careers.knorr-bremse.com/search/?q=Werkstudent](https://careers.knorr-bremse.com/search/?q=Werkstudent) |  |
 | KnowBe4 | greenhouse | [job-boards.greenhouse.io/knowbe4](https://job-boards.greenhouse.io/knowbe4) |  |
 | knowmad mood | rss | [knowmadmood.teamtailor.com/jobs.rss](https://knowmadmood.teamtailor.com/jobs.rss) |  |
+| Knowtion GmbH | join | [join.com/companies/knowtion](https://join.com/companies/knowtion) |  |
 | Knowunity | ashby | [jobs.ashbyhq.com/knowunity](https://jobs.ashbyhq.com/knowunity) |  |
 | Koalafi | greenhouse | [job-boards.greenhouse.io/koalafi](https://job-boards.greenhouse.io/koalafi) |  |
 | KoBold Metals | greenhouse | [job-boards.greenhouse.io/koboldmetals](https://job-boards.greenhouse.io/koboldmetals) |  |
@@ -2034,6 +2147,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Kontowechsel24 | softgarden | [tp-georgia.softgarden.io/de/vacancies](https://tp-georgia.softgarden.io/de/vacancies) |  |
 | Konux | greenhouse | [job-boards.greenhouse.io/konux](https://job-boards.greenhouse.io/konux) |  |
 | Konzepthaus Consulting GmbH | personio | [konzepthaus-consulting-gmbh.jobs.personio.de](https://konzepthaus-consulting-gmbh.jobs.personio.de) |  |
+| Kooku | personio | [kooku.jobs.personio.de](https://kooku.jobs.personio.de) |  |
 | Korn Recycling GmbH | personio | [korn-recycling.jobs.personio.de](https://korn-recycling.jobs.personio.de) |  |
 | KoRo | ashby | [jobs.ashbyhq.com/koro](https://jobs.ashbyhq.com/koro) |  |
 | KOSTAL Group | smartrecruiters | [jobs.smartrecruiters.com/KOSTALGroup](https://jobs.smartrecruiters.com/KOSTALGroup) |  |
@@ -2084,10 +2198,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Lafim-Diakonie | softgarden | [lafim.softgarden.io/de/vacancies](https://lafim.softgarden.io/de/vacancies) |  |
 | Lagardère | rss | [lagardere.teamtailor.com/jobs.rss](https://lagardere.teamtailor.com/jobs.rss) |  |
 | Laminar | lever | [jobs.lever.co/runlaminar](https://jobs.lever.co/runlaminar) |  |
+| Laminarprojects | lever | [jobs.lever.co/laminarprojects](https://jobs.lever.co/laminarprojects) |  |
 | Lamm Hr Gmbh | recruitee | [lammhr.recruitee.com](https://lammhr.recruitee.com) |  |
 | Landesanstalt für Medien NRW | softgarden | [medienanstalt-nrw.softgarden.io/de/vacancies](https://medienanstalt-nrw.softgarden.io/de/vacancies) |  |
 | Landor | greenhouse | [job-boards.greenhouse.io/landor](https://job-boards.greenhouse.io/landor) |  |
 | Landvolk Niedersachsen Kreisverband Lüneburger Heide e. V. | softgarden | [lv-lueneburger-heide-ev.softgarden.io/de/vacancies](https://lv-lueneburger-heide-ev.softgarden.io/de/vacancies) |  |
+| Langanengineeringandenvironmentalservicesllc | greenhouse | [job-boards.greenhouse.io/langanengineeringandenvironmentalse](https://job-boards.greenhouse.io/langanengineeringandenvironmentalservicesllc) |  |
 | Langdock | ashby | [jobs.ashbyhq.com/langdock](https://jobs.ashbyhq.com/langdock) |  |
 | Lantek | personio | [lantek.jobs.personio.de](https://lantek.jobs.personio.de) |  |
 | Lantzerath Group Deutschland | softgarden | [lantzerath-group.career.softgarden.de](https://lantzerath-group.career.softgarden.de) |  |
@@ -2097,6 +2213,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Last Mile Solutions | rss | [lastmilesolutions.teamtailor.com/jobs.rss](https://lastmilesolutions.teamtailor.com/jobs.rss) |  |
 | LAUDA | rss | [lauda.jobs.hr.cloud.sap/search/?q=Werkstudent](https://lauda.jobs.hr.cloud.sap/search/?q=Werkstudent) |  |
 | LAUDO | join | [join.com/companies/laudo](https://join.com/companies/laudo) |  |
+| Launchdarkly | greenhouse | [job-boards.greenhouse.io/launchdarkly](https://job-boards.greenhouse.io/launchdarkly) |  |
 | Lauterbach GmbH | softgarden | [lauterbach.softgarden.io/de/vacancies](https://lauterbach.softgarden.io/de/vacancies) |  |
 | Laverana | personio | [lavera.jobs.personio.de](https://lavera.jobs.personio.de) |  |
 | LaVita | personio | [lavita-gmbh.jobs.personio.de](https://lavita-gmbh.jobs.personio.de) |  |
@@ -2110,11 +2227,14 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Lease a Bike - Deutschland | softgarden | [lease-a-bike.softgarden.io/de/vacancies](https://lease-a-bike.softgarden.io/de/vacancies) |  |
 | Leaseweb | rss | [leaseweb.teamtailor.com/jobs.rss](https://leaseweb.teamtailor.com/jobs.rss) |  |
 | Lebenszeit Pflege GmbH | personio | [lebenszeit-pflege.jobs.personio.de](https://lebenszeit-pflege.jobs.personio.de) |  |
+| Lebepur | join | [join.com/companies/lebepur](https://join.com/companies/lebepur) |  |
+| Lecos GmbH | join | [join.com/companies/lecos](https://join.com/companies/lecos) |  |
 | Ledger | ashby | [jobs.ashbyhq.com/ledger](https://jobs.ashbyhq.com/ledger) |  |
 | LEDVANCE | softgarden | [ledvance.career.softgarden.de](https://ledvance.career.softgarden.de) |  |
 | Lefebvre Dalloz | rss | [lefebvredalloz.teamtailor.com/jobs.rss](https://lefebvredalloz.teamtailor.com/jobs.rss) |  |
 | Lefebvre Sdu | recruitee | [lefebvresdu.recruitee.com](https://lefebvresdu.recruitee.com) |  |
 | Legal 500 | ashby | [jobs.ashbyhq.com/legal-500](https://jobs.ashbyhq.com/legal-500) |  |
+| LEGALFLY | recruitee | [legalfly.recruitee.com](https://legalfly.recruitee.com) |  |
 | Legalhero | personio | [legalhero.jobs.personio.de](https://legalhero.jobs.personio.de) |  |
 | LegalPlace | rss | [legalplace.teamtailor.com/jobs.rss](https://legalplace.teamtailor.com/jobs.rss) |  |
 | Legartis | personio | [legartis.jobs.personio.de](https://legartis.jobs.personio.de) |  |
@@ -2130,14 +2250,20 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | LeitWerk | personio | [leitwerk-ag.jobs.personio.com](https://leitwerk-ag.jobs.personio.com) |  |
 | Lekkerland SE | join | [join.com/companies/lekkerland](https://join.com/companies/lekkerland) |  |
 | Lely1 | smartrecruiters | [jobs.smartrecruiters.com/Lely1](https://jobs.smartrecruiters.com/Lely1) |  |
+| LemFi | ashby | [jobs.ashbyhq.com/lemfi](https://jobs.ashbyhq.com/lemfi) |  |
+| Lemlist | ashby | [jobs.ashbyhq.com/lemlist](https://jobs.ashbyhq.com/lemlist) |  |
 | Lemon Markets | ashby | [jobs.ashbyhq.com/lemon-markets](https://jobs.ashbyhq.com/lemon-markets) |  |
 | Lemrock | ashby | [jobs.ashbyhq.com/lemrock](https://jobs.ashbyhq.com/lemrock) |  |
 | LeoLabs, Inc. | greenhouse | [job-boards.greenhouse.io/leolabsinc](https://job-boards.greenhouse.io/leolabsinc) |  |
+| Leonardo Hotels | recruitee | [leonardohotels.recruitee.com](https://leonardohotels.recruitee.com) |  |
+| Leovegasgroup | ashby | [jobs.ashbyhq.com/leovegasgroup](https://jobs.ashbyhq.com/leovegasgroup) |  |
 | LEPO Consulting GmbH | join | [join.com/companies/lepo-consulting](https://join.com/companies/lepo-consulting) |  |
 | Leroy Merlin Greece | rss | [leroymerlingreece.teamtailor.com/jobs.rss](https://leroymerlingreece.teamtailor.com/jobs.rss) |  |
 | Leroy Merlin Italia | rss | [leroymerlinitalia.teamtailor.com/jobs.rss](https://leroymerlinitalia.teamtailor.com/jobs.rss) |  |
+| Les Pépites | recruitee | [lespepites.recruitee.com](https://lespepites.recruitee.com) |  |
 | Lesaffre | smartrecruiters | [jobs.smartrecruiters.com/Lesaffre](https://jobs.smartrecruiters.com/Lesaffre) |  |
 | LESORA GmbH | personio | [lesora.jobs.personio.de](https://lesora.jobs.personio.de) |  |
+| Lettria | join | [join.com/companies/lettria](https://join.com/companies/lettria) |  |
 | Leversys | lever | [jobs.lever.co/leversys](https://jobs.lever.co/leversys) |  |
 | Lexroom | ashby | [jobs.ashbyhq.com/lexroom](https://jobs.ashbyhq.com/lexroom) |  |
 | Leyselect Gmbh | join | [join.com/companies/leyselect](https://join.com/companies/leyselect) |  |
@@ -2161,6 +2287,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | LILT (Production) | ashby | [jobs.ashbyhq.com/lilt-production](https://jobs.ashbyhq.com/lilt-production) |  |
 | Lilt Corporate | ashby | [jobs.ashbyhq.com/lilt-corporate](https://jobs.ashbyhq.com/lilt-corporate) |  |
 | Limeflight | recruitee | [limeflight.recruitee.com](https://limeflight.recruitee.com) |  |
+| Limetax | ashby | [jobs.ashbyhq.com/limetax](https://jobs.ashbyhq.com/limetax) |  |
 | Linamar Casting Solutions | softgarden | [linamar-casting-solutions.softgarden.io/de/vacancies](https://linamar-casting-solutions.softgarden.io/de/vacancies) |  |
 | Linde Hydraulics | softgarden | [linde-hydraulics.softgarden.io/de/vacancies](https://linde-hydraulics.softgarden.io/de/vacancies) |  |
 | Linde Material Handling Deutschland | workday | [kiongroup.wd3.myworkdayjobs.com/de-DE/KIONGroup](https://kiongroup.wd3.myworkdayjobs.com/de-DE/KIONGroup) |  |
@@ -2171,16 +2298,21 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Linkup | ashby | [jobs.ashbyhq.com/linkup](https://jobs.ashbyhq.com/linkup) |  |
 | Linro | ashby | [jobs.ashbyhq.com/linro](https://jobs.ashbyhq.com/linro) |  |
 | LINSS Malsfeld GmbH | softgarden | [berufseinsteigerundberufserfahrene-pfeiffer-may-gruppe.caree](https://berufseinsteigerundberufserfahrene-pfeiffer-may-gruppe.career.softgarden.de) |  |
+| Lio | ashby | [jobs.ashbyhq.com/lio](https://jobs.ashbyhq.com/lio) |  |
 | Lionflence | join | [join.com/companies/lionflence](https://join.com/companies/lionflence) |  |
 | LIQID | ashby | [jobs.ashbyhq.com/liqid-lig](https://jobs.ashbyhq.com/liqid-lig) |  |
 | LIQUI MOLY | personio | [liqui-moly-gmbh.jobs.personio.com](https://liqui-moly-gmbh.jobs.personio.com) |  |
 | Litmus | ashby | [jobs.ashbyhq.com/litmushiring](https://jobs.ashbyhq.com/litmushiring) |  |
+| Little Dot Studios Deutschland | join | [join.com/companies/littledotstudios](https://join.com/companies/littledotstudios) |  |
+| Livekit | ashby | [jobs.ashbyhq.com/livekit](https://jobs.ashbyhq.com/livekit) |  |
 | Livello Gmbh | join | [join.com/companies/livello](https://join.com/companies/livello) |  |
 | LiveScore Group | greenhouse | [job-boards.greenhouse.io/livescore9](https://job-boards.greenhouse.io/livescore9) |  |
 | Livestorm | recruitee | [livestorm.recruitee.com](https://livestorm.recruitee.com) |  |
 | LNE | rss | [lne.teamtailor.com/jobs.rss](https://lne.teamtailor.com/jobs.rss) |  |
 | Locus Robotics | greenhouse | [job-boards.greenhouse.io/locusrobotics](https://job-boards.greenhouse.io/locusrobotics) |  |
 | Loft Orbital Solutions | lever | [jobs.lever.co/loftorbital](https://jobs.lever.co/loftorbital) |  |
+| LogaRec GmbH | join | [join.com/companies/logarec](https://join.com/companies/logarec) |  |
+| LOGEX | recruitee | [logex.recruitee.com](https://logex.recruitee.com) |  |
 | Logitech | workday | [logitech.wd5.myworkdayjobs.com/Logitech](https://logitech.wd5.myworkdayjobs.com/Logitech) |  |
 | LogiTel.de | personio | [logitel.jobs.personio.de](https://logitel.jobs.personio.de) |  |
 | LOGSOL | personio | [logsol.jobs.personio.de](https://logsol.jobs.personio.de) |  |
@@ -2239,16 +2371,19 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | maincubes SECURE DATACENTERS | personio | [maincubes-1.jobs.personio.de](https://maincubes-1.jobs.personio.de) |  |
 | MAINGAU Energie GmbH | recruitee | [maingauenergie.recruitee.com](https://maingauenergie.recruitee.com) |  |
 | Maison Options | rss | [maisonoptions.teamtailor.com/jobs.rss](https://maisonoptions.teamtailor.com/jobs.rss) |  |
+| Makaro GmbH | personio | [makaro-gmbh.jobs.personio.de](https://makaro-gmbh.jobs.personio.de) |  |
 | Maki People | ashby | [jobs.ashbyhq.com/maki](https://jobs.ashbyhq.com/maki) |  |
 | Makino Europe GmbH | softgarden | [makino.career.softgarden.de](https://makino.career.softgarden.de) |  |
 | Maler-Einkauf Rhein-Ruhr eG | rss | [karriere.mega.de/search/?q=Werkstudent](https://karriere.mega.de/search/?q=Werkstudent) |  |
 | Malt | lever | [jobs.lever.co/malt](https://jobs.lever.co/malt) |  |
+| mammaly | join | [join.com/companies/mammaly](https://join.com/companies/mammaly) |  |
 | Man Group | greenhouse | [job-boards.greenhouse.io/mangroup](https://job-boards.greenhouse.io/mangroup) |  |
 | MAN Truck & Bus | rss | [jobs.man.eu/search/?q=Werkstudent](https://jobs.man.eu/search/?q=Werkstudent) |  |
 | ManoMotion | rss | [manomotion.teamtailor.com/jobs](https://manomotion.teamtailor.com/jobs) |  |
 | Manthey Racing GmbH | personio | [manthey-racing-gmbh.jobs.personio.de](https://manthey-racing-gmbh.jobs.personio.de) |  |
 | Manychat | ashby | [jobs.ashbyhq.com/manychat](https://jobs.ashbyhq.com/manychat) |  |
 | MAP | greenhouse | [job-boards.greenhouse.io/map](https://job-boards.greenhouse.io/map) |  |
+| Mapbox | ashby | [jobs.ashbyhq.com/mapbox](https://jobs.ashbyhq.com/mapbox) |  |
 | Marador | join | [join.com/companies/marador](https://join.com/companies/marador) |  |
 | Marantec Group | softgarden | [marantec-group.softgarden.io/de/vacancies](https://marantec-group.softgarden.io/de/vacancies) |  |
 | Maredo | join | [join.com/companies/maredo](https://join.com/companies/maredo) |  |
@@ -2265,12 +2400,15 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Marsh Germany | phenom | [careers.marsh.com/global/en/search-results?keywords=Werkstud](https://careers.marsh.com/global/en/search-results?keywords=Werkstudent) |  |
 | Marshmallow | ashby | [jobs.ashbyhq.com/marshmallow](https://jobs.ashbyhq.com/marshmallow) |  |
 | marswalk | join | [join.com/companies/marswalk](https://join.com/companies/marswalk) |  |
+| Martin Technology GmbH | join | [join.com/companies/martintechnology](https://join.com/companies/martintechnology) |  |
 | Marvel Fusion | greenhouse | [job-boards.greenhouse.io/marvelfusion](https://job-boards.greenhouse.io/marvelfusion) |  |
+| Maschinenraum | recruitee | [maschinenraum.recruitee.com](https://maschinenraum.recruitee.com) |  |
 | Master of Business Development (MBD) @ Hochschule Hannover | join | [join.com/companies/muvn](https://join.com/companies/muvn) |  |
 | Mastercard | workday | [mastercard.wd1.myworkdayjobs.com/CorporateCareers](https://mastercard.wd1.myworkdayjobs.com/CorporateCareers) |  |
 | Match Group | lever | [jobs.lever.co/matchgroup](https://jobs.lever.co/matchgroup) |  |
 | Matera | recruitee | [matera.recruitee.com](https://matera.recruitee.com) |  |
 | MATHEUS Industrie-Automation GmbH | personio | [matheus.jobs.personio.de](https://matheus.jobs.personio.de) |  |
+| Mathrix | recruitee | [mathrix.recruitee.com](https://mathrix.recruitee.com) |  |
 | Matrix42 | personio | [matrix42.jobs.personio.com](https://matrix42.jobs.personio.com) |  |
 | MatX | ashby | [jobs.ashbyhq.com/matx](https://jobs.ashbyhq.com/matx) |  |
 | Maven | greenhouse | [job-boards.greenhouse.io/mavensecuritiesholdingltd](https://job-boards.greenhouse.io/mavensecuritiesholdingltd) |  |
@@ -2297,6 +2435,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | medermis clinics GmbH | personio | [medermis-clinics-gmbh.jobs.personio.de](https://medermis-clinics-gmbh.jobs.personio.de) |  |
 | MEDIA BROADCAST GmbH | softgarden | [media-broadcast.softgarden.io/de/vacancies](https://media-broadcast.softgarden.io/de/vacancies) |  |
 | MediaMarktSaturn | html | [careers.mediamarktsaturn.com/MediaMarktSaturn/search/?q=Werk](https://careers.mediamarktsaturn.com/MediaMarktSaturn/search/?q=Werkstudent&sortColumn=referencedate&sortDirection=desc) |  |
+| Median Technologies | recruitee | [mediantechnologies.recruitee.com](https://mediantechnologies.recruitee.com) |  |
 | Mediaplus Gruppe | softgarden | [mediaplus.softgarden.io/de/vacancies](https://mediaplus.softgarden.io/de/vacancies) |  |
 | Mediascale GmbH & Co. KG | softgarden | [mediascale.softgarden.io/de/vacancies](https://mediascale.softgarden.io/de/vacancies) |  |
 | medic assist | join | [join.com/companies/medicassist](https://join.com/companies/medicassist) |  |
@@ -2360,9 +2499,11 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Miele | html | [karriere.miele.de/search](https://karriere.miele.de/search) |  |
 | Miep B.V. | recruitee | [miepbv.recruitee.com](https://miepbv.recruitee.com) |  |
 | Mijndomein | recruitee | [mijndomein.recruitee.com](https://mijndomein.recruitee.com) |  |
+| MILES Mobility | join | [join.com/companies/miles-mobility](https://join.com/companies/miles-mobility) |  |
 | Mill | greenhouse | [job-boards.greenhouse.io/mill](https://job-boards.greenhouse.io/mill) |  |
 | Miller & Meier Consulting | personio | [millerundmeier.jobs.personio.de](https://millerundmeier.jobs.personio.de) |  |
 | Miltenyi Biotec | smartrecruiters | [jobs.smartrecruiters.com/MiltenyiBiotec1](https://jobs.smartrecruiters.com/MiltenyiBiotec1) |  |
+| Mimica | ashby | [jobs.ashbyhq.com/mimica](https://jobs.ashbyhq.com/mimica) |  |
 | Mindpeak | ashby | [jobs.ashbyhq.com/mindpeak](https://jobs.ashbyhq.com/mindpeak) |  |
 | mindsquare | greenhouse | [job-boards.greenhouse.io/mindsquareag](https://job-boards.greenhouse.io/mindsquareag) |  |
 | Minihaus München | softgarden | [minihaus-muenchen.softgarden.io/de/vacancies](https://minihaus-muenchen.softgarden.io/de/vacancies) |  |
@@ -2385,6 +2526,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | ML6 | rss | [ml6.teamtailor.com/jobs.rss](https://ml6.teamtailor.com/jobs.rss) |  |
 | MLS Safety GmbH - ein Unternehmen der HABERKORN Gruppe | dvinci | [haberkorn.dvinci-hr.com](https://haberkorn.dvinci-hr.com) |  |
 | MOBEX GmbH & Co. KG | personio | [mobex.jobs.personio.de](https://mobex.jobs.personio.de) |  |
+| MOBIAPPS | recruitee | [mobiapps.recruitee.com](https://mobiapps.recruitee.com) |  |
 | MobiLab Solutions | personio | [mobilab-solutions-gmbh.jobs.personio.de](https://mobilab-solutions-gmbh.jobs.personio.de) |  |
 | Moby Digg GmbH | join | [join.com/companies/mobydigg](https://join.com/companies/mobydigg) |  |
 | Modal | ashby | [jobs.ashbyhq.com/modal](https://jobs.ashbyhq.com/modal) |  |
@@ -2402,6 +2544,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | MONTANA | personio | [montana.jobs.personio.de](https://montana.jobs.personio.de) |  |
 | Montessori-Pädagogik Erlangen e.V. | rss | [montessori-erlangen.teamtailor.com/jobs.rss](https://montessori-erlangen.teamtailor.com/jobs.rss) |  |
 | Montu Uk | ashby | [jobs.ashbyhq.com/montu-uk](https://jobs.ashbyhq.com/montu-uk) |  |
+| Monumental | ashby | [jobs.ashbyhq.com/monumental](https://jobs.ashbyhq.com/monumental) |  |
 | Monzo | greenhouse | [job-boards.greenhouse.io/monzo](https://job-boards.greenhouse.io/monzo) |  |
 | Monzoreferrals | greenhouse | [job-boards.greenhouse.io/monzoreferrals](https://job-boards.greenhouse.io/monzoreferrals) |  |
 | Moog Germany | workday | [moog.wd5.myworkdayjobs.com/de-DE/MOOG_External_Career_Site](https://moog.wd5.myworkdayjobs.com/de-DE/MOOG_External_Career_Site) |  |
@@ -2412,9 +2555,11 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Moss | ashby | [jobs.ashbyhq.com/moss](https://jobs.ashbyhq.com/moss) |  |
 | moss robotics | ashby | [jobs.ashbyhq.com/mossrobotics](https://jobs.ashbyhq.com/mossrobotics) |  |
 | Motel One | smartrecruiters | [jobs.smartrecruiters.com/MotelOne](https://jobs.smartrecruiters.com/MotelOne) |  |
+| MotionMiners GmbH | join | [join.com/companies/motionminers](https://join.com/companies/motionminers) |  |
 | Motorway | ashby | [jobs.ashbyhq.com/motorway](https://jobs.ashbyhq.com/motorway) |  |
 | Movares | recruitee | [movares.recruitee.com](https://movares.recruitee.com) |  |
 | Movianto Deutschland | personio | [movianto.jobs.personio.de](https://movianto.jobs.personio.de) |  |
+| Moyn Media GmbH | join | [join.com/companies/moyn-media](https://join.com/companies/moyn-media) |  |
 | Mozilla | greenhouse | [job-boards.greenhouse.io/mozilla](https://job-boards.greenhouse.io/mozilla) |  |
 | Mplus Germany | softgarden | [invitel-unternehmensgruppe.softgarden.io/de/vacancies](https://invitel-unternehmensgruppe.softgarden.io/de/vacancies) |  |
 | MR MARVIS | rss | [mrmarvis.teamtailor.com/jobs.rss](https://mrmarvis.teamtailor.com/jobs.rss) |  |
@@ -2456,6 +2601,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Müller Fleisch GmbH | softgarden | [mueller-fleisch.career.softgarden.de](https://mueller-fleisch.career.softgarden.de) |  |
 | N-iX | greenhouse | [job-boards.greenhouse.io/nix](https://job-boards.greenhouse.io/nix) |  |
 | N26 | greenhouse | [job-boards.greenhouse.io/n26](https://job-boards.greenhouse.io/n26) |  |
+| N2JSoft | recruitee | [n2jsoft.recruitee.com](https://n2jsoft.recruitee.com) |  |
 | n8n | ashby | [jobs.ashbyhq.com/n8n](https://jobs.ashbyhq.com/n8n) |  |
 | Nabla | ashby | [jobs.ashbyhq.com/nabla](https://jobs.ashbyhq.com/nabla) |  |
 | NAGASE Europe | personio | [nagase-europa-gmbh.jobs.personio.de](https://nagase-europa-gmbh.jobs.personio.de) |  |
@@ -2464,6 +2610,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Natera | greenhouse | [job-boards.greenhouse.io/natera](https://job-boards.greenhouse.io/natera) |  |
 | National Information Solutions Cooperative (NISC) | greenhouse | [job-boards.greenhouse.io/nisc](https://job-boards.greenhouse.io/nisc) |  |
 | Natixis in Portugal | smartrecruiters | [jobs.smartrecruiters.com/NatixisInPortugal](https://jobs.smartrecruiters.com/NatixisInPortugal) |  |
+| Naturbummler GmbH | join | [join.com/companies/naturbummler](https://join.com/companies/naturbummler) |  |
 | Natuvion GmbH | recruitee | [natuvion.recruitee.com](https://natuvion.recruitee.com) |  |
 | Naue Group | softgarden | [naue.softgarden.io/de/vacancies](https://naue.softgarden.io/de/vacancies) |  |
 | NAVAX Software | personio | [navax-software.jobs.personio.de](https://navax-software.jobs.personio.de) |  |
@@ -2471,6 +2618,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | NCC | join | [join.com/companies/ncc](https://join.com/companies/ncc) |  |
 | nCino Early Talent | greenhouse | [job-boards.greenhouse.io/ncinoearlytalent](https://job-boards.greenhouse.io/ncinoearlytalent) |  |
 | Neara | ashby | [jobs.ashbyhq.com/neara](https://jobs.ashbyhq.com/neara) |  |
+| nearform | greenhouse | [job-boards.greenhouse.io/nearform](https://job-boards.greenhouse.io/nearform) |  |
 | Nebius | greenhouse | [job-boards.greenhouse.io/nebius](https://job-boards.greenhouse.io/nebius) |  |
 | Nect | softgarden | [nect.softgarden.io/de/vacancies](https://nect.softgarden.io/de/vacancies) |  |
 | Neko Health | ashby | [jobs.ashbyhq.com/neko-health](https://jobs.ashbyhq.com/neko-health) |  |
@@ -2494,6 +2642,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | NETGEAR | ashby | [jobs.ashbyhq.com/netgear](https://jobs.ashbyhq.com/netgear) |  |
 | Netic | ashby | [jobs.ashbyhq.com/netic](https://jobs.ashbyhq.com/netic) |  |
 | Netlight | lever | [jobs.lever.co/netlight](https://jobs.lever.co/netlight) |  |
+| netTrek GmbH & Co. KG | join | [join.com/companies/nettrek](https://join.com/companies/nettrek) |  |
 | Networkoptix | greenhouse | [job-boards.greenhouse.io/networkoptix](https://job-boards.greenhouse.io/networkoptix) |  |
 | Netzlink Informationstechnik GmbH | personio | [netzlink.jobs.personio.de](https://netzlink.jobs.personio.de) |  |
 | NETZSCH | smartrecruiters | [jobs.smartrecruiters.com/NETZSCHGroup](https://jobs.smartrecruiters.com/NETZSCHGroup) |  |
@@ -2513,6 +2662,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | New-slot Recrutement | smartrecruiters | [jobs.smartrecruiters.com/NewslotRecrutement](https://jobs.smartrecruiters.com/NewslotRecrutement) |  |
 | NewTec GmbH | softgarden | [newtec.softgarden.io/de/vacancies](https://newtec.softgarden.io/de/vacancies) |  |
 | Nex | greenhouse | [job-boards.greenhouse.io/nex](https://job-boards.greenhouse.io/nex) |  |
+| Nexgencloud | greenhouse | [job-boards.greenhouse.io/nexgencloud](https://job-boards.greenhouse.io/nexgencloud) |  |
 | Nexia GmbH | personio | [nexia.jobs.personio.de](https://nexia.jobs.personio.de) |  |
 | Nexity | smartrecruiters | [jobs.smartrecruiters.com/Nexity](https://jobs.smartrecruiters.com/Nexity) |  |
 | Nexla | greenhouse | [job-boards.greenhouse.io/nexla](https://job-boards.greenhouse.io/nexla) |  |
@@ -2547,6 +2697,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Noble Machines, Inc | greenhouse | [job-boards.greenhouse.io/undercontrolroboticsinc](https://job-boards.greenhouse.io/undercontrolroboticsinc) |  |
 | Node Energy | personio | [node-energy.jobs.personio.de](https://node-energy.jobs.personio.de) |  |
 | Nokia | oracle | [fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateEx](https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs) |  |
+| Nomios | recruitee | [nomios.recruitee.com](https://nomios.recruitee.com) |  |
 | nonplusultra | personio | [nonplusultra.jobs.personio.de](https://nonplusultra.jobs.personio.de) |  |
 | Nooks | ashby | [jobs.ashbyhq.com/nooks](https://jobs.ashbyhq.com/nooks) |  |
 | Nord Security | ashby | [jobs.ashbyhq.com/nord-security](https://jobs.ashbyhq.com/nord-security) |  |
@@ -2558,6 +2709,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | NorSea Wind | workday | [wilhelmsen.wd3.myworkdayjobs.com/Norsea_Norway](https://wilhelmsen.wd3.myworkdayjobs.com/Norsea_Norway) |  |
 | Northspyre | greenhouse | [job-boards.greenhouse.io/northspyre](https://job-boards.greenhouse.io/northspyre) |  |
 | Notion | ashby | [jobs.ashbyhq.com/notion](https://jobs.ashbyhq.com/notion) |  |
+| Nous | ashby | [jobs.ashbyhq.com/nous](https://jobs.ashbyhq.com/nous) |  |
 | Nouvelle Garde | rss | [nouvellegarde.teamtailor.com/jobs.rss](https://nouvellegarde.teamtailor.com/jobs.rss) |  |
 | Nova Talent | ashby | [jobs.ashbyhq.com/nova-talent](https://jobs.ashbyhq.com/nova-talent) |  |
 | Novartis | workday | [novartis.wd3.myworkdayjobs.com/Novartis_Careers](https://novartis.wd3.myworkdayjobs.com/Novartis_Careers) |  |
@@ -2578,6 +2730,8 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Numberly | smartrecruiters | [jobs.smartrecruiters.com/Numberly](https://jobs.smartrecruiters.com/Numberly) |  |
 | NVBW | personio | [nvbw-mbh.jobs.personio.de](https://nvbw-mbh.jobs.personio.de) |  |
 | NVIDIA | workday | [nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite) |  |
+| NVISO | join | [join.com/companies/nviso](https://join.com/companies/nviso) |  |
+| NXT Hero GmbH | join | [join.com/companies/nxt-hero](https://join.com/companies/nxt-hero) |  |
 | Nyala | personio | [nyala.jobs.personio.de](https://nyala.jobs.personio.de) |  |
 | Nytida | rss | [nytida.teamtailor.com/jobs.rss](https://nytida.teamtailor.com/jobs.rss) |  |
 | OBJECTS Manufacturing | join | [join.com/companies/objectsmanufacturing](https://join.com/companies/objectsmanufacturing) |  |
@@ -2622,11 +2776,13 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | OMR | personio | [ramp106-gmbh.jobs.personio.de](https://ramp106-gmbh.jobs.personio.de) |  |
 | Onapsis | greenhouse | [job-boards.greenhouse.io/onapsis](https://job-boards.greenhouse.io/onapsis) |  |
 | One Data | personio | [one-data.jobs.personio.de](https://one-data.jobs.personio.de) |  |
+| Onebrief | ashby | [jobs.ashbyhq.com/onebrief](https://jobs.ashbyhq.com/onebrief) |  |
 | OneImaging | greenhouse | [job-boards.greenhouse.io/oneimaging](https://job-boards.greenhouse.io/oneimaging) |  |
 | oneLOG GmbH | join | [join.com/companies/onelog](https://join.com/companies/onelog) |  |
 | OneSpan | greenhouse | [job-boards.greenhouse.io/onespan](https://job-boards.greenhouse.io/onespan) |  |
 | ONESTOPTRANSFORMATION AG | recruitee | [onestoptransformation.recruitee.com](https://onestoptransformation.recruitee.com) |  |
 | OneTrust | greenhouse | [job-boards.greenhouse.io/onetrust](https://job-boards.greenhouse.io/onetrust) |  |
+| Onhires | ashby | [jobs.ashbyhq.com/onhires](https://jobs.ashbyhq.com/onhires) |  |
 | ONIQ | personio | [oniq.jobs.personio.com](https://oniq.jobs.personio.com) |  |
 | Onni | rss | [onni.teamtailor.com/jobs.rss](https://onni.teamtailor.com/jobs.rss) |  |
 | Ons Tweede Thuis | recruitee | [onstweedethuis.recruitee.com](https://onstweedethuis.recruitee.com) |  |
@@ -2642,11 +2798,13 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Opera | rss | [operanorway.teamtailor.com/jobs](https://operanorway.teamtailor.com/jobs) |  |
 | operational services GmbH & Co. KG | onlyfy | [operational-services-gmbh-co-kg.onlyfy.jobs](https://operational-services-gmbh-co-kg.onlyfy.jobs) |  |
 | OppFi | greenhouse | [job-boards.greenhouse.io/opploans](https://job-boards.greenhouse.io/opploans) |  |
+| opswat | greenhouse | [job-boards.greenhouse.io/opswat](https://job-boards.greenhouse.io/opswat) |  |
 | Optics11 | recruitee | [optics11.recruitee.com](https://optics11.recruitee.com) |  |
 | Optimal HR | workable | [apply.workable.com/optimal-hr](https://apply.workable.com/optimal-hr) |  |
 | Optimizely | smartrecruiters | [jobs.smartrecruiters.com/Optimizely](https://jobs.smartrecruiters.com/Optimizely) |  |
 | optimum GmbH | ashby | [jobs.ashbyhq.com/optimum](https://jobs.ashbyhq.com/optimum) |  |
 | Options Technology | ashby | [jobs.ashbyhq.com/options-it](https://jobs.ashbyhq.com/options-it) |  |
+| Optro | ashby | [jobs.ashbyhq.com/optro](https://jobs.ashbyhq.com/optro) |  |
 | Oracle | oracle | [eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sit](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/jobs) |  |
 | ORAFOL | rss | [careers.orafol.com/search/?q=Werkstudent](https://careers.orafol.com/search/?q=Werkstudent) |  |
 | Orakl Oncology | ashby | [jobs.ashbyhq.com/orakloncology](https://jobs.ashbyhq.com/orakloncology) |  |
@@ -2670,10 +2828,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Oura | greenhouse | [job-boards.greenhouse.io/oura](https://job-boards.greenhouse.io/oura) |  |
 | Outdooractive | personio | [outdooractive.jobs.personio.de](https://outdooractive.jobs.personio.de) |  |
 | Outpost Technologies | ashby | [jobs.ashbyhq.com/outpostnow](https://jobs.ashbyhq.com/outpostnow) |  |
+| Outset | ashby | [jobs.ashbyhq.com/outset](https://jobs.ashbyhq.com/outset) |  |
 | Outsight | lever | [jobs.lever.co/outsight](https://jobs.lever.co/outsight) |  |
 | Oviva | ashby | [jobs.ashbyhq.com/oviva](https://jobs.ashbyhq.com/oviva) |  |
 | Ovrsea | lever | [jobs.lever.co/foresea-technologies](https://jobs.lever.co/foresea-technologies) |  |
 | Owkin | ashby | [jobs.ashbyhq.com/owkin](https://jobs.ashbyhq.com/owkin) |  |
+| Oxford PV Germany GmbH | join | [join.com/companies/oxfordpv](https://join.com/companies/oxfordpv) |  |
 | OXG Glasfaser GmbH | personio | [oxg.jobs.personio.de](https://oxg.jobs.personio.de) |  |
 | Oyster® | ashby | [jobs.ashbyhq.com/oyster](https://jobs.ashbyhq.com/oyster) |  |
 | P1 Travel | recruitee | [p1travel.recruitee.com](https://p1travel.recruitee.com) |  |
@@ -2696,6 +2856,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Panteia Bv | smartrecruiters | [jobs.smartrecruiters.com/PanteiaBv](https://jobs.smartrecruiters.com/PanteiaBv) |  |
 | papperts GmbH | recruitee | [papperts.recruitee.com](https://papperts.recruitee.com) |  |
 | Paradigma Digital | personio | [paradigmadigital.jobs.personio.de](https://paradigmadigital.jobs.personio.de) |  |
+| Paragon Partners GmbH | recruitee | [paragonpartners.recruitee.com](https://paragonpartners.recruitee.com) |  |
 | Parallel | recruitee | [parallel.recruitee.com](https://parallel.recruitee.com) |  |
 | Parallel Wireless | lever | [jobs.lever.co/parallelwireless](https://jobs.lever.co/parallelwireless) |  |
 | Parasail | ashby | [jobs.ashbyhq.com/parasail](https://jobs.ashbyhq.com/parasail) |  |
@@ -2713,6 +2874,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Patreon | ashby | [jobs.ashbyhq.com/patreon](https://jobs.ashbyhq.com/patreon) |  |
 | Patrianna | ashby | [jobs.ashbyhq.com/patrianna](https://jobs.ashbyhq.com/patrianna) |  |
 | Patronus | ashby | [jobs.ashbyhq.com/patronus](https://jobs.ashbyhq.com/patronus) |  |
+| Patsnap | recruitee | [patsnap.recruitee.com](https://patsnap.recruitee.com) |  |
 | PAUL Tech AG | join | [join.com/companies/paul-tech](https://join.com/companies/paul-tech) |  |
 | Paul-Gerhardt-Werk e.V. | softgarden | [paul-gerhardt-werk-offenburg.softgarden.io/de/vacancies](https://paul-gerhardt-werk-offenburg.softgarden.io/de/vacancies) |  |
 | payever | smartrecruiters | [jobs.smartrecruiters.com/Payever](https://jobs.smartrecruiters.com/Payever) |  |
@@ -2720,18 +2882,22 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Payflows | recruitee | [payflows.recruitee.com](https://payflows.recruitee.com) |  |
 | Payment Service | personio | [haenjes-gruppe.jobs.personio.de](https://haenjes-gruppe.jobs.personio.de) |  |
 | Payplug | rss | [payplug.teamtailor.com/jobs.rss](https://payplug.teamtailor.com/jobs.rss) |  |
+| Payward | ashby | [jobs.ashbyhq.com/payward](https://jobs.ashbyhq.com/payward) |  |
 | PcComponentes | rss | [pccomponentes.teamtailor.com/jobs.rss](https://pccomponentes.teamtailor.com/jobs.rss) |  |
+| PCI EXPERTS | join | [join.com/companies/pci-experts](https://join.com/companies/pci-experts) |  |
 | pco GmbH | personio | [pco-online.jobs.personio.de](https://pco-online.jobs.personio.de) |  |
 | PCS Systemtechnik | personio | [pcs-systemtechnik-gmbh.jobs.personio.de](https://pcs-systemtechnik-gmbh.jobs.personio.de) |  |
 | pd digital | recruitee | [pdkarriere.recruitee.com](https://pdkarriere.recruitee.com) |  |
 | PDV Systems | softgarden | [pdvgmbh.softgarden.io/de/vacancies](https://pdvgmbh.softgarden.io/de/vacancies) |  |
 | PEAC Finance | onlyfy | [peacfinance.onlyfy.jobs/de?page=1](https://peacfinance.onlyfy.jobs/de?page=1) |  |
 | Peak Ace AG | personio | [peakace.jobs.personio.de](https://peakace.jobs.personio.de) |  |
+| Peakora | join | [join.com/companies/peakora](https://join.com/companies/peakora) |  |
 | PEAKPLAN | personio | [memodo-gmbh.jobs.personio.de](https://memodo-gmbh.jobs.personio.de) |  |
 | Pebl | ashby | [jobs.ashbyhq.com/pebl](https://jobs.ashbyhq.com/pebl) |  |
 | Peec AI | ashby | [jobs.ashbyhq.com/peec](https://jobs.ashbyhq.com/peec) |  |
 | Pelico | ashby | [jobs.ashbyhq.com/pelico](https://jobs.ashbyhq.com/pelico) |  |
 | Peloton | greenhouse | [job-boards.greenhouse.io/peloton](https://job-boards.greenhouse.io/peloton) |  |
+| pendo | greenhouse | [job-boards.greenhouse.io/pendo](https://job-boards.greenhouse.io/pendo) |  |
 | Pennylane | ashby | [jobs.ashbyhq.com/pennylane](https://jobs.ashbyhq.com/pennylane) |  |
 | Penta | personio | [penta.jobs.personio.de](https://penta.jobs.personio.de) |  |
 | Penumbra | lever | [jobs.lever.co/penumbrainc](https://jobs.lever.co/penumbrainc) |  |
@@ -2739,6 +2905,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Pepco Deutschland | personio | [pepco.jobs.personio.de](https://pepco.jobs.personio.de) |  |
 | Per Scholas | greenhouse | [job-boards.greenhouse.io/perscholashires](https://job-boards.greenhouse.io/perscholashires) |  |
 | PerfectServe | greenhouse | [job-boards.greenhouse.io/perfectserve](https://job-boards.greenhouse.io/perfectserve) |  |
+| Pergolux | ashby | [jobs.ashbyhq.com/pergolux](https://jobs.ashbyhq.com/pergolux) |  |
 | PERI 3D Construction | rss | [jobs.peri.com/search/?q=Werkstudent](https://jobs.peri.com/search/?q=Werkstudent) |  |
 | Perk | ashby | [jobs.ashbyhq.com/perk](https://jobs.ashbyhq.com/perk) |  |
 | Perplexity | ashby | [jobs.ashbyhq.com/perplexity](https://jobs.ashbyhq.com/perplexity) |  |
@@ -2752,10 +2919,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Peter Pane Burgergrill & Bar | softgarden | [peterpane.softgarden.io/de/vacancies](https://peterpane.softgarden.io/de/vacancies) |  |
 | Peter Park | personio | [peter-park.jobs.personio.de](https://peter-park.jobs.personio.de) |  |
 | Pets Nature Gmbh | join | [join.com/companies/petsnature](https://join.com/companies/petsnature) |  |
+| PEXIN | recruitee | [pexin.recruitee.com](https://pexin.recruitee.com) |  |
 | Pfannenberg | softgarden | [pfannenberg.softgarden.io/de/vacancies](https://pfannenberg.softgarden.io/de/vacancies) |  |
 | Pflegedienst Kremer GmbH | recruitee | [pflegedienstkremer.recruitee.com](https://pflegedienstkremer.recruitee.com) |  |
 | Pflegedienst Meyer & Kratzsch | softgarden | [meyer-und-kratzsch.softgarden.io/de/vacancies](https://meyer-und-kratzsch.softgarden.io/de/vacancies) |  |
 | Pflegehelden | join | [join.com/companies/pflegehelden](https://join.com/companies/pflegehelden) |  |
+| Pflegia | join | [join.com/companies/pflegia](https://join.com/companies/pflegia) |  |
 | Pflegix | personio | [pflegix.jobs.personio.de](https://pflegix.jobs.personio.de) |  |
 | Phaidra | greenhouse | [job-boards.greenhouse.io/phaidra](https://job-boards.greenhouse.io/phaidra) |  |
 | Phamily | greenhouse | [job-boards.greenhouse.io/jobsatphamily](https://job-boards.greenhouse.io/jobsatphamily) |  |
@@ -2781,6 +2950,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Ping Identity | greenhouse | [job-boards.greenhouse.io/pingidentity](https://job-boards.greenhouse.io/pingidentity) |  |
 | Pinterest | greenhouse | [job-boards.greenhouse.io/pinterest](https://job-boards.greenhouse.io/pinterest) |  |
 | Pius-Hospital Oldenburg | softgarden | [pius-hospital.softgarden.io/de/vacancies](https://pius-hospital.softgarden.io/de/vacancies) |  |
+| PIXALIONE | recruitee | [pixalione.recruitee.com](https://pixalione.recruitee.com) |  |
 | Pixida Group | join | [join.com/companies/pixida](https://join.com/companies/pixida) |  |
 | Placemakr | lever | [jobs.lever.co/placemakr](https://jobs.lever.co/placemakr) |  |
 | Placetel | join | [join.com/companies/placetel](https://join.com/companies/placetel) |  |
@@ -2805,14 +2975,18 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | PlayStation Global | greenhouse | [job-boards.greenhouse.io/sonyinteractiveentertainmentglobal](https://job-boards.greenhouse.io/sonyinteractiveentertainmentglobal) |  |
 | Playtech | smartrecruiters | [jobs.smartrecruiters.com/Playtech](https://jobs.smartrecruiters.com/Playtech) |  |
 | Pleil | personio | [pleil-gmbh.jobs.personio.de](https://pleil-gmbh.jobs.personio.de) |  |
+| Plentific | ashby | [jobs.ashbyhq.com/plentific](https://jobs.ashbyhq.com/plentific) |  |
 | Pleo | ashby | [jobs.ashbyhq.com/pleo](https://jobs.ashbyhq.com/pleo) |  |
 | Pliant | ashby | [jobs.ashbyhq.com/pliant](https://jobs.ashbyhq.com/pliant) |  |
 | PLS | greenhouse | [job-boards.greenhouse.io/plscareers](https://job-boards.greenhouse.io/plscareers) |  |
+| PluginEnergy GmbH | join | [join.com/companies/pluginenergy](https://join.com/companies/pluginenergy) |  |
 | pme Familienservice GmbH Zentrale | softgarden | [familienservice.softgarden.io/de/vacancies](https://familienservice.softgarden.io/de/vacancies) |  |
+| Pmmalliance | ashby | [jobs.ashbyhq.com/pmmalliance](https://jobs.ashbyhq.com/pmmalliance) |  |
 | PMMG Group | personio | [pmgholding.jobs.personio.de](https://pmgholding.jobs.personio.de) |  |
 | PMX GmbH | personio | [pmx.jobs.personio.de](https://pmx.jobs.personio.de) |  |
 | Pocket (YC W26) | ashby | [jobs.ashbyhq.com/pocket](https://jobs.ashbyhq.com/pocket) |  |
 | Podium | greenhouse | [job-boards.greenhouse.io/podium81](https://job-boards.greenhouse.io/podium81) |  |
+| Point One Navigation | ashby | [jobs.ashbyhq.com/point-one-navigation](https://jobs.ashbyhq.com/point-one-navigation) |  |
 | Point72 | greenhouse | [job-boards.greenhouse.io/point72](https://job-boards.greenhouse.io/point72) |  |
 | Poki | ashby | [jobs.ashbyhq.com/poki](https://jobs.ashbyhq.com/poki) |  |
 | Polaroid | ashby | [jobs.ashbyhq.com/polaroid](https://jobs.ashbyhq.com/polaroid) |  |
@@ -2824,6 +2998,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Poolside | ashby | [jobs.ashbyhq.com/poolside](https://jobs.ashbyhq.com/poolside) |  |
 | Porkkana ja Keppi Oy | rss | [porkkanajakeppioy.teamtailor.com/jobs.rss](https://porkkanajakeppioy.teamtailor.com/jobs.rss) |  |
 | Porsche | beesite | [jobs.porsche.com](https://jobs.porsche.com) |  |
+| Portalp | recruitee | [portalp.recruitee.com](https://portalp.recruitee.com) |  |
 | Postbank | workday | [db.wd3.myworkdayjobs.com/de-DE/PBWebsite](https://db.wd3.myworkdayjobs.com/de-DE/PBWebsite) |  |
 | Postscript | greenhouse | [job-boards.greenhouse.io/postscript](https://job-boards.greenhouse.io/postscript) |  |
 | Powens Group | rss | [powens.teamtailor.com/jobs.rss](https://powens.teamtailor.com/jobs.rss) |  |
@@ -2836,6 +3011,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Pragmatike | ashby | [jobs.ashbyhq.com/pragmatike](https://jobs.ashbyhq.com/pragmatike) |  |
 | Praktikertjänst | rss | [praktikertjanst.teamtailor.com/jobs.rss](https://praktikertjanst.teamtailor.com/jobs.rss) |  |
 | Praxiseins | ashby | [jobs.ashbyhq.com/praxiseins](https://jobs.ashbyhq.com/praxiseins) |  |
+| Precisionmedicinegroup | greenhouse | [job-boards.greenhouse.io/precisionmedicinegroup](https://job-boards.greenhouse.io/precisionmedicinegroup) |  |
 | PredictX | lever | [jobs.lever.co/pibenchmark](https://jobs.lever.co/pibenchmark) |  |
 | Predium | join | [join.com/companies/predium](https://join.com/companies/predium) |  |
 | Prelude | ashby | [jobs.ashbyhq.com/prelude](https://jobs.ashbyhq.com/prelude) |  |
@@ -2844,6 +3020,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | PrepayPower | greenhouse | [job-boards.greenhouse.io/prepaypower](https://job-boards.greenhouse.io/prepaypower) |  |
 | Preply | ashby | [jobs.ashbyhq.com/preply](https://jobs.ashbyhq.com/preply) |  |
 | Prestinfo Maintenance | join | [join.com/companies/prestinfo-maintenance](https://join.com/companies/prestinfo-maintenance) |  |
+| prettyTELCO GmbH | join | [join.com/companies/prettytelco](https://join.com/companies/prettytelco) |  |
 | Prevas | rss | [prevas.teamtailor.com/jobs.rss](https://prevas.teamtailor.com/jobs.rss) |  |
 | Prewave | personio | [prewave.jobs.personio.de](https://prewave.jobs.personio.de) |  |
 | Prijsvrij Vakanties | recruitee | [prijsvrijvakanties.recruitee.com](https://prijsvrijvakanties.recruitee.com) |  |
@@ -2854,6 +3031,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Prisma | recruitee | [prisma.recruitee.com](https://prisma.recruitee.com) |  |
 | PRISMA European Capacity Platform | greenhouse | [job-boards.greenhouse.io/prisma6](https://job-boards.greenhouse.io/prisma6) |  |
 | Prisma Media | rss | [prismamedia.teamtailor.com/jobs.rss](https://prismamedia.teamtailor.com/jobs.rss) |  |
+| Priva | recruitee | [priva.recruitee.com](https://priva.recruitee.com) |  |
 | pro-micron GmbH | workday | [sandvik.wd3.myworkdayjobs.com/de-DE/sandvik-jobs](https://sandvik.wd3.myworkdayjobs.com/de-DE/sandvik-jobs) |  |
 | ProChema GmbH | join | [join.com/companies/prochema](https://join.com/companies/prochema) |  |
 | ProCom Automation | personio | [procom-automation.jobs.personio.de](https://procom-automation.jobs.personio.de) |  |
@@ -2868,6 +3046,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | PROLOGA GmbH | personio | [prologa-1.jobs.personio.de](https://prologa-1.jobs.personio.de) |  |
 | proLogistik GmbH | personio | [prologistik-group.jobs.personio.de](https://prologistik-group.jobs.personio.de) |  |
 | PROMOS consult | personio | [promos-consult-gmbh.jobs.personio.de](https://promos-consult-gmbh.jobs.personio.de) |  |
+| promosie GmbH | join | [join.com/companies/promosie](https://join.com/companies/promosie) |  |
 | Propelling Tech | rss | [propellingtech.teamtailor.com/jobs.rss](https://propellingtech.teamtailor.com/jobs.rss) |  |
 | PROPHESEE | rss | [prophesee.teamtailor.com/jobs.rss](https://prophesee.teamtailor.com/jobs.rss) |  |
 | PROS Germany | workday | [pros.wd5.myworkdayjobs.com/PROS_Careers](https://pros.wd5.myworkdayjobs.com/PROS_Careers) |  |
@@ -2897,6 +3076,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | PureLink GmbH | join | [join.com/companies/purelink](https://join.com/companies/purelink) |  |
 | Putsch GmbH & Co. KG | softgarden | [deputsch.career.softgarden.de](https://deputsch.career.softgarden.de) |  |
 | Puuilo | rss | [puuilo.teamtailor.com/jobs.rss](https://puuilo.teamtailor.com/jobs.rss) |  |
+| Puur Data | recruitee | [puurdata.recruitee.com](https://puurdata.recruitee.com) |  |
 | PVcase | recruitee | [pvcase.recruitee.com](https://pvcase.recruitee.com) |  |
 | PVH | phenom | [careers.pvh.com/de/de/search-results?keywords=Werkstudent](https://careers.pvh.com/de/de/search-results?keywords=Werkstudent) |  |
 | PwC Germany | phenom | [jobs.pwc.de/de/en/search-results?keywords=Werkstudent](https://jobs.pwc.de/de/en/search-results?keywords=Werkstudent) |  |
@@ -2914,6 +3094,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | qnips | personio | [menio.jobs.personio.de](https://menio.jobs.personio.de) |  |
 | Qonto | ashby | [jobs.ashbyhq.com/qonto](https://jobs.ashbyhq.com/qonto) |  |
 | Qplix | personio | [qplix.jobs.personio.com](https://qplix.jobs.personio.com) |  |
+| Quaker Houghton | join | [join.com/companies/quakerhoughton](https://join.com/companies/quakerhoughton) |  |
 | Qualified Health PBC | ashby | [jobs.ashbyhq.com/qualified-health-pbc](https://jobs.ashbyhq.com/qualified-health-pbc) |  |
 | Qualio | greenhouse | [job-boards.greenhouse.io/qualio](https://job-boards.greenhouse.io/qualio) |  |
 | QualityMinds GmbH | join | [join.com/companies/qualityminds](https://join.com/companies/qualityminds) |  |
@@ -2940,6 +3121,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | RACCORDS ET PLASTIQUES NICOLL | workday | [aliaxis.wd3.myworkdayjobs.com/Aliaxis_EMEA](https://aliaxis.wd3.myworkdayjobs.com/Aliaxis_EMEA) |  |
 | Rackner | greenhouse | [job-boards.greenhouse.io/rackner](https://job-boards.greenhouse.io/rackner) |  |
 | Radian Arc | greenhouse | [job-boards.greenhouse.io/radianarc](https://job-boards.greenhouse.io/radianarc) |  |
+| Radiant | ashby | [jobs.ashbyhq.com/radiant](https://jobs.ashbyhq.com/radiant) |  |
 | Radio P.O.S. | join | [join.com/companies/radio-pos](https://join.com/companies/radio-pos) |  |
 | Radisson Hotel Group | smartrecruiters | [jobs.smartrecruiters.com/RHG](https://jobs.smartrecruiters.com/RHG) |  |
 | Radix Trading University Job Board | greenhouse | [job-boards.greenhouse.io/radixuniversity](https://job-boards.greenhouse.io/radixuniversity) |  |
@@ -2953,10 +3135,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Raona | rss | [raona.teamtailor.com/jobs.rss](https://raona.teamtailor.com/jobs.rss) |  |
 | RapDev | ashby | [jobs.ashbyhq.com/rapdev](https://jobs.ashbyhq.com/rapdev) |  |
 | Rapid Data GmbH | personio | [rapid-data.jobs.personio.de](https://rapid-data.jobs.personio.de) |  |
+| Rapid Pioneers | join | [join.com/companies/rapid-pioneers](https://join.com/companies/rapid-pioneers) |  |
 | Rapunzel Naturkost | softgarden | [stellenangebote-rapunzel.career.softgarden.de](https://stellenangebote-rapunzel.career.softgarden.de) |  |
 | Ratepay | personio | [ratepay.jobs.personio.de](https://ratepay.jobs.personio.de) |  |
 | Raucherpausede | join | [join.com/companies/raucherpausede](https://join.com/companies/raucherpausede) |  |
 | Ravensburger | dvinci | [ravensburger.dvinci-easy.com](https://ravensburger.dvinci-easy.com) |  |
+| Ray Sono GmbH | join | [join.com/companies/raysono](https://join.com/companies/raysono) |  |
 | Reach3 Insights | greenhouse | [job-boards.greenhouse.io/reach3insights](https://job-boards.greenhouse.io/reach3insights) |  |
 | Reachdesk | greenhouse | [job-boards.greenhouse.io/reachdesk](https://job-boards.greenhouse.io/reachdesk) |  |
 | Reacher | ashby | [jobs.ashbyhq.com/reacher](https://jobs.ashbyhq.com/reacher) |  |
@@ -2977,6 +3161,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Redwoodsoftware | greenhouse | [job-boards.greenhouse.io/redwoodsoftware](https://job-boards.greenhouse.io/redwoodsoftware) |  |
 | Reeeliance | personio | [reeeliance.jobs.personio.de](https://reeeliance.jobs.personio.de) |  |
 | Reev | personio | [reev.jobs.personio.de](https://reev.jobs.personio.de) |  |
+| Referralsuseonly | greenhouse | [job-boards.greenhouse.io/referralsuseonly](https://job-boards.greenhouse.io/referralsuseonly) |  |
 | Refurbed | greenhouse | [job-boards.greenhouse.io/refurbed](https://job-boards.greenhouse.io/refurbed) |  |
 | Regionalverkehr Köln GmbH | softgarden | [rvkjobs.career.softgarden.de](https://rvkjobs.career.softgarden.de) |  |
 | Regis24 GmbH | personio | [regis24-gmbh.jobs.personio.de](https://regis24-gmbh.jobs.personio.de) |  |
@@ -3000,6 +3185,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | RemotePass | rss | [remotepass.teamtailor.com/jobs.rss](https://remotepass.teamtailor.com/jobs.rss) |  |
 | Renaissance Learning North America | greenhouse | [job-boards.greenhouse.io/renaissancelearning-nam](https://job-boards.greenhouse.io/renaissancelearning-nam) |  |
 | Rendezvous Robotics | greenhouse | [job-boards.greenhouse.io/rendezvousrobotics](https://job-boards.greenhouse.io/rendezvousrobotics) |  |
+| Renergo GmbH | join | [join.com/companies/renergo](https://join.com/companies/renergo) |  |
 | Renesas Electronics | smartrecruiters | [jobs.smartrecruiters.com/renesaselectronics](https://jobs.smartrecruiters.com/renesaselectronics) |  |
 | RENK Group | softgarden | [renk-group.softgarden.io/de/vacancies](https://renk-group.softgarden.io/de/vacancies) |  |
 | Renneberg - Wirtschaftskanzlei | softgarden | [renneberg.softgarden.io/de/vacancies](https://renneberg.softgarden.io/de/vacancies) |  |
@@ -3067,6 +3253,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | RobCo | ashby | [jobs.ashbyhq.com/robco](https://jobs.ashbyhq.com/robco) |  |
 | Robert Bosch | smartrecruiters | [jobs.smartrecruiters.com/RobertBosch](https://jobs.smartrecruiters.com/RobertBosch) |  |
 | Robert Bosch Krankenhaus GmbH | smartrecruiters | [jobs.smartrecruiters.com/RobertBoschKrankenhausGmbH](https://jobs.smartrecruiters.com/RobertBoschKrankenhausGmbH) |  |
+| Robin Radar | ashby | [jobs.ashbyhq.com/robin-radar](https://jobs.ashbyhq.com/robin-radar) |  |
 | Robinhood | greenhouse | [job-boards.greenhouse.io/robinhood](https://job-boards.greenhouse.io/robinhood) |  |
 | Roboyo | greenhouse | [job-boards.greenhouse.io/roboyo](https://job-boards.greenhouse.io/roboyo) |  |
 | Rocco Forte Hotels Germany_Career | rss | [hotelamigo.teamtailor.com/jobs.rss](https://hotelamigo.teamtailor.com/jobs.rss) |  |
@@ -3077,8 +3264,10 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Rockstardevelopers GmbH | join | [join.com/companies/rockstardevelopers](https://join.com/companies/rockstardevelopers) |  |
 | Rocsys | recruitee | [rocsys.recruitee.com](https://rocsys.recruitee.com) |  |
 | Rode Kruis Ziekenhuis | recruitee | [rodekruisziekenhuis.recruitee.com](https://rodekruisziekenhuis.recruitee.com) |  |
+| Rogo | ashby | [jobs.ashbyhq.com/rogo](https://jobs.ashbyhq.com/rogo) |  |
 | Rohde & Schwarz | html | [jobs.rohde-schwarz.com/en_US/careers/SearchJobs/Werkstudent](https://jobs.rohde-schwarz.com/en_US/careers/SearchJobs/Werkstudent) |  |
 | Rohlik | ashby | [jobs.ashbyhq.com/rohlik](https://jobs.ashbyhq.com/rohlik) |  |
+| Roku | greenhouse | [job-boards.greenhouse.io/roku](https://job-boards.greenhouse.io/roku) |  |
 | Roland Berger | smartrecruiters | [jobs.smartrecruiters.com/RolandBerger](https://jobs.smartrecruiters.com/RolandBerger) |  |
 | ROMAN KLIS GmbH | personio | [roman-klis-design-gmbh.jobs.personio.de](https://roman-klis-design-gmbh.jobs.personio.de) |  |
 | Roomhero | smartrecruiters | [jobs.smartrecruiters.com/ROOMHEROGmbH](https://jobs.smartrecruiters.com/ROOMHEROGmbH) |  |
@@ -3108,6 +3297,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | RWTH International Academy | personio | [rwth-international-academy.jobs.personio.de](https://rwth-international-academy.jobs.personio.de) |  |
 | Rydge Conseil | smartrecruiters | [jobs.smartrecruiters.com/Rydge](https://jobs.smartrecruiters.com/Rydge) |  |
 | Réseau DEF | rss | [reseau-def.teamtailor.com/jobs.rss](https://reseau-def.teamtailor.com/jobs.rss) |  |
+| Réunir | join | [join.com/companies/reunir](https://join.com/companies/reunir) |  |
 | S-Tec Anlagenbau GmbH | workable | [apply.workable.com/bw-energy](https://apply.workable.com/bw-energy) |  |
 | S.M.A.R.T.S Engineering GmbH | join | [join.com/companies/smarts-engineering](https://join.com/companies/smarts-engineering) |  |
 | sachs engineering GmbH | onlyfy | [sachs-engineering.onlyfy.jobs](https://sachs-engineering.onlyfy.jobs) |  |
@@ -3121,10 +3311,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Salesforce | workday | [salesforce.wd12.myworkdayjobs.com/External_Career_Site](https://salesforce.wd12.myworkdayjobs.com/External_Career_Site) |  |
 | Salesforce (Futureforce internships) | workday | [salesforce.wd12.myworkdayjobs.com/Futureforce_Internships](https://salesforce.wd12.myworkdayjobs.com/Futureforce_Internships) |  |
 | Salesianer Miettex Gmbh | smartrecruiters | [jobs.smartrecruiters.com/SalesianerMiettex](https://jobs.smartrecruiters.com/SalesianerMiettex) |  |
+| Salience Labs | ashby | [jobs.ashbyhq.com/salience-labs](https://jobs.ashbyhq.com/salience-labs) |  |
 | Salo+Partner Berufl. Bildung GmbH Schwerin | onlyfy | [salo-ag.onlyfy.jobs](https://salo-ag.onlyfy.jobs) |  |
 | Salomon | smartrecruiters | [jobs.smartrecruiters.com/Salomon](https://jobs.smartrecruiters.com/Salomon) |  |
 | Salonkee | ashby | [jobs.ashbyhq.com/salonkee](https://jobs.ashbyhq.com/salonkee) |  |
 | Salsify | greenhouse | [job-boards.greenhouse.io/salsify](https://job-boards.greenhouse.io/salsify) |  |
+| SALTYBRANDS | recruitee | [saltybrands.recruitee.com](https://saltybrands.recruitee.com) |  |
 | SALZ Automation | join | [join.com/companies/salz-automation](https://join.com/companies/salz-automation) |  |
 | SambaNova | greenhouse | [job-boards.greenhouse.io/sambanovasystems](https://job-boards.greenhouse.io/sambanovasystems) |  |
 | samedi GmbH | join | [join.com/companies/samedi](https://join.com/companies/samedi) |  |
@@ -3156,11 +3348,14 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | SCAEL | recruitee | [scael.recruitee.com](https://scael.recruitee.com) |  |
 | Scalable Capital | smartrecruiters | [jobs.smartrecruiters.com/ScalableGmbH](https://jobs.smartrecruiters.com/ScalableGmbH) |  |
 | Scale AI | greenhouse | [job-boards.greenhouse.io/scaleai](https://job-boards.greenhouse.io/scaleai) |  |
+| Scaled Innovation GmbH | recruitee | [scaledinnovation.recruitee.com](https://scaledinnovation.recruitee.com) |  |
 | Scalefree | personio | [scalefree.jobs.personio.de](https://scalefree.jobs.personio.de) |  |
 | Scaleway | lever | [jobs.lever.co/scaleway](https://jobs.lever.co/scaleway) |  |
 | Scalian | smartrecruiters | [jobs.smartrecruiters.com/Scalian](https://jobs.smartrecruiters.com/Scalian) |  |
+| Scality | lever | [jobs.lever.co/scality](https://jobs.lever.co/scality) |  |
 | Scandio GmbH | personio | [hiq.jobs.personio.de](https://hiq.jobs.personio.de) |  |
 | Scandit | greenhouse | [job-boards.greenhouse.io/scandit](https://job-boards.greenhouse.io/scandit) |  |
+| Scarlet | ashby | [jobs.ashbyhq.com/scarlet](https://jobs.ashbyhq.com/scarlet) |  |
 | SCHAEFER GmbH | recruitee | [schaefergmbh.recruitee.com](https://schaefergmbh.recruitee.com) |  |
 | Schaeffler | rss | [jobs.schaeffler.com/search/?q=Werkstudent](https://jobs.schaeffler.com/search/?q=Werkstudent) |  |
 | Scheidt GmbH & Co. KG | softgarden | [scheidt.career.softgarden.de](https://scheidt.career.softgarden.de) |  |
@@ -3207,6 +3402,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | SE3 Labs | ashby | [jobs.ashbyhq.com/se3](https://jobs.ashbyhq.com/se3) |  |
 | SEB | lever | [jobs.eu.lever.co/seb](https://jobs.eu.lever.co/seb) |  |
 | Seccl | ashby | [jobs.ashbyhq.com/seccl](https://jobs.ashbyhq.com/seccl) |  |
+| Secondfoundationgermany | greenhouse | [job-boards.greenhouse.io/secondfoundationgermany](https://job-boards.greenhouse.io/secondfoundationgermany) |  |
 | Secretariat | greenhouse | [job-boards.greenhouse.io/secretariatadvisorsllc](https://job-boards.greenhouse.io/secretariatadvisorsllc) |  |
 | Securitas | smartrecruiters | [jobs.smartrecruiters.com/Securitas](https://jobs.smartrecruiters.com/Securitas) |  |
 | SeederDeBoer | recruitee | [seederdeboer.recruitee.com](https://seederdeboer.recruitee.com) |  |
@@ -3219,6 +3415,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Semgrep | ashby | [jobs.ashbyhq.com/semgrep](https://jobs.ashbyhq.com/semgrep) |  |
 | Semji | smartrecruiters | [jobs.smartrecruiters.com/Semji](https://jobs.smartrecruiters.com/Semji) |  |
 | Semmel Concerts | softgarden | [semmelconcertsentertainmentgmbh.softgarden.io/de/vacancies](https://semmelconcertsentertainmentgmbh.softgarden.io/de/vacancies) |  |
+| Semperis | ashby | [jobs.ashbyhq.com/semperis](https://jobs.ashbyhq.com/semperis) |  |
 | Semron | personio | [semron.jobs.personio.de](https://semron.jobs.personio.de) |  |
 | Sennder | smartrecruiters | [jobs.smartrecruiters.com/SennderGmbH](https://jobs.smartrecruiters.com/SennderGmbH) |  |
 | Sensoplast Packmitteltechnik GmbH | personio | [sensoplast.jobs.personio.de](https://sensoplast.jobs.personio.de) |  |
@@ -3236,8 +3433,10 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | ServiceRocket | lever | [jobs.lever.co/servicerocket](https://jobs.lever.co/servicerocket) |  |
 | SESCO | greenhouse | [job-boards.greenhouse.io/sesco](https://job-boards.greenhouse.io/sesco) |  |
 | SET Management Consulting | personio | [set-management-consulting-gmbh.jobs.personio.de](https://set-management-consulting-gmbh.jobs.personio.de) |  |
+| Setsales | greenhouse | [job-boards.greenhouse.io/setsales](https://job-boards.greenhouse.io/setsales) |  |
 | Seven Senders | smartrecruiters | [jobs.smartrecruiters.com/SevenSenders](https://jobs.smartrecruiters.com/SevenSenders) |  |
 | SevenCs GmbH | workday | [flir.wd1.myworkdayjobs.com/en-US/flircareers](https://flir.wd1.myworkdayjobs.com/en-US/flircareers) |  |
+| Sevenroomsuk | greenhouse | [job-boards.greenhouse.io/sevenroomsuk](https://job-boards.greenhouse.io/sevenroomsuk) |  |
 | SEW-EURODRIVE | oracle | [fa-erav-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateEx](https://fa-erav-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/de/sites/SEW-jobs-and-career/jobs) |  |
 | sewts | personio | [sewts.jobs.personio.de](https://sewts.jobs.personio.de) |  |
 | Sezzle | greenhouse | [job-boards.greenhouse.io/sezzle](https://job-boards.greenhouse.io/sezzle) |  |
@@ -3247,6 +3446,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Shell | workday | [shell.wd3.myworkdayjobs.com/ShellCareers](https://shell.wd3.myworkdayjobs.com/ShellCareers) |  |
 | Shield | ashby | [jobs.ashbyhq.com/shield](https://jobs.ashbyhq.com/shield) |  |
 | Shift Technology | greenhouse | [job-boards.greenhouse.io/shifttechnology](https://job-boards.greenhouse.io/shifttechnology) |  |
+| SHIFTBASE B.V. | recruitee | [shiftbasebv.recruitee.com](https://shiftbasebv.recruitee.com) |  |
 | ShiftKey | ashby | [jobs.ashbyhq.com/shiftkey](https://jobs.ashbyhq.com/shiftkey) |  |
 | Shimadzu Deutschland | softgarden | [shimadzu-de.career.softgarden.de](https://shimadzu-de.career.softgarden.de) |  |
 | Shimadzu Europa GmbH | softgarden | [shimadzu-eu.career.softgarden.de](https://shimadzu-eu.career.softgarden.de) |  |
@@ -3263,6 +3463,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Sifflet | ashby | [jobs.ashbyhq.com/sifflet](https://jobs.ashbyhq.com/sifflet) |  |
 | SIG Sales GmbH & Co. KG | softgarden | [sigsales1.career.softgarden.de](https://sigsales1.career.softgarden.de) |  |
 | Sigma Computing | greenhouse | [job-boards.greenhouse.io/sigmacomputing](https://job-boards.greenhouse.io/sigmacomputing) |  |
+| Signal Ai | ashby | [jobs.ashbyhq.com/signal-ai](https://jobs.ashbyhq.com/signal-ai) |  |
 | SIGNal Design GmbH | personio | [signal-design-gmbh.jobs.personio.de](https://signal-design-gmbh.jobs.personio.de) |  |
 | Signifyd | greenhouse | [job-boards.greenhouse.io/signifyd95](https://job-boards.greenhouse.io/signifyd95) |  |
 | Signode | recruitee | [signode.recruitee.com](https://signode.recruitee.com) |  |
@@ -3286,8 +3487,10 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Sitec Dienstleistungs GmbH | recruitee | [siteckarriere.recruitee.com](https://siteckarriere.recruitee.com) |  |
 | Sitecore | ashby | [jobs.ashbyhq.com/sitecore](https://jobs.ashbyhq.com/sitecore) |  |
 | Siteminder | ashby | [jobs.ashbyhq.com/siteminder](https://jobs.ashbyhq.com/siteminder) |  |
+| Sitetracker | lever | [jobs.lever.co/sitetracker](https://jobs.lever.co/sitetracker) |  |
 | SiTime Corporation | greenhouse | [job-boards.greenhouse.io/sitimecorporation](https://job-boards.greenhouse.io/sitimecorporation) |  |
 | Sitreps | greenhouse | [job-boards.greenhouse.io/sitrepsllc](https://job-boards.greenhouse.io/sitrepsllc) |  |
+| Sitsgroup | greenhouse | [job-boards.greenhouse.io/sitsgroup](https://job-boards.greenhouse.io/sitsgroup) |  |
 | Six Robotics | rss | [sixrobotics.teamtailor.com/jobs.rss](https://sixrobotics.teamtailor.com/jobs.rss) |  |
 | Sixt | smartrecruiters | [jobs.smartrecruiters.com/Sixt](https://jobs.smartrecruiters.com/Sixt) |  |
 | SK hynix memory solutions America Inc. | greenhouse | [job-boards.greenhouse.io/skhynixmemorysolutionsamericainc](https://job-boards.greenhouse.io/skhynixmemorysolutionsamericainc) |  |
@@ -3300,6 +3503,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | SKR Reisen | ashby | [jobs.ashbyhq.com/skr-reisen](https://jobs.ashbyhq.com/skr-reisen) |  |
 | Skydio | ashby | [jobs.ashbyhq.com/skydio](https://jobs.ashbyhq.com/skydio) |  |
 | Skynrg | ashby | [jobs.ashbyhq.com/skynrg](https://jobs.ashbyhq.com/skynrg) |  |
+| SKYTREE | recruitee | [skytree.recruitee.com](https://skytree.recruitee.com) |  |
 | Slack | workday | [salesforce.wd12.myworkdayjobs.com/Slack](https://salesforce.wd12.myworkdayjobs.com/Slack) |  |
 | SLB Langehaneberg Bialy & PartnerPartnerschaft mbB | personio | [slb.jobs.personio.de](https://slb.jobs.personio.de) |  |
 | Sleep Doctor | greenhouse | [job-boards.greenhouse.io/sleepdoctor](https://job-boards.greenhouse.io/sleepdoctor) |  |
@@ -3310,6 +3514,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Smartbroker | personio | [smartbroker.jobs.personio.de](https://smartbroker.jobs.personio.de) |  |
 | SmartFaster | recruitee | [smartfaster.recruitee.com](https://smartfaster.recruitee.com) |  |
 | Smartly.io | greenhouse | [job-boards.greenhouse.io/smartlyio](https://job-boards.greenhouse.io/smartlyio) |  |
+| smartsheet | greenhouse | [job-boards.greenhouse.io/smartsheet](https://job-boards.greenhouse.io/smartsheet) |  |
 | smartvillage | personio | [smartvillage.jobs.personio.de](https://smartvillage.jobs.personio.de) |  |
 | Smava | join | [join.com/companies/smava](https://join.com/companies/smava) |  |
 | SMCP | smartrecruiters | [jobs.smartrecruiters.com/SMCP](https://jobs.smartrecruiters.com/SMCP) |  |
@@ -3331,11 +3536,13 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Socomec | oracle | [iahxgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/s](https://iahxgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs) |  |
 | SOCOTEC | smartrecruiters | [jobs.smartrecruiters.com/SOCOTEC](https://jobs.smartrecruiters.com/SOCOTEC) |  |
 | Soft2Bet | greenhouse | [job-boards.greenhouse.io/soft2bet](https://job-boards.greenhouse.io/soft2bet) |  |
+| Softr | join | [join.com/companies/softr](https://join.com/companies/softr) |  |
 | SOFTSWISS | rss | [softswiss.teamtailor.com/jobs.rss](https://softswiss.teamtailor.com/jobs.rss) |  |
 | Software Mind | smartrecruiters | [jobs.smartrecruiters.com/SoftwareMind](https://jobs.smartrecruiters.com/SoftwareMind) |  |
 | Solaris | greenhouse | [job-boards.greenhouse.io/solarisbank](https://job-boards.greenhouse.io/solarisbank) |  |
 | SOLARIS and more GmbH | recruitee | [solarisandmoregmbh.recruitee.com](https://solarisandmoregmbh.recruitee.com) |  |
 | Solarize | join | [join.com/companies/solarize](https://join.com/companies/solarize) |  |
+| Solarscouts | join | [join.com/companies/solarscouts](https://join.com/companies/solarscouts) |  |
 | SOLEDOS | smartrecruiters | [jobs.smartrecruiters.com/SOLEDOSGmbH](https://jobs.smartrecruiters.com/SOLEDOSGmbH) |  |
 | Soley | personio | [soley-gmbh.jobs.personio.de](https://soley-gmbh.jobs.personio.de) |  |
 | Solid Power | greenhouse | [job-boards.greenhouse.io/solidpower](https://job-boards.greenhouse.io/solidpower) |  |
@@ -3344,9 +3551,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | SOLVIN information management GmbH | recruitee | [solvin.recruitee.com](https://solvin.recruitee.com) |  |
 | soNachhaltig GmbH | personio | [sonachhaltig.jobs.personio.com](https://sonachhaltig.jobs.personio.com) |  |
 | SonarSource | lever | [jobs.lever.co/sonarsource](https://jobs.lever.co/sonarsource) |  |
+| Sonicwall | greenhouse | [job-boards.greenhouse.io/sonicwall](https://job-boards.greenhouse.io/sonicwall) |  |
 | Sono Bello | greenhouse | [job-boards.greenhouse.io/sonobello](https://job-boards.greenhouse.io/sonobello) |  |
 | Sonova Group | join | [join.com/companies/sonova](https://join.com/companies/sonova) |  |
 | Sony Music France | greenhouse | [job-boards.greenhouse.io/sonymusiccareersfrance](https://job-boards.greenhouse.io/sonymusiccareersfrance) |  |
+| sonymusicentertainment | greenhouse | [job-boards.greenhouse.io/sonymusicentertainment](https://job-boards.greenhouse.io/sonymusicentertainment) |  |
+| Sophos | ashby | [jobs.ashbyhq.com/sophos](https://jobs.ashbyhq.com/sophos) |  |
 | Sopra Steria | smartrecruiters | [jobs.smartrecruiters.com/SopraSteria1](https://jobs.smartrecruiters.com/SopraSteria1) |  |
 | SOPREMA | join | [join.com/companies/soprema](https://join.com/companies/soprema) |  |
 | Sorare | ashby | [jobs.ashbyhq.com/sorare](https://jobs.ashbyhq.com/sorare) |  |
@@ -3360,6 +3570,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | SPARETECH | greenhouse | [job-boards.greenhouse.io/sparetech](https://job-boards.greenhouse.io/sparetech) |  |
 | Sparkasse Passau | join | [join.com/companies/sparkasse-passau](https://join.com/companies/sparkasse-passau) |  |
 | Sparksoft Corporation | greenhouse | [job-boards.greenhouse.io/sparksoftcorporation](https://job-boards.greenhouse.io/sparksoftcorporation) |  |
+| Sparta Commodities | ashby | [jobs.ashbyhq.com/sparta-commodities](https://jobs.ashbyhq.com/sparta-commodities) |  |
 | Sparteo | rss | [sparteo.teamtailor.com/jobs.rss](https://sparteo.teamtailor.com/jobs.rss) |  |
 | Spedition Zurek GmbH | join | [join.com/companies/spedition-zurek](https://join.com/companies/spedition-zurek) |  |
 | Speechify | greenhouse | [job-boards.greenhouse.io/speechify](https://job-boards.greenhouse.io/speechify) |  |
@@ -3410,8 +3621,10 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Stausberg Vosding Gmbh | join | [join.com/companies/stausberg-vosding](https://join.com/companies/stausberg-vosding) |  |
 | Staycation | ashby | [jobs.ashbyhq.com/staycation](https://jobs.ashbyhq.com/staycation) |  |
 | Steadforce | personio | [steadforce.jobs.personio.de](https://steadforce.jobs.personio.de) |  |
+| Stealthrocketrystartup | ashby | [jobs.ashbyhq.com/stealthrocketrystartup](https://jobs.ashbyhq.com/stealthrocketrystartup) |  |
 | Stellantis &You Deutschland GmbH | join | [join.com/companies/stellantisandyou](https://join.com/companies/stellantisandyou) |  |
 | Stellenticket (university job portals) | rss | [stellenticket.tu-berlin.de/en/job-postings](https://stellenticket.tu-berlin.de/en/job-postings) |  |
+| Stenon GmbH | join | [join.com/companies/stenon](https://join.com/companies/stenon) |  |
 | StepStone Group | smartrecruiters | [jobs.smartrecruiters.com/StepStoneGroup](https://jobs.smartrecruiters.com/StepStoneGroup) |  |
 | STERIS | phenom | [careers.steris.com/us/en/search-results?keywords=Werkstudent](https://careers.steris.com/us/en/search-results?keywords=Werkstudent) |  |
 | Steuerbot | ashby | [jobs.ashbyhq.com/steuerbot](https://jobs.ashbyhq.com/steuerbot) |  |
@@ -3426,6 +3639,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Stratio | rss | [stratio.teamtailor.com/jobs.rss](https://stratio.teamtailor.com/jobs.rss) |  |
 | Strato | greenhouse | [job-boards.greenhouse.io/strato](https://job-boards.greenhouse.io/strato) |  |
 | Strava | ashby | [jobs.ashbyhq.com/strava](https://jobs.ashbyhq.com/strava) |  |
+| Stream | ashby | [jobs.ashbyhq.com/stream](https://jobs.ashbyhq.com/stream) |  |
 | Stripe | greenhouse | [job-boards.greenhouse.io/stripe](https://job-boards.greenhouse.io/stripe) |  |
 | Strukton | rss | [strukton.teamtailor.com/jobs.rss](https://strukton.teamtailor.com/jobs.rss) |  |
 | Stryker | workday | [stryker.wd1.myworkdayjobs.com/StrykerCareers](https://stryker.wd1.myworkdayjobs.com/StrykerCareers) |  |
@@ -3437,6 +3651,8 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Suara Cooperativa | rss | [suaracooperativa.teamtailor.com/jobs.rss](https://suaracooperativa.teamtailor.com/jobs.rss) |  |
 | suena | personio | [suena-energy.jobs.personio.com](https://suena-energy.jobs.personio.com) |  |
 | Sugarai | ashby | [jobs.ashbyhq.com/sugarai](https://jobs.ashbyhq.com/sugarai) |  |
+| Sumax | join | [join.com/companies/sumax](https://join.com/companies/sumax) |  |
+| Summittherapeutics | greenhouse | [job-boards.greenhouse.io/summittherapeutics](https://job-boards.greenhouse.io/summittherapeutics) |  |
 | Sumo Logic | greenhouse | [job-boards.greenhouse.io/sumologic](https://job-boards.greenhouse.io/sumologic) |  |
 | SumUp | greenhouse | [job-boards.greenhouse.io/sumup](https://job-boards.greenhouse.io/sumup) |  |
 | Sunday Gmbh | ashby | [jobs.ashbyhq.com/sunday](https://jobs.ashbyhq.com/sunday) |  |
@@ -3460,6 +3676,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Sweco | recruitee | [sweco.recruitee.com](https://sweco.recruitee.com) |  |
 | SWH Städtische Wirtschaftsbetriebe Hoyerswerda GmbH | personio | [swh-gruppe.jobs.personio.de](https://swh-gruppe.jobs.personio.de) |  |
 | Swile | lever | [jobs.lever.co/swile](https://jobs.lever.co/swile) |  |
+| Swiss Life Select | recruitee | [swisslifeselect.recruitee.com](https://swisslifeselect.recruitee.com) |  |
 | Swiss Medical Network | smartrecruiters | [jobs.smartrecruiters.com/swissmedicalnetwork1](https://jobs.smartrecruiters.com/swissmedicalnetwork1) |  |
 | Swissbit | personio | [swissbit.jobs.personio.com](https://swissbit.jobs.personio.com) |  |
 | Swisscom (Netherlands) | recruitee | [swisscom.recruitee.com](https://swisscom.recruitee.com) |  |
@@ -3478,6 +3695,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | SYNTEGON | smartrecruiters | [jobs.smartrecruiters.com/SYNTEGON](https://jobs.smartrecruiters.com/SYNTEGON) |  |
 | Synthesia | ashby | [jobs.ashbyhq.com/synthesia](https://jobs.ashbyhq.com/synthesia) |  |
 | synyx GmbH & Co. KG | softgarden | [synyx.softgarden.io/de/vacancies](https://synyx.softgarden.io/de/vacancies) |  |
+| Sysdig | lever | [jobs.lever.co/sysdig](https://jobs.lever.co/sysdig) |  |
 | Syska Hennessy Group | greenhouse | [job-boards.greenhouse.io/syskahennessy](https://job-boards.greenhouse.io/syskahennessy) |  |
 | Sysmex Europe | rss | [sysmex.jobs.hr.cloud.sap/search/?q=Werkstudent](https://sysmex.jobs.hr.cloud.sap/search/?q=Werkstudent) |  |
 | SYSTEMIQ Deutschland GmbH | greenhouse | [job-boards.greenhouse.io/systemiq](https://job-boards.greenhouse.io/systemiq) |  |
@@ -3503,6 +3721,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Tax Relief Advocates | greenhouse | [job-boards.greenhouse.io/taxreliefadvocates](https://job-boards.greenhouse.io/taxreliefadvocates) |  |
 | TAXMARO | join | [join.com/companies/taxmaro](https://join.com/companies/taxmaro) |  |
 | TaxRise | greenhouse | [job-boards.greenhouse.io/taxrise](https://job-boards.greenhouse.io/taxrise) |  |
+| Taynie | join | [join.com/companies/taynie](https://join.com/companies/taynie) |  |
 | TB International | personio | [tbinternational.jobs.personio.de](https://tbinternational.jobs.personio.de) |  |
 | Teaching Finance Gmbh Co Kg | personio | [teaching-finance.jobs.personio.de](https://teaching-finance.jobs.personio.de) |  |
 | TEAM LEWIS | rss | [teamlewis.teamtailor.com/jobs](https://teamlewis.teamtailor.com/jobs) |  |
@@ -3513,6 +3732,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Tebi | ashby | [jobs.ashbyhq.com/tebi](https://jobs.ashbyhq.com/tebi) |  |
 | Tebra | greenhouse | [job-boards.greenhouse.io/tebra](https://job-boards.greenhouse.io/tebra) |  |
 | Tech11 | personio | [tech11.jobs.personio.de](https://tech11.jobs.personio.de) |  |
+| TechBiz Global GmbH | recruitee | [techbizglobal.recruitee.com](https://techbizglobal.recruitee.com) |  |
 | Technergetics | greenhouse | [job-boards.greenhouse.io/technergetics](https://job-boards.greenhouse.io/technergetics) |  |
 | Technica Engineering GmbH | recruitee | [technicaengineeringspain.recruitee.com](https://technicaengineeringspain.recruitee.com) |  |
 | Technical University of Denmark | oracle | [efzu.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/da/sit](https://efzu.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/da/sites/CX_2001/jobs) |  |
@@ -3537,14 +3757,19 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | TenMedia GmbH | join | [join.com/companies/tenmedia](https://join.com/companies/tenmedia) |  |
 | TenneT | html | [careers.tennet.eu/en_US/careers/SearchJobs/Werkstudent](https://careers.tennet.eu/en_US/careers/SearchJobs/Werkstudent) |  |
 | Tenon | greenhouse | [job-boards.greenhouse.io/tenon](https://job-boards.greenhouse.io/tenon) |  |
+| tensordyne | greenhouse | [job-boards.greenhouse.io/tensordyne](https://job-boards.greenhouse.io/tensordyne) |  |
 | TensorOps | greenhouse | [job-boards.greenhouse.io/tensorops](https://job-boards.greenhouse.io/tensorops) |  |
 | Tenstorrent | greenhouse | [job-boards.greenhouse.io/tenstorrent](https://job-boards.greenhouse.io/tenstorrent) |  |
+| Terraquantum | greenhouse | [job-boards.greenhouse.io/terraquantum](https://job-boards.greenhouse.io/terraquantum) |  |
 | Tertianum | personio | [tertianum.jobs.personio.de](https://tertianum.jobs.personio.de) |  |
+| Testbenutzer.online | join | [join.com/companies/testbenutzeronline](https://join.com/companies/testbenutzeronline) |  |
 | Testlio | greenhouse | [job-boards.greenhouse.io/testlio](https://job-boards.greenhouse.io/testlio) |  |
 | Tet | rss | [tet.teamtailor.com/jobs.rss](https://tet.teamtailor.com/jobs.rss) |  |
 | Tether Operations Limited | recruitee | [tether.recruitee.com](https://tether.recruitee.com) |  |
+| Teton | ashby | [jobs.ashbyhq.com/teton](https://jobs.ashbyhq.com/teton) |  |
 | Tevora | lever | [jobs.lever.co/tevora](https://jobs.lever.co/tevora) |  |
 | Texas Instruments | oracle | [edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sit](https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs) |  |
+| Textildruck Europa GmbH | join | [join.com/companies/textildruck-europa](https://join.com/companies/textildruck-europa) |  |
 | Teya | ashby | [jobs.ashbyhq.com/teya](https://jobs.ashbyhq.com/teya) |  |
 | Teza Technologies | ashby | [jobs.ashbyhq.com/teza-technologies](https://jobs.ashbyhq.com/teza-technologies) |  |
 | Thales | phenom | [careers.thalesgroup.com/global/en/search-results?keywords=We](https://careers.thalesgroup.com/global/en/search-results?keywords=Werkstudent) |  |
@@ -3571,6 +3796,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | The Super Nice People | recruitee | [thesupernicepeople.recruitee.com](https://thesupernicepeople.recruitee.com) |  |
 | The Trade Desk | greenhouse | [job-boards.greenhouse.io/thetradedesk](https://job-boards.greenhouse.io/thetradedesk) |  |
 | The Trainee Company | recruitee | [thetraineecompany.recruitee.com](https://thetraineecompany.recruitee.com) |  |
+| Thehutgroup | greenhouse | [job-boards.greenhouse.io/thehutgroup](https://job-boards.greenhouse.io/thehutgroup) |  |
 | Theodo | lever | [jobs.lever.co/theodo](https://jobs.lever.co/theodo) |  |
 | Thermofisher Scientific | phenom | [jobs.thermofisher.com/global/en/search-results?keywords=Werk](https://jobs.thermofisher.com/global/en/search-results?keywords=Werkstudent) |  |
 | Thermondo | personio | [thermondo.jobs.personio.de](https://thermondo.jobs.personio.de) |  |
@@ -3606,6 +3832,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Tinybird | lever | [jobs.lever.co/tinybird](https://jobs.lever.co/tinybird) |  |
 | Tipico | smartrecruiters | [jobs.smartrecruiters.com/tipico](https://jobs.smartrecruiters.com/tipico) |  |
 | TLT-Turbo GmbH | softgarden | [tlt-turbo.softgarden.io/de/vacancies](https://tlt-turbo.softgarden.io/de/vacancies) |  |
+| TMCE Deutschland GmbH | join | [join.com/companies/tmce](https://join.com/companies/tmce) |  |
 | TNG Stadtnetz GmbH | softgarden | [tngjobs1.softgarden.io/de/vacancies](https://tngjobs1.softgarden.io/de/vacancies) |  |
 | Toast | greenhouse | [job-boards.greenhouse.io/toast](https://job-boards.greenhouse.io/toast) |  |
 | tobaccoland Automaten GmbH & Co. KG | dvinci | [tobaccoland.dvinci-hr.com](https://tobaccoland.dvinci-hr.com) |  |
@@ -3632,6 +3859,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Traba | ashby | [jobs.ashbyhq.com/traba](https://jobs.ashbyhq.com/traba) |  |
 | Trace | ashby | [jobs.ashbyhq.com/tracelabs](https://jobs.ashbyhq.com/tracelabs) |  |
 | Trace3 | greenhouse | [job-boards.greenhouse.io/trace3](https://job-boards.greenhouse.io/trace3) |  |
+| Tracksuit | ashby | [jobs.ashbyhq.com/tracksuit](https://jobs.ashbyhq.com/tracksuit) |  |
 | Tractebel GmbH | personio | [tractebel.jobs.personio.de](https://tractebel.jobs.personio.de) |  |
 | Trade Republic | greenhouse | [job-boards.greenhouse.io/traderepublicbank](https://job-boards.greenhouse.io/traderepublicbank) |  |
 | TradeLink | join | [join.com/companies/tradelink](https://join.com/companies/tradelink) |  |
@@ -3740,8 +3968,10 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Unternehmensberatung H & D GmbH | personio | [hd-unternehmensberatung-gmbh.jobs.personio.de](https://hd-unternehmensberatung-gmbh.jobs.personio.de) |  |
 | Unternehmensgruppe ATOMA-MULTIPOND | dvinci | [atoma-multipond.dvinci-easy.com](https://atoma-multipond.dvinci-easy.com) |  |
 | Upconsult | join | [join.com/companies/upconsult](https://join.com/companies/upconsult) |  |
+| Upflow | ashby | [jobs.ashbyhq.com/upflow](https://jobs.ashbyhq.com/upflow) |  |
 | UPM Biochemicals | workday | [upm.wd103.myworkdayjobs.com/Careers](https://upm.wd103.myworkdayjobs.com/Careers) |  |
 | Upvest | ashby | [jobs.ashbyhq.com/upvest](https://jobs.ashbyhq.com/upvest) |  |
+| Urban Arrow | recruitee | [urbanarrow.recruitee.com](https://urbanarrow.recruitee.com) |  |
 | Urban Sports Club | greenhouse | [job-boards.greenhouse.io/usc](https://job-boards.greenhouse.io/usc) |  |
 | Urbaser | rss | [urbaser.teamtailor.com/jobs.rss](https://urbaser.teamtailor.com/jobs.rss) |  |
 | Uriach | rss | [uriach.teamtailor.com/jobs.rss](https://uriach.teamtailor.com/jobs.rss) |  |
@@ -3762,10 +3992,12 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Vandelanotte | recruitee | [vandelanotte.recruitee.com](https://vandelanotte.recruitee.com) |  |
 | Vandoren | recruitee | [vandoren.recruitee.com](https://vandoren.recruitee.com) |  |
 | Vanguard Internet SA (Batmaid) | workable | [apply.workable.com/batgroup](https://apply.workable.com/batgroup) |  |
+| VanSprint GmbH | join | [join.com/companies/vansprint](https://join.com/companies/vansprint) |  |
 | Vanta | ashby | [jobs.ashbyhq.com/vanta](https://jobs.ashbyhq.com/vanta) |  |
 | Vantage Leuna GmbH | workday | [vantage.wd1.myworkdayjobs.com/Vantage_Careers](https://vantage.wd1.myworkdayjobs.com/Vantage_Careers) |  |
 | Vantis | personio | [vantis.jobs.personio.de](https://vantis.jobs.personio.de) |  |
 | Vardaga | rss | [vardaga.teamtailor.com/jobs.rss](https://vardaga.teamtailor.com/jobs.rss) |  |
+| Varicent | greenhouse | [job-boards.greenhouse.io/varicent](https://job-boards.greenhouse.io/varicent) |  |
 | Varick Agents | ashby | [jobs.ashbyhq.com/varick-agents](https://jobs.ashbyhq.com/varick-agents) |  |
 | Variosystems | smartrecruiters | [jobs.smartrecruiters.com/VariosystemsAG](https://jobs.smartrecruiters.com/VariosystemsAG) |  |
 | VARM GmbH | rss | [varm.teamtailor.com/jobs](https://varm.teamtailor.com/jobs) |  |
@@ -3778,11 +4010,13 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Vectron Systems AG | workday | [shift4payments.wd108.myworkdayjobs.com/Shift4_External_Caree](https://shift4payments.wd108.myworkdayjobs.com/Shift4_External_CareerSite) |  |
 | Veeam Software | greenhouse | [job-boards.greenhouse.io/veeamsoftware](https://job-boards.greenhouse.io/veeamsoftware) |  |
 | Veeda AI | ashby | [jobs.ashbyhq.com/veeda-ai](https://jobs.ashbyhq.com/veeda-ai) |  |
+| Veepee | lever | [jobs.lever.co/veepee](https://jobs.lever.co/veepee) |  |
 | Veezu | ashby | [jobs.ashbyhq.com/veezu](https://jobs.ashbyhq.com/veezu) |  |
 | VEGA Americas | greenhouse | [job-boards.greenhouse.io/vegaamericas](https://job-boards.greenhouse.io/vegaamericas) |  |
 | Veloconcept GmbH | softgarden | [zweirad-stadler.career.softgarden.de](https://zweirad-stadler.career.softgarden.de) |  |
 | Venios GmbH | softgarden | [venios.softgarden.io/de/vacancies](https://venios.softgarden.io/de/vacancies) |  |
 | Ventomaxx GmbH | personio | [ventomaxx.jobs.personio.de](https://ventomaxx.jobs.personio.de) |  |
+| Ventoo AG | join | [join.com/companies/ventoo](https://join.com/companies/ventoo) |  |
 | Veolia | smartrecruiters | [jobs.smartrecruiters.com/VeoliaEnvironnementSA](https://jobs.smartrecruiters.com/VeoliaEnvironnementSA) |  |
 | Vera Institute of Justice | greenhouse | [job-boards.greenhouse.io/verainstituteofjustice](https://job-boards.greenhouse.io/verainstituteofjustice) |  |
 | VERBUND AG | smartrecruiters | [jobs.smartrecruiters.com/VERBUNDAG](https://jobs.smartrecruiters.com/VERBUNDAG) |  |
@@ -3795,6 +4029,9 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Verlag C.H.Beck GmbH & Co. KG | softgarden | [beck.softgarden.io/de/vacancies](https://beck.softgarden.io/de/vacancies) |  |
 | Verlagsgruppe Passau GmbH | personio | [mediengruppe-bayern-gmbh.jobs.personio.de](https://mediengruppe-bayern-gmbh.jobs.personio.de) |  |
 | Version 1 | smartrecruiters | [jobs.smartrecruiters.com/Version1](https://jobs.smartrecruiters.com/Version1) |  |
+| Vertical Compute | recruitee | [verticalcompute.recruitee.com](https://verticalcompute.recruitee.com) |  |
+| VertiGIS Group | recruitee | [vertigis.recruitee.com](https://vertigis.recruitee.com) |  |
+| Vesoma | ashby | [jobs.ashbyhq.com/vesoma](https://jobs.ashbyhq.com/vesoma) |  |
 | Vestas | rss | [careers.vestas.com/search/?q=Werkstudent](https://careers.vestas.com/search/?q=Werkstudent) |  |
 | Vestiaire Collective | lever | [jobs.lever.co/vestiairecollective](https://jobs.lever.co/vestiairecollective) |  |
 | VESTIGAS | personio | [vestigas.jobs.personio.de](https://vestigas.jobs.personio.de) |  |
@@ -3828,6 +4065,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Vitos gGmbH | smartrecruiters | [jobs.smartrecruiters.com/VitosgGmbH](https://jobs.smartrecruiters.com/VitosgGmbH) |  |
 | vitroconnect GmbH | softgarden | [vitroconnect.softgarden.io/de/vacancies](https://vitroconnect.softgarden.io/de/vacancies) |  |
 | Vivalyx GmbH | join | [join.com/companies/vivalyx](https://join.com/companies/vivalyx) |  |
+| Vivenu | lever | [jobs.lever.co/vivenu](https://jobs.lever.co/vivenu) |  |
 | VIVIANUM Holding GmbH | join | [join.com/companies/vivianum](https://join.com/companies/vivianum) |  |
 | Vivid Money | personio | [vivid.jobs.personio.de](https://vivid.jobs.personio.de) |  |
 | VluchtelingenWerk Nederland | recruitee | [vluchtelingenwerknederland.recruitee.com](https://vluchtelingenwerknederland.recruitee.com) |  |
@@ -3857,6 +4095,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Vossloh | workday | [vossloh.wd3.myworkdayjobs.com/Vossloh_External_Careers](https://vossloh.wd3.myworkdayjobs.com/Vossloh_External_Careers) |  |
 | Voyage Privé | rss | [voyageprive.teamtailor.com/jobs.rss](https://voyageprive.teamtailor.com/jobs.rss) |  |
 | Voyager Technologies, Inc. | greenhouse | [job-boards.greenhouse.io/voyagertechnologiesinc](https://job-boards.greenhouse.io/voyagertechnologiesinc) |  |
+| Voyfai | ashby | [jobs.ashbyhq.com/voyfai](https://jobs.ashbyhq.com/voyfai) |  |
 | VR Factoring GmbH | personio | [vr-factoring.jobs.personio.com](https://vr-factoring.jobs.personio.com) |  |
 | VR Payment | softgarden | [vr-payment.softgarden.io/de/vacancies](https://vr-payment.softgarden.io/de/vacancies) |  |
 | VR Smart Finanz | personio | [smartekarriere.jobs.personio.de](https://smartekarriere.jobs.personio.de) |  |
@@ -3886,17 +4125,20 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Wanzl | dvinci | [wanzl-karriere.dvinci-hr.com/de/jobs/iframe](https://wanzl-karriere.dvinci-hr.com/de/jobs/iframe) |  |
 | WAREMA Renkhoff SE | smartrecruiters | [jobs.smartrecruiters.com/WAREMARenkhoffSE](https://jobs.smartrecruiters.com/WAREMARenkhoffSE) |  |
 | Warner Bros. Discovery Germany | phenom | [careers.wbd.com/global/en/search-results?keywords=Werkstuden](https://careers.wbd.com/global/en/search-results?keywords=Werkstudent) |  |
+| WasteSide GmbH | join | [join.com/companies/wasteside](https://join.com/companies/wasteside) |  |
 | WatchGuard Sichersein | lever | [jobs.lever.co/watchguard](https://jobs.lever.co/watchguard) |  |
 | Watershed | ashby | [jobs.ashbyhq.com/watershed](https://jobs.ashbyhq.com/watershed) |  |
 | WATR Germany GmbH | personio | [watr.jobs.personio.de](https://watr.jobs.personio.de) |  |
 | WaveSix | personio | [wavesix.jobs.personio.de](https://wavesix.jobs.personio.de) |  |
 | Wavestone | smartrecruiters | [jobs.smartrecruiters.com/Wavestone1](https://jobs.smartrecruiters.com/Wavestone1) |  |
+| Waxcat GmbH | join | [join.com/companies/waxcat](https://join.com/companies/waxcat) |  |
 | WAYES | personio | [wayes-gmbh-co-kg.jobs.personio.de](https://wayes-gmbh-co-kg.jobs.personio.de) |  |
 | Wayflyer | ashby | [jobs.ashbyhq.com/wayflyer](https://jobs.ashbyhq.com/wayflyer) |  |
 | Waymark | greenhouse | [job-boards.greenhouse.io/waymark](https://job-boards.greenhouse.io/waymark) |  |
 | Waymo | greenhouse | [job-boards.greenhouse.io/waymo](https://job-boards.greenhouse.io/waymo) |  |
 | wayve | ashby | [jobs.ashbyhq.com/wayve](https://jobs.ashbyhq.com/wayve) |  |
 | WE BUILD AI | join | [join.com/companies/we-build-ai](https://join.com/companies/we-build-ai) |  |
+| Wearemove | ashby | [jobs.ashbyhq.com/wearemove](https://jobs.ashbyhq.com/wearemove) |  |
 | Webasto | personio | [webasto.jobs.personio.de](https://webasto.jobs.personio.de) |  |
 | Weber & Weber GmbH, Biologische Arzneimittel | personio | [weber-und-weber-arzneimittel.jobs.personio.de](https://weber-und-weber-arzneimittel.jobs.personio.de) |  |
 | WebID | softgarden | [webid-solutions.career.softgarden.de](https://webid-solutions.career.softgarden.de) |  |
@@ -3947,6 +4189,8 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Windsor.ai | rss | [windsorai.teamtailor.com/jobs.rss](https://windsorai.teamtailor.com/jobs.rss) |  |
 | Wing Assistant | lever | [jobs.lever.co/getwingapp](https://jobs.lever.co/getwingapp) |  |
 | Wingcopter | personio | [wingcopter.jobs.personio.de](https://wingcopter.jobs.personio.de) |  |
+| Wingtra 2 | lever | [jobs.lever.co/wingtra-2](https://jobs.lever.co/wingtra-2) |  |
+| Winteler Consulting GmbH | join | [join.com/companies/wintelerconsulting](https://join.com/companies/wintelerconsulting) |  |
 | Winterhalter | onlyfy | [winterhalter.onlyfy.jobs/de?page=1](https://winterhalter.onlyfy.jobs/de?page=1) |  |
 | Winterhoff Edelstahl | recruitee | [winterhoffedelstahl.recruitee.com](https://winterhoffedelstahl.recruitee.com) |  |
 | Wire | personio | [wire-1.jobs.personio.de](https://wire-1.jobs.personio.de) |  |
@@ -3976,6 +4220,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | WPP Production | greenhouse | [job-boards.greenhouse.io/wppproduction](https://job-boards.greenhouse.io/wppproduction) |  |
 | Wrike | greenhouse | [job-boards.greenhouse.io/wrike](https://job-boards.greenhouse.io/wrike) |  |
 | WSP Switzerland | rss | [wspcentraleurope.teamtailor.com/jobs.rss](https://wspcentraleurope.teamtailor.com/jobs.rss) |  |
+| Wundermanthompson | greenhouse | [job-boards.greenhouse.io/wundermanthompson](https://job-boards.greenhouse.io/wundermanthompson) |  |
 | WWD Dienstleistung GmbH | recruitee | [wwd.recruitee.com](https://wwd.recruitee.com) |  |
 | WWF Deutschland | onlyfy | [wwf.onlyfy.jobs/de?page=1](https://wwf.onlyfy.jobs/de?page=1) |  |
 | Wypoon | lever | [jobs.lever.co/wypoon](https://jobs.lever.co/wypoon) |  |
@@ -3989,6 +4234,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Xentral | lever | [jobs.eu.lever.co/xentral](https://jobs.eu.lever.co/xentral) |  |
 | XITASO | personio | [xitaso.jobs.personio.de](https://xitaso.jobs.personio.de) |  |
 | XL2 by Audi & Capgemini | softgarden | [xl2jobs.career.softgarden.de](https://xl2jobs.career.softgarden.de) |  |
+| Xometryeurope | greenhouse | [job-boards.greenhouse.io/xometryeurope](https://job-boards.greenhouse.io/xometryeurope) |  |
 | Xomnia | recruitee | [xomnia.recruitee.com](https://xomnia.recruitee.com) |  |
 | Xorlab Ag | join | [join.com/companies/xorlab](https://join.com/companies/xorlab) |  |
 | Xsens | recruitee | [xsens.recruitee.com](https://xsens.recruitee.com) |  |
@@ -4003,6 +4249,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Yarowa | personio | [yarowa.jobs.personio.de](https://yarowa.jobs.personio.de) |  |
 | Yeastup Ag | join | [join.com/companies/yeastup](https://join.com/companies/yeastup) |  |
 | Yekta IT GmbH | join | [join.com/companies/yekta-it](https://join.com/companies/yekta-it) |  |
+| Yenlo | recruitee | [yenlo.recruitee.com](https://yenlo.recruitee.com) |  |
 | Yes Energy | greenhouse | [job-boards.greenhouse.io/yesenergy](https://job-boards.greenhouse.io/yesenergy) |  |
 | Yext | greenhouse | [job-boards.greenhouse.io/yext](https://job-boards.greenhouse.io/yext) |  |
 | Yfood Labs Gmbh | personio | [yfoodlabs.jobs.personio.de](https://yfoodlabs.jobs.personio.de) |  |
@@ -4018,6 +4265,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | YTHS | rss | [yths.teamtailor.com/jobs.rss](https://yths.teamtailor.com/jobs.rss) |  |
 | Yubo | ashby | [jobs.ashbyhq.com/yubo](https://jobs.ashbyhq.com/yubo) |  |
 | Yummy | join | [join.com/companies/yummy](https://join.com/companies/yummy) |  |
+| YUVENDA | join | [join.com/companies/yuvenda](https://join.com/companies/yuvenda) |  |
 | Zable | ashby | [jobs.ashbyhq.com/zable](https://jobs.ashbyhq.com/zable) |  |
 | Zalando | html | [jobs.zalando.com/en/jobs?search=Werkstudent](https://jobs.zalando.com/en/jobs?search=Werkstudent) |  |
 | Zanders | rss | [zanders.teamtailor.com/jobs.rss](https://zanders.teamtailor.com/jobs.rss) |  |
@@ -4030,6 +4278,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | ZECH Hochbau AG | softgarden | [zech-management.softgarden.io/de/vacancies](https://zech-management.softgarden.io/de/vacancies) |  |
 | Zeekr EU | rss | [zeekreu.teamtailor.com/jobs.rss](https://zeekreu.teamtailor.com/jobs.rss) |  |
 | Zego | ashby | [jobs.ashbyhq.com/zego](https://jobs.ashbyhq.com/zego) |  |
+| Zeilenwerk | join | [join.com/companies/zeilenwerk](https://join.com/companies/zeilenwerk) |  |
 | Zeit AI (YC S24) | ashby | [jobs.ashbyhq.com/zeit-ai](https://jobs.ashbyhq.com/zeit-ai) |  |
 | Zenithon | ashby | [jobs.ashbyhq.com/zenithon](https://jobs.ashbyhq.com/zenithon) |  |
 | Zenjob | ashby | [jobs.ashbyhq.com/zenjob](https://jobs.ashbyhq.com/zenjob) |  |
@@ -4038,6 +4287,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Zentrum ÜBERLEBEN gGmbH | personio | [zentrum-ueberleben-ggmbh.jobs.personio.de](https://zentrum-ueberleben-ggmbh.jobs.personio.de) |  |
 | Zeppelin | workday | [zeppelin.wd3.myworkdayjobs.com/de-DE/careers](https://zeppelin.wd3.myworkdayjobs.com/de-DE/careers) |  |
 | zetaglobal | greenhouse | [job-boards.greenhouse.io/zetaglobal](https://job-boards.greenhouse.io/zetaglobal) |  |
+| zetcom group | join | [join.com/companies/zetcom](https://join.com/companies/zetcom) |  |
 | ZF | rss | [jobs.zf.com/search/?q=Werkstudent](https://jobs.zf.com/search/?q=Werkstudent) |  |
 | ZF BKK | personio | [zfbkk.jobs.personio.de](https://zfbkk.jobs.personio.de) |  |
 | Zilch | ashby | [jobs.ashbyhq.com/zilch](https://jobs.ashbyhq.com/zilch) |  |

@@ -21155,3 +21155,1253 @@ account = "zukunftsmotor-gmbh"
 name = "Zweidigital Gmbh"
 type = "join"
 company = "zweidigital"
+
+[[company]]
+name = "Urban Arrow"
+type = "recruitee"
+account = "urbanarrow"
+
+[[company]]
+name = "Mathrix"
+type = "recruitee"
+account = "mathrix"
+
+[[company]]
+name = "Catonetworks"
+type = "greenhouse"
+board = "catonetworks"
+
+[[company]]
+name = "Winteler Consulting GmbH"
+type = "join"
+company = "wintelerconsulting"
+
+[[company]]
+name = "Ventoo AG"
+type = "join"
+company = "ventoo"
+
+[[company]]
+name = "Point One Navigation"
+type = "ashby"
+board = "point-one-navigation"
+
+[[company]]
+name = "H55"
+type = "ashby"
+board = "h55"
+
+[[company]]
+name = "Cradlebio"
+type = "ashby"
+board = "cradlebio"
+
+[[company]]
+name = "Information Factory"
+type = "recruitee"
+account = "informationfactory"
+
+[[company]]
+name = "Wingtra 2"
+type = "lever"
+site = "wingtra-2"
+
+[[company]]
+name = "Zeilenwerk"
+type = "join"
+company = "zeilenwerk"
+
+[[company]]
+name = "epilot GmbH"
+type = "recruitee"
+account = "epilot"
+
+[[company]]
+name = "aspaara AG"
+type = "join"
+company = "aspaara"
+
+[[company]]
+name = "AzureAgency GmbH"
+type = "join"
+company = "azureagency"
+
+[[company]]
+name = "Lio"
+type = "ashby"
+board = "lio"
+
+[[company]]
+name = "Jenpix GmbH"
+type = "join"
+company = "jenpix"
+
+[[company]]
+name = "GreenFlux"
+type = "recruitee"
+account = "greenflux"
+
+[[company]]
+name = "Yenlo"
+type = "recruitee"
+account = "yenlo"
+
+[[company]]
+name = "Gorgias"
+type = "ashby"
+board = "gorgias"
+
+[[company]]
+name = "Priva"
+type = "recruitee"
+account = "priva"
+
+[[company]]
+name = "Insurgo GmbH"
+type = "join"
+company = "insurgo"
+
+[[company]]
+name = "BACKHAUS SCHRÖER GmbH"
+type = "recruitee"
+account = "backhausschroer"
+
+[[company]]
+name = "Peakora"
+type = "join"
+company = "peakora"
+
+[[company]]
+name = "mammaly"
+type = "join"
+company = "mammaly"
+
+[[company]]
+name = "Softr"
+type = "join"
+company = "softr"
+
+[[company]]
+name = "Veepee"
+type = "lever"
+site = "veepee"
+
+[[company]]
+name = "Scaled Innovation GmbH"
+type = "recruitee"
+account = "scaledinnovation"
+
+[[company]]
+name = "Swiss Life Select"
+type = "recruitee"
+account = "swisslifeselect"
+
+[[company]]
+name = "Oxford PV Germany GmbH"
+type = "join"
+company = "oxfordpv"
+
+[[company]]
+name = "Cinder"
+type = "ashby"
+board = "cinder"
+
+[[company]]
+name = "Ray Sono GmbH"
+type = "join"
+company = "raysono"
+
+[[company]]
+name = "Solarscouts"
+type = "join"
+company = "solarscouts"
+
+[[company]]
+name = "Digitalagentur1 GmbH"
+type = "recruitee"
+account = "digitalagentur1"
+
+[[company]]
+name = "getmomo"
+type = "join"
+company = "getmomo"
+
+[[company]]
+name = "Integral De"
+type = "ashby"
+board = "integral-de"
+
+[[company]]
+name = "Pergolux"
+type = "ashby"
+board = "pergolux"
+
+[[company]]
+name = "Amapharm GmbH"
+type = "join"
+company = "amapharm"
+
+[[company]]
+name = "Puur Data"
+type = "recruitee"
+account = "puurdata"
+
+[[company]]
+name = "Anchr"
+type = "recruitee"
+account = "anchr"
+
+[[company]]
+name = "Sevenroomsuk"
+type = "greenhouse"
+board = "sevenroomsuk"
+
+[[company]]
+name = "SHIFTBASE B.V."
+type = "recruitee"
+account = "shiftbasebv"
+
+[[company]]
+name = "Monumental"
+type = "ashby"
+board = "monumental"
+
+[[company]]
+name = "Stream"
+type = "ashby"
+board = "stream"
+
+[[company]]
+name = "Karriereweg GmbH"
+type = "join"
+company = "karriereweg"
+
+[[company]]
+name = "Wearemove"
+type = "ashby"
+board = "wearemove"
+
+[[company]]
+name = "Claus Group"
+type = "recruitee"
+account = "claus"
+
+[[company]]
+name = "LogaRec GmbH"
+type = "join"
+company = "logarec"
+
+[[company]]
+name = "BodyFast GmbH"
+type = "join"
+company = "bodyfast"
+
+[[company]]
+name = "Ingestro"
+type = "recruitee"
+account = "ingestro"
+
+[[company]]
+name = "getspecialfasteners.com"
+type = "join"
+company = "getspecialfastenerscom"
+
+[[company]]
+name = "Secondfoundationgermany"
+type = "greenhouse"
+board = "secondfoundationgermany"
+
+[[company]]
+name = "Headsquare"
+type = "join"
+company = "headsquare"
+
+[[company]]
+name = "Vivenu"
+type = "lever"
+site = "vivenu"
+
+[[company]]
+name = "Stealthrocketrystartup"
+type = "ashby"
+board = "stealthrocketrystartup"
+
+[[company]]
+name = "humanrightswatch"
+type = "greenhouse"
+board = "humanrightswatch"
+
+[[company]]
+name = "Comena"
+type = "ashby"
+board = "comena"
+
+[[company]]
+name = "Black Semiconductor GmbH"
+type = "ashby"
+board = "blacksemiconductor"
+
+[[company]]
+name = "Aircallioinc"
+type = "greenhouse"
+board = "aircallioinc"
+
+[[company]]
+name = "Xometryeurope"
+type = "greenhouse"
+board = "xometryeurope"
+
+[[company]]
+name = "Median Technologies"
+type = "recruitee"
+account = "mediantechnologies"
+
+[[company]]
+name = "Limetax"
+type = "ashby"
+board = "limetax"
+
+[[company]]
+name = "Leonardo Hotels"
+type = "recruitee"
+account = "leonardohotels"
+
+[[company]]
+name = "Filigran"
+type = "ashby"
+board = "filigran"
+
+[[company]]
+name = "LOGEX"
+type = "recruitee"
+account = "logex"
+
+[[company]]
+name = "Waxcat GmbH"
+type = "join"
+company = "waxcat"
+
+[[company]]
+name = "YUVENDA"
+type = "join"
+company = "yuvenda"
+
+[[company]]
+name = "Nomios"
+type = "recruitee"
+account = "nomios"
+
+[[company]]
+name = "Kairos Project"
+type = "ashby"
+board = "kairos-project"
+
+[[company]]
+name = "Avedo - Eine Marke der Ströer X GmbH"
+type = "smartrecruiters"
+company = "AvedoEineMarkeDerStroerXGmbH"
+
+[[company]]
+name = "Rapid Pioneers"
+type = "join"
+company = "rapid-pioneers"
+
+[[company]]
+name = "Sitsgroup"
+type = "greenhouse"
+board = "sitsgroup"
+
+[[company]]
+name = "PEXIN"
+type = "recruitee"
+account = "pexin"
+
+[[company]]
+name = "FLEURY MICHON"
+type = "recruitee"
+account = "fleurymichon"
+
+[[company]]
+name = "SKYTREE"
+type = "recruitee"
+account = "skytree"
+
+[[company]]
+name = "brandneo GmbH"
+type = "join"
+company = "brandneo"
+
+[[company]]
+name = "Conflux"
+type = "recruitee"
+account = "conflux"
+
+[[company]]
+name = "Lemlist"
+type = "ashby"
+board = "lemlist"
+
+[[company]]
+name = "Dashlane"
+type = "greenhouse"
+board = "dashlane"
+
+[[company]]
+name = "Robin Radar"
+type = "ashby"
+board = "robin-radar"
+
+[[company]]
+name = "Onhires"
+type = "ashby"
+board = "onhires"
+
+[[company]]
+name = "emetriq GmbH"
+type = "recruitee"
+account = "emetriq"
+
+[[company]]
+name = "Mapbox"
+type = "ashby"
+board = "mapbox"
+
+[[company]]
+name = "Vesoma"
+type = "ashby"
+board = "vesoma"
+
+[[company]]
+name = "Beo Energy"
+type = "ashby"
+board = "beo-energy"
+
+[[company]]
+name = "Sophos"
+type = "ashby"
+board = "sophos"
+
+[[company]]
+name = "Voyfai"
+type = "ashby"
+board = "voyfai"
+
+[[company]]
+name = "Testbenutzer.online"
+type = "join"
+company = "testbenutzeronline"
+
+[[company]]
+name = "findling GmbH"
+type = "join"
+company = "findling"
+
+[[company]]
+name = "Terraquantum"
+type = "greenhouse"
+board = "terraquantum"
+
+[[company]]
+name = "Augustus"
+type = "ashby"
+board = "augustus"
+
+[[company]]
+name = "Gotphoto"
+type = "ashby"
+board = "gotphoto"
+
+[[company]]
+name = "Naturbummler GmbH"
+type = "join"
+company = "naturbummler"
+
+[[company]]
+name = "Livekit"
+type = "ashby"
+board = "livekit"
+
+[[company]]
+name = "nearform"
+type = "greenhouse"
+board = "nearform"
+
+[[company]]
+name = "Laminarprojects"
+type = "lever"
+site = "laminarprojects"
+
+[[company]]
+name = "Nous"
+type = "ashby"
+board = "nous"
+
+[[company]]
+name = "AVISIA"
+type = "recruitee"
+account = "avisia"
+
+[[company]]
+name = "Doonails"
+type = "lever"
+site = "doonails"
+
+[[company]]
+name = "Roku"
+type = "greenhouse"
+board = "roku"
+
+[[company]]
+name = "Varicent"
+type = "greenhouse"
+board = "varicent"
+
+[[company]]
+name = "Arago"
+type = "ashby"
+board = "arago"
+
+[[company]]
+name = "Maschinenraum"
+type = "recruitee"
+account = "maschinenraum"
+
+[[company]]
+name = "Artemis"
+type = "ashby"
+board = "artemis"
+
+[[company]]
+name = "BOLD & EPIC GmbH"
+type = "join"
+company = "boldandepic"
+
+[[company]]
+name = "Signal Ai"
+type = "ashby"
+board = "signal-ai"
+
+[[company]]
+name = "MOBIAPPS"
+type = "recruitee"
+account = "mobiapps"
+
+[[company]]
+name = "Vertical Compute"
+type = "recruitee"
+account = "verticalcompute"
+
+[[company]]
+name = "LemFi"
+type = "ashby"
+board = "lemfi"
+
+[[company]]
+name = "Joivy"
+type = "recruitee"
+account = "joivy"
+
+[[company]]
+name = "Moyn Media GmbH"
+type = "join"
+company = "moyn-media"
+
+[[company]]
+name = "Coreweaveu"
+type = "greenhouse"
+board = "coreweaveu"
+
+[[company]]
+name = "Wundermanthompson"
+type = "greenhouse"
+board = "wundermanthompson"
+
+[[company]]
+name = "MILES Mobility"
+type = "join"
+company = "miles-mobility"
+
+[[company]]
+name = "MotionMiners GmbH"
+type = "join"
+company = "motionminers"
+
+[[company]]
+name = "Quaker Houghton"
+type = "join"
+company = "quakerhoughton"
+
+[[company]]
+name = "eviit GmbH"
+type = "join"
+company = "eviit"
+
+[[company]]
+name = "Cordes Consulting GmbH"
+type = "recruitee"
+account = "cordesconsulting"
+
+[[company]]
+name = "Codefy GmbH"
+type = "join"
+company = "codefy"
+
+[[company]]
+name = "Paragon Partners GmbH"
+type = "recruitee"
+account = "paragonpartners"
+
+[[company]]
+name = "greenventory GmbH"
+type = "join"
+company = "greenventory"
+
+[[company]]
+name = "SALTYBRANDS"
+type = "recruitee"
+account = "saltybrands"
+
+[[company]]
+name = "AviloX GmbH"
+type = "join"
+company = "avilox"
+
+[[company]]
+name = "VertiGIS Group"
+type = "recruitee"
+account = "vertigis"
+
+[[company]]
+name = "Jfrog"
+type = "greenhouse"
+board = "jfrog"
+
+[[company]]
+name = "Kirbygroupengineering"
+type = "greenhouse"
+board = "kirbygroupengineering"
+
+[[company]]
+name = "CESI"
+type = "recruitee"
+account = "cesi"
+
+[[company]]
+name = "Stenon GmbH"
+type = "join"
+company = "stenon"
+
+[[company]]
+name = "CENTREON"
+type = "recruitee"
+account = "centreon"
+
+[[company]]
+name = "Scality"
+type = "lever"
+site = "scality"
+
+[[company]]
+name = "Les Pépites"
+type = "recruitee"
+account = "lespepites"
+
+[[company]]
+name = "PCI EXPERTS"
+type = "join"
+company = "pci-experts"
+
+[[company]]
+name = "Aloyoga"
+type = "greenhouse"
+board = "aloyoga"
+
+[[company]]
+name = "PIXALIONE"
+type = "recruitee"
+account = "pixalione"
+
+[[company]]
+name = "Launchdarkly"
+type = "greenhouse"
+board = "launchdarkly"
+
+[[company]]
+name = "promosie GmbH"
+type = "join"
+company = "promosie"
+
+[[company]]
+name = "bettervest GmbH"
+type = "join"
+company = "bettervest"
+
+[[company]]
+name = "9Fin"
+type = "ashby"
+board = "9fin"
+
+[[company]]
+name = "Bitwarden"
+type = "greenhouse"
+board = "bitwarden"
+
+[[company]]
+name = "prettyTELCO GmbH"
+type = "join"
+company = "prettytelco"
+
+[[company]]
+name = "Upflow"
+type = "ashby"
+board = "upflow"
+
+[[company]]
+name = "Dotfile"
+type = "ashby"
+board = "dotfile"
+
+[[company]]
+name = "hey contact heroes GmbH"
+type = "join"
+company = "hey-contact-heroes"
+
+[[company]]
+name = "Dataguard"
+type = "ashby"
+board = "dataguard"
+
+[[company]]
+name = "Kooku"
+type = "personio"
+account = "kooku"
+
+[[company]]
+name = "Apryse"
+type = "lever"
+site = "apryse"
+
+[[company]]
+name = "Lettria"
+type = "join"
+company = "lettria"
+
+[[company]]
+name = "Onebrief"
+type = "ashby"
+board = "onebrief"
+
+[[company]]
+name = "Portalp"
+type = "recruitee"
+account = "portalp"
+
+[[company]]
+name = "Engagedmd"
+type = "ashby"
+board = "engagedmd"
+
+[[company]]
+name = "Knowtion GmbH"
+type = "join"
+company = "knowtion"
+
+[[company]]
+name = "Optro"
+type = "ashby"
+board = "optro"
+
+[[company]]
+name = "Ketch"
+type = "greenhouse"
+board = "ketch"
+
+[[company]]
+name = "Radiant"
+type = "ashby"
+board = "radiant"
+
+[[company]]
+name = "Leovegasgroup"
+type = "ashby"
+board = "leovegasgroup"
+
+[[company]]
+name = "Referralsuseonly"
+type = "greenhouse"
+board = "referralsuseonly"
+
+[[company]]
+name = "smartsheet"
+type = "greenhouse"
+board = "smartsheet"
+
+[[company]]
+name = "sonymusicentertainment"
+type = "greenhouse"
+board = "sonymusicentertainment"
+
+[[company]]
+name = "NVISO"
+type = "join"
+company = "nviso"
+
+[[company]]
+name = "FourEnergy GmbH"
+type = "join"
+company = "fourenergy"
+
+[[company]]
+name = "bradzel GmbH"
+type = "join"
+company = "bradzel"
+
+[[company]]
+name = "EnnovationHUB"
+type = "recruitee"
+account = "ennovationhub"
+
+[[company]]
+name = "AnywhereNow"
+type = "recruitee"
+account = "anywherenow"
+
+[[company]]
+name = "Everfield"
+type = "ashby"
+board = "everfield"
+
+[[company]]
+name = "Rogo"
+type = "ashby"
+board = "rogo"
+
+[[company]]
+name = "Sonicwall"
+type = "greenhouse"
+board = "sonicwall"
+
+[[company]]
+name = "TMCE Deutschland GmbH"
+type = "join"
+company = "tmce"
+
+[[company]]
+name = "GETAWAY"
+type = "join"
+company = "getaway"
+
+[[company]]
+name = "Coffee Circle"
+type = "join"
+company = "coffeecircle"
+
+[[company]]
+name = "Brand Upgrade GmbH"
+type = "join"
+company = "brandupgrade"
+
+[[company]]
+name = "Evolve Digital GmbH"
+type = "recruitee"
+account = "evolvedigital"
+
+[[company]]
+name = "N2JSoft"
+type = "recruitee"
+account = "n2jsoft"
+
+[[company]]
+name = "VanSprint GmbH"
+type = "join"
+company = "vansprint"
+
+[[company]]
+name = "pendo"
+type = "greenhouse"
+board = "pendo"
+
+[[company]]
+name = "Fal Ai"
+type = "ashby"
+board = "fal-ai"
+
+[[company]]
+name = "tensordyne"
+type = "greenhouse"
+board = "tensordyne"
+
+[[company]]
+name = "Infraneo Deutschland GmbH"
+type = "rss"
+url = "https://infraneo.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Réunir"
+type = "join"
+company = "reunir"
+
+[[company]]
+name = "France d'Or"
+type = "join"
+company = "francedor"
+
+[[company]]
+name = "Mimica"
+type = "ashby"
+board = "mimica"
+
+[[company]]
+name = "PluginEnergy GmbH"
+type = "join"
+company = "pluginenergy"
+
+[[company]]
+name = "Precisionmedicinegroup"
+type = "greenhouse"
+board = "precisionmedicinegroup"
+
+[[company]]
+name = "Honeycomb"
+type = "greenhouse"
+board = "honeycomb"
+
+[[company]]
+name = "Aspora"
+type = "ashby"
+board = "aspora"
+
+[[company]]
+name = "Payward"
+type = "ashby"
+board = "payward"
+
+[[company]]
+name = "Cambridge Aerospace"
+type = "ashby"
+board = "cambridge-aerospace"
+
+[[company]]
+name = "Sumax"
+type = "join"
+company = "sumax"
+
+[[company]]
+name = "Sysdig"
+type = "lever"
+site = "sysdig"
+
+[[company]]
+name = "Deutscher Bauservice GmbH"
+type = "join"
+company = "deutscher-bauservice"
+
+[[company]]
+name = "DriveCon GmbH"
+type = "join"
+company = "drivecon"
+
+[[company]]
+name = "LEGALFLY"
+type = "recruitee"
+account = "legalfly"
+
+[[company]]
+name = "Makaro GmbH"
+type = "personio"
+account = "makaro-gmbh"
+
+[[company]]
+name = "Coveoen"
+type = "greenhouse"
+board = "coveoen"
+
+[[company]]
+name = "Janes"
+type = "greenhouse"
+board = "janes"
+
+[[company]]
+name = "Firmus"
+type = "greenhouse"
+board = "firmus"
+
+[[company]]
+name = "Alnylampharmaceuticals"
+type = "greenhouse"
+board = "alnylampharmaceuticals"
+
+[[company]]
+name = "Factor"
+type = "lever"
+site = "factor"
+
+[[company]]
+name = "conga"
+type = "greenhouse"
+board = "conga"
+
+[[company]]
+name = "Sparta Commodities"
+type = "ashby"
+board = "sparta-commodities"
+
+[[company]]
+name = "Martin Technology GmbH"
+type = "join"
+company = "martintechnology"
+
+[[company]]
+name = "Scarlet"
+type = "ashby"
+board = "scarlet"
+
+[[company]]
+name = "NXT Hero GmbH"
+type = "join"
+company = "nxt-hero"
+
+[[company]]
+name = "group24 AG"
+type = "join"
+company = "group24"
+
+[[company]]
+name = "Connectwise"
+type = "greenhouse"
+board = "connectwise"
+
+[[company]]
+name = "Thehutgroup"
+type = "greenhouse"
+board = "thehutgroup"
+
+[[company]]
+name = "Coinbase"
+type = "greenhouse"
+board = "coinbase"
+
+[[company]]
+name = "Emplyfy"
+type = "recruitee"
+account = "emplyfy"
+
+[[company]]
+name = "Hrmony GmbH"
+type = "join"
+company = "hrmony"
+
+[[company]]
+name = "Fireworks"
+type = "ashby"
+board = "fireworks"
+
+[[company]]
+name = "Pmmalliance"
+type = "ashby"
+board = "pmmalliance"
+
+[[company]]
+name = "Lecos GmbH"
+type = "join"
+company = "lecos"
+
+[[company]]
+name = "WasteSide GmbH"
+type = "join"
+company = "wasteside"
+
+[[company]]
+name = "Patsnap"
+type = "recruitee"
+account = "patsnap"
+
+[[company]]
+name = "84674Th44Metrea9999"
+type = "greenhouse"
+board = "84674th44metrea9999"
+
+[[company]]
+name = "KassenKompass GmbH"
+type = "join"
+company = "kassenkompass"
+
+[[company]]
+name = "Little Dot Studios Deutschland"
+type = "join"
+company = "littledotstudios"
+
+[[company]]
+name = "Ensono"
+type = "greenhouse"
+board = "ensono"
+
+[[company]]
+name = "Langanengineeringandenvironmentalservicesllc"
+type = "greenhouse"
+board = "langanengineeringandenvironmentalservicesllc"
+
+[[company]]
+name = "Bromcom Computers Plc"
+type = "recruitee"
+account = "bromcomcomputersplc"
+
+[[company]]
+name = "TechBiz Global GmbH"
+type = "recruitee"
+account = "techbizglobal"
+
+[[company]]
+name = "Pflegia"
+type = "join"
+company = "pflegia"
+
+[[company]]
+name = "Salience Labs"
+type = "ashby"
+board = "salience-labs"
+
+[[company]]
+name = "Textildruck Europa GmbH"
+type = "join"
+company = "textildruck-europa"
+
+[[company]]
+name = "FMI"
+type = "personio"
+account = "fmi"
+
+[[company]]
+name = "Teton"
+type = "ashby"
+board = "teton"
+
+[[company]]
+name = "Taynie"
+type = "join"
+company = "taynie"
+
+[[company]]
+name = "Tracksuit"
+type = "ashby"
+board = "tracksuit"
+
+[[company]]
+name = "zetcom group"
+type = "join"
+company = "zetcom"
+
+[[company]]
+name = "Semperis"
+type = "ashby"
+board = "semperis"
+
+[[company]]
+name = "Centreforeffectivealtruism"
+type = "ashby"
+board = "centreforeffectivealtruism"
+
+[[company]]
+name = "Hirehire"
+type = "ashby"
+board = "hirehire"
+
+[[company]]
+name = "Iconic Heads"
+type = "join"
+company = "iconic-heads"
+
+[[company]]
+name = "Delos Data"
+type = "ashby"
+board = "delos-data"
+
+[[company]]
+name = "Outset"
+type = "ashby"
+board = "outset"
+
+[[company]]
+name = "Fieldguide"
+type = "ashby"
+board = "fieldguide"
+
+[[company]]
+name = "Nexgencloud"
+type = "greenhouse"
+board = "nexgencloud"
+
+[[company]]
+name = "Plentific"
+type = "ashby"
+board = "plentific"
+
+[[company]]
+name = "opswat"
+type = "greenhouse"
+board = "opswat"
+
+[[company]]
+name = "Setsales"
+type = "greenhouse"
+board = "setsales"
+
+[[company]]
+name = "Summittherapeutics"
+type = "greenhouse"
+board = "summittherapeutics"
+
+[[company]]
+name = "Renergo GmbH"
+type = "join"
+company = "renergo"
+
+[[company]]
+name = "AdKochMarketing GmbH"
+type = "join"
+company = "adkochmarketing"
+
+[[company]]
+name = "Sitetracker"
+type = "lever"
+site = "sitetracker"
+
+[[company]]
+name = "netTrek GmbH & Co. KG"
+type = "join"
+company = "nettrek"
+
+[[company]]
+name = "Bounteous"
+type = "lever"
+site = "bounteous"
+
+[[company]]
+name = "Caseware"
+type = "lever"
+site = "caseware"
+
+[[company]]
+name = "IDIMEX"
+type = "join"
+company = "idimex"
+
+[[company]]
+name = "Lebepur"
+type = "join"
+company = "lebepur"
+
+[[company]]
+name = "chatmarks GmbH"
+type = "join"
+company = "chatmarks"
+
+[[company]]
+name = "HANS Brainfood GmbH"
+type = "join"
+company = "hans-brainfood"
+
+[[company]]
+name = "Claneo GmbH"
+type = "personio"
+account = "claneo"
