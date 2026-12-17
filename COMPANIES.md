@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-17 19:16 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-17 19:26 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -2480,6 +2480,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Master of Business Development (MBD) @ Hochschule Hannover | join | [join.com/companies/muvn](https://join.com/companies/muvn) |  |
 | Mastercard | workday | [mastercard.wd1.myworkdayjobs.com/CorporateCareers](https://mastercard.wd1.myworkdayjobs.com/CorporateCareers) |  |
 | Mastodon job hashtags | rss | [mastodon.social/tags/Werkstudent.rss](https://mastodon.social/tags/Werkstudent.rss) |  |
+| Mastodon research hashtags (fediscience.org) | rss | [fediscience.org/tags/Werkstudent.rss](https://fediscience.org/tags/Werkstudent.rss) |  |
 | Match Group | lever | [jobs.lever.co/matchgroup](https://jobs.lever.co/matchgroup) |  |
 | Matera | recruitee | [matera.recruitee.com](https://matera.recruitee.com) |  |
 | MATHEUS Industrie-Automation GmbH | personio | [matheus.jobs.personio.de](https://matheus.jobs.personio.de) |  |
@@ -4080,6 +4081,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | uniVersa Lebensversicherung a. G. | softgarden | [ausbildung-universa.career.softgarden.de](https://ausbildung-universa.career.softgarden.de) |  |
 | Universal Music Germany | softgarden | [universalmusic.softgarden.io/de/vacancies](https://universalmusic.softgarden.io/de/vacancies) |  |
 | Universe | ashby | [jobs.ashbyhq.com/universe](https://jobs.ashbyhq.com/universe) |  |
+| University chair thesis topics (CS, data, AI) | pagewatch | [www.informatik.uni-wuerzburg.de/datascience/theses/open-topi](https://www.informatik.uni-wuerzburg.de/datascience/theses/open-topics/) |  |
 | University of Southern Denmark | oracle | [fa-eosd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateEx](https://fa-eosd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/da/sites/CX_1001/jobs) |  |
 | Universität Duisburg-Essen | rss | [www.uni-due.de/stellenmarkt/werkstudenten.shtml](https://www.uni-due.de/stellenmarkt/werkstudenten.shtml) |  |
 | Universität Tübingen | rss | [www.uni-tuebingen.de/universitaet/karriere/freie-stellen/](https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/) |  |

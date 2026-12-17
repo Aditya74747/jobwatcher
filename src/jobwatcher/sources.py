@@ -7,6 +7,7 @@ reliable than scraping the page, and shows a posting as soon as it goes live.
 
 from __future__ import annotations
 
+import hashlib
 import html as html_lib
 import json
 import re
@@ -1223,10 +1224,19 @@ def _placed(c: Company, jobs: list[Job]) -> list[Job]:
         return jobs
     out = []
     for j in jobs:
-        place = c.filters.place_in(f"{j.title} {j.category}")
+        text = f"{j.title} {j.category}"
+        if c.options.get("offer_words") and not _OFFER.search(fold(text)):
+            continue   # "finally submitted my #thesis" is a post about a thesis, not an offer
+        place = c.filters.place_in(text)
         if place:
             out.append(replace(j, location=place))
     return out
+
+
+# Wording that offers a job or thesis, in German and English (for social posts, `offer_words = true`).
+_OFFER = re.compile(r"\b(such(e|en|t)|gesucht|biete[nt]?|angebot\w*|ausgeschrieben|ausschreibung|offene?n? (stelle|thema|themen|position)"
+                    r"|zu vergeben|bewerb\w*|melde (dich|euch)|interesse\w*|looking for|we are hiring|hiring|we offer|"
+                    r"open (position|thesis|topic|role)s?|available|apply|vacanc\w*|join (us|our)|position)\b")
 
 
 HN_SEARCH = "https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=6"
@@ -1258,6 +1268,42 @@ def hn_hiring(c: Company) -> list[Job]:
                         posted=post.get("created_at") or "", category=body[:3000],
                         employer=title.split("|")[0].strip()[:80]))
     return _placed(c, jobs)
+
+
+_BLOCK = re.compile(r"<(li|tr|h[2-5]|p|dt|dd)\b[^>]*>(.*?)</\1>", re.I | re.S)
+_CHROME = re.compile(r"<(nav|header|footer|script|style|noscript|form|aside)\b.*?</\1>", re.I | re.S)
+_BOILER = re.compile(r"(?i)impressum|datenschutz|privacy|cookie|copyright|©|barrierefrei|accessibility|sitemap|"
+                     r"kontakt|contact us|newsletter|login|anmelden|startseite|home page")
+
+
+def page_blocks(page: str) -> list[str]:
+    """The text blocks of a page's main content (list items, table rows, headings, paragraphs),
+    without menus, headers, footers and scripts: on a chair's "open theses" page, each is one topic."""
+    body = _CHROME.sub(" ", page)
+    blocks = []
+    for _, inner in _BLOCK.findall(body):
+        text = _plain(inner)
+        if 25 <= len(text) <= 500 and not _BOILER.search(text) and text not in blocks:
+            blocks.append(text)
+    return blocks
+
+
+def pagewatch(c: Company) -> list[Job]:
+    """Pages that list open thesis topics as text (university chairs: "MT: Learning X, contact Y"),
+    not as job links. Each text block is a "job" whose id is its text; the first check saves them all
+    silently, so only blocks added later alert, linking to the page. A page redesign shows up as many
+    new blocks at once: the watcher saves those without alerting (PAGEWATCH_MAX_NEW)."""
+    prefix = str(c.options.get("prefix") or "Thesis topic: ")
+    jobs = []
+    for url in [c.require("url")] + [u for u in _as_list(c.options.get("more_urls")) if u]:
+        for block in page_blocks(get_text(url, headers=_HTML)):
+            key = hashlib.sha1(f"{url} {fold(block)}".encode()).hexdigest()[:16]
+            jobs.append(Job(id=f"page-{key}", title=prefix + block[:200], url=url,
+                            location=str(c.options.get("location") or ""), category=block,
+                            employer=urlparse(url).netloc.removeprefix("www.")))
+    if not jobs:
+        raise FetchError(f"No text blocks found on {c.options.get('url')}")
+    return jobs
 
 
 def xmljobs(c: Company) -> list[Job]:
@@ -1319,6 +1365,7 @@ READERS = {
     "markdown": markdown,
     "xmljobs": xmljobs,
     "hn_hiring": hn_hiring,
+    "pagewatch": pagewatch,
     "bsh": bsh,
     "oracle": oracle,
     "dynatrace": dynatrace,

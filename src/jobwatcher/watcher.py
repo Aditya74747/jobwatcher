@@ -139,6 +139,7 @@ def _with_description(job: Job) -> Job:
 # A new job that passes the filters gets its own page opened once for the exact title, place and
 # date; the filters then run again on those.
 PAGE_DETAIL_TYPES = {"workday"}
+PAGEWATCH_MAX_NEW = 10   # more new text blocks on one watched page at once means the page was redesigned
 
 
 def _with_page_details(job: Job) -> Job:
@@ -408,6 +409,16 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
                              company.name, what, len(jobs))
                     continue
 
+            if company.type == "pagewatch":
+                # A redesigned page shows many "new" blocks at once: save them, alert none.
+                per_page: dict[str, int] = {}
+                for j in new:
+                    per_page[j.url] = per_page.get(j.url, 0) + 1
+                for url, count in per_page.items():
+                    if count > PAGEWATCH_MAX_NEW:
+                        log.info("%s: %d new blocks on %s at once (page changed?), saved without alerts",
+                                 company.name, count, url)
+                new = [j for j in new if per_page[j.url] <= PAGEWATCH_MAX_NEW]
             matching = [j for j in new if company.filters.matches(j) and not is_old_posting(company, j)]
             for j in new:
                 if (pages_left[0] > 0 and j.url and company.filters.needs_description(j)

@@ -161,6 +161,32 @@ def test_hacker_news_who_is_hiring(monkeypatch):
     assert job.url == "https://news.ycombinator.com/item?id=1"
 
 
+def test_pagewatch_alerts_only_new_topic_blocks(tmp_path, monkeypatch):
+    menu = "<nav><ul><li>Startseite of the chair and more menu text</li></ul></nav>"
+    page = [menu + "<ul><li>MT: Graph neural networks for traffic forecasting</li>"
+                   "<li>BT: Explainable AI for medical images, contact Dr. X</li></ul><footer><p>Impressum und Datenschutz hier</p></footer>"]
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: page[0])
+    c = Company("Chairs", "pagewatch", {"url": "https://uni.example/theses", "location": "Germany"}, Filters())
+    jobs = sources.fetch_jobs(c)
+    assert [j.title for j in jobs] == ["Thesis topic: MT: Graph neural networks for traffic forecasting",
+                                       "Thesis topic: BT: Explainable AI for medical images, contact Dr. X"]
+    assert all(j.url == "https://uni.example/theses" and j.location == "Germany" for j in jobs)
+    # In a real check: first check silent, a new topic alerts, a redesign (many new blocks) doesn't.
+    cfg = load(write_config(tmp_path))
+    cfg.companies[0].type, cfg.companies[0].options = "pagewatch", {"url": "https://uni.example/theses"}
+    cfg.companies[0].filters = Filters(include=["*thesis*"])
+    store, rec = Store(cfg.database), Recorder()
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda co: sources.pagewatch(co))
+    check_once(cfg, store, [rec])
+    page[0] = page[0].replace("</ul><footer>", "<li>MT: LLM agents for code review in industry</li></ul><footer>")
+    check_once(cfg, store, [rec])
+    assert [j.title for _, sent in rec.sent for j in sent] == ["Thesis topic: MT: LLM agents for code review in industry"]
+    page[0] = "<ul>" + "".join(f"<li>Completely new layout block number {i} with text</li>" for i in range(30)) + "</ul>"
+    check_once(cfg, store, [rec])
+    assert len(rec.sent) == 1   # redesign saved silently
+    store.close()
+
+
 def test_workday_reads_the_sitemap(monkeypatch):
     sitemap = ('<urlset><url><loc>https://acme.wd5.myworkdayjobs.com/External/job/Berlin/Working-Student--Data-Science--m-f-d-_R12</loc>'
                '<xhtml:link rel="alternate" hreflang="de-DE" href="https://acme.wd5.myworkdayjobs.com/de-DE/External/job/Berlin/x_R12"/></url>'

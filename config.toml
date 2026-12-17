@@ -23106,5 +23106,44 @@ type = "rss"
 url = "https://mastodon.social/tags/{search}.rss"
 search = ["fedihire", "getfedihired", "werkstudent", "praktikum", "masterarbeit", "abschlussarbeit", "internship"]
 place_in_text = true
+offer_words = true
 many_employers = true
 check_every_minutes = 60
+
+# fediscience.org: the German Mastodon server for researchers, where institutes and labs post thesis
+# topics and HiWi jobs. People also post about their own thesis, so a post needs offer wording too.
+[[company]]
+name = "Mastodon research hashtags (fediscience.org)"
+type = "rss"
+url = "https://fediscience.org/tags/{search}.rss"
+search = ["masterarbeit", "masterthesis", "abschlussarbeit", "bachelorarbeit", "hiwi", "studentischehilfskraft", "werkstudent"]
+place_in_text = true
+offer_words = true
+many_employers = true
+check_every_minutes = 60
+
+# Open thesis topics posted as text on university chair pages (CS, data science, AI), where theses
+# often appear before (or instead of) any job board. Each topic block is watched; only blocks added
+# later alert, linking to the page. These are tech chairs, so the field-word rule is off.
+[[company]]
+name = "University chair thesis topics (CS, data, AI)"
+type = "pagewatch"
+url = "https://www.informatik.uni-wuerzburg.de/datascience/theses/open-topics/"
+more_urls = ["https://cs.cit.tum.de/en/daml/open-theses",
+              "https://cs.cit.tum.de/en/isdo/teaching/theses",
+              "https://dbis.ipd.kit.edu/english/2798.php",
+              "https://www.uni-bamberg.de/en/xai/studies/theses/",
+              "https://www.slds.stat.uni-muenchen.de/theses/",
+              "https://www.uni-muenster.de/AISystems/teaching/theses/index.html",
+              "https://www.uni-bamberg.de/mii/studium/abschluss-und-projektarbeiten/",
+              "https://www.b-tu.de/fg-technische-informatik/lehre/abschlussarbeiten",
+              "https://www.tu-chemnitz.de/wirtschaft/wi1/themen.html",
+              "https://www.tu-chemnitz.de/etit/kn/theses/",
+              "https://www.medien.ifi.lmu.de/lehre/themen",
+              "https://www.uni-regensburg.de/informatik-data-science/fakultaet/einrichtungen/wirtschaftsinformatik-4/lehre/abschlussarbeiten/offene-arbeiten",
+              "https://www.fernuni-hagen.de/ds/en/teaching/theses/index.shtml",
+              "https://www.uni-ulm.de/in/sp/teaching/topics-for-theses-and-projects/"]
+location = "Germany"
+only_field = false
+many_employers = true
+check_every_minutes = 360
