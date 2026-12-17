@@ -126,18 +126,15 @@ From the Trendence 2026 ranking of employers for computer science students, list
 
 | Company | Website | Why not watched |
 |---|---|---|
-| Audi | https://www.audi.com | Jobs on Audi's own career portal (VW group) |
-| Electronic Arts | https://www.ea.com | Own career site; no Workday site found under the usual name |
+| Audi | https://www.audi.com | karriere.audi.de answers with an expired certificate chain |
+| Electronic Arts | https://www.ea.com | jobs.ea.com loads by script; no Workday site found |
 | Aldi Nord | https://www.aldi-nord.de | No job board on a supported platform found from its homepage |
-| IKEA | https://www.ikea.com | No job board on a supported platform found from its homepage |
-| Lufthansa Systems | https://www.lhsystems.com | No job board on a supported platform found from its homepage |
-| Lufthansa Industry Solutions | https://www.lufthansa-industry-solutions.com | No job board on a supported platform found from its homepage |
-| Max-Planck-Gesellschaft | https://www.mpg.de | Each institute posts its own jobs; no central feed found |
-| AXA | https://www.axa.de | No job board on a supported platform found from its homepage |
+| IKEA | https://www.ikea.com | Radancy site; robots.txt disallows `/search-jobs/` |
+| Lufthansa Systems | https://www.lhsystems.com | Lufthansa Group career portal (loads by script); group jobs partly watched as Lufthansa |
+| Lufthansa Industry Solutions | https://www.lufthansa-industry-solutions.com | Lufthansa Group career portal (loads by script); group jobs partly watched as Lufthansa |
+| AXA | https://www.axa.de | iCIMS job portal (no reader yet) |
 | Skanska | https://www.skanska.de | No job board on a supported platform found from its homepage |
-| Bionorica | https://www.bionorica.de | No job board on a supported platform found from its homepage |
-| Sennheiser | https://www.sennheiser.com | No job board on a supported platform found from its homepage |
-| osapiens | https://www.osapiens.com | No job board on a supported platform found from its homepage |
+| Bionorica | https://www.bionorica.de | rexx job system; its robots.txt disallows scripted clients |
 | Noxtua | https://www.noxtua.com | Its Personio board answers 404 |
 | Makersite | https://makersite.io | Its Recruitee job links answer 404 |
 | Scoutbee | https://scoutbee.com | No job board on a supported platform found from its homepage |
@@ -151,46 +148,38 @@ From the Trendence 2026 ranking of employers for computer science students, list
 | hallo theo | https://hallotheo.de | No job board on a supported platform found from its homepage |
 | Flank | https://www.getflank.ai | No job board on a supported platform found from its homepage |
 | Futurail | https://futurail.com | No job board on a supported platform found from its homepage |
-| Cognigy | https://www.cognigy.com | No job board on a supported platform found from its homepage |
+| Cognigy | https://www.cognigy.com | Its Workable board is empty (Cognigy is now part of NICE) |
 | Mistral AI | https://mistral.ai | No job board on a supported platform found from its homepage |
 | Bending Spoons | https://bendingspoons.com | No job board on a supported platform found from its homepage |
-| Mambu | https://mambu.com | No job board on a supported platform found from its homepage |
-| Odoo | https://www.odoo.com | No job board on a supported platform found from its homepage |
+| Mambu | https://mambu.com | iCIMS job portal (no reader yet) |
 | wefox | https://www.wefox.com | No job board on a supported platform found from its homepage |
 | Aiven | https://aiven.io | No job board on a supported platform found from its homepage |
 | Nscale | https://www.nscale.com | No job board on a supported platform found from its homepage |
 | Backbase | https://www.backbase.com | No job board on a supported platform found from its homepage |
 | Bird | https://bird.com | No job board on a supported platform found from its homepage |
-| FlixBus | https://www.flix.com | No job board on a supported platform found from its homepage |
+| FlixBus | https://www.flix.com | flix.careers loads by script |
 | TravelPerk | https://www.perk.com | No job board on a supported platform found from its homepage |
-| ManoMano | https://www.manomano.com | No job board on a supported platform found from its homepage |
+| ManoMano | https://www.manomano.com | Teamtailor on its own domain, but the feed isn't valid RSS |
 | Etraveli | https://www.etraveligroup.com | No job board on a supported platform found from its homepage |
 | Forto | https://forto.com | No job board on a supported platform found from its homepage |
 | Viva Wallet | https://www.vivawallet.com | No job board on a supported platform found from its homepage |
 | Framer | https://www.framer.com | No job board on a supported platform found from its homepage |
-| Exotec | https://www.exotec.com | No job board on a supported platform found from its homepage |
 | Razor Group | https://www.razor-group.com | No job board on a supported platform found from its homepage |
 | DFINITY | https://dfinity.org | No job board on a supported platform found from its homepage |
-| Volocopter | https://www.volocopter.com | No job board on a supported platform found from its homepage |
-| Kry | https://www.kry.se | No job board on a supported platform found from its homepage |
-| Spendesk | https://www.spendesk.com | No job board on a supported platform found from its homepage |
-| Deliverect | https://www.deliverect.com | No job board on a supported platform found from its homepage |
-| TEKEVER | https://www.tekever.com | No job board on a supported platform found from its homepage |
+| Volocopter | https://www.volocopter.com | HiBob careers site; its job API needs a login (401) |
+| Deliverect | https://www.deliverect.com | HiBob careers site; its job API needs a login (401) |
 | Nothing | https://nothing.tech | No job board on a supported platform found from its homepage |
 | Mews | https://www.mews.com | No job board on a supported platform found from its homepage |
-| Choco | https://choco.com | No job board on a supported platform found from its homepage |
-| Einride | https://www.einride.tech | No job board on a supported platform found from its homepage |
+| Choco | https://choco.com | HiBob careers site; its job API needs a login (401) |
+| Einride | https://www.einride.tech | Jobylon job system (no reader yet) |
 | Sygnum | https://www.sygnum.com | No job board on a supported platform found from its homepage |
 | HMD | https://www.hmd.com | No job board on a supported platform found from its homepage |
 | Factorial | https://factorialhr.com | No job board on a supported platform found from its homepage |
-| OneFootball | https://onefootball.com | No job board on a supported platform found from its homepage |
-| Taxfix | https://taxfix.de | No job board on a supported platform found from its homepage |
-| Lydia | https://lydia-app.com | No job board on a supported platform found from its homepage |
-| Polarium | https://polarium.com | No job board on a supported platform found from its homepage |
+| OneFootball | https://onefootball.com | Careers page loads jobs by script |
 | Meero | https://www.meero.com | No job board on a supported platform found from its homepage |
 | SellerX | https://sellerx.com | No job board on a supported platform found from its homepage |
 | United Internet | https://www.united-internet.de | Same job system as 1&1 (loads by script) |
-| Blizzard Entertainment | https://www.blizzard.com | No job board on a supported platform found from its homepage |
+| Blizzard Entertainment | https://www.blizzard.com | Phenom site readable, but none of its 47 jobs is in Europe |
 | Tesla | https://www.tesla.com | Bot protection on its career site |
 | BSI, BND, Bundesamt für Verfassungsschutz, Bundeswehr (civilian) and other federal employers | https://www.service.bund.de | service.bund.de's robots.txt disallows its job pages (`/stellenangebote`); many of these jobs also reach us through the Agency |
 
