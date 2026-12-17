@@ -137,7 +137,11 @@ class Store:
         employer = name_key(job.employer)
         title = same_job_key(job.title)
         words = sorted((w for w in re.findall(r"[a-z0-9]{4,}", title)), key=len, reverse=True)
-        if len(employer) < 3 or not words:
+        # Without an employer (hochschul-job.de's feed names none), only a long, specific title
+        # counts: "Masterarbeit – Modellierung und Optimierung zukünftiger Strommärkte…" is one job
+        # wherever it appears, "Werkstudent Data Analytics" isn't.
+        anyone = len(employer) < 3 and len(title) >= 40
+        if (len(employer) < 3 and not anyone) or not words:
             return None
         since = datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - days * 86400, timezone.utc).isoformat()
         for other, t in self.db.execute(
@@ -145,7 +149,7 @@ class Store:
             (company, since, f"%{words[0]}%"),
         ):
             own = name_key(other)
-            if len(own) >= 3 and (own in employer or employer in own) and same_job_key(t) == title:
+            if (anyone or (len(own) >= 3 and (own in employer or employer in own))) and same_job_key(t) == title:
                 return other
         return None
 

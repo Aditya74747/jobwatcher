@@ -428,7 +428,7 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
             fresh = []
             for j in matching:
                 first = store.seen_elsewhere(company.name, j)
-                if not first and j.employer and (company.type in MANY_EMPLOYERS or company.options.get("many_employers")):
+                if not first and (company.type in MANY_EMPLOYERS or company.options.get("many_employers")):
                     first = store.listed_by_employer(company.name, j)
                 if first:
                     result.duplicates.setdefault(company.name, []).append((j, first))

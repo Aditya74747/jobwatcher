@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-17 15:47 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-17 16:06 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -1762,7 +1762,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | HELLO | personio | [hello-1.jobs.personio.de](https://hello-1.jobs.personio.de) |  |
 | Hellofresh | greenhouse | [job-boards.greenhouse.io/hellofresh](https://job-boards.greenhouse.io/hellofresh) |  |
 | Helloprint | recruitee | [helloprint.recruitee.com](https://helloprint.recruitee.com) |  |
-| Helmholtz Association | embedded | [www.helmholtz.de/api/v1/jobs/?search[q]=Werkstudent](https://www.helmholtz.de/api/v1/jobs/?search[q]=Werkstudent) |  |
+| Helmholtz Association | xmljobs | [www.helmholtz.de/hochschul-jobde/](https://www.helmholtz.de/hochschul-jobde/) |  |
 | Helsing | greenhouse | [job-boards.greenhouse.io/helsing](https://job-boards.greenhouse.io/helsing) |  |
 | Hemfrid | rss | [hemfrid.teamtailor.com/jobs.rss](https://hemfrid.teamtailor.com/jobs.rss) |  |
 | Henkel | embedded | [www.henkel.de/ajax/collection/de/2165240-2165240/queryresult](https://www.henkel.de/ajax/collection/de/2165240-2165240/queryresults/asJson?startIndex=Werkstudent&loadCount=20) |  |
@@ -1801,6 +1801,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | HME Brass Germany | softgarden | [hmemetal.career.softgarden.de](https://hmemetal.career.softgarden.de) |  |
 | Hobbii | rss | [hobbii.teamtailor.com/jobs.rss](https://hobbii.teamtailor.com/jobs.rss) |  |
 | Hoberg & Driesch GmbH & Co KG | softgarden | [hoberg-driesch.softgarden.io/de/vacancies](https://hoberg-driesch.softgarden.io/de/vacancies) |  |
+| hochschul-job.de (research jobs) | rss | [hochschul-job.de/?feed=job_feed&search_keywords=Werkstudent](https://hochschul-job.de/?feed=job_feed&search_keywords=Werkstudent) |  |
 | Hochschule Geisenheim University | softgarden | [hs-geisenheim.career.softgarden.de](https://hs-geisenheim.career.softgarden.de) |  |
 | HOERBIGER Deutschland Holding GmbH | rss | [careers.hoerbiger.com/search/?q=Werkstudent](https://careers.hoerbiger.com/search/?q=Werkstudent) |  |
 | Hoffmann Leichter | softgarden | [hoffmann-leichter.softgarden.io/de/vacancies](https://hoffmann-leichter.softgarden.io/de/vacancies) |  |

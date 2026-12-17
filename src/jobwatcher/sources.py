@@ -1210,6 +1210,26 @@ def dynatrace(c: Company) -> list[Job]:
     return jobs
 
 
+def xmljobs(c: Company) -> list[Job]:
+    """A plain XML job export: <jobs><job><title/><url/><location/>... (Helmholtz's feed for
+    hochschul-job.de: all Helmholtz centres in one file, `<institute>` the employer, `<position>`
+    the kind of job, e.g. "Diplom & Master" for theses). Element names can be set with `fields`."""
+    names = {"item": "job", "title": "title", "url": "url", "location": "location",
+             "employer": "institute", "category": "position", **dict(c.options.get("fields") or {})}
+    root = ElementTree.fromstring(request(c.require("url")))
+    jobs: dict[str, Job] = {}
+    for item in root.iter(names["item"]):
+        def text(key: str, item: ElementTree.Element = item) -> str:
+            return html_lib.unescape((item.findtext(names[key]) or "").strip())
+        url, title = text("url"), text("title")
+        if url and title:
+            jobs.setdefault(url, Job(id=url, title=title, url=url, location=text("location"),
+                                     category=text("category"), employer=text("employer")))
+    if not jobs:
+        raise FetchError(f"No <{names['item']}> entries in {c.options.get('url')}")
+    return list(jobs.values())
+
+
 def markdown(c: Company) -> list[Job]:
     """A job list kept as Markdown tables in a public GitHub repository (read from
     raw.githubusercontent.com), with columns company | title | location | link, e.g.
@@ -1247,6 +1267,7 @@ def markdown(c: Company) -> list[Job]:
 
 READERS = {
     "markdown": markdown,
+    "xmljobs": xmljobs,
     "bsh": bsh,
     "oracle": oracle,
     "dynatrace": dynatrace,

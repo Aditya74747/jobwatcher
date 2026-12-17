@@ -169,6 +169,7 @@ SHARED_LANES = {
     "jobs.bsh-group.de": ("jobs.bsh-group.de", 10.0),
     "jobs.booking.com": ("jobs.booking.com", 5.0),
     "europa.eu": ("eures", 10.0),
+    "www.helmholtz.de": ("www.helmholtz.de", 30.0),
     # Stellenticket: one server behind about 20 university job portals; parallel requests to
     # several of them earned HTTP 429 on 2026-12-15. One lane, 5 s apart.
     "stellenticket.de": ("stellenticket", 5.0),

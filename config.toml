@@ -43,20 +43,24 @@ include = [
   "*praktikum*", "praktika", "praktikant*", "pflichtpraktikant*", "praxissemester*", "ferialjob*", "ferialpraxis*",
   "abschlussarbeit*", "masterarbeit*", "bachelorarbeit*", "diplomarbeit*", "studienarbeit*", "semesterarbeit*",
   "masterand*", "bachelorand*", "diplomand*", "hiwi", "studienbegleit*", "*hilfskraft", "*hilfskrafte",
+  "master arbeit*", "bachelor arbeit*", "master thesis", "bachelor thesis",
   # English
   "working student*", "intern", "interns", "internship*", "*thesis", "theses",
   "placement student*", "industrial placement*", "placement year", "year in industry",
   "summer analyst*", "summer associate*", "graduate intern*",
   # French (France, Belgium, Switzerland, Luxembourg)
-  "stage", "stages", "stagiaire*", "alternance*", "alternant*", "etudiant*", "fin d etudes",
+  "stage", "stages", "stagiaire*", "alternance*", "alternant*", "etudiant*", "fin d etudes", "pfe",
   # Italian
   "tirocini*", "tirocinant*", "stagista*", "tesi",
   # Spanish / Portuguese
   "practicas", "practica", "becari*", "estudiante*", "estagio*", "estagiari*", "estudante*",
+  "trabajo fin de master", "trabajo fin de grado", "tfm", "tfg", "dissertacao", "dissertação",
   # Dutch / Flemish
   "stagiair*", "afstudeer*", "*stage",
   # Polish, Czech, Slovak
   "staz*", "stazyst*", "stazist*", "praktyk*",
+  "praca magisterska", "praca dyplomowa", "praca inzynierska", "diplomova prace", "diplomovou praci",
+  "bakalarska prace", "bakalarskou praci", "diplomova praca", "diplomovu pracu",
   # Nordic
   "praktik", "exjobb*", "examensarbete*", "speciale", "specialestuderende",
   "studentermedhjaelper*", "studentmedhjaelper*", "studiejob*", "sommarjobb*", "sommerjobb*",
@@ -70,6 +74,8 @@ exclude = [
   # English phrases where "stage" or "student" is not about a student job
   "early stage*", "late stage*", "growth stage*", "seed stage*", "clinical stage*", "multi stage*",
   "stage manager*", "stage gate*", "student recruit*", "student success*",
+  # doctoral positions are jobs, not student jobs for someone finishing a master's
+  "phd student*", "phd position*", "phd candidate*", "doktorand*", "promotionsstelle*",
   # no cybersecurity / IT security jobs (owner's choice)
   "cyber*", "*security*", "it-sicherheit*", "informationssicherheit*", "cybersicherheit*",
   "datensicherheit*", "netzwerksicherheit*", "pentest*", "penetration test*", "soc", "siem", "isms",
@@ -114,6 +120,10 @@ field = [
   "informatique", "informatica", "informatico", "informatyk*", "informatiker*",
   "donnees", "dati", "datos", "dados", "gegevens", "logiciel*", "developpeur*", "sviluppat*",
   "desarrollador*", "programador*", "programmeur*", "ontwikkelaar*", "programist*",
+  # Polish, Czech and Slovak data, AI and software words (theses there are named this way)
+  "danych", "analiza danych", "uczenie maszynowe", "uczenia maszynowego", "oprogramowani*",
+  "strojove uceni", "strojoveho uceni", "umela inteligence", "umele inteligence", "dat", "datova*", "datove*",
+  "datovych", "analyza dat", "vyvoj softwaru", "softwarov*", "strojove ucenie", "umela inteligencia", "udajov",
   # tools and methods that make any job a tech job
   "salesforce", "servicenow", "power platform", "power apps", "powerapps", "vba", "matlab",
   "c++", "c#", "linux", "kubernetes", "api", "apis", "saas", "digital twin", "process mining",
@@ -2811,7 +2821,9 @@ published_days = 1
 search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit", "Working Student", "Internship",
           "Werkstudent KI", "Werkstudent Data", "Praktikum KI", "Praktikum Data",
           # part-time jobs meant for students are often listed under these words instead
-          "Studentenjob", "Studentische Hilfskraft", "Studierende", "Bachelorarbeit"]
+          "Studentenjob", "Studentische Hilfskraft", "Studierende", "Bachelorarbeit",
+          # thesis offers are listed under many words (owner's request, 2026-12-17)
+          "Thesis", "Abschlussarbeiten", "Masterand"]
 
 # EURES, the EU's own job portal: the public employment services of the EU/EEA and Switzerland.
 # Germany is left out (the Agency above covers it). Words are searched in titles; robots.txt asks for
@@ -3441,10 +3453,13 @@ url = "https://gwh.onlyfy.jobs"
 
 [[company]]
 name = "Helmholtz Association"
-type = "embedded"
-url = "https://www.helmholtz.de/api/v1/jobs/?search[q]={search}"
-json_key = "results"
-search = ["Werkstudent", "Student", "Praktikum", "Masterarbeit", "Hilfskraft"]
+# All Helmholtz centres in one file (KIT, Jülich, DLR, DESY, HZDR, AWI, GFZ, Hereon, MDC...), the export
+# Helmholtz makes for hochschul-job.de. Its robots.txt forbids addresses with "?" (the old API search)
+# and asks for 30 s between requests.
+type = "xmljobs"
+url = "https://www.helmholtz.de/hochschul-jobde/"
+many_employers = true
+check_every_minutes = 60
 
 [[company]]
 name = "Henkel"
@@ -23063,3 +23078,14 @@ url = "https://raw.githubusercontent.com/LorenzoLaCorte/european-tech-internship
 careers_url = "https://github.com/LorenzoLaCorte/european-tech-internships-2026"
 many_employers = true
 check_every_minutes = 360
+
+# hochschul-job.de: jobs at universities and research institutes (Helmholtz, Fraunhofer, Leibniz...),
+# WP Job Manager's own job feed, searched per word (10 newest each). It names no employer or place:
+# a new matching job's page is opened for its place, and long titles seen elsewhere aren't alerted again.
+[[company]]
+name = "hochschul-job.de (research jobs)"
+type = "rss"
+url = "https://hochschul-job.de/?feed=job_feed&search_keywords={search}"
+search = ["Masterarbeit", "Bachelorarbeit", "Abschlussarbeit", "Thesis", "Werkstudent", "Hilfskraft", "Praktikum"]
+many_employers = true
+check_every_minutes = 60

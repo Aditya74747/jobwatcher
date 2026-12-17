@@ -1728,6 +1728,10 @@ def test_agency_copy_of_a_watched_employers_job_alerts_once(tmp_path):
     assert store.listed_by_employer("Jobbörse Arbeitsagentur",
                                     Job("2-S", "Werkstudent Marketing", "u4", employer="Telefónica Germany")) is None
     assert store.listed_by_employer("Jobbörse Arbeitsagentur", Job("3-S", copy.title, "u5")) is None   # no employer
+    # No employer, but a long, specific thesis title: the same job wherever it appears.
+    thesis = "Masterarbeit – Modellierung und Optimierung zukünftiger Strommärkte"
+    store.record("Forschungszentrum Jülich", [Job("j1", thesis, "u6")])
+    assert store.listed_by_employer("hochschul-job.de", Job("h1", thesis.replace("–", "-"), "u7")) == "Forschungszentrum Jülich"
     store.close()
 
 
