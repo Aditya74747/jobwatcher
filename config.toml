@@ -22405,3 +22405,13 @@ company = "hans-brainfood"
 name = "Claneo GmbH"
 type = "personio"
 account = "claneo"
+
+[[company]]
+name = "Luzern eCommerce Group"
+type = "join"
+company = "luzernecommerce"
+
+[[company]]
+name = "ATIS systems GmbH"
+type = "personio"
+account = "atissystems"

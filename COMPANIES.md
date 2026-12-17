@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-17 01:36 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-17 13:25 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -340,6 +340,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | ATEXIS | smartrecruiters | [jobs.smartrecruiters.com/ATEXIS](https://jobs.smartrecruiters.com/ATEXIS) |  |
 | Athereon | personio | [athereon.jobs.personio.de](https://athereon.jobs.personio.de) |  |
 | Athora Germany | workday | [athora.wd3.myworkdayjobs.com/athora-careers](https://athora.wd3.myworkdayjobs.com/athora-careers) |  |
+| ATIS systems GmbH | personio | [atissystems.jobs.personio.de](https://atissystems.jobs.personio.de) |  |
 | atlantic.vc | recruitee | [jobsatlanticlabsfoodlabs.recruitee.com](https://jobsatlanticlabsfoodlabs.recruitee.com) |  |
 | ATLAS Weyhausen GmbH | softgarden | [weycor.softgarden.io/de/vacancies](https://weycor.softgarden.io/de/vacancies) |  |
 | Atolls | greenhouse | [job-boards.greenhouse.io/atolls](https://job-boards.greenhouse.io/atolls) |  |
@@ -2346,6 +2347,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Lutze Group | softgarden | [lutze-group.softgarden.io/de/vacancies](https://lutze-group.softgarden.io/de/vacancies) |  |
 | Lux Point Partners | join | [join.com/companies/luxpointpartners](https://join.com/companies/luxpointpartners) |  |
 | Luye Pharma AG | softgarden | [luyepharma.softgarden.io/de/vacancies](https://luyepharma.softgarden.io/de/vacancies) |  |
+| Luzern eCommerce Group | join | [join.com/companies/luzernecommerce](https://join.com/companies/luzernecommerce) |  |
 | LV 1871 | softgarden | [lv1871.softgarden.io/de/vacancies](https://lv1871.softgarden.io/de/vacancies) |  |
 | LVMH Parfums & Kosmetik | recruitee | [lvmh.recruitee.com](https://lvmh.recruitee.com) |  |
 | Lyceum | ashby | [jobs.ashbyhq.com/lyceum](https://jobs.ashbyhq.com/lyceum) |  |
