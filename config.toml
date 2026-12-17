@@ -22561,3 +22561,505 @@ url = "https://globalfoundries.wd1.myworkdayjobs.com/External"
 name = "Sony Europe"
 type = "workday"
 url = "https://sonyglobal.wd1.myworkdayjobs.com/Sony_Europe_Careers"
+
+[[company]]
+name = "Exotec"
+type = "workable"
+account = "exotec"
+
+[[company]]
+name = "Taxfix"
+type = "ashby"
+board = "taxfix.com"
+
+[[company]]
+name = "Sennheiser"
+type = "rss"
+url = "https://jobs.sennheiser.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "osapiens"
+type = "embedded"
+url = "https://careers.osapiens.com/postings.json"
+json_key = "data"
+
+[[company]]
+name = "Kry"
+type = "rss"
+url = "https://career.kry.se/jobs.rss"
+
+[[company]]
+name = "Spendesk"
+type = "rss"
+url = "https://career.spendesk.com/jobs.rss"
+
+[[company]]
+name = "TEKEVER"
+type = "rss"
+url = "https://careers.tekever.com/jobs.rss"
+
+[[company]]
+name = "Lydia"
+type = "rss"
+url = "https://jobs.lydia-app.com/jobs.rss"
+
+[[company]]
+name = "Polarium"
+type = "rss"
+url = "https://join.polarium.com/jobs.rss"
+
+[[company]]
+name = "Odoo"
+type = "html"
+url = "https://www.odoo.com/jobs"
+link_pattern = "/jobs/[a-z0-9%-]+-\\d+$"
+
+[[company]]
+name = "Squarespace"
+type = "greenhouse"
+board = "squarespace"
+
+[[company]]
+name = "Roblox"
+type = "greenhouse"
+board = "roblox"
+
+[[company]]
+name = "SoFi"
+type = "greenhouse"
+board = "sofi"
+
+[[company]]
+name = "Jane Street"
+type = "greenhouse"
+board = "janestreet"
+
+[[company]]
+name = "Netlify"
+type = "greenhouse"
+board = "netlify"
+
+[[company]]
+name = "StockX"
+type = "greenhouse"
+board = "stockx"
+
+[[company]]
+name = "Kickstarter"
+type = "greenhouse"
+board = "kickstarter"
+
+[[company]]
+name = "Wiz"
+type = "greenhouse"
+board = "wizinc"
+
+[[company]]
+name = "Maven Clinic"
+type = "greenhouse"
+board = "mavenclinic"
+
+[[company]]
+name = "Nuro"
+type = "greenhouse"
+board = "nuro"
+
+[[company]]
+name = "Carvana"
+type = "greenhouse"
+board = "carvana"
+
+[[company]]
+name = "Highnote"
+type = "greenhouse"
+board = "highnote"
+
+[[company]]
+name = "Lithic"
+type = "greenhouse"
+board = "lithic"
+
+[[company]]
+name = "TripActions"
+type = "greenhouse"
+board = "tripactions"
+
+[[company]]
+name = "Descope"
+type = "greenhouse"
+board = "descope"
+
+[[company]]
+name = "Airship"
+type = "greenhouse"
+board = "airship"
+
+[[company]]
+name = "Customer.io"
+type = "greenhouse"
+board = "customerio"
+
+[[company]]
+name = "Bringg"
+type = "greenhouse"
+board = "bringg"
+
+[[company]]
+name = "Culture Amp"
+type = "greenhouse"
+board = "cultureamp"
+
+[[company]]
+name = "HackerRank"
+type = "greenhouse"
+board = "hackerrank"
+
+[[company]]
+name = "Upwork"
+type = "greenhouse"
+board = "upwork"
+
+[[company]]
+name = "Netskope"
+type = "greenhouse"
+board = "netskope"
+
+[[company]]
+name = "Axonius"
+type = "greenhouse"
+board = "axonius"
+
+[[company]]
+name = "Recorded Future"
+type = "greenhouse"
+board = "recordedfuture"
+
+[[company]]
+name = "BigID"
+type = "greenhouse"
+board = "bigid"
+
+[[company]]
+name = "Osano"
+type = "greenhouse"
+board = "osano"
+
+[[company]]
+name = "BitGo"
+type = "greenhouse"
+board = "bitgo"
+
+[[company]]
+name = "Consensys"
+type = "greenhouse"
+board = "consensys"
+
+[[company]]
+name = "Knock"
+type = "greenhouse"
+board = "knock"
+
+[[company]]
+name = "Human Interest"
+type = "greenhouse"
+board = "humaninterest"
+
+[[company]]
+name = "Cleo"
+type = "greenhouse"
+board = "cleo"
+
+[[company]]
+name = "Ginkgo Bioworks"
+type = "greenhouse"
+board = "ginkgobioworks"
+
+[[company]]
+name = "Freenome"
+type = "greenhouse"
+board = "freenome"
+
+[[company]]
+name = "Flatiron Health"
+type = "greenhouse"
+board = "flatironhealth"
+
+[[company]]
+name = "Beam Therapeutics"
+type = "greenhouse"
+board = "beamtherapeutics"
+
+[[company]]
+name = "Sword Health"
+type = "greenhouse"
+board = "swordhealth"
+
+[[company]]
+name = "One Medical"
+type = "greenhouse"
+board = "onemedical"
+
+[[company]]
+name = "Parsley Health"
+type = "greenhouse"
+board = "parsleyhealth"
+
+[[company]]
+name = "BetterHelp"
+type = "greenhouse"
+board = "betterhelp"
+
+[[company]]
+name = "Talkspace"
+type = "greenhouse"
+board = "talkspace"
+
+[[company]]
+name = "Future Fit"
+type = "greenhouse"
+board = "future"
+
+[[company]]
+name = "Udacity"
+type = "greenhouse"
+board = "udacity"
+
+[[company]]
+name = "Springboard"
+type = "greenhouse"
+board = "springboard"
+
+[[company]]
+name = "Newsela"
+type = "greenhouse"
+board = "newsela"
+
+[[company]]
+name = "IXL Learning"
+type = "greenhouse"
+board = "ixllearning"
+
+[[company]]
+name = "Stability AI"
+type = "greenhouse"
+board = "stabilityai"
+
+[[company]]
+name = "Alloy"
+type = "greenhouse"
+board = "alloy"
+
+[[company]]
+name = "Riskified"
+type = "greenhouse"
+board = "riskified"
+
+[[company]]
+name = "ComplyAdvantage"
+type = "greenhouse"
+board = "complyadvantage"
+
+[[company]]
+name = "Nova Credit"
+type = "greenhouse"
+board = "novacredit"
+
+[[company]]
+name = "TaskRabbit"
+type = "greenhouse"
+board = "taskrabbit"
+
+[[company]]
+name = "Movable Ink"
+type = "greenhouse"
+board = "movableink"
+
+[[company]]
+name = "Bloomreach"
+type = "greenhouse"
+board = "bloomreach"
+
+[[company]]
+name = "Invisible Technologies"
+type = "greenhouse"
+board = "invisibletech"
+
+[[company]]
+name = "Turing"
+type = "greenhouse"
+board = "turing"
+
+[[company]]
+name = "Backblaze"
+type = "greenhouse"
+board = "backblaze"
+
+[[company]]
+name = "MinIO"
+type = "greenhouse"
+board = "minio"
+
+[[company]]
+name = "Luno"
+type = "greenhouse"
+board = "luno"
+
+[[company]]
+name = "Binance"
+type = "greenhouse"
+board = "binance"
+
+[[company]]
+name = "Vectara"
+type = "greenhouse"
+board = "vectara"
+
+[[company]]
+name = "6sense"
+type = "greenhouse"
+board = "6sense"
+
+[[company]]
+name = "Thrive Market"
+type = "greenhouse"
+board = "thrivemarket"
+
+[[company]]
+name = "Misfits Market"
+type = "greenhouse"
+board = "misfitsmarket"
+
+[[company]]
+name = "Wattpad"
+type = "lever"
+site = "wattpad"
+
+[[company]]
+name = "BrightEdge"
+type = "lever"
+site = "brightedge"
+
+[[company]]
+name = "Linear"
+type = "ashby"
+board = "linear"
+
+[[company]]
+name = "Abridge"
+type = "ashby"
+board = "abridge"
+
+[[company]]
+name = "Speak"
+type = "ashby"
+board = "speak"
+
+[[company]]
+name = "Suno"
+type = "ashby"
+board = "suno"
+
+[[company]]
+name = "Braintrust"
+type = "ashby"
+board = "braintrust"
+
+[[company]]
+name = "Mercor"
+type = "ashby"
+board = "mercor"
+
+[[company]]
+name = "Persona"
+type = "ashby"
+board = "persona"
+
+[[company]]
+name = "Anrok"
+type = "ashby"
+board = "anrok"
+
+[[company]]
+name = "LangChain"
+type = "ashby"
+board = "langchain"
+
+[[company]]
+name = "Runpod"
+type = "ashby"
+board = "runpod"
+
+[[company]]
+name = "Headway"
+type = "ashby"
+board = "headway"
+
+[[company]]
+name = "Rula"
+type = "ashby"
+board = "rula"
+
+[[company]]
+name = "Superpower"
+type = "ashby"
+board = "superpower"
+
+[[company]]
+name = "Attio"
+type = "ashby"
+board = "attio"
+
+[[company]]
+name = "Zapier"
+type = "ashby"
+board = "zapier"
+
+[[company]]
+name = "Column"
+type = "ashby"
+board = "column"
+
+[[company]]
+name = "Reflection AI"
+type = "ashby"
+board = "reflectionai"
+
+[[company]]
+name = "Equinox"
+type = "smartrecruiters"
+company = "Equinox"
+
+[[company]]
+name = "The Wonderful Company"
+type = "smartrecruiters"
+company = "TheWonderfulCompany"
+
+[[company]]
+name = "Hugging Face"
+type = "workable"
+account = "huggingface"
+
+[[company]]
+name = "EQL Tech"
+type = "workable"
+account = "eqltech"
+
+[[company]]
+name = "I-Tech People"
+type = "workable"
+account = "i-tech-people"
+
+[[company]]
+name = "Helloprint"
+type = "recruitee"
+account = "helloprint"
+
+# A public GitHub list of European tech internships (its author's scraper updates it every few weeks).
+# Read as a file from GitHub; covers employers we can't read directly (Apple, Google, Meta, Amazon).
+[[company]]
+name = "European tech internships (GitHub list)"
+type = "markdown"
+url = "https://raw.githubusercontent.com/LorenzoLaCorte/european-tech-internships-2026/main/README.md"
+careers_url = "https://github.com/LorenzoLaCorte/european-tech-internships-2026"
+many_employers = true
+check_every_minutes = 360

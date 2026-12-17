@@ -18,7 +18,7 @@ DEFAULT_CONFIG = "config.toml"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
-                "oracle", "dynatrace", "bsh")
+                "oracle", "dynatrace", "bsh", "markdown")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).

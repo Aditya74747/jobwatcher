@@ -1210,7 +1210,43 @@ def dynatrace(c: Company) -> list[Job]:
     return jobs
 
 
+def markdown(c: Company) -> list[Job]:
+    """A job list kept as Markdown tables in a public GitHub repository (read from
+    raw.githubusercontent.com), with columns company | title | location | link, e.g.
+    LorenzoLaCorte/european-tech-internships-2026. Rows of many employers: the company column
+    becomes the job's employer. The link is the job's id."""
+    text = get_text(c.require("url"))
+    jobs: dict[str, Job] = {}
+    cols: list[str] = []
+    for line in text.splitlines():
+        if not line.startswith("|"):
+            cols = []
+            continue
+        cells = [x.strip() for x in line.strip().strip("|").split("|")]
+        if set("".join(cells)) <= set("-: "):
+            continue
+        low = [x.lower() for x in cells]
+        if "company" in low and "title" in low:
+            cols = low
+            continue
+        if not cols:
+            continue
+        row = dict(zip(cols, cells, strict=False))   # rows can carry an extra empty cell
+        link = re.search(r"\((https?://[^)\s]+)\)", row.get("link", "")) or re.search(r"https?://\S+", row.get("link", ""))
+        title = re.sub(r"[*_`]", "", row.get("title", "")).strip()
+        if not link or not title:
+            continue
+        url = link.group(1) if link.lastindex else link.group(0)
+        employer = re.sub(r"[*_`]", "", row.get("company", "")).strip()
+        jobs.setdefault(url, Job(id=url, title=title, url=url, location=row.get("location", ""),
+                                 employer=employer.title() if employer.islower() else employer))
+    if not jobs:
+        raise FetchError(f"No job table rows (company | title | location | link) in {c.options.get('url')}")
+    return list(jobs.values())
+
+
 READERS = {
+    "markdown": markdown,
     "bsh": bsh,
     "oracle": oracle,
     "dynatrace": dynatrace,

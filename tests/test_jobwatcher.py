@@ -114,6 +114,18 @@ def test_ashby_skips_unlisted_and_marks_remote(monkeypatch):
     assert [(j.id, j.location) for j in jobs] == [("a", "Berlin, Remote")]
 
 
+def test_markdown_job_tables_from_a_github_list(monkeypatch):
+    readme = ("# Opportunities\n## Internship Positions\n|company|title|location|link|\n|---|---|---|---|\n"
+              "|company|title|location|link|\n|---|---|---|---|\n"
+              "|apple|internship - machine learning research|munich, bavaria, germany|[🔗](https://www.linkedin.com/jobs/view/1)||\n"
+              "|**ABB**|Intern data|baden, switzerland|https://x.example/2|\n\nSome text\n|a|b|\n|---|---|\n|x|y|\n")
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: readme)
+    jobs = sources.fetch_jobs(company("markdown", url="https://raw.githubusercontent.com/o/r/main/README.md"))
+    assert [(j.id, j.employer, j.title, j.location) for j in jobs] == [
+        ("https://www.linkedin.com/jobs/view/1", "Apple", "internship - machine learning research", "munich, bavaria, germany"),
+        ("https://x.example/2", "ABB", "Intern data", "baden, switzerland")]   # other tables ignored
+
+
 def test_workday_reads_the_sitemap(monkeypatch):
     sitemap = ('<urlset><url><loc>https://acme.wd5.myworkdayjobs.com/External/job/Berlin/Working-Student--Data-Science--m-f-d-_R12</loc>'
                '<xhtml:link rel="alternate" hreflang="de-DE" href="https://acme.wd5.myworkdayjobs.com/de-DE/External/job/Berlin/x_R12"/></url>'
