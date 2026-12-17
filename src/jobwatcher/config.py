@@ -162,6 +162,15 @@ class Filters:
             return False
         return _is_generic(title, self._include) and not self.in_field(job) and self.location_ok(job.location)
 
+    def student_candidate(self, job: Job) -> bool:
+        """A student job by its title words alone (the field is not checked). For titles taken from a
+        link, where letters like ü are lost ("Knstliche Intelligenz"), so the field check waits for
+        the job's own page."""
+        title = fold(job.title)
+        if self._include and not self._include.search(title):
+            return False
+        return not (self._exclude and self._exclude.search(title)) and self.location_ok(job.location)
+
     def matches(self, job: Job) -> bool:
         title = fold(job.title)
         if self._include and not self._include.search(title):

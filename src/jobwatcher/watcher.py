@@ -418,7 +418,10 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
                         log.info("Field found in the description: %s | %s", company.name, j.title)
                         matching.append(described)
             if company.type in PAGE_DETAIL_TYPES:
-                matching = [d for d in (_with_page_details(j) for j in matching)
+                # The title from the link has lost letters such as ü, so every new student job is
+                # judged on its own page's title, not only those that passed the filters already.
+                candidates = [j for j in new if company.filters.student_candidate(j)]
+                matching = [d for d in (_with_page_details(j) for j in candidates)
                             if company.filters.matches(d) and not is_old_posting(company, d)]
             matching = [j for j in (_with_page_location(j) for j in matching) if company.filters.location_ok(j.location)]
             new_ids = {j.id for j in new}

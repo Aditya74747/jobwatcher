@@ -1533,7 +1533,15 @@ def test_workday_new_job_gets_its_page_details(tmp_path, monkeypatch):
     check_once(cfg, store, [rec])
     [(company, sent)] = rec.sent
     assert [(j.title, j.location) for j in sent] == [("Working Student (Data) (f/m/d)", "Berlin, Germany")]
-    assert sorted(opened) == ["https://w/2", "https://w/3"]   # only new jobs that passed the filters
+    assert sorted(opened) == ["https://w/2", "https://w/3"]   # only new student jobs
+    # A link loses letters like ü: "Knstliche Intelligenz" fails the field check, the page's title passes.
+    listing.append(Job("/job/Berlin/Werkstudent-Knstliche-Intelligenz_R5", "Werkstudent Knstliche Intelligenz",
+                       "https://w/5", "Berlin"))
+    pages["https://w/5"] = {"title": "Werkstudent Künstliche Intelligenz", "location": "Berlin, Germany", "posted": ""}
+    c.filters = Filters(include=["werkstudent", "working student"], locations=["germany", "berlin"],
+                        outside=["united states"], field=["data", "kunstliche intelligenz"], only_field=True)
+    check_once(cfg, store, [rec])
+    assert [j.title for j in rec.sent[-1][1]] == ["Werkstudent Künstliche Intelligenz"]
     store.close()
 
 
