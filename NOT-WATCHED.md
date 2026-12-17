@@ -120,6 +120,17 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | Universität Münster, Wirtschaftsinformatik | [Department job offers](https://www.wi.uni-muenster.de/de/karriere/jobangebote) include external employers. Its robots file specifies a 10-second gap. No feed request was made. Set up that delay and verify employer attribution before enabling. |
 
 
+## 5b. Thesis and research job sources to check by hand (2026-12-17)
+
+| Source | Link | Why not watched |
+|---|---|---|
+| DFKI (German Research Center for AI) | https://jobs.dfki.de/en/vacancies.html | Its job list needs a login; it offers an email job alert, worth setting up for theses |
+| Interamt (public sector: federal, state and city employers) | https://www.interamt.de | No feed found; its search pages redirect |
+| service.bund.de (BSI, BND and other federal employers) | https://www.service.bund.de | robots.txt disallows its job pages |
+| academics.de (ZEIT, science jobs) | https://www.academics.de | Commercial job board, left alone like StepStone |
+| University job pages using Stellenwerk (TU Darmstadt, Uni Hamburg, Duisburg-Essen) | https://www.stellenwerk.de | Stellenwerk answers 403 |
+| Other university job pages (TU Dresden, Freiburg, Heidelberg, Münster, Passau, Bayreuth, RPTU, Siegen…) | their own sites | No feed on their job pages; several load jobs by script |
+
 ## 6. Top employers and scale-ups from web lists, not watched yet (2026-12-17)
 
 From the Trendence 2026 ranking of employers for computer science students, lists of German AI start-ups and European unicorns. Each name was tried on the supported job platforms and its homepage checked for a careers link. These have their own career sites or none we could read: check them by hand or look for a feed.
