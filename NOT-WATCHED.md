@@ -119,6 +119,81 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | TUM legacy portal | The old portal required a login. The public [TUM Jobportal](https://jobs.tum.de/stellen) is now covered through its German RSS feed. |
 | Universität Münster, Wirtschaftsinformatik | [Department job offers](https://www.wi.uni-muenster.de/de/karriere/jobangebote) include external employers. Its robots file specifies a 10-second gap. No feed request was made. Set up that delay and verify employer attribution before enabling. |
 
+
+## 6. Top employers and scale-ups from web lists, not watched yet (2026-12-17)
+
+From the Trendence 2026 ranking of employers for computer science students, lists of German AI start-ups and European unicorns. Each name was tried on the supported job platforms and its homepage checked for a careers link. These have their own career sites or none we could read: check them by hand or look for a feed.
+
+| Company | Website | Why not watched |
+|---|---|---|
+| Audi | https://www.audi.com | Jobs on Audi's own career portal (VW group) |
+| Electronic Arts | https://www.ea.com | Own career site; no Workday site found under the usual name |
+| Aldi Nord | https://www.aldi-nord.de | No job board on a supported platform found from its homepage |
+| IKEA | https://www.ikea.com | No job board on a supported platform found from its homepage |
+| Lufthansa Systems | https://www.lhsystems.com | No job board on a supported platform found from its homepage |
+| Lufthansa Industry Solutions | https://www.lufthansa-industry-solutions.com | No job board on a supported platform found from its homepage |
+| Max-Planck-Gesellschaft | https://www.mpg.de | Each institute posts its own jobs; no central feed found |
+| AXA | https://www.axa.de | No job board on a supported platform found from its homepage |
+| Skanska | https://www.skanska.de | No job board on a supported platform found from its homepage |
+| Bionorica | https://www.bionorica.de | No job board on a supported platform found from its homepage |
+| Sennheiser | https://www.sennheiser.com | No job board on a supported platform found from its homepage |
+| osapiens | https://www.osapiens.com | No job board on a supported platform found from its homepage |
+| Noxtua | https://www.noxtua.com | Its Personio board answers 404 |
+| Makersite | https://makersite.io | Its Recruitee job links answer 404 |
+| Scoutbee | https://scoutbee.com | No job board on a supported platform found from its homepage |
+| German Bionic | https://germanbionic.com | No job board on a supported platform found from its homepage |
+| Clinomic | https://clinomic.ai | No job board on a supported platform found from its homepage |
+| Kittl | https://www.kittl.com | No job board on a supported platform found from its homepage |
+| Jina AI | https://jina.ai | No job board on a supported platform found from its homepage |
+| Solsten | https://solsten.io | No job board on a supported platform found from its homepage |
+| Superlist | https://www.superlist.com | Its Recruitee board answers 404 |
+| Nyris | https://nyris.io | No job board on a supported platform found from its homepage |
+| hallo theo | https://hallotheo.de | No job board on a supported platform found from its homepage |
+| Flank | https://www.getflank.ai | No job board on a supported platform found from its homepage |
+| Futurail | https://futurail.com | No job board on a supported platform found from its homepage |
+| Cognigy | https://www.cognigy.com | No job board on a supported platform found from its homepage |
+| Mistral AI | https://mistral.ai | No job board on a supported platform found from its homepage |
+| Bending Spoons | https://bendingspoons.com | No job board on a supported platform found from its homepage |
+| Mambu | https://mambu.com | No job board on a supported platform found from its homepage |
+| Odoo | https://www.odoo.com | No job board on a supported platform found from its homepage |
+| wefox | https://www.wefox.com | No job board on a supported platform found from its homepage |
+| Aiven | https://aiven.io | No job board on a supported platform found from its homepage |
+| Nscale | https://www.nscale.com | No job board on a supported platform found from its homepage |
+| Backbase | https://www.backbase.com | No job board on a supported platform found from its homepage |
+| Bird | https://bird.com | No job board on a supported platform found from its homepage |
+| FlixBus | https://www.flix.com | No job board on a supported platform found from its homepage |
+| TravelPerk | https://www.perk.com | No job board on a supported platform found from its homepage |
+| ManoMano | https://www.manomano.com | No job board on a supported platform found from its homepage |
+| Etraveli | https://www.etraveligroup.com | No job board on a supported platform found from its homepage |
+| Forto | https://forto.com | No job board on a supported platform found from its homepage |
+| Viva Wallet | https://www.vivawallet.com | No job board on a supported platform found from its homepage |
+| Framer | https://www.framer.com | No job board on a supported platform found from its homepage |
+| Exotec | https://www.exotec.com | No job board on a supported platform found from its homepage |
+| Razor Group | https://www.razor-group.com | No job board on a supported platform found from its homepage |
+| DFINITY | https://dfinity.org | No job board on a supported platform found from its homepage |
+| Volocopter | https://www.volocopter.com | No job board on a supported platform found from its homepage |
+| Kry | https://www.kry.se | No job board on a supported platform found from its homepage |
+| Spendesk | https://www.spendesk.com | No job board on a supported platform found from its homepage |
+| Deliverect | https://www.deliverect.com | No job board on a supported platform found from its homepage |
+| TEKEVER | https://www.tekever.com | No job board on a supported platform found from its homepage |
+| Nothing | https://nothing.tech | No job board on a supported platform found from its homepage |
+| Mews | https://www.mews.com | No job board on a supported platform found from its homepage |
+| Choco | https://choco.com | No job board on a supported platform found from its homepage |
+| Einride | https://www.einride.tech | No job board on a supported platform found from its homepage |
+| Sygnum | https://www.sygnum.com | No job board on a supported platform found from its homepage |
+| HMD | https://www.hmd.com | No job board on a supported platform found from its homepage |
+| Factorial | https://factorialhr.com | No job board on a supported platform found from its homepage |
+| OneFootball | https://onefootball.com | No job board on a supported platform found from its homepage |
+| Taxfix | https://taxfix.de | No job board on a supported platform found from its homepage |
+| Lydia | https://lydia-app.com | No job board on a supported platform found from its homepage |
+| Polarium | https://polarium.com | No job board on a supported platform found from its homepage |
+| Meero | https://www.meero.com | No job board on a supported platform found from its homepage |
+| SellerX | https://sellerx.com | No job board on a supported platform found from its homepage |
+| United Internet | https://www.united-internet.de | Same job system as 1&1 (loads by script) |
+| Blizzard Entertainment | https://www.blizzard.com | No job board on a supported platform found from its homepage |
+| Tesla | https://www.tesla.com | Bot protection on its career site |
+| BSI, BND, Bundesamt für Verfassungsschutz, Bundeswehr (civilian) and other federal employers | https://www.service.bund.de | service.bund.de's robots.txt disallows its job pages (`/stellenangebote`); many of these jobs also reach us through the Agency |
+
 ## Germany city search, 16 December 2026
 
 [Walter360](https://walter360gmbh.recruitee.com/) returned HTTP 403 on its listing feed. No retry was attempted. The rest of the Recruitee checks were cancelled for this search.

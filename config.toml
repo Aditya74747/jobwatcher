@@ -22415,3 +22415,149 @@ company = "luzernecommerce"
 name = "ATIS systems GmbH"
 type = "personio"
 account = "atissystems"
+
+[[company]]
+name = "4screen"
+type = "personio"
+account = "4screen"
+
+[[company]]
+name = "Ankorstore"
+type = "ashby"
+board = "ankorstore"
+
+[[company]]
+name = "Apheris"
+type = "personio"
+account = "apheris"
+
+[[company]]
+name = "Berlin Brands Group"
+type = "greenhouse"
+board = "berlinbrands"
+
+[[company]]
+name = "Collibra"
+type = "greenhouse"
+board = "collibra"
+
+[[company]]
+name = "Doinstruct"
+type = "ashby"
+board = "doinstruct"
+
+[[company]]
+name = "Gelato"
+type = "ashby"
+board = "gelato"
+
+[[company]]
+name = "Hawk"
+type = "ashby"
+board = "hawk"
+
+[[company]]
+name = "Mirelo"
+type = "ashby"
+board = "mirelo"
+
+[[company]]
+name = "reMarkable"
+type = "rss"
+url = "https://remarkable.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Stegra"
+type = "rss"
+url = "https://stegra.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Verkor"
+type = "lever"
+site = "verkor"
+
+[[company]]
+name = "Wonderful"
+type = "ashby"
+board = "wonderful"
+
+[[company]]
+name = "Aignostics"
+type = "rss"
+url = "https://aignostics.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "AutoStore"
+type = "workday"
+url = "https://autostore.wd3.myworkdayjobs.com/en-US/autostore"
+
+[[company]]
+name = "BrowserStack"
+type = "workday"
+url = "https://browserstack.wd3.myworkdayjobs.com/External"
+
+[[company]]
+name = "CoachHub"
+type = "ashby"
+board = "CoachHub Careers"
+
+[[company]]
+name = "Dental Monitoring"
+type = "deel"
+url = "https://jobs.deel.com/dentalmonitoring"
+
+[[company]]
+name = "FNZ"
+type = "workday"
+url = "https://fnz.wd3.myworkdayjobs.com/fnz_careers"
+
+[[company]]
+name = "FRoSTA"
+type = "rss"
+url = "https://career.frosta-ag.com/services/rss/job/?keywords=({search})"
+
+[[company]]
+name = "IQM Quantum Computers"
+type = "rss"
+url = "https://iqm.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ISS STOXX (Qontigo)"
+type = "workday"
+url = "https://issgovernance.wd1.myworkdayjobs.com/en-US/ISScareers"
+
+[[company]]
+name = "Infobip"
+type = "workday"
+url = "https://infobip.wd3.myworkdayjobs.com/en-US/InfobipCareers"
+
+[[company]]
+name = "Payhawk"
+type = "greenhouse"
+board = "payhawkio"
+
+[[company]]
+name = "Scalapay"
+type = "greenhouse"
+board = "scalapaysrl"
+
+[[company]]
+name = "Synthflow"
+type = "deel"
+url = "https://jobs.deel.com/synthflow-ai"
+
+[[company]]
+name = "Zama"
+type = "deel"
+url = "https://jobs.deel.com/zama"
+
+# Found through web lists of top employers (Trendence 2026), confirmed in each host's robots.txt (2026-12-17)
+[[company]]
+name = "GlobalFoundries"
+type = "workday"
+url = "https://globalfoundries.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "Sony Europe"
+type = "workday"
+url = "https://sonyglobal.wd1.myworkdayjobs.com/Sony_Europe_Careers"
