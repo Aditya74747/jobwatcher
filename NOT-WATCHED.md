@@ -10,6 +10,8 @@ These options can help with gaps in coverage.
 - **Phone delivery.** Use email notifications or [ntfy email publishing](https://docs.ntfy.sh/publish/#e-mail-publishing) with a separate private topic and a mail rule limited to job alerts. Forwarded email bypasses the project's filters and duplicate checks. Keep application messages, sign-in links and the production topic private.
 - **Federal Employment Agency and EURES.** jobwatcher already reads both job portals, so any of these companies' jobs posted there do reach you.
 
+> **Most of these offer email job alerts.** [EMAIL-ALERTS.md](EMAIL-ALERTS.md) shows how to forward them from Gmail to your phone through ntfy.
+
 ## 1. Not allowed: the site forbids automated reading
 
 The site's robots.txt (a file in which a site says what programs may read) or its terms of use say no, and jobwatcher respects that.

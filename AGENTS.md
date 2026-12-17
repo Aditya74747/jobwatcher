@@ -47,6 +47,7 @@ Tests: `uv run pytest` (about 140 tests, no network). Lint: `uvx ruff check src 
 |---|---|---|
 | `config.toml` | **Source of truth**: settings, filters, alert channels, every watched `[[company]]` | Yes, but prefer `add` / `add-many` / `remove` |
 | `COMPANIES.md` | Generated list of watched companies with careers links and live counts | No: `uv run jobwatcher companies-md --verify` |
+| `EMAIL-ALERTS.md` | How to forward employers' own email job alerts to ntfy, for sites jobwatcher can't read | Yes |
 | `CAREER-SITES.md` | Hand-kept list of career sites that can't be read automatically, for the owner to check by hand | Yes |
 | `NOT-WATCHED.md` | Companies not watched, grouped by reason (not allowed, refuse visits, jobs loaded by script, universities), for the owner to find other ways in. Its Workday tables come from `config.toml` and `workday-queue.txt` | Yes; update it when a company is added or found unreadable |
 | `companies-germany.txt` | Hand-verified sources in `add-many` format (`Name \| value \| type \| key=value`; columns separated by space-pipe-space; `search=a;b;c` gives a list) | Yes |
@@ -81,6 +82,12 @@ Tests: `uv run pytest` (about 140 tests, no network). Lint: `uvx ruff check src 
     - **hochschul-job.de** (jobs at universities and research institutes): WP Job Manager's job feed, `?feed=job_feed&search_keywords={search}`, 10 newest per word; robots.txt allows everything. It names no employer, so a long title (40+ characters) another watched company saved in the last 60 days isn't alerted again (`Store.listed_by_employer`).
     - **Thesis words:** besides Abschlussarbeit/Masterarbeit/Bachelorarbeit/Diplomarbeit/Masterand/thesis, "Master-Arbeit", "Bachelor Arbeit", Trabajo Fin de Máster/Grado, TFM/TFG, PFE, praca magisterska/dyplomowa, diplomová/bakalářská práce; Polish/Czech/Slovak data and AI words are in `field`. The Agency is also searched for "Thesis", "Abschlussarbeiten" and "Masterand". PhD and doctoral positions are excluded ("phd student", "doktorand*"…): they're jobs, not student jobs.
     - **Manual:** DFKI's job list needs a login (it offers an email job alert); service.bund.de forbids its job pages.
+9g. **Forums and social sites** (owner's request, 2026-12-17: jobs posted informally, "email me", "DM me"):
+    - **Hacker News "Who is hiring?"** (`type = "hn_hiring"`): the free Algolia HN API, one search for the newest thread and one request for its posts, every 6 hours. Each top-level post is a job; its first line ("Company | Role | Place") is the title, the rest the category; a student word found further down is added to the title ("· also: working student").
+    - **Mastodon hashtags** (`type = "rss"`, `https://mastodon.social/tags/{search}.rss`: fedihire, getfedihired, werkstudent, praktikum, masterarbeit, abschlussarbeit, internship), hourly. Posts have no title, so the start of the text is used. 4 student jobs on day one (Heidelberg, Karlsruhe, Kiel, rust-analyzer).
+    - **`place_in_text = true`** for both: a post counts only if its text names a European place before any place outside Europe (`Filters.place_in`), which becomes its location. Without it, US posts with no location field would be alerted.
+    - **Not possible:** Reddit (robots.txt `Disallow: /` for all), Bluesky (its public search answers 403), LinkedIn and XING (terms).
+    - **Email alerts:** sites we can't read (DFKI, Google, Amazon, Meta, Microsoft, service.bund.de, Interamt, Stellenwerk…) offer email job alerts; [EMAIL-ALERTS.md](EMAIL-ALERTS.md) explains forwarding them from Gmail to ntfy's email address. Never write the topic into the repository.
 12. **Big commercial job boards** (StepStone, Indeed, LinkedIn, XING, Glassdoor): their terms forbid automated reading, so don't scrape them, not even for company names.
 9d. **Deel job boards** (`jobs.deel.com/NAME`, e.g. Klarna): `type = "deel"`, `url = "https://jobs.deel.com/NAME"`. The page carries every open job as JSON (`jobPostings`, in Next.js flight data); job links are `/NAME/job-details/<id>/overview`. robots.txt disallows only `/api/`. `detect` recognises Deel links (also `/job-boards/NAME`).
 12b. **Big employers checked on 2026-12-16** (owner's request: find free ways to their jobs):
@@ -191,7 +198,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 
 **As of 2026-12-15 (evening):**
 
-- **Companies:** 4436 watched (2026-12-17), 137 of them on Workday.
+- **Companies:** 4438 watched (2026-12-17), 137 of them on Workday.
 - **SAP** is watched via `embedded` (75 student jobs in Europe at check time).
 - **Workday batch:** Kion, Zeiss, GEA, Covestro, Evonik, Qiagen, Novartis, Brenntag, Volvo, John Deere, P&G, AstraZeneca and Swiss Re. It was being added through the 5 s Workday lane when this was written; check `config.toml` for which made it.
 - **Harvests:** employer names from Agency postings over 90 days. Tech/AI/data postings gave 650 employers, all sectors with 3+ postings gave 438. They ran through `discover`, the careers-page probe and JOIN discovery. Many Mittelstand misses use rexx, coveto (asks for a login, 401) or umantis. A bug in `discover` guessed "storch-and" for "Storch GmbH & Co. KG" until 2026-12-15; those names and 1,560 employers never tried are being searched again.

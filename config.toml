@@ -23089,3 +23089,22 @@ url = "https://hochschul-job.de/?feed=job_feed&search_keywords={search}"
 search = ["Masterarbeit", "Bachelorarbeit", "Abschlussarbeit", "Thesis", "Werkstudent", "Hilfskraft", "Praktikum"]
 many_employers = true
 check_every_minutes = 60
+
+# Posts on forums and social sites where people post jobs informally ("email me", "DM me").
+# Reddit's robots.txt forbids all automated reading; Bluesky's public search refuses (403).
+# A post counts only if its text names a European place (place_in_text).
+[[company]]
+name = "Hacker News: Who is hiring?"
+type = "hn_hiring"
+place_in_text = true
+many_employers = true
+check_every_minutes = 360
+
+[[company]]
+name = "Mastodon job hashtags"
+type = "rss"
+url = "https://mastodon.social/tags/{search}.rss"
+search = ["fedihire", "getfedihired", "werkstudent", "praktikum", "masterarbeit", "abschlussarbeit", "internship"]
+place_in_text = true
+many_employers = true
+check_every_minutes = 60

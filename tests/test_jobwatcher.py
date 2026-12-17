@@ -126,6 +126,41 @@ def test_markdown_job_tables_from_a_github_list(monkeypatch):
         ("https://x.example/2", "ABB", "Intern data", "baden, switzerland")]   # other tables ignored
 
 
+def test_social_posts_need_a_european_place(monkeypatch):
+    feed = ('<rss><channel>'
+            '<item><guid>a</guid><link>https://m.example/@a/1</link><description>&lt;p&gt;Wir suchen Werkstudent:in '
+            'Data in Heidelberg #fedihire&lt;/p&gt;</description></item>'
+            '<item><guid>b</guid><link>https://m.example/@b/2</link><description>Data internship in San Francisco, then '
+            'Berlin later</description></item>'
+            '<item><guid>c</guid><link>https://m.example/@c/3</link><description>Werkstudent Data, DM me</description></item>'
+            '</channel></rss>')
+    monkeypatch.setattr(sources, "request", lambda url, **kw: feed.encode())
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: feed)
+    c = Company("M", "rss", {"url": "https://m.example/tags/x.rss", "place_in_text": True, "many_employers": True},
+                Filters(locations=["heidelberg", "berlin"], outside=["san francisco"]))
+    jobs = sources.fetch_jobs(c)
+    assert [(j.id, j.location) for j in jobs] == [("a", "Heidelberg")]   # US first: out; no place: out
+    assert jobs[0].title.startswith("Wir suchen Werkstudent:in Data in Heidelberg")
+
+
+def test_hacker_news_who_is_hiring(monkeypatch):
+    def fake(url, **kw):
+        if "search_by_date" in url:
+            return {"hits": [{"objectID": "9", "title": "Ask HN: Who wants to be hired?"},
+                             {"objectID": "7", "title": "Ask HN: Who is hiring? (December 2026)"}]}
+        assert url.endswith("/items/7")
+        return {"children": [
+            {"id": 1, "created_at": "2026-12-01", "text": "Acme | Backend Engineer | Berlin | ONSITE<p>We also take a working student for data."},
+            {"id": 2, "created_at": "2026-12-01", "text": "Foo | Intern | Austin, TX<p>Email jobs@foo.example"}]}
+    monkeypatch.setattr(sources, "get_json", fake)
+    c = Company("HN", "hn_hiring", {"place_in_text": True}, Filters(include=["working student*", "intern"],
+                                                                    locations=["berlin"], outside=["austin"]))
+    [job] = sources.fetch_jobs(c)
+    assert (job.id, job.employer, job.location) == ("hn-1", "Acme", "Berlin")
+    assert job.title == "Acme | Backend Engineer | Berlin | ONSITE · also: working student"
+    assert job.url == "https://news.ycombinator.com/item?id=1"
+
+
 def test_workday_reads_the_sitemap(monkeypatch):
     sitemap = ('<urlset><url><loc>https://acme.wd5.myworkdayjobs.com/External/job/Berlin/Working-Student--Data-Science--m-f-d-_R12</loc>'
                '<xhtml:link rel="alternate" hreflang="de-DE" href="https://acme.wd5.myworkdayjobs.com/de-DE/External/job/Berlin/x_R12"/></url>'

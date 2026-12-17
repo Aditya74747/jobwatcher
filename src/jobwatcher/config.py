@@ -18,7 +18,7 @@ DEFAULT_CONFIG = "config.toml"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
-                "oracle", "dynatrace", "bsh", "markdown", "xmljobs")
+                "oracle", "dynatrace", "bsh", "markdown", "xmljobs", "hn_hiring")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).
@@ -149,6 +149,21 @@ class Filters:
         if self._outside:
             return not self._outside.search(place)
         return False
+
+    def place_in(self, text: str) -> str:
+        """The first wanted (European) place named anywhere in free text, "" if none, or if the text
+        also names a place outside Europe first. For posts on forums and social sites, where the
+        place is somewhere in the text, not in a field of its own."""
+        if not self._locations:
+            return ""
+        folded = fold(text)
+        inside = self._locations.search(folded)
+        if not inside:
+            return ""
+        outside = self._outside.search(folded) if self._outside else None
+        if outside and outside.start() < inside.start():
+            return ""
+        return text[inside.start():inside.end()] if len(text) == len(folded) else inside.group(0)
 
     def needs_description(self, job: Job) -> bool:
         """True for a job that fails only because its title names no field ("Werkstudent (m/w/d)",

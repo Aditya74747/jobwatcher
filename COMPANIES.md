@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-17 16:06 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-17 19:16 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -1711,6 +1711,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | H55 | ashby | [jobs.ashbyhq.com/h55](https://jobs.ashbyhq.com/h55) |  |
 | HA-BE Gehäusebau GmbH | personio | [habe.jobs.personio.de](https://habe.jobs.personio.de) |  |
 | Haberland Zerspanungstechnik GmbH | recruitee | [hzt.recruitee.com](https://hzt.recruitee.com) |  |
+| Hacker News: Who is hiring? | hn_hiring |  |  |
 | HackerRank | greenhouse | [job-boards.greenhouse.io/hackerrank](https://job-boards.greenhouse.io/hackerrank) |  |
 | HADDAD BRANDS EUROPE | rss | [haddadbrandseurope.teamtailor.com/jobs.rss](https://haddadbrandseurope.teamtailor.com/jobs.rss) |  |
 | Hades | personio | [hades.jobs.personio.de](https://hades.jobs.personio.de) |  |
@@ -2478,6 +2479,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Maschinenraum | recruitee | [maschinenraum.recruitee.com](https://maschinenraum.recruitee.com) |  |
 | Master of Business Development (MBD) @ Hochschule Hannover | join | [join.com/companies/muvn](https://join.com/companies/muvn) |  |
 | Mastercard | workday | [mastercard.wd1.myworkdayjobs.com/CorporateCareers](https://mastercard.wd1.myworkdayjobs.com/CorporateCareers) |  |
+| Mastodon job hashtags | rss | [mastodon.social/tags/Werkstudent.rss](https://mastodon.social/tags/Werkstudent.rss) |  |
 | Match Group | lever | [jobs.lever.co/matchgroup](https://jobs.lever.co/matchgroup) |  |
 | Matera | recruitee | [matera.recruitee.com](https://matera.recruitee.com) |  |
 | MATHEUS Industrie-Automation GmbH | personio | [matheus.jobs.personio.de](https://matheus.jobs.personio.de) |  |

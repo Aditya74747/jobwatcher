@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 from xml.etree import ElementTree
 
-from .config import Company, ConfigError
+from .config import Company, ConfigError, fold
 from .http import FetchError, get_json, get_text, post_json, request
 from .models import Job
 
@@ -414,6 +414,8 @@ def rss_jobs(xml: bytes) -> list[Job]:
             el = item.find(tag)
             return (el.text or "").strip() if el is not None and el.text else ""
         link, title = text("link"), text("title")
+        if not title:   # Mastodon posts have no title: their text is the post
+            title = _plain(text("description"))[:200]
         guid = text("guid") or link
         if not link or guid == "0":   # "No jobs currently available" placeholder
             continue
@@ -495,7 +497,7 @@ def rss(c: Company) -> list[Job]:
         raise errors[0]
     # Only boards of many employers (`many_employers = true`) name the employer in alerts.
     many = bool(c.options.get("many_employers"))
-    return [j if many else replace(j, employer="") for j in jobs.values()]
+    return _placed(c, [j if many else replace(j, employer="") for j in jobs.values()])
 
 
 # --- Job lists embedded as JSON in a page (e.g. SAP's Next.js careers site) ----------
@@ -1210,6 +1212,54 @@ def dynatrace(c: Company) -> list[Job]:
     return jobs
 
 
+def _plain(html_text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_lib.unescape(html_text or ""))).strip()
+
+
+def _placed(c: Company, jobs: list[Job]) -> list[Job]:
+    """Posts from forums and social sites (`place_in_text = true`): kept only if their text names a
+    European place, which becomes the job's location."""
+    if not c.options.get("place_in_text"):
+        return jobs
+    out = []
+    for j in jobs:
+        place = c.filters.place_in(f"{j.title} {j.category}")
+        if place:
+            out.append(replace(j, location=place))
+    return out
+
+
+HN_SEARCH = "https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=6"
+
+
+def hn_hiring(c: Company) -> list[Job]:
+    """Hacker News' monthly "Ask HN: Who is hiring?" thread, through the free Algolia HN API: one
+    search for the newest thread, one request for its posts. Each top-level post is a job; its first
+    line ("Company | Role | Place | ...") is the title, the rest the category. Many posts name several
+    roles further down: a student word found there is added to the title."""
+    hits = get_json(HN_SEARCH).get("hits") or []
+    story = next((h for h in hits if str(h.get("title", "")).startswith("Ask HN: Who is hiring?")), None)
+    if not story:
+        raise FetchError("No 'Who is hiring?' thread found on Hacker News")
+    thread = get_json(f"https://hn.algolia.com/api/v1/items/{story['objectID']}")
+    student = c.filters._include
+    jobs = []
+    for post in thread.get("children") or []:
+        raw = post.get("text") or ""
+        if not raw:
+            continue
+        first, _, rest = raw.partition("<p>")
+        title, body = _plain(first)[:200], _plain(rest)
+        if student and not student.search(fold(title)):
+            m = student.search(fold(body))
+            if m:
+                title += f" · also: {m.group(0)}"
+        jobs.append(Job(id=f"hn-{post['id']}", title=title, url=f"https://news.ycombinator.com/item?id={post['id']}",
+                        posted=post.get("created_at") or "", category=body[:3000],
+                        employer=title.split("|")[0].strip()[:80]))
+    return _placed(c, jobs)
+
+
 def xmljobs(c: Company) -> list[Job]:
     """A plain XML job export: <jobs><job><title/><url/><location/>... (Helmholtz's feed for
     hochschul-job.de: all Helmholtz centres in one file, `<institute>` the employer, `<position>`
@@ -1268,6 +1318,7 @@ def markdown(c: Company) -> list[Job]:
 READERS = {
     "markdown": markdown,
     "xmljobs": xmljobs,
+    "hn_hiring": hn_hiring,
     "bsh": bsh,
     "oracle": oracle,
     "dynatrace": dynatrace,
