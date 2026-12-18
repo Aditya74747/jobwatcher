@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import random
+import re
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -22,6 +23,12 @@ from .store import Store
 log = logging.getLogger(__name__)
 
 MAX_SKIP_ROUNDS = 12  # a failing site is retried at least every 12 rounds (2 hours at 10 minutes)
+# Errors that mean the board itself is gone or has changed, not a passing hiccup: after
+# PERMANENT_AFTER failures in a row such a company is tried once a day (96 rounds of 15 minutes).
+PERMANENT_ERROR = re.compile(r"HTTP (404|410)\b|No sitemap|No job links|No job table|not valid (RSS|XML)|"
+                             r"found 0 jobs|larger than \d+ MB|No .* entries|No text blocks", re.IGNORECASE)
+PERMANENT_AFTER = 3
+PERMANENT_SKIP_ROUNDS = 96
 
 
 @dataclass
@@ -64,10 +71,14 @@ class Backoff:
             return False
         return True
 
-    def failed(self, name: str) -> int:
+    def failed(self, name: str, error: str = "") -> int:
         n = self.failures.get(name, 0) + 1
         self.failures[name] = n
         self.wait_rounds[name] = min(2 ** (n - 1) - 1, MAX_SKIP_ROUNDS)  # skip 0, 1, 3, 7, 12... rounds
+        if n >= PERMANENT_AFTER and PERMANENT_ERROR.search(error):
+            # The board is gone or changed (404, no sitemap, no job links): asking every 3 hours
+            # only costs requests. Once a day still notices when it comes back.
+            self.wait_rounds[name] = PERMANENT_SKIP_ROUNDS
         self._save(name)
         return self.wait_rounds[name]
 
@@ -374,7 +385,7 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
                 store.mark_checked(company.name, time.time())
                 result.failed[company.name] = str(e)
                 if backoff:
-                    rounds = backoff.failed(company.name)
+                    rounds = backoff.failed(company.name, str(e))
                     later = f" Next try in {rounds + 1} rounds." if rounds else ""
                     log.error("%s: %s.%s", company.name, e, later)
                 else:
@@ -434,7 +445,8 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
                 candidates = [j for j in new if company.filters.student_candidate(j)]
                 matching = [d for d in (_with_page_details(j) for j in candidates)
                             if company.filters.matches(d) and not is_old_posting(company, d)]
-            matching = [j for j in (_with_page_location(j) for j in matching) if company.filters.location_ok(j.location)]
+            matching = [j for j in (_with_page_location(j) for j in matching)
+                        if company.filters.location_ok(j.location) and company.filters.abroad_ok(j)]
             new_ids = {j.id for j in new}
             fresh = []
             for j in matching:

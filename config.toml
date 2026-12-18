@@ -217,6 +217,60 @@ locations = [
   "=remote", "=hybrid", "=remote / hybrid", "=hybrid / remote", "=home office", "=homeoffice",
 ]
 
+# GERMANY ONLY FOR NOW (owner's choice, 2026-12-19): a job whose place is in `abroad` and names no
+# `home` place is dropped, unless it is remote (a `remote` word in its place or title). Remote
+# internships, theses and working-student jobs elsewhere in Europe still come through; on-site jobs
+# there don't. A place that matches neither list (small German towns) is kept, as before.
+# To get all of Europe back: abroad = []
+home = [
+  # German place names ending like these ("Linz am Rhein", not Linz in Austria)
+  "am rhein", "am main", "am neckar", "an der", "im breisgau", "in der oberpfalz",
+  "germany", "deutschland", "deu", "City, BY, DE", ", DE", ", bw, de", ", by, de", ", be, de", ", bb, de", ", hb, de",
+  ", hh, de", ", he, de", ", mv, de", ", ni, de", ", nw, de", ", nrw, de", ", nds, de", ", rp, de", ", sl, de", ", sn, de",
+  ", st, de", ", sh, de", ", th, de", "berlin", "munich", "munchen", "muenchen", "hamburg", "frankfurt", "cologne",
+  "koln", "koeln", "stuttgart", "dusseldorf", "duesseldorf", "leipzig", "dresden", "hannover", "nuremberg", "nurnberg",
+  "nuernberg", "erlangen", "furth", "bremen", "essen", "dortmund", "duisburg", "bochum", "bonn", "mannheim",
+  "karlsruhe", "heidelberg", "freiburg", "augsburg", "regensburg", "ingolstadt", "wolfsburg", "braunschweig", "aachen", "munster",
+  "muenster", "bielefeld", "kiel", "lubeck", "rostock", "magdeburg", "potsdam", "jena", "erfurt", "kassel",
+  "darmstadt", "wiesbaden", "mainz", "saarbrucken", "ulm", "wurzburg", "wuerzburg", "neubiberg", "garching", "ottobrunn",
+  "taufkirchen", "unterschleissheim", "sindelfingen", "boblingen", "boeblingen", "walldorf", "leverkusen", "ludwigshafen", "gerlingen", "renningen",
+  "abstatt", "herzogenaurach", "oberkochen", "gottingen", "goettingen", "tubingen", "tuebingen", "konstanz", "friedrichshafen", "paderborn",
+  "osnabruck", "oldenburg", "chemnitz", "halle", "zwickau", "hildesheim", "wetzlar", "eschborn", "offenbach", "neckarsulm",
+  "heilbronn", "schweinfurt", "bamberg", "bayreuth", "passau", "landshut", "rosenheim", "dingolfing", "zuffenhausen", "weissach",
+  "salzgitter", "emden",
+]
+abroad = [
+  "europe", "european union", "eu", "remote europe", "europe remote", "austria", "osterreich", "oesterreich", ", at", "aut",
+  "switzerland", "schweiz", "suisse", "svizzera", ", ch", "che", "liechtenstein", "netherlands", "nederland", "niederlande",
+  "holland", ", nl", "nld", "belgium", "belgie", "belgique", "belgien", ", be", "bel", "luxembourg",
+  "luxemburg", ", lu", "france", "frankreich", ", fr", "fra", "italy", "italia", "italien", ", it",
+  "ita", "spain", "espana", "spanien", ", es", "esp", "portugal", ", pt", "prt", "ireland",
+  "irland", ", ie", "irl", "denmark", "danmark", "danemark", ", dk", "dnk", "sweden", "sverige",
+  "schweden", ", se", "swe", "norway", "norge", "norwegen", "finland", "suomi", "finnland", ", fi",
+  "fin", "iceland", "poland", "polska", "polen", ", pl", "pol", "czech*", "czechia", "cesko",
+  "tschechien", ", cz", "cze", "slovakia", "slovensko", "slowakei", ", sk", "hungary", "magyarorszag", "ungarn",
+  ", hu", "hun", "romania", "rumanien", ", ro", "rou", "bulgaria", "bulgarien", ", bg", "greece",
+  "griechenland", ", gr", "croatia", "hrvatska", "kroatien", "slovenia", "slovenija", "slowenien", ", si", "estonia",
+  "eesti", "estland", ", ee", "latvia", "latvija", "lettland", ", lv", "lithuania", "lietuva", "litauen",
+  ", lt", "malta", "cyprus", "zypern", "zurich", "Zürich", "vienna", "wien", "graz", "linz",
+  "salzburg", "innsbruck", "klagenfurt", "villach", "zurich", "geneva", "geneve", "genf", "basel", "bern",
+  "lausanne", "zug", "lugano", "winterthur", "amsterdam", "rotterdam", "eindhoven", "the hague", "den haag", "utrecht",
+  "delft", "groningen", "brussels", "bruxelles", "brussel", "antwerp", "antwerpen", "ghent", "gent", "leuven",
+  "paris", "lyon", "toulouse", "marseille", "sophia antipolis", "grenoble", "nantes", "bordeaux", "lille", "strasbourg",
+  "milan", "milano", "rome", "roma", "turin", "torino", "bologna", "firenze", "napoli", "madrid",
+  "barcelona", "valencia", "seville", "sevilla", "malaga", "bilbao", "lisbon", "lisboa", "dublin", "cork",
+  "galway", "copenhagen", "kobenhavn", "aarhus", "stockholm", "gothenburg", "goteborg", "malmo", "lund", "oslo",
+  "bergen", "trondheim", "helsinki", "espoo", "tampere", "oulu", "warsaw", "warszawa", "krakow", "wroclaw",
+  "gdansk", "poznan", "lodz", "katowice", "prague", "praha", "brno", "ostrava", "bratislava", "kosice",
+  "budapest", "debrecen", "bucharest", "bucuresti", "cluj*", "iasi", "timisoara", "sofia", "plovdiv", "thessaloniki",
+  "zagreb", "ljubljana", "tallinn", "tartu", "riga", "vilnius", "kaunas", "valletta", "nicosia", "limassol",
+]
+remote = [
+  "remote", "fully remote", "100% remote", "remote first", "remote-first", "work from home",
+  "home office", "homeoffice", "mobiles arbeiten", "mobile arbeit", "telearbeit", "anywhere",
+  "teletravail", "telelavoro", "teletrabajo", "thuiswerk", "praca zdalna", "zdalnie", "distanciel",
+]
+
 
 # Places that are clearly NOT wanted. A location matching none of the lists above or below
 # (for example a small German town such as "Weiterstadt") is KEPT: better one stray alert than a
@@ -18303,13 +18357,11 @@ url = "https://www.msg.group/.rest/components/jobPublicationList?locale=de&limit
 json_key = "results"
 check_every_minutes = 30
 
-# FAU Erlangen-Nürnberg job portal: the newest jobs on its first page (its /page/2/ answers 410).
 [[company]]
 name = "FAU Erlangen-Nürnberg"
-type = "html"
-url = "https://www.jobs.fau.de/jobs/"
-link_pattern = "/jobs/(?!page/)[a-z0-9-]+-\\d+/$"
-location = "Erlangen, Germany"
+# Its own job feed (35 newest); the job list page sometimes showed our client no job links.
+type = "rss"
+url = "https://www.jobs.fau.de/jobs/feed/"
 check_every_minutes = 30
 
 [[company]]
@@ -19368,7 +19420,7 @@ url = "https://belron.wd3.myworkdayjobs.com/de-DE/Carglass_Deutschland"
 [[company]]
 name = "Carhartt WIP (Work In Progress)"
 type = "workday"
-url = "https://carharttwip.wd103.myworkdayjobs.com/en-en"
+url = "https://carharttwip.wd103.myworkdayjobs.com/CarharttWIP"
 
 [[company]]
 name = "Carrier"
@@ -22195,11 +22247,6 @@ board = "thehutgroup"
 name = "Coinbase"
 type = "greenhouse"
 board = "coinbase"
-
-[[company]]
-name = "Emplyfy"
-type = "recruitee"
-account = "emplyfy"
 
 [[company]]
 name = "Hrmony GmbH"

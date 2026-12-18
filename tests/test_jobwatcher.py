@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from jobwatcher import detect, sources
-from jobwatcher.config import Company, ConfigError, Filters, load
+from jobwatcher.config import fold, Company, ConfigError, Filters, load
 from jobwatcher.models import Job
 from jobwatcher.notify import Notifier
 from jobwatcher.store import Store
@@ -185,6 +185,56 @@ def test_pagewatch_alerts_only_new_topic_blocks(tmp_path, monkeypatch):
     check_once(cfg, store, [rec])
     assert len(rec.sent) == 1   # redesign saved silently
     store.close()
+
+
+def test_germany_only_keeps_remote_jobs_elsewhere_in_europe():
+    f = Filters(include=["intern*", "werkstudent*"], locations=["berlin", "germany", "paris", "france", "wien", "europe"],
+                outside=["usa"], home=["berlin", "germany", "am rhein"], abroad=["paris", "france", "wien", "linz", "europe"],
+                remote=["remote", "home office", "teletravail"])
+    def ok(title, place):
+        return f.matches(Job("x", title, "u", place))
+    assert ok("Werkstudent Data", "Berlin, Germany") and ok("Werkstudent Data", "Weiterstadt")   # unknown town: kept
+    assert not ok("Intern Data", "Paris, France")                       # on site elsewhere in Europe: dropped
+    assert ok("Intern Data (Remote)", "Paris, France") and ok("Intern Data", "Remote - Europe")
+    assert ok("Intern Data", "Lyon, France, Télétravail")              # remote in another language
+    assert ok("Werkstudent Data", "Berlin; Wien") and ok("Werkstudent Data", "Linz am Rhein")
+    assert ok("Intern Data", "")                                       # no place: kept, as before
+    assert Filters(include=["intern"], locations=["paris"], abroad=[]).matches(Job("x", "Intern", "u", "Paris"))
+
+
+def test_permanently_broken_boards_rest_a_day():
+    from jobwatcher.watcher import Backoff, PERMANENT_SKIP_ROUNDS
+    b = Backoff()
+    waits = [b.failed("Gone", "HTTP 404 from https://x/api") for _ in range(3)]
+    assert waits[:2] == [0, 1] and waits[2] == PERMANENT_SKIP_ROUNDS
+    c = Backoff()
+    assert [c.failed("Busy", "Timed out fetching https://x") for _ in range(3)] == [0, 1, 3]   # passing trouble
+
+
+def test_oversized_responses_are_not_read(monkeypatch):
+    from jobwatcher import http
+    class Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self, n=-1): return b"x" * (n if n > 0 else 10)
+    monkeypatch.setattr(http, "MAX_RESPONSE_BYTES", 100)
+    monkeypatch.setattr(http.urllib.request, "urlopen", lambda req, timeout, **kw: Resp())
+    monkeypatch.setattr(http, "_last_request", {})
+    with pytest.raises(http.FetchError, match="larger than"):
+        http.request("https://big.example/feed")
+
+
+def test_workday_finds_its_site_in_robots_txt(monkeypatch):
+    from jobwatcher import http
+    def fake(url, **kw):
+        if url.endswith("/robots.txt"):
+            return "Sitemap: https://acme.wd3.myworkdayjobs.com/AcmeCareers/siteMap.xml\nUser-agent: *\n"
+        if "/AcmeCareers/" in url:
+            return "<urlset><url><loc>https://acme.wd3.myworkdayjobs.com/AcmeCareers/job/Berlin/Intern-Data_R1</loc></url></urlset>"
+        raise http.FetchError(f"HTTP 404 from {url}")
+    monkeypatch.setattr(sources, "get_text", fake)
+    [job] = sources.fetch_jobs(company("workday", url="https://acme.wd3.myworkdayjobs.com/OldSite"))
+    assert job.url == "https://acme.wd3.myworkdayjobs.com/AcmeCareers/job/Berlin/Intern-Data_R1"
 
 
 def test_workday_reads_the_sitemap(monkeypatch):
@@ -959,7 +1009,13 @@ def test_real_config_filters(monkeypatch):
     f = replace(load(Path(__file__).parent.parent / "config.toml").filters, only_field=False)   # student words only
     assert [t for t in STUDENT_TITLES if not f.matches(Job("x", t, "u"))] == []
     assert [t for t in NOT_STUDENT_TITLES if f.matches(Job("x", t, "u"))] == []
-    assert [l for l in EUROPE if not f.matches(Job("x", "Werkstudent", "u", l))] == []
+    # Still recognised as Europe (all of Europe comes back with abroad = []) ...
+    assert [l for l in EUROPE if not f.location_ok(l)] == []
+    # ... but for now on-site jobs outside Germany are dropped, remote ones kept (owner's choice, 2026-12-19).
+    abroad_only = [l for l in EUROPE if not f._home.search(fold(l)) and f._abroad.search(fold(l))
+                   and not f._remote.search(fold(l))]
+    assert abroad_only and not any(f.matches(Job("x", "Werkstudent", "u", l)) for l in abroad_only)
+    assert all(f.matches(Job("x", "Werkstudent (remote)", "u", l)) for l in abroad_only)
     assert [l for l in NOT_EUROPE if f.matches(Job("x", "Werkstudent", "u", l))] == []
 
 

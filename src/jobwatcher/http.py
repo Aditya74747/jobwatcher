@@ -26,6 +26,7 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36 jobwatcher/0.1"
 )
 TIMEOUT = 30
+MAX_RESPONSE_BYTES = 25_000_000   # d.vinci files reach 7 MB; anything past this is not one company's jobs
 
 # Workday's career sites (behind Cloudflare) refuse a client offering Python's short TLS cipher list
 # (17 ciphers) from about its second request, but answer one offering OpenSSL's standard list (60).
@@ -105,7 +106,12 @@ def request(
         try:
             ctx = _context_for(host)
             with urllib.request.urlopen(req, timeout=timeout, **({"context": ctx} if ctx else {})) as resp:
-                return resp.read()
+                data = resp.read(MAX_RESPONSE_BYTES + 1)
+            if len(data) > MAX_RESPONSE_BYTES:
+                # One board answered with 90 MB and broke off halfway (Emplyfy, 2026-12-18): a job list
+                # that size isn't a company's student jobs, and reading it stalls the round.
+                raise FetchError(f"Response from {url} is larger than {MAX_RESPONSE_BYTES // 1_000_000} MB: not read")
+            return data
         except urllib.error.HTTPError as e:
             if e.code in (403, 429):
                 _count(host, refused=e.code)

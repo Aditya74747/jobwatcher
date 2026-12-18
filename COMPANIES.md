@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-17 22:43 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-18 23:58 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -714,7 +714,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Carglass® Germany | workday | [belron.wd3.myworkdayjobs.com/de-DE/Carglass_Deutschland](https://belron.wd3.myworkdayjobs.com/de-DE/Carglass_Deutschland) |  |
 | CargoBeamer | personio | [cargobeamer.jobs.personio.de](https://cargobeamer.jobs.personio.de) |  |
 | Cargoboard | personio | [cargoboard.jobs.personio.de](https://cargoboard.jobs.personio.de) |  |
-| Carhartt WIP (Work In Progress) | workday | [carharttwip.wd103.myworkdayjobs.com/en-en](https://carharttwip.wd103.myworkdayjobs.com/en-en) |  |
+| Carhartt WIP (Work In Progress) | workday | [carharttwip.wd103.myworkdayjobs.com/CarharttWIP](https://carharttwip.wd103.myworkdayjobs.com/CarharttWIP) |  |
 | CARIAD, Inc. | greenhouse | [job-boards.greenhouse.io/cariadinc](https://job-boards.greenhouse.io/cariadinc) |  |
 | Caritas Gesundheit Berlin gGmbH | recruitee | [caritasgesundheitberlinggmbh.recruitee.com](https://caritasgesundheitberlinggmbh.recruitee.com) |  |
 | Carl Kühne KG (GmbH & Co.) | softgarden | [kuehne.career.softgarden.de](https://kuehne.career.softgarden.de) |  |
@@ -1257,7 +1257,6 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Emp 1 | personio | [emp-1.jobs.personio.de](https://emp-1.jobs.personio.de) |  |
 | Empira Group | personio | [empira.jobs.personio.com](https://empira.jobs.personio.com) |  |
 | empit | personio | [empit.jobs.personio.de](https://empit.jobs.personio.de) |  |
-| Emplyfy | recruitee | [emplyfy.recruitee.com](https://emplyfy.recruitee.com) |  |
 | EMS PreCab GmbH | softgarden | [emsprecab-meyerwerft.career.softgarden.de](https://emsprecab-meyerwerft.career.softgarden.de) |  |
 | emvion | personio | [emvion.jobs.personio.de](https://emvion.jobs.personio.de) |  |
 | EnBW | phenom | [careers.enbw.com/de/de/search-results?keywords=Werkstudent](https://careers.enbw.com/de/de/search-results?keywords=Werkstudent) |  |
@@ -1403,7 +1402,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Fastly | greenhouse | [job-boards.greenhouse.io/fastly](https://job-boards.greenhouse.io/fastly) |  |
 | Fastned | recruitee | [fastned.recruitee.com](https://fastned.recruitee.com) |  |
 | Fastrack | rss | [fastrack.teamtailor.com/jobs.rss](https://fastrack.teamtailor.com/jobs.rss) |  |
-| FAU Erlangen-Nürnberg | html | [www.jobs.fau.de/jobs/](https://www.jobs.fau.de/jobs/) |  |
+| FAU Erlangen-Nürnberg | rss | [www.jobs.fau.de/jobs/feed/](https://www.jobs.fau.de/jobs/feed/) |  |
 | FCR Immobilien AG | join | [join.com/companies/fcr-immobilien](https://join.com/companies/fcr-immobilien) |  |
 | Feather | personio | [feather.jobs.personio.de](https://feather.jobs.personio.de) |  |
 | Federal Company for Radioactive Waste Disposal | rss | [karriere.bge.de/search/?q=Werkstudent](https://karriere.bge.de/search/?q=Werkstudent) |  |

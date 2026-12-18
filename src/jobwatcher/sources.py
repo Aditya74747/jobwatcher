@@ -241,7 +241,7 @@ def workable(c: Company) -> list[Job]:
 
 # --- Workday --------------------------------------------------------------
 
-_LOCALE = re.compile(r"^[a-z]{2}-[A-Z]{2}$")
+_LOCALE = re.compile(r"^[a-z]{2}-[a-z]{2}$", re.IGNORECASE)   # en-US, de-DE, also en-en
 
 
 def workday_endpoint(careers_url: str) -> tuple[str, str, str]:
@@ -274,9 +274,21 @@ def workday(c: Company) -> list[Job]:
     the link; a new job that passes the filters gets its own page opened once for the exact title,
     place and date (watcher.PAGE_DETAIL_TYPES). The id (/job/...) is the same as the job API's."""
     host, site, _ = workday_endpoint(c.require("url"))
-    text = get_text(f"https://{host}/{site}/siteMap.xml")
+    try:
+        text = get_text(f"https://{host}/{site}/siteMap.xml")
+    except FetchError as e:
+        if "HTTP 404" not in str(e):
+            raise
+        text = ""
     if "<urlset" not in text:
-        raise FetchError(f"No sitemap at https://{host}/{site}/siteMap.xml")
+        # The configured address names no site (".../en-en") or an old one: the host's robots.txt
+        # lists the sitemap of every career site it has; use it when there is just one.
+        robots = get_text(f"https://{host}/robots.txt")
+        sites = re.findall(rf"(?im)^sitemap:\s*https://{re.escape(host)}/([^/\s]+)/siteMap\.xml", robots)
+        if len(set(sites)) != 1:
+            raise FetchError(f"No sitemap at https://{host}/{site}/siteMap.xml (robots.txt lists {sorted(set(sites)) or 'none'})")
+        site = sites[0]
+        text = get_text(f"https://{host}/{site}/siteMap.xml")
     jobs: list[Job] = []
     prefix = f"https://{host}/{site}"
     for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text):

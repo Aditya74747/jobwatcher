@@ -103,6 +103,12 @@ class Filters:
     # title mentions one is dropped, unless the title also mentions a `field` word (a data or AI
     # job in a production setting is kept).
     avoid: list[str] = field(default_factory=list)
+    # Germany only, for now (owner's choice, 2026-12-19): a job whose place is in `abroad` (other
+    # European countries and cities) and names no `home` (German) place is dropped, unless the
+    # job is remote (a `remote` word in its place or title). Empty `abroad` = all of Europe again.
+    home: list[str] = field(default_factory=list)
+    abroad: list[str] = field(default_factory=list)
+    remote: list[str] = field(default_factory=list)
     # Broader tech words ("digital", "simulation", "automation"): they make a job count as a wanted
     # field, but don't rescue one in an avoided field ("Production Technology Assembly").
     broad: list[str] = field(default_factory=list)
@@ -120,6 +126,9 @@ class Filters:
         self._outside = keyword_regex(self.outside)
         self._avoid = keyword_regex(self.avoid)
         self._field = keyword_regex(self.field)
+        self._home = keyword_regex(self.home)
+        self._abroad = keyword_regex(self.abroad)
+        self._remote = keyword_regex(self.remote)
         self._broad = keyword_regex(self.broad)
 
     def in_field(self, job: Job, strong_only: bool = False) -> bool:
@@ -186,6 +195,16 @@ class Filters:
             return False
         return not (self._exclude and self._exclude.search(title)) and self.location_ok(job.location)
 
+    def abroad_ok(self, job: Job) -> bool:
+        """False for an on-site job elsewhere in Europe while `abroad` is set (Germany only). A place
+        that names Germany too ("München; Wien"), any remote job, and an unknown place are kept."""
+        if not self._abroad or not job.location:
+            return True
+        place = fold(job.location)
+        if not self._abroad.search(place) or (self._home and self._home.search(place)):
+            return True
+        return bool(self._remote and (self._remote.search(place) or self._remote.search(fold(job.title))))
+
     def matches(self, job: Job) -> bool:
         title = fold(job.title)
         if self._include and not self._include.search(title):
@@ -196,7 +215,7 @@ class Filters:
             return False
         if self.only_field and not self.in_field(job):
             return False
-        return self.location_ok(job.location)
+        return self.location_ok(job.location) and self.abroad_ok(job)
 
 
 @dataclass
@@ -274,6 +293,9 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         field=_str_list(table["field"], f"{where}.field") if "field" in table else fallback.field,
         broad=_str_list(table["broad"], f"{where}.broad") if "broad" in table else fallback.broad,
         only_field=bool(table["only_field"]) if "only_field" in table else fallback.only_field,
+        home=_str_list(table["home"], f"{where}.home") if "home" in table else fallback.home,
+        abroad=_str_list(table["abroad"], f"{where}.abroad") if "abroad" in table else fallback.abroad,
+        remote=_str_list(table["remote"], f"{where}.remote") if "remote" in table else fallback.remote,
         own_name=str(table.get("name") or ""),
     )
 
@@ -309,7 +331,7 @@ def load(path: Path) -> Config:
             )
         options = {k: v for k, v in raw.items()
                    if k not in ("name", "type", "enabled", "include", "exclude", "locations", "outside",
-                                "avoid", "field", "only_field")}
+                                "avoid", "field", "only_field", "home", "abroad", "remote")}
         if kind in SEARCHABLE and "search" not in options and (terms_by_type.get(kind) or search_terms):
             options["search"] = terms_by_type.get(kind) or search_terms
         companies.append(Company(
