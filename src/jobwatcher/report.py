@@ -185,6 +185,12 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         for company, items in sorted(result.reposts.items()):
             for j, age in items:
                 lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {age} days ago |")
+    if getattr(result, "off_hours", None):
+        lines += ["", "### Dated at night or on a weekend, not alerted (owner's choice; theses are exempt)", "",
+                  "| Company | Job | Dated (German time) |", "|---|---|---|"]
+        for company, items in sorted(result.off_hours.items()):
+            for j, when in items:
+                lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {when} |")
     if getattr(result, "duplicates", None):
         lines += ["", "### Same job listed twice (two sites, or posted again), alerted once", "",
                   "| Company | Job | Already listed by |", "|---|---|---|"]

@@ -250,6 +250,9 @@ class Config:
     notify_existing_on_first_run: bool
     request_gap_seconds: float
     max_parallel: int
+    # Owner's choice (2026-12-19): an employer's job dated at night (22:00-06:00 German time) or on a
+    # weekend is held back, except theses (watcher.off_hours).
+    skip_off_hours: bool
     # Platform type -> minutes between checks, for heavy search-based platforms (default: every round)
     check_every: dict[str, float]
     search_terms: list[str]
@@ -353,6 +356,7 @@ def load(path: Path) -> Config:
         notify_existing_on_first_run=bool(settings.get("notify_existing_on_first_run", False)),
         request_gap_seconds=max(0.5, float(settings.get("request_gap_seconds", 2))),
         max_parallel=min(32, max(1, int(settings.get("max_parallel", 24)))),
+        skip_off_hours=bool(settings.get("skip_off_hours", False)),
         check_every={str(k): float(v) for k, v in (settings.get("check_every_minutes") or {}).items()},
         search_terms=search_terms,
         filters=global_filters,

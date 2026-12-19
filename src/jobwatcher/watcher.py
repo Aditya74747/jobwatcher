@@ -14,7 +14,7 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
 
 from . import http
-from .config import Company, Config
+from .config import fold, Company, Config
 from .models import Job
 from .notify import Notifier, send_all
 from .sources import fetch_jobs, page_description, page_location, page_posting
@@ -39,6 +39,7 @@ class CheckResult:
     skipped: list[str] = field(default_factory=list)
     not_due: list[str] = field(default_factory=list)   # heavy platforms waiting for their next slot
     reposts: dict[str, list[tuple[Job, int]]] = field(default_factory=dict)  # dropped: (job, days since first copy)
+    off_hours: dict[str, list[tuple[Job, str]]] = field(default_factory=dict)  # held back: (job, "Sat 23:10")
     groups: dict[str, int] = field(default_factory=dict)   # trial / active / quiet / retired: companies in each
     retired: list[str] = field(default_factory=list)       # not checked any more (see `group`)
     deferred: list[str] = field(default_factory=list)      # due, but over their site's time budget: next round
@@ -194,6 +195,39 @@ def _date(text: str) -> datetime | None:
         except (TypeError, ValueError):
             return None
     return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+# Theses are exempt from the off-hours rule (owner's choice): companies post them more loosely.
+_THESIS = re.compile(r"thesis|theses|abschlussarbeit|masterarbeit|bachelorarbeit|diplomarbeit|master arbeit|"
+                     r"bachelor arbeit|masterand|bachelorand|diplomand|\btesi\b|\btfm\b|\btfg\b|afstudeer|exjobb|"
+                     r"examensarbete|praca magisterska|praca dyplomowa|diplomova prace|bakalarska prace|fin d etudes")
+
+
+def _german_time(when: datetime) -> datetime:
+    """The time in Germany: CET, or CEST from the last Sunday of March to the last Sunday of October
+    (01:00 UTC both times)."""
+    utc = when.astimezone(timezone.utc)
+    def last_sunday(month: int) -> datetime:
+        d = datetime(utc.year, month, 31, 1, tzinfo=timezone.utc)
+        return d - timedelta(days=(d.weekday() + 1) % 7)
+    summer = last_sunday(3) <= utc < last_sunday(10)
+    return utc.astimezone(timezone(timedelta(hours=2 if summer else 1)))
+
+
+def off_hours(job: Job) -> str:
+    """"Sat 23:10" when the employer's own system dates this job at night (22:00-06:00) or on a weekend
+    in German time, else "". Only an exact time counts: a date alone ("2026-12-15", or midnight UTC,
+    as Phenom and Eightfold send) says nothing about the hour. Theses are never held back."""
+    text = (job.posted or "").strip()
+    if not re.search(r"\d{1,2}:\d{2}", text) or _THESIS.search(fold(job.title)):
+        return ""
+    when = _date(text)
+    if when is None or (when.hour, when.minute, when.second) == (0, 0, 0):
+        return ""
+    local = _german_time(when)
+    if local.weekday() >= 5 or local.hour >= 22 or local.hour < 6:
+        return local.strftime("%a %H:%M")
+    return ""
 
 
 def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> bool:
@@ -450,6 +484,14 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
             new_ids = {j.id for j in new}
             fresh = []
             for j in matching:
+                many = company.type in MANY_EMPLOYERS or company.options.get("many_employers")
+                when = off_hours(j) if cfg.skip_off_hours and not many else ""
+                if when:
+                    # Owner's choice: a job dated at night or on a weekend is likely not a real new
+                    # opening. Job boards' and social posts' times aren't the employer's, so they're exempt.
+                    result.off_hours.setdefault(company.name, []).append((j, when))
+                    log.info("OFF HOURS (dated %s, not alerted)  %s | %s", when, company.name, j.title)
+                    continue
                 first = store.seen_elsewhere(company.name, j)
                 if not first and (company.type in MANY_EMPLOYERS or company.options.get("many_employers")):
                     first = store.listed_by_employer(company.name, j)

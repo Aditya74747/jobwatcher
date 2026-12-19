@@ -237,6 +237,19 @@ def test_workday_finds_its_site_in_robots_txt(monkeypatch):
     assert job.url == "https://acme.wd3.myworkdayjobs.com/AcmeCareers/job/Berlin/Intern-Data_R1"
 
 
+def test_off_hours_postings_are_held_back_except_theses():
+    from jobwatcher.watcher import off_hours
+    def when(posted, title="Werkstudent Data"):
+        return off_hours(Job("x", title, "u", posted=posted))
+    assert when("2026-12-19T22:30:00+01:00") == "Sat 22:30"                 # Saturday night
+    assert when("2026-12-16T02:15:00Z") == "Wed 03:15"                      # 02:15 UTC = 03:15 in winter
+    assert when("2026-12-16T10:15:00Z") == ""                               # Wednesday morning
+    assert when("2026-07-15T21:30:00Z") == "Wed 23:30"                      # summer time: UTC+2
+    assert when("2026-12-15T00:00:00.000+0000") == ""                       # a date alone (Phenom)
+    assert when("Fri, 18 Dec 2026 0:00:00 GMT") == "" and when("2026-12-19") == ""
+    assert when("2026-12-19T22:30:00+01:00", "Masterarbeit KI-Agenten") == ""   # theses are exempt
+
+
 def test_workday_reads_the_sitemap(monkeypatch):
     sitemap = ('<urlset><url><loc>https://acme.wd5.myworkdayjobs.com/External/job/Berlin/Working-Student--Data-Science--m-f-d-_R12</loc>'
                '<xhtml:link rel="alternate" hreflang="de-DE" href="https://acme.wd5.myworkdayjobs.com/de-DE/External/job/Berlin/x_R12"/></url>'
