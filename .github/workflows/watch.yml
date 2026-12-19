@@ -39,24 +39,44 @@ jobs:
             echo "Paused: the PAUSED file exists. Delete it and click Run workflow to resume." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
+      # Never start from an empty database by accident: on 2026-12-18 at 21:06 UTC the state couldn't be
+      # loaded, the run started empty and the save step below overwrote all history. Now a state branch
+      # that exists but can't be loaded stops the run (nothing checked, nothing saved; the next run
+      # tries again). Only a repository with no state branch at all starts fresh.
       - name: Load the jobs already seen
         if: env.PAUSED != '1'
         run: |
-          if git fetch --quiet --depth=1 origin state 2>/dev/null \
-             && git show FETCH_HEAD:jobwatcher.db > /tmp/jobwatcher.db 2>/dev/null; then
-            mv /tmp/jobwatcher.db jobwatcher.db
-            git show FETCH_HEAD:health-date.txt > health-date.txt 2>/dev/null || rm -f health-date.txt
-            git show FETCH_HEAD:HEALTH.md > HEALTH.md 2>/dev/null || rm -f HEALTH.md
-            echo "Loaded $(du -h jobwatcher.db | cut -f1) of saved state."
-          else
+          for try in 1 2 3; do
+            if git fetch --quiet --depth=1 origin state; then fetched=1; break; fi
+            echo "Fetching the saved state failed (try $try of 3)."; sleep 20
+          done
+          if [ -z "$fetched" ]; then
+            if git ls-remote --exit-code --heads origin state > /dev/null 2>&1; then
+              echo "::error::The saved state exists but could not be loaded. Stopping so it isn't overwritten."
+              exit 1
+            fi
             echo "No saved state yet: this run records today's jobs without alerts."
+            echo "STATE_OK=1" >> "$GITHUB_ENV"
+            exit 0
           fi
+          if git show FETCH_HEAD:jobwatcher.db.gz > /tmp/jobwatcher.db.gz 2>/dev/null; then
+            gunzip -c /tmp/jobwatcher.db.gz > jobwatcher.db
+          elif ! git show FETCH_HEAD:jobwatcher.db > jobwatcher.db 2>/dev/null; then   # before 2026-12-19
+            echo "::error::The state branch has no database. Stopping so it isn't overwritten."
+            exit 1
+          fi
+          saved=$(python3 -c "import sqlite3; print(sqlite3.connect('jobwatcher.db').execute('select count(*) from jobs').fetchone()[0])")
+          git show FETCH_HEAD:health-date.txt > health-date.txt 2>/dev/null || rm -f health-date.txt
+          git show FETCH_HEAD:HEALTH.md > HEALTH.md 2>/dev/null || rm -f HEALTH.md
+          echo "Loaded $(du -h jobwatcher.db | cut -f1) of saved state ($saved jobs)."
+          echo "SAVED_JOBS=$saved" >> "$GITHUB_ENV"
+          echo "STATE_OK=1" >> "$GITHUB_ENV"
 
       - uses: astral-sh/setup-uv@v6
         if: env.PAUSED != '1'
 
       - name: Check career pages
-        if: env.PAUSED != '1'
+        if: env.PAUSED != '1' && env.STATE_OK == '1'
         timeout-minutes: 25   # a round takes ~5-10 min; this cap makes sure the steps below always run
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
@@ -70,7 +90,7 @@ jobs:
       # repeated every run), and it stops opening links after 3 minutes (random order: over a few
       # days every company is reached), so this run still ends before the next one starts.
       - name: Daily health check of every company
-        if: always() && env.PAUSED != '1'
+        if: always() && env.PAUSED != '1' && env.STATE_OK == '1'
         timeout-minutes: 6
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
@@ -84,12 +104,25 @@ jobs:
           timeout 5m uv run --frozen jobwatcher companies-md --verify --quick --minutes 3 --out HEALTH.md || true
           head -n 8 HEALTH.md >> "$GITHUB_STEP_SUMMARY" || true
 
+      # Saved compressed (81 MB of SQLite is 20 MB gzipped; GitHub refuses files over 100 MB), and never
+      # when the database shrank to less than half of what was loaded: that would be a lost history.
       - name: Save the jobs seen
-        if: always() && env.PAUSED != '1'
+        if: always() && env.PAUSED != '1' && env.STATE_OK == '1'
         run: |
           [ -s jobwatcher.db ] || exit 0
+          now=$(python3 -c "import sqlite3; print(sqlite3.connect('jobwatcher.db').execute('select count(*) from jobs').fetchone()[0])")
+          if [ -n "$SAVED_JOBS" ] && [ "$now" -lt $(( SAVED_JOBS / 2 )) ]; then
+            echo "::error::Only $now jobs now against $SAVED_JOBS loaded: not saving over the history."
+            exit 1
+          fi
+          python3 -c "import sqlite3; c = sqlite3.connect('jobwatcher.db'); c.execute('VACUUM'); c.close()"
           dir="$(mktemp -d)"
-          cp jobwatcher.db "$dir/"
+          gzip -6 -c jobwatcher.db > "$dir/jobwatcher.db.gz"
+          size=$(stat -c %s "$dir/jobwatcher.db.gz")
+          echo "Saving $now jobs, $(( size / 1000000 )) MB compressed."
+          if [ "$size" -gt 80000000 ]; then
+            echo "::warning::The saved state is $(( size / 1000000 )) MB compressed; GitHub refuses files over 100 MB."
+          fi
           if [ -f last-run.md ]; then cp last-run.md "$dir/README.md"; fi   # the report shows on the branch page
           for f in HEALTH.md health-date.txt; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
           cd "$dir"
