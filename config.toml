@@ -292,6 +292,21 @@ outside = [
   "bangalore", "bengaluru", "hyderabad", "pune", "mumbai", "chennai", "gurgaon", "gurugram", "noida",
   "delhi", "shanghai", "beijing", "shenzhen", "tokyo", "seoul", "sydney", "melbourne", "sao paulo",
   "mexico city", "dubai", "tel aviv", "istanbul", "cairo", "manila", "jakarta", "kuala lumpur",
+  # The same countries as employers' German, French, Spanish, Italian, Dutch and Polish sites write them
+  # (Mercedes-Benz: "San Jose, Vereinigte Staaten von Amerika", owner's report 2026-12-21).
+  "vereinigte staaten", "amerika", "etats-unis", "estados unidos", "stati uniti", "verenigde staten", "stany zjednoczone",
+  "kanada", "mexiko", "mexique", "brasilien", "bresil", "argentinien", "kolumbien", "indien", "inde", "chine",
+  "volksrepublik china", "japon", "sudkorea", "republik korea", "singapur", "indonesien", "philippinen", "australien",
+  "neuseeland", "sudafrika", "agypten", "marokko", "turkei", "turquie", "turquia", "vereinigte arabische emirate",
+  "katar", "russland", "weissrussland", "hongkong", "vereinigtes konigreich", "grossbritannien", "royaume-uni",
+  "reino unido", "regno unito", "verenigd koninkrijk", "schottland",
+  # US states and tech hubs that appear without the country.
+  "kalifornien", "california", "texas", "new jersey", "michigan", "illinois", "massachusetts", "south carolina",
+  "north carolina", "sudcarolina", "ohio", "pennsylvania", "virginia", "florida", "arizona", "colorado", "minnesota",
+  "indiana", "tennessee", "alabama", "kentucky", "oregon", "utah", "nevada", "wisconsin", "missouri", "maryland",
+  "connecticut", "san jose", "sunnyvale", "mountain view", "palo alto", "santa clara", "san diego", "san mateo",
+  "redmond", "pittsburgh", "detroit", "philadelphia", "raleigh", "salt lake city", "minneapolis", "nashville",
+  "irvine", "costa mesa", "long beach", "plano", "ann arbor", "auburn hills", "farmington hills", "tuscaloosa",
   "=remote us", "=remote - us", "us remote", "remote us", "remote (us)", "north america", "latam", "apac",
   ", al", ", ak", ", az", ", ar", ", ca", ", co", ", ct", ", fl", ", ga", ", hi", ", id", ", il", ", in", ", ia", ", ks", ", ky", ", la", ", me", ", md", ", ma", ", mi", ", mn", ", ms", ", mo", ", mt", ", ne", ", nv", ", nh", ", nj", ", nm", ", ny", ", nc", ", nd", ", oh", ", ok", ", or", ", pa", ", ri", ", sc", ", sd", ", tn", ", tx", ", ut", ", vt", ", va", ", wa", ", wv", ", wi", ", wy", ", dc", ", de", ", on", ", bc", ", ab", ", qc", ", nsw", ", vic", ", qld",
 ]

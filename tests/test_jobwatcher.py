@@ -1013,7 +1013,10 @@ EUROPE = ["München, Bayern", "Regensburg, BY, DE", "Oberhausen, NRW, DE", "Berl
           "Praha, Česko", "Stockholm, Sverige", "København", "Remote", "Remote - EU", "Europe",
           "Lisboa, Portugal", "Bucharest, RO", "Porto, Portugal", "Athens, Greece", "Hannover"]
 NOT_EUROPE = ["Wilmington, DE", "Newark, DE, US", "Long Island, NY", "Porto Alegre, Brazil", "Athens, GA",
-              "Naples, FL", "Remote - US", "Bengaluru, India", "London, UK", "Hanover, NH", "New York, NY"]
+              "Naples, FL", "Remote - US", "Bengaluru, India", "London, UK", "Hanover, NH", "New York, NY",
+              # Employers' German sites name the country in German (owner's report, 2026-12-21: Mercedes-Benz).
+              "San Jose, Vereinigte Staaten von Amerika", "Sunnyvale, Kalifornien", "Toronto, Kanada", "Pune, Indien",
+              "Peking, Volksrepublik China", "Seoul, Südkorea", "Tuscaloosa, Alabama", "Ciudad de México, México, Estados Unidos Mexicanos"]
 
 
 def test_real_config_filters(monkeypatch):
