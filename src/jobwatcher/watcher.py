@@ -13,7 +13,8 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
 
-from . import http
+from . import http, market
+from .alert_text import KINDS, _find
 from .config import fold, Company, Config
 from .models import Job
 from .notify import Notifier, send_all
@@ -398,7 +399,40 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
 def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Backoff | None,
                companies: list[Company], groups: dict[str, str], last_seen: dict[str, float],
                deadline: float | None, result: CheckResult, force_all: bool) -> CheckResult:
+    mlog = market.MarketLog(cfg.market_log, cfg.watcher)
+    try:
+        return _run_companies(cfg, store, notifiers, backoff, companies, groups, last_seen, deadline, result,
+                              mlog)
+    finally:
+        try:
+            written = mlog.flush()
+            if written:
+                log.info("Market log: %d job(s) added", written)
+            if cfg.market_log and cfg.market_log.exists():
+                market.prune(cfg.market_log)
+        except Exception:  # noqa: BLE001 - the log must never break a round
+            log.exception("Market log could not be written")
+
+
+def _kind(title: str) -> str:
+    return " / ".join(label for _, label in _find(KINDS, fold(title))[:2])
+
+
+def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Backoff | None,
+                   companies: list[Company], groups: dict[str, str], last_seen: dict[str, float],
+                   deadline: float | None, result: CheckResult, mlog: market.MarketLog) -> CheckResult:
     pages_left = [DESCRIPTION_PAGES_PER_RUN]
+    market_pages = [market.PAGES_PER_RUN]
+
+    def note(company: Company, job: Job, status: str, describe: bool = False) -> None:
+        """Add the job to the market log; alerted jobs with no description get their page read once."""
+        if not mlog.folder:
+            return
+        if (describe and not job.category and job.url and market_pages[0] > 0 and company.type != "pagewatch"
+                and "myworkdayjobs.com" not in job.url):
+            market_pages[0] -= 1
+            job = _with_description(job)
+        mlog.add(company.name, company.type, job, status, _kind(job.title))
 
     def fetch_in_time(c: Company) -> list[Job]:
         if deadline is not None and time.monotonic() > deadline:
@@ -490,6 +524,7 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
                     # Owner's choice: a job dated at night or on a weekend is likely not a real new
                     # opening. Job boards' and social posts' times aren't the employer's, so they're exempt.
                     result.off_hours.setdefault(company.name, []).append((j, when))
+                    note(company, j, "held: dated at night or on a weekend")
                     log.info("OFF HOURS (dated %s, not alerted)  %s | %s", when, company.name, j.title)
                     continue
                 first = store.seen_elsewhere(company.name, j)
@@ -497,16 +532,19 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
                     first = store.listed_by_employer(company.name, j)
                 if first:
                     result.duplicates.setdefault(company.name, []).append((j, first))
+                    note(company, j, "held: same job on another watched site")
                     log.info("SAME JOB (already listed by %s, not alerted)  %s | %s", first, company.name, j.title)
                     continue
                 age = repost_age_days(store, company, j, new_ids)
                 if age is not None and age < DUPLICATE_DAYS:
                     result.duplicates.setdefault(company.name, []).append((j, f"{company.name} ({age} d earlier)"))
+                    note(company, j, "held: posted twice")
                     log.info("SAME JOB (same company listed it %d days ago, not alerted)  %s | %s",
                              age, company.name, j.title)
                     continue
                 if age is not None and age >= REPOST_MAX_DAYS:
                     result.reposts.setdefault(company.name, []).append((j, age))
+                    note(company, j, "held: repost")
                     log.info("REPOST (first up %d days ago, not alerted)  %s | %s", age, company.name, j.title)
                 elif age is not None:
                     when = "today" if age == 0 else "1 day ago" if age == 1 else f"{age} days ago"
@@ -514,6 +552,14 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
                 else:
                     fresh.append(j)
             matching = fresh
+            for j in matching:
+                note(company, j, "alerted", describe=True)
+            if mlog.folder and company.filters.level:
+                # Senior and lead roles aren't alerted, but they show what the market asks for.
+                for j in new:
+                    if (not company.filters.matches(j) and company.filters.matches(j, ignore_level=True)
+                            and not is_old_posting(company, j)):
+                        note(company, j, "not alerted: senior or lead role")
             skipped = len(new) - len(matching)
             if matching:
                 result.alerted[company.name] = matching

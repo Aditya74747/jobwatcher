@@ -12,6 +12,11 @@ skip_off_hours = true
 # Minutes between rounds. Each round checks every company once.
 interval_minutes = 15
 database = "jobwatcher.db"
+# Job-market log: every new matching job (also those held back) as one JSON line, with its
+# technologies, role, level, place, German requirement and a piece of its description; one gzip
+# file per day in this folder, saved on the state branch. `jobwatcher market` summarises it.
+market_log = "market"
+watcher = "student"
 notify_existing_on_first_run = false
 # Politeness: at least this many seconds between two requests to the same website.
 request_gap_seconds = 2

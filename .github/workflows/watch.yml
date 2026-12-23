@@ -68,6 +68,10 @@ jobs:
           saved=$(python3 -c "import sqlite3; print(sqlite3.connect('jobwatcher.db').execute('select count(*) from jobs').fetchone()[0])")
           git show FETCH_HEAD:health-date.txt > health-date.txt 2>/dev/null || rm -f health-date.txt
           git show FETCH_HEAD:HEALTH.md > HEALTH.md 2>/dev/null || rm -f HEALTH.md
+          # The job-market log: one gzip file per day (market.py).
+          mkdir -p market
+          for f in $(git ls-tree --name-only FETCH_HEAD market/ 2>/dev/null); do git show "FETCH_HEAD:$f" > "$f"; done
+          echo "Market log: $(ls market | wc -l) day files, $(du -sh market | cut -f1)."
           echo "Loaded $(du -h jobwatcher.db | cut -f1) of saved state ($saved jobs)."
           echo "SAVED_JOBS=$saved" >> "$GITHUB_ENV"
           echo "STATE_OK=1" >> "$GITHUB_ENV"
@@ -81,7 +85,9 @@ jobs:
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
         # Workday is read from each site's sitemap, with OpenSSL's standard cipher list (http.WIDE_CIPHER_HOSTS).
-        run: uv run --frozen jobwatcher check --summary last-run.md
+        run: |
+          uv run --frozen jobwatcher check --summary last-run.md
+          uv run --frozen jobwatcher market --out MARKET.md || echo "::warning::The market summary failed."
 
       # Once a day: check every company end to end (jobs load, jobs in Europe, a job link and the
       # careers page open) and keep the result as HEALTH.md on the state branch, so a link that
@@ -124,14 +130,19 @@ jobs:
             echo "::warning::The saved state is $(( size / 1000000 )) MB compressed; GitHub refuses files over 100 MB."
           fi
           if [ -f last-run.md ]; then cp last-run.md "$dir/README.md"; fi   # the report shows on the branch page
-          for f in HEALTH.md health-date.txt; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
-          cd "$dir"
-          git init --quiet --initial-branch=state
-          git add -A
-          git -c user.name="jobwatcher" -c user.email="jobwatcher@users.noreply.github.com" \
-              commit --quiet -m "Jobs seen up to $(date -u +%Y-%m-%dT%H:%MZ)"
-          # One commit, replaced each run, so the branch never grows.
-          git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
+          for f in HEALTH.md health-date.txt MARKET.md; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
+          if [ -d market ]; then cp -r market "$dir/"; fi
+          # One commit with no parent, replaced each run, so the branch never grows. It is built in this
+          # checkout, which already holds the last saved state: the push then uploads only the files
+          # that changed (the database and today's market file), not every day of the market log again.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/state-index"
+          rm -f "$GIT_INDEX_FILE"
+          (cd "$dir" && git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$dir" add -A .)
+          tree=$(git write-tree)
+          commit=$(git -c user.name="jobwatcher" -c user.email="jobwatcher@users.noreply.github.com" \
+                   commit-tree "$tree" -m "Jobs seen up to $(date -u +%Y-%m-%dT%H:%MZ)")
+          git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+              "$commit:refs/heads/state"
 
       - name: Keep the schedule switched on
         # GitHub turns off schedules in repositories with no activity for 60 days.

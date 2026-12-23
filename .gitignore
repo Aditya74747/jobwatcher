@@ -17,3 +17,7 @@ wheels/
 current-student-jobs.csv
 config.lock
 config.write.lock
+
+# Job-market log and its summary (kept on the "state" branch)
+market/
+MARKET.md

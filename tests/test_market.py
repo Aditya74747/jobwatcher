@@ -1,0 +1,85 @@
+import gzip
+from datetime import datetime, timezone
+
+from jobwatcher import market
+from jobwatcher.config import Filters
+from jobwatcher.models import Job
+
+
+def test_entry_reads_tech_role_level_and_german():
+    job = Job("1", "Junior Data Engineer (m/w/d)", "https://x/1", "München, Germany",
+              category="Wir suchen dich mit Python, SQL, Spark und AWS. Sehr gute Deutschkenntnisse "
+                       "in Wort und Schrift. Hybrid. 55.000 - 65.000 € und mit uns.")
+    e = market.entry("fulltime", "X", "greenhouse", job, "alerted")
+    assert e["tech"] == ["Python", "SQL", "Spark", "AWS"]
+    assert (e["role"], e["level"], e["country"]) == ("Data engineering", "junior / graduate", "Germany")
+    assert (e["german"], e["remote"], e["language"]) == ("required", "hybrid", "de")
+    assert e["salary"] == "55.000 - 65.000 €"
+
+
+def test_roles_and_levels():
+    assert market.role("Senior Software Engineer Backend (Java)") == "Backend"
+    assert market.level("Senior Software Engineer Backend (Java)") == "senior"
+    assert market.role("Werkstudent KI") == "AI / ML / data science"
+    assert market.role("SAP Berater") == "SAP / ERP"
+    assert market.level("Head of Data") == "lead / head"
+    assert market.technologies("Java Developer") == ["Java"]
+    assert market.technologies("JavaScript Developer") == ["JavaScript"]
+
+
+def test_log_appends_daily_reads_and_prunes(tmp_path):
+    day1 = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    day2 = datetime(2026, 12, 2, tzinfo=timezone.utc)
+    mlog = market.MarketLog(tmp_path, "student")
+    for when in (day1, day1, day2):
+        mlog.add("Bosch", "smartrecruiters", Job("1", "Werkstudent Python", "u", "Stuttgart"), "alerted", "Werkstudent")
+        mlog.flush(when)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["2026-12-01.jsonl.gz", "2026-12-02.jsonl.gz"]
+    with gzip.open(tmp_path / "2026-12-01.jsonl.gz", "rt", encoding="utf-8") as f:
+        assert len(f.readlines()) == 2          # two runs, two gzip members, read as one file
+    assert len(market.read(tmp_path)) == 3
+    text = market.summary(market.read(tmp_path), 30)
+    assert "Python" in text and "Bosch" in text
+    removed = market.prune(tmp_path, limit=1)
+    assert removed == ["2026-12-01.jsonl.gz"]   # the newest day always stays
+
+
+def test_level_filter_holds_back_senior_roles():
+    f = Filters(include=["developer*", "engineer*"], level=["senior", "lead"])
+    senior = Job("1", "Senior Developer", "u")
+    assert not f.matches(senior) and f.matches(senior, ignore_level=True)
+    assert f.matches(Job("2", "Developer", "u"))
+
+
+def test_off_folder_writes_nothing():
+    mlog = market.MarketLog(None, "student")
+    mlog.add("X", "rss", Job("1", "t", "u"), "alerted")
+    assert mlog.flush() == 0
+
+
+def test_check_round_writes_market_log(tmp_path, monkeypatch):
+    from dataclasses import replace as dc_replace
+    from jobwatcher.config import load
+    from jobwatcher.store import Store
+    from jobwatcher.watcher import check_once
+    from test_jobwatcher import Recorder, write_config
+
+    cfg = load(write_config(tmp_path))
+    cfg = dc_replace(cfg, market_log=tmp_path / "market", watcher="fulltime")
+    c = cfg.companies[0]
+    c.type, c.options = "greenhouse", {"company": "acme"}
+    c.filters = Filters(include=["developer*"], level=["senior"])
+    jobs = [Job("1", "Developer", "https://a/1", "Berlin")]
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda co: list(jobs))
+    monkeypatch.setattr("jobwatcher.watcher.page_description", lambda url: "Python und Docker, sehr gute Deutschkenntnisse")
+    store, rec = Store(cfg.database), Recorder()
+    check_once(cfg, store, [rec])                       # first check: saved silently, not logged
+    assert not (tmp_path / "market").exists()
+    jobs += [Job("2", "Python Developer", "https://a/2", "Berlin"), Job("3", "Senior Developer", "https://a/3", "Berlin")]
+    check_once(cfg, store, [rec])
+    lines = {x["title"]: x for x in market.read(tmp_path / "market")}
+    assert lines["Python Developer"]["status"] == "alerted"
+    assert lines["Python Developer"]["tech"] == ["Python", "Docker"]       # read from its page
+    assert lines["Senior Developer"]["status"] == "not alerted: senior or lead role"
+    assert [j.title for _, sent in rec.sent for j in sent] == ["Python Developer"]
+    store.close()

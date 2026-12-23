@@ -601,6 +601,24 @@ def cmd_status(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_market(args: argparse.Namespace) -> int:
+    """Summarise the job-market log (market.py) as Markdown."""
+    from . import market
+    cfg = load(config_path(args.config))
+    folder = Path(args.folder) if args.folder else cfg.market_log
+    if not folder or not folder.exists():
+        print("No market log yet (settings.market_log, or --folder).")
+        return 0
+    parts = [market.summary(market.read(folder, days), days) for days in args.days]
+    text = "\n".join(parts)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+        print(f"Wrote {args.out}")
+    else:
+        print(text)
+    return 0
+
+
 def cmd_test_notify(args: argparse.Namespace) -> int:
     cfg = load(config_path(args.config))
     notifiers = notify.build(cfg.notify)
@@ -711,6 +729,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("status", help="show the config, companies and alert channels")
     s.set_defaults(func=cmd_status)
+
+    s = sub.add_parser("market", help="summarise the job-market log: technologies, roles, places, employers")
+    s.add_argument("--days", type=float, nargs="+", default=[7, 30], help="periods to summarise (default 7 30)")
+    s.add_argument("--folder", help="the log folder (default: settings.market_log)")
+    s.add_argument("--out", help="write Markdown here instead of printing it")
+    s.set_defaults(func=cmd_market)
 
     s = sub.add_parser("test-notify", help="send a test alert to every enabled channel")
     s.set_defaults(func=cmd_test_notify)

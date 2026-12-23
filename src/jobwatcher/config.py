@@ -109,6 +109,9 @@ class Filters:
     home: list[str] = field(default_factory=list)
     abroad: list[str] = field(default_factory=list)
     remote: list[str] = field(default_factory=list)
+    # Seniority words ("senior", "lead"): such a job isn't alerted, but the market log still records
+    # it (matches(job, ignore_level=True)). Empty for student jobs.
+    level: list[str] = field(default_factory=list)
     # Broader tech words ("digital", "simulation", "automation"): they make a job count as a wanted
     # field, but don't rescue one in an avoided field ("Production Technology Assembly").
     broad: list[str] = field(default_factory=list)
@@ -130,6 +133,7 @@ class Filters:
         self._abroad = keyword_regex(self.abroad)
         self._remote = keyword_regex(self.remote)
         self._broad = keyword_regex(self.broad)
+        self._level = keyword_regex(self.level)
 
     def in_field(self, job: Job, strong_only: bool = False) -> bool:
         """Does the job mention a wanted field? Its title counts; so do the search words that found
@@ -205,11 +209,13 @@ class Filters:
             return True
         return bool(self._remote and (self._remote.search(place) or self._remote.search(fold(job.title))))
 
-    def matches(self, job: Job) -> bool:
+    def matches(self, job: Job, ignore_level: bool = False) -> bool:
         title = fold(job.title)
         if self._include and not self._include.search(title):
             return False
         if self._exclude and self._exclude.search(title):
+            return False
+        if not ignore_level and self._level and self._level.search(title):
             return False
         if self._avoid and self._avoid.search(title) and not self.in_field(job, strong_only=True):
             return False
@@ -259,6 +265,10 @@ class Config:
     filters: Filters
     notify: dict[str, dict[str, Any]]
     companies: list[Company]
+    # The job-market log (market.py): folder of monthly JSON-lines files, None = off; and the
+    # name this watcher writes into each line ("student", "fulltime").
+    market_log: Path | None = None
+    watcher: str = "student"
 
 
 def resolve_secret(value: Any) -> Any:
@@ -300,6 +310,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         abroad=_str_list(table["abroad"], f"{where}.abroad") if "abroad" in table else fallback.abroad,
         remote=_str_list(table["remote"], f"{where}.remote") if "remote" in table else fallback.remote,
         own_name=str(table.get("name") or ""),
+        level=_str_list(table["level"], f"{where}.level") if "level" in table else fallback.level,
     )
 
 
@@ -334,7 +345,7 @@ def load(path: Path) -> Config:
             )
         options = {k: v for k, v in raw.items()
                    if k not in ("name", "type", "enabled", "include", "exclude", "locations", "outside",
-                                "avoid", "field", "only_field", "home", "abroad", "remote")}
+                                "avoid", "field", "only_field", "home", "abroad", "remote", "level")}
         if kind in SEARCHABLE and "search" not in options and (terms_by_type.get(kind) or search_terms):
             options["search"] = terms_by_type.get(kind) or search_terms
         companies.append(Company(
@@ -348,6 +359,9 @@ def load(path: Path) -> Config:
     db = Path(settings.get("database", "jobwatcher.db"))
     if not db.is_absolute():
         db = path.parent / db
+    market = Path(str(settings["market_log"])) if settings.get("market_log") else None
+    if market and not market.is_absolute():
+        market = path.parent / market
 
     return Config(
         path=path,
@@ -362,4 +376,6 @@ def load(path: Path) -> Config:
         filters=global_filters,
         notify=data.get("notify", {}),
         companies=companies,
+        market_log=market,
+        watcher=str(settings.get("watcher") or "student"),
     )

@@ -38,6 +38,7 @@ Two goals rank above everything else:
 | `store.py` | SQLite: `jobs`, `companies` (with settings fingerprint), `backoff` |
 | `http.py` | All network access: rate-limit lanes, retries, Retry-After, pause on long 429, request stats |
 | `alert_text.py` | What each alert says, made to be read in two seconds by someone applying in a sprint: title `<kind emoji> <kind> · <employer>` (🎓 Thesis, 🔬 HiWi, 🧪 Internship, 💼 Werkstudent, 📌 other), then the job title, field (🤖 AI · 📊 Data · 💻 Software), 📍 place · 🏠 remote · 🕒 age, 🗓 start · ⏳ duration, 👥 openings, ⚠️ mandatory internship, ↻ recent repost. No "New job" wording (owner's choice) |
+| `market.py` | The job-market log: one JSON line per new matching job (also held-back ones), with technologies, role family, level, country, remote, German asked for, salary and up to 1,200 characters of description; `jobwatcher market` writes the summary MARKET.md |
 | `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
 
 Tests: `uv run pytest` (about 140 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
@@ -112,6 +113,13 @@ Tests: `uv run pytest` (about 140 tests, no network). Lint: `uvx ruff check src 
 A searched board (SmartRecruiters, RSS, Phenom, Eightfold) with no student jobs today still passes `add-many` and `verify` if the board itself is real. A plain HTML search page with 0 results fails, because there 0 can mean a wrong `link_pattern`.
 
 Company names must be unique; a duplicate makes the config invalid. `add`, `add-many` and `remove` handle this, using a write lock. Don't hand-append blocks while an `add-many` is running.
+
+## Job-market log (owner's request, 2026-12-23)
+
+- **What:** every new job that passes the filters is written to `market/YYYY-MM-DD.jsonl.gz` (`[settings] market_log = "market"`), also those held back (repost, duplicate, night/weekend; in the full-time watcher also senior and lead roles, through `Filters.level` and `matches(job, ignore_level=True)`). Each line: seen, watcher (`student` / `fulltime`), status, company, employer, source, title, kind, role, level, location, country, remote, posted, url, tech, german, english, language, salary, desc. Alerted jobs without a description get their page read once (`market.PAGES_PER_RUN` = 20 a run; never on Workday hosts, never for pagewatch).
+- **Why:** to learn what the market asks for (skills for the CV and the Apply Assistant, employers that hire, how often German is required). The full-time watcher ([Aditya74747/fulltimejobwatcher](https://github.com/Aditya74747/fulltimejobwatcher)) writes the same format.
+- **Where:** on the `state` branch next to the database, and `MARKET.md` there summarises the last 7 and 30 days (written after each check). To read it locally: `git fetch origin state`, then `git show origin/state:market/<day>.jsonl.gz > <day>.jsonl.gz`, or the summary with `git show origin/state:MARKET.md`.
+- **Size limits:** one file per day, appended as a new gzip member each run (no re-compression); a day stops at 4 MB compressed (`MAX_DAY_BYTES`); the oldest days are deleted while the folder is over 60 MB (`MAX_TOTAL_BYTES`). The save step builds the state commit in the checkout, which already holds the last saved state, so a push uploads only the files that changed (the database and today's log file), not the whole history (tested: 2.9 MB pushed, the earlier day file not sent). The state branch stays one commit with no parent. A log error never breaks a round.
 
 ## Politeness rules (learned the hard way: keep them)
 
