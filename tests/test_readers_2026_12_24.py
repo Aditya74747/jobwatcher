@@ -131,3 +131,13 @@ def test_agency_reads_whole_categories_too(monkeypatch):
     monkeypatch.setattr(sources, "agency_page", lambda params: asked.append(params) or ([], 0))
     sources.arbeitsagentur(company("arbeitsagentur", search=["Werkstudent"], offer_types=[34]))
     assert [(p.get("was"), p.get("angebotsart")) for p in asked] == [("Werkstudent", None), (None, 34)]
+
+
+def test_invisible_characters_and_programming_languages_in_titles():
+    from jobwatcher.config import fold
+    from jobwatcher.store import same_job_key
+    assert fold("Werk\u00adstudent:in") == "werkstudent:in"
+    assert fold("Working\u2011Student \u200bIT\u2060") == "working-student it"
+    keys = {same_job_key(f"Werkstudent {x} (m/w/d)") for x in ("C", "C++", "C#")}
+    assert len(keys) == 3
+    assert same_job_key("C++ Developer") == same_job_key("C++\u200b Developer (m/f/d)")

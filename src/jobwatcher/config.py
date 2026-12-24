@@ -55,6 +55,12 @@ _NOT_REMOTE = re.compile(rf"\b(?:no|not|non|nicht|kein\w*|ohne|without|pas de|sa
 _HYBRID = re.compile(r"\b(?:hybrid\w*|hibrido|ibrido|teilweise|teils|partially|partly|partiel\w*|parcial\w*)\b")
 
 
+# Characters nobody sees, which split words for a search: soft hyphens, zero-width spaces and marks
+# ("Werk\u00adstudent:in"; about 130 saved titles had one on 2026-12-24), and hyphens that aren't "-".
+_FOLD.update({ord(ch): None for ch in "\u00ad\u034f\u180e\u200b\u200c\u200d\u200e\u200f\u2060\u2061\u2062\u2063\u2064\ufeff"})
+_FOLD.update({ord(ch): "-" for ch in "\u2010\u2011\u2012\u2212"})
+
+
 def fold(text: str) -> str:
     """Lower-case text without accents, so spelling variants match each other.
 

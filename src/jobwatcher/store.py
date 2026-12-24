@@ -57,6 +57,8 @@ def same_job_key(text: str) -> str:
     "Copy of" prefix (left by some job systems when a job is posted again) don't count."""
     # "Werkstudent:in", "Werkstudent*in", "Praktikant/-in" are the same words with another ending.
     text = re.sub(r"(?<=\w)[:*_/·](?:-)?(?:innen|in|r|n|e)\b", "", fold(text))
+    # C, C++ and C# are three different jobs.
+    text = re.sub(r"(?<![a-z0-9])([cf])(\+\+|#)", lambda m: m[1] + ("pp" if m[2] == "++" else "sharp"), text)
     text = re.sub(r"\W+", " ", text).strip()
     text = re.sub(r"^(copy of|kopie von) ", "", text)
     # The same job in two languages, or with other gender tags, is the same job (SAP posted
