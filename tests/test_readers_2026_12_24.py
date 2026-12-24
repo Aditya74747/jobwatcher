@@ -141,3 +141,15 @@ def test_invisible_characters_and_programming_languages_in_titles():
     keys = {same_job_key(f"Werkstudent {x} (m/w/d)") for x in ("C", "C++", "C#")}
     assert len(keys) == 3
     assert same_job_key("C++ Developer") == same_job_key("C++\u200b Developer (m/f/d)")
+
+
+def test_real_config_knows_newer_names_for_software_work(monkeypatch):
+    from pathlib import Path
+
+    from jobwatcher import config
+    monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "x")
+    filters = config.load(Path(__file__).parents[1] / "config.toml").filters
+    for title, wanted in (("Forward Deployed Intern (m/f/d)", True), ("Working Student Solution Engineering", True),
+                          ("Werkstudent Systemintegration", True), ("Praktikant Site Reliability", True),
+                          ("Werkstudent Vertrieb", False), ("Forward Deployed Engineer", False)):
+        assert filters.matches(Job("1", title, "", "Berlin")) is wanted, title

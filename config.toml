@@ -162,6 +162,10 @@ field = [
 # has technology in it), but unlike `field` words they don't rescue a job in an `avoid` field, so
 # "Production Technology Assembly" or "HR Controlling & Reporting" stay out.
 broad = [
+  # the same work under newer names (24 December 2026: missed in Berlin and Munich)
+  "forward deployed", "solution engineer*", "solutions engineer*", "solution architect*", "solutions architect*",
+  "site reliability", "system integration", "systemintegration", "systemintegrator*",
+ 
   "digital", "digitale*", "digitaler", "digitales", "digitalen", "digitization", "digitalization",
   "digitalisation", "tech", "technology", "technologies", "technologie", "technologien",
   "e-commerce", "ecommerce", "online marketing", "seo", "crm", "iot", "internet of things", "fintech",
