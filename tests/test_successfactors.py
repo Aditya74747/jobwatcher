@@ -87,3 +87,32 @@ def test_new_jobs_are_judged_and_remembered_by_their_own_page(tmp_path, monkeypa
     listed.append(Job("1000004", "Ulm Werkstudent Daten (wmd)", "u4"))
     result = check_once(cfg, store, [], force_all=True)
     assert not result.alerted and result.duplicates["X"][0][0].id == "1000004"
+
+
+def test_successfactors_sites_share_one_lane_and_stop_after_three_timeouts(monkeypatch):
+    import urllib.error
+
+    from jobwatcher import config, http
+    monkeypatch.setattr(http, "SHARED_LANES", dict(http.SHARED_LANES))
+    monkeypatch.setattr(http, "_last_request", {})
+    names = ("a", "b", "c", "d")
+    config.share_successfactors_lane(
+        [Company(n, "successfactors", {"url": f"https://jobs.{n}.example"}, Filters()) for n in names]
+        + [Company("feed", "rss", {"url": "https://jobs.f.example/services/rss/job/?keywords=x"}, Filters()),
+           Company("other", "rss", {"url": "https://other.example/feed"}, Filters())])
+    assert {http.lane_of(f"jobs.{n}.example") for n in (*names, "f")} == {("successfactors", 4.0)}
+    assert http.lane_of("other.example")[0] == "other.example"
+    asked = []
+    def no_answer(req, **kw):
+        asked.append(req.full_url)
+        raise urllib.error.URLError(TimeoutError("timed out"))
+    monkeypatch.setattr(http.urllib.request, "urlopen", no_answer)
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    http.reset_stats()
+    try:
+        for n in names:
+            with pytest.raises(FetchError):
+                http.request(f"https://jobs.{n}.example/sitemap.xml")
+        assert len(asked) == 3   # the fourth site isn't contacted
+    finally:
+        http.reset_stats()

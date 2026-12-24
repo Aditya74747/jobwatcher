@@ -111,8 +111,10 @@ def request(
                 # One board answered with 90 MB and broke off halfway (Emplyfy, 2026-12-18): a job list
                 # that size isn't a company's student jobs, and reading it stalls the round.
                 raise FetchError(f"Response from {url} is larger than {MAX_RESPONSE_BYTES // 1_000_000} MB: not read")
+            _timeouts.pop(lane, None)
             return data
         except urllib.error.HTTPError as e:
+            _timeouts.pop(lane, None)
             if e.code in (403, 429):
                 _count(host, refused=e.code)
             wait = _retry_after(e)
@@ -131,6 +133,8 @@ def request(
             hint = " (the site is limiting requests; a longer interval may help)" if e.code == 429 else ""
             raise FetchError(f"HTTP {e.code} from {url}{hint}") from e
         except urllib.error.URLError as e:
+            if isinstance(e.reason, TimeoutError):
+                _note_timeout(host)
             raise FetchError(f"Could not reach {url}: {e.reason}") from e
         except TimeoutError as e:
             raise FetchError(f"Timed out fetching {url}") from e
@@ -202,6 +206,12 @@ SHARED_LANES = {
 }
 
 
+def share_lane(host: str, lane: str, gap: float) -> None:
+    """Put a host in a shared lane that only the config can know (an employer's own address on a
+    platform's servers)."""
+    SHARED_LANES[host] = (lane, gap)
+
+
 def lane_of(host: str) -> tuple[str, float]:
     """The queue a host's requests share, and the gap between them."""
     return _lane(host)
@@ -213,6 +223,21 @@ def _lane(host: str) -> tuple[str, float]:
         if host.endswith(suffix):
             return lane, max(MIN_GAP, gap or 0.0)
     return host, MIN_GAP
+
+
+# No connection at all, several times in a row, is a refusal without a word: SAP's servers dropped
+# GitHub's requests to 46 SuccessFactors sites in one round (2026-12-24).
+TIMEOUTS_MEAN_REFUSED = 3
+_timeouts: dict[str, int] = {}
+
+
+def _note_timeout(host: str) -> None:
+    lane = _lane(host)[0]
+    with _stats_lock:
+        _timeouts[lane] = _timeouts.get(lane, 0) + 1
+        refused = _timeouts[lane] >= TIMEOUTS_MEAN_REFUSED
+    if refused:
+        _pause_lane(host, 3600)
 
 
 _stats_lock = threading.Lock()
@@ -231,6 +256,7 @@ def reset_stats() -> None:
         _requests.clear()
         _refusals.clear()
         _paused_until.clear()
+        _timeouts.clear()
 
 
 def _count(host: str, refused: int | None = None) -> None:

@@ -13,7 +13,9 @@ from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
+from . import http
 from .models import Job
 
 log = logging.getLogger(__name__)
@@ -455,6 +457,19 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
         log.error("%s", cfg.fulltime_problem)
 
 
+# Employers' own addresses on SAP's servers (jobs2web.com): one lane for all, or a round where every site
+# is due knocks on the same few servers dozens of times at once (2026-12-24: 46 sites got no connection).
+SUCCESSFACTORS_GAP = 4.0
+
+
+def share_successfactors_lane(companies: list[Company]) -> None:
+    for c in companies:
+        url = str(c.options.get("url") or "")
+        host = urlsplit(url).netloc
+        if host and (c.type == "successfactors" or "/services/rss/" in url or host == "jobs.esa.int"):
+            http.share_lane(host, "successfactors", SUCCESSFACTORS_GAP)
+
+
 def load(path: Path) -> Config:
     if not path.exists():
         raise ConfigError(f"No config file at {path}. Run `jobwatcher init` to create one.")
@@ -522,4 +537,5 @@ def load(path: Path) -> Config:
         watcher=str(settings.get("watcher") or "student"),
     )
     add_fulltime(cfg, path.parent / FULLTIME_CONFIG)
+    share_successfactors_lane(cfg.companies)
     return cfg
