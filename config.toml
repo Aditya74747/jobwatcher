@@ -356,11 +356,11 @@ name = "Siemens"
 type = "html"
 url = "https://jobs.siemens.com/en_US/externaljobs/SearchJobs/{search}"
 link_pattern = "/externaljobs/JobDetail/\\d+$"
-# 6 jobs a page (52 for "Werkstudent" on 2026-12-24; only the first 6 were read until then)
+# Not sorted by date, so every page is read. 6 jobs a page (52 for "Werkstudent" on 2026-12-24; only the first 6 were read until then)
 search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Internship", "Abschlussarbeit", "Masterarbeit", "Bachelorarbeit", "Thesis"]
 page_param = "folderOffset"
-max_pages = 10
-check_every_minutes = 60
+max_pages = 40
+check_every_minutes = 120
 
 [[company]]
 name = "Bosch"

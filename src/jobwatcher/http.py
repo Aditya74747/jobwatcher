@@ -111,6 +111,9 @@ def request(
                 # One board answered with 90 MB and broke off halfway (Emplyfy, 2026-12-18): a job list
                 # that size isn't a company's student jobs, and reading it stalls the round.
                 raise FetchError(f"Response from {url} is larger than {MAX_RESPONSE_BYTES // 1_000_000} MB: not read")
+            left = getattr(resp, "length", None)
+            if left:   # read(n) says nothing when the site breaks off; half a list would look like fewer jobs
+                raise http.client.IncompleteRead(data[:0], left)
             _timeouts.pop(lane, None)
             return data
         except urllib.error.HTTPError as e:

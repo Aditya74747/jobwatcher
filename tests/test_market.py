@@ -139,3 +139,27 @@ def test_job_whose_page_cannot_be_read_is_judged_again(tmp_path, monkeypatch):
             check_once(cfg, store, [rec])
         assert len(asked) == tries
     store.close()
+
+
+def test_an_answer_that_breaks_off_is_an_error(monkeypatch):
+    import socket
+    import threading
+    import pytest
+    from jobwatcher import http
+    server = socket.create_server(("127.0.0.1", 0))
+    bodies = [b"half", b"half", b"half", b"x" * 10]
+
+    def serve():
+        for body in bodies:
+            con, _ = server.accept()
+            con.recv(4096)
+            con.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\n" + body)
+            con.close()
+    threading.Thread(target=serve, daemon=True).start()
+    monkeypatch.setattr(http, "RETRY_DELAYS", [0, 0])
+    monkeypatch.setattr(http, "_wait_turn", lambda host: None)
+    url = f"http://127.0.0.1:{server.getsockname()[1]}/"
+    with pytest.raises(http.FetchError, match="IncompleteRead"):
+        http.request(url)
+    assert http.request(url) == b"x" * 10          # broke off once, whole at the second try
+    server.close()
