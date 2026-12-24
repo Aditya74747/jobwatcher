@@ -31,6 +31,10 @@ KINDS = [
     ("💼", "Werkstudent", r"werkstudent\w*|working student|studentische\w* (mitarbeit\w*|aushilfe)"
                          r"|student (job|worker|employee|assistant)|studentenjob|minijob|student\w* mitarbeiter\w*"),
 ]
+FULLTIME_KINDS = [
+    ("🌱", "Full-time junior", r"junior|jr|entry[- ]level|einsteiger\w*|berufseinsteiger\w*|absolvent\w*|graduate\w*"
+                               r"|trainee\w*|young professional\w*|debutant\w*|jeune diplome\w*"),
+]
 FIELDS = [
     ("🤖", "AI", r"ai|ki|ia|artificial intelligence|kunstliche intelligenz|machine learning|ml|deep learning|llm\w*"
                 r"|genai|generative|computer vision|nlp|neural|data science|data scientist"),
@@ -104,16 +108,28 @@ def _when(posted: str, now: datetime) -> str:
     return "posted yesterday" if days == 1 else f"posted {days} days ago"
 
 
+def kind_of(job: Job) -> str:
+    """"Internship", "Thesis / Werkstudent", "Full-time junior"...: for the market log."""
+    found = _find(FULLTIME_KINDS if job.fulltime else KINDS, fold(job.title))
+    return " / ".join(label for _, label in found[:2]) or ("Full-time" if job.fulltime else "")
+
+
+def is_junior(title: str) -> bool:
+    return bool(_find(FULLTIME_KINDS, fold(title)))
+
+
 def describe(company: str, job: Job, openings: int = 1, now: datetime | None = None) -> tuple[str, str]:
     """(title, message) of the alert for one job."""
     now = now or datetime.now(timezone.utc)
     text = fold(job.title)
-    kinds = _find(KINDS, text)
+    kinds = _find(FULLTIME_KINDS if job.fulltime else KINDS, text)
     if len(kinds) > 1 and kinds[0][1] == "Thesis":
         kinds = kinds[:1]                      # "Praktikum mit Abschlussarbeit" is a thesis
     university = _university(job.url)
     department = job.employer if university and _DEPARTMENT.match(job.employer or "") else ""
-    if department and (not kinds or kinds[0][1] == "Werkstudent"):
+    if job.fulltime:
+        kinds = kinds or [("🏛" if department else "💼", "Full-time")]
+    elif department and (not kinds or kinds[0][1] == "Werkstudent"):
         kinds = [("🔬", "HiWi")]               # a student job at a university department
     emoji = kinds[0][0] if kinds else "📌"
     kind = " / ".join(label for _, label in kinds[:2]) or "Student job"

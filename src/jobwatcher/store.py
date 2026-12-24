@@ -7,7 +7,7 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .config import fold
+from .config import base_name, fold
 from .models import Job
 
 _SCHEMA = """
@@ -55,16 +55,23 @@ def name_key(name: str) -> str:
 def same_job_key(text: str) -> str:
     """Title or place reduced for comparing postings: accents, case, punctuation and a
     "Copy of" prefix (left by some job systems when a job is posted again) don't count."""
-    text = re.sub(r"\W+", " ", fold(text)).strip()
+    # "Werkstudent:in", "Werkstudent*in", "Praktikant/-in" are the same words with another ending.
+    text = re.sub(r"(?<=\w)[:*_/·](?:-)?(?:innen|in|r|n|e)\b", "", fold(text))
+    text = re.sub(r"\W+", " ", text).strip()
     text = re.sub(r"^(copy of|kopie von) ", "", text)
     # The same job in two languages, or with other gender tags, is the same job (SAP posted
     # "Werkstudent (f/m/d) - X" and "Working Student (f/m/d) - X" 11 minutes apart, 2026-12-16).
-    text = re.sub(r"\b[mwfdx] [mwfdx]( [mwfdx])?( [mwfdx])?\b|\b(all genders?|alle geschlechter)\b", " ", text)
+    text = re.sub(r"\b[mwfdx] [mwfdx]( (?:[mwfdx]|div))?( [mwfdx])?\b|\((?:gn)\)|\bgn$|\b(all genders?|alle geschlechter)\b", " ", text)
     for words, same in ((r"werkstudent(in|innen|en)?|working students?|student assistant", "werkstudent"),
                         (r"praktikum|praktikant(in)?|pflichtpraktikum|internship|intern|stage|stagiaire|tirocinio", "intern"),
                         (r"abschlussarbeit|masterarbeit|bachelorarbeit|(master |bachelor )?thesis", "thesis")):
         text = re.sub(rf"\b({words})\b", same, text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _places(location: str) -> frozenset[str]:
+    """The places of a job in any order: "Berlin; Munich" is "Munich; Berlin"."""
+    return frozenset(k for k in (same_job_key(p) for p in re.split(r"[;|]", location or "")) if k)
 
 
 def _now() -> str:
@@ -126,7 +133,8 @@ class Store:
         for other, t in self.db.execute(
             "SELECT company, title FROM jobs WHERE job_id = ? AND company != ?", (job.id, company)
         ):
-            if same_job_key(t) == title:
+            # A company's normal and full-time searches find the same jobs; neither one's copy counts.
+            if same_job_key(t) == title and base_name(other) != base_name(company):
                 return other
         return None
 
@@ -148,7 +156,9 @@ class Store:
             "SELECT company, title FROM jobs WHERE company != ? AND first_seen >= ? AND title LIKE ?",
             (company, since, f"%{words[0]}%"),
         ):
-            own = name_key(other)
+            if base_name(other) == base_name(company):
+                continue
+            own = name_key(base_name(other))
             if (anyone or (len(own) >= 3 and (own in employer or employer in own))) and same_job_key(t) == title:
                 return other
         return None
@@ -156,14 +166,14 @@ class Store:
     def earlier_copies(self, company: str, job: Job, skip_ids: set[str]) -> list[tuple[str, str]]:
         """Earlier jobs of this company with the same title (and place, when both name one),
         as (posted, first_seen). A job posted again under a new id shows up here."""
-        title, place = same_job_key(job.title), same_job_key(job.location)
+        title, place = same_job_key(job.title), _places(job.location)
         found = []
         for jid, t, loc, posted, seen in self.db.execute(
             "SELECT job_id, title, location, posted, first_seen FROM jobs WHERE company = ?", (company,)
         ):
             if jid in skip_ids or same_job_key(t) != title:
                 continue
-            other = same_job_key(loc)
+            other = _places(loc)
             if place and other and other != place:
                 continue
             found.append((posted, seen))

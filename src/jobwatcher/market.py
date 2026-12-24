@@ -192,7 +192,7 @@ class MarketLog:
 
     def add(self, company: str, source: str, job: Job, status: str, kind: str = "") -> None:
         if self.folder:
-            self.lines.append(entry(self.watcher, company, source, job, status, kind))
+            self.lines.append(entry("fulltime" if job.fulltime else self.watcher, company, source, job, status, kind))
 
     def flush(self, now: datetime | None = None) -> int:
         if not self.folder or not self.lines:

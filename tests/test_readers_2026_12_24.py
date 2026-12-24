@@ -1,0 +1,108 @@
+"""Fixes of 2026-12-24: places and remote marks of several readers, and answers that changed their format."""
+from __future__ import annotations
+
+import io
+import urllib.error
+
+import pytest
+
+from jobwatcher import http, sources
+from jobwatcher.config import Company, Filters
+from jobwatcher.http import FetchError
+from jobwatcher.models import Job
+from jobwatcher.store import Store, same_job_key
+from jobwatcher.watcher import company_groups
+
+
+def company(kind: str, **options) -> Company:
+    return Company(name="Acme", type=kind, options=options, filters=Filters())
+
+
+DB_CARD = """<a href="/de-de/Suche/Werkstudent-in-IT-14120106?jobId=647825&amp;x=1" class="m-search-hit" data-job-id="647825">
+ <span class="m-search-hit__title-text">Werkstudent:in IT /
+   Anwendungsentwicklung</span><li><i aria-label="Arbeitsort"></i> Berlin, Deutschland </li></a>"""
+
+
+def test_deutsche_bahn(monkeypatch):
+    pages = {"Werkstudent": f'<div data-count="1">{DB_CARD}</div>', "Thesis": '<div data-count="0"></div>'}
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: next(p for t, p in pages.items() if f"query={t}" in url))
+    jobs = sources.deutschebahn(company("deutschebahn", search=["Werkstudent", "Thesis"]))
+    assert [(j.id, j.title, j.location) for j in jobs] == [
+        ("647825", "Werkstudent:in IT / Anwendungsentwicklung", "Berlin, Deutschland")]
+    assert jobs[0].url == "https://db.jobs/de-de/Suche/Werkstudent-in-IT-14120106?jobId=647825&x=1"
+    # A page that says it has jobs but shows none is broken, also after a word that worked.
+    pages["Thesis"] = '<div data-count="12"></div>'
+    with pytest.raises(FetchError, match="Thesis"):
+        sources.deutschebahn(company("deutschebahn", search=["Werkstudent", "Thesis"]))
+
+
+def test_ashby_workplace_decides_and_all_places_count(monkeypatch):
+    def job(i, **kw):
+        return {"id": i, "title": "T", "jobUrl": "u", "location": "Paris", **kw}
+    monkeypatch.setattr(sources, "get_json", lambda url: {"jobs": [
+        job("1", isRemote=True, workplaceType="Hybrid"), job("2", isRemote=True, workplaceType="Remote"),
+        job("3", isRemote=True), job("4", secondaryLocations=[{"location": "Berlin"}, {"location": "Paris"}])]})
+    assert [j.location for j in sources.ashby(company("ashby", board="x"))] == \
+        ["Paris", "Paris, Remote", "Paris, Remote", "Paris; Berlin"]
+
+
+def test_lever_all_places_and_remote(monkeypatch):
+    monkeypatch.setattr(sources, "get_json", lambda url: [
+        {"id": "1", "text": "T", "hostedUrl": "u", "categories": {"location": "Wien", "allLocations": ["Wien", "Berlin"]}},
+        {"id": "2", "text": "T", "hostedUrl": "u", "categories": {"location": "Madrid"}, "workplaceType": "remote"}])
+    assert [j.location for j in sources.lever(company("lever", site="x", company="x", board="x"))] == \
+        ["Wien; Berlin", "Madrid, Remote"]
+
+
+def test_teamtailor_fully_remote():
+    feed = """<rss xmlns:tt="https://teamtailor.com/locations"><channel><item><title>T</title><link>https://a/1</link><guid>1</guid><remoteStatus>%s</remoteStatus>
+    <tt:locations><tt:location><tt:city>Madrid</tt:city><tt:country>Spain</tt:country></tt:location></tt:locations></item></channel></rss>"""
+    assert sources.rss_jobs((feed % "fully").encode())[0].location == "Madrid, Spain, Remote"
+    assert sources.rss_jobs((feed % "hybrid").encode())[0].location == "Madrid, Spain"
+
+
+@pytest.mark.parametrize("kind,options", [("greenhouse", {"board": "x"}), ("ashby", {"board": "x"}),
+                                          ("smartrecruiters", {"company": "x"})])
+def test_an_answer_without_its_list_is_an_error_not_an_empty_board(monkeypatch, kind, options):
+    monkeypatch.setattr(sources, "get_json", lambda url: {"message": "moved"})
+    with pytest.raises(FetchError, match="answered without its list"):
+        sources.READERS[kind](company(kind, **options))
+
+
+@pytest.mark.parametrize("title,place,kept", [
+    ("Intern Data", "Madrid, Remote", True), ("Remote Intern Data", "Madrid", True),
+    ("Intern Data", "Hybrid Remote - Madrid", False), ("Intern Data (no remote)", "Paris", False),
+    ("Praktikum (kein Homeoffice)", "Wien", False), ("Thesis Remote Sensing", "Madrid", False),
+    ("Intern Data", "Wien; Berlin", True), ("Intern Data (hybrid)", "Berlin", True)])
+def test_what_counts_as_remote_abroad(title, place, kept):
+    f = Filters(home=["berlin"], abroad=["madrid", "paris", "wien"], remote=["remote", "homeoffice"])
+    assert f.abroad_ok(Job("1", title, "u", place)) is kept
+
+
+def test_same_title_with_other_endings_and_places_in_another_order(tmp_path):
+    assert same_job_key("Werkstudent:in Data (gn)") == same_job_key("Werkstudent*in Data (m/w/div)") == \
+        same_job_key("Working Student Data")
+    store = Store(tmp_path / "x.db")
+    store.record("Acme", [Job("1", "Intern Data", "u", "Berlin; Munich")])
+    assert store.earlier_copies("Acme", Job("2", "Intern Data", "u", "Munich; Berlin"), {"2"})
+    assert not store.earlier_copies("Acme", Job("2", "Intern Data", "u", "Hamburg"), {"2"})
+
+
+def test_retire_false_keeps_every_company(tmp_path):
+    store = Store(tmp_path / "x.db")
+    c = company("greenhouse", board="x")
+    store.mark_baselined("Acme", c.fingerprint())
+    with store.db:
+        store.db.execute("UPDATE companies SET baselined_at = '2026-01-01T00:00:00+00:00'")
+    assert company_groups([c], store) == {"Acme": "retired"}
+    assert company_groups([c], store, retire=False) == {"Acme": "quiet"}
+
+
+def test_a_long_pause_asked_by_a_busy_server_is_not_slept_through(monkeypatch):
+    def busy(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 503, "Busy", {"Retry-After": "3600"}, io.BytesIO(b""))
+    monkeypatch.setattr(http, "MIN_GAP", 0.0)
+    monkeypatch.setattr(http.urllib.request, "urlopen", busy)
+    monkeypatch.setattr(http.time, "sleep", lambda s: pytest.fail("slept"))
+    with pytest.raises(FetchError, match="wait 60 min"):
+        http.get_json("https://busy.example/api")

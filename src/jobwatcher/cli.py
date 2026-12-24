@@ -90,7 +90,7 @@ def _preview(company: Company) -> list[Job]:
 
 
 _SETTING_FOR_TYPE = {"greenhouse": "board", "lever": "site", "ashby": "board", "smartrecruiters": "company",
-                     "oracle": "url", "dynatrace": "url", "bsh": "url", "markdown": "url", "xmljobs": "url", "hn_hiring": "max_pages", "pagewatch": "url",
+                     "oracle": "url", "dynatrace": "url", "bsh": "url", "deutschebahn": "search", "markdown": "url", "xmljobs": "url", "hn_hiring": "max_pages", "pagewatch": "url",
                      "workable": "account", "workday": "url", "personio": "account", "recruitee": "account",
                      "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "arbeitnow": "max_pages", "join": "company",
                      "softgarden": "url", "dvinci": "url", "onlyfy": "url", "beesite": "url", "html": "url", "jibe": "url", "eures": "search", "deel": "url"}
@@ -294,7 +294,7 @@ def cmd_prune(args: argparse.Namespace) -> int:
     _limit_types(cfg, args)      # judge each company only by the database of the place that checks it
     store = Store(cfg.database)
     try:
-        groups = company_groups([c for c in cfg.companies if c.enabled], store)
+        groups = company_groups([c for c in cfg.companies if c.enabled], store, cfg.retire)
     finally:
         store.close()
     retired = [c for c in cfg.companies if groups.get(c.name) == "retired"]
@@ -471,6 +471,8 @@ def _limit_types(cfg, args: argparse.Namespace) -> None:
     if unknown:
         raise ConfigError(f"Unknown platform(s): {', '.join(sorted(unknown))}")
     cfg.companies = [c for c in cfg.companies if (not only or c.type in only) and c.type not in skip]
+    if cfg.fulltime:
+        cfg.fulltime.searches = [c for c in cfg.fulltime.searches if (not only or c.type in only) and c.type not in skip]
     if getattr(args, "db", None):
         cfg.database = Path(args.db)
 
@@ -479,11 +481,12 @@ def cmd_check(args: argparse.Namespace) -> int:
     cfg = load(config_path(args.config))
     _limit_types(cfg, args)
     store, notifiers = Store(cfg.database), notify.build(cfg.notify)
+    fulltime = notify.build(cfg.fulltime.notify) if cfg.fulltime else []
     try:
-        result = check_once(cfg, store, notifiers, Backoff(store), force_all=args.all)
+        result = check_once(cfg, store, notifiers, Backoff(store), force_all=args.all, fulltime_notifiers=fulltime)
     finally:
         store.close()
-    total = sum(len(v) for v in result.alerted.values())
+    total = sum(len(v) for found in (result.alerted, result.fulltime) for v in found.values())
     log.info("Done: %d new matching job(s), %d site error(s).", total, len(result.failed))
     enabled = len([c for c in cfg.companies if c.enabled])
     summary = run_summary(result, enabled)
@@ -522,7 +525,8 @@ def cmd_watch(args: argparse.Namespace) -> int:
     if not notifiers:
         log.warning("No alert channel is enabled in %s; new jobs will only be printed here.", cfg.path)
     try:
-        watch(cfg, store, notifiers, args.interval or cfg.interval_minutes)
+        watch(cfg, store, notifiers, args.interval or cfg.interval_minutes,
+              notify.build(cfg.fulltime.notify) if cfg.fulltime else [])
     except KeyboardInterrupt:
         log.info("Stopped.")
     finally:
@@ -593,6 +597,7 @@ def cmd_status(args: argparse.Namespace) -> int:
     print(f"Alerts:   {', '.join(channels) or 'none enabled (console only)'}")
     print(f"Filters:  include={cfg.filters.include or 'any'} exclude={cfg.filters.exclude or 'none'} "
           f"locations={cfg.filters.locations or 'any'}")
+    print(f"Full-time search: {f'on, {len(cfg.fulltime.searches)} extra searches' if cfg.fulltime else cfg.fulltime_problem or 'off'}")
     print(f"\nCompanies ({len(cfg.companies)}):")
     for c in cfg.companies:
         state = "" if c.enabled else "  [paused]"

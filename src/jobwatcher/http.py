@@ -124,6 +124,8 @@ def request(
                 raise FetchError(f"HTTP 429 from {url}{asked}: not contacting {_lane(host)[0]} again in this run") from e
             # Busy (temporary server trouble): wait a little and try again.
             if e.code in (502, 503, 504) and attempt < len(RETRY_DELAYS):
+                if wait and wait > MAX_RETRY_WAIT:   # "come back in an hour" must not hold a worker for an hour
+                    raise FetchError(f"HTTP {e.code} from {url} (the site asks to wait {wait / 60:.0f} min)") from e
                 time.sleep(wait or RETRY_DELAYS[attempt])
                 continue
             hint = " (the site is limiting requests; a longer interval may help)" if e.code == 429 else ""

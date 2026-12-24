@@ -4,34 +4,53 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 import tomllib
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from .models import Job
 
+log = logging.getLogger(__name__)
+
 DEFAULT_CONFIG = "config.toml"
+# The full-time search (fulltime.toml, next to config.toml): same companies, own filters and alerts.
+FULLTIME_CONFIG = "fulltime.toml"
+# A site that must be asked for words gets a second, full-time search, saved under its own name.
+FULLTIME_SUFFIX = " [full-time]"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
-                "oracle", "dynatrace", "bsh", "markdown", "xmljobs", "hn_hiring", "pagewatch")
+                "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).
-SEARCHABLE = ("html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
+SEARCHABLE = ("deutschebahn", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
 
 
 class ConfigError(Exception):
     pass
 
 
+def base_name(company: str) -> str:
+    """The company's own name, for its normal and its full-time search alike."""
+    return company.removesuffix(FULLTIME_SUFFIX)
+
+
 # Letters that Unicode does not split into "base letter + accent".
 _FOLD = str.maketrans({"ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "œ": "oe", "Œ": "oe", "ł": "l", "Ł": "l",
                        "đ": "d", "Đ": "d", "ı": "i", "þ": "th", "ð": "d"})
+
+
+_HOME = r"(?:remote|home ?office|teletravail|teletrabajo|telelavoro|thuiswerk|mobiles? arbeit\w*)"
+_NOT_REMOTE = re.compile(rf"\b(?:no|not|non|nicht|kein\w*|ohne|without|pas de|sans|sin|senza|geen|niet)(?: \w+){{0,2}} {_HOME}"
+                         rf"|{_HOME}\s*[:-]?\s*(?:is |ist )?(?:not?\b|nicht|nein|non\b)[\w ]*|\bremote[- ](?:sensing|control\w*)")
+_HYBRID = re.compile(r"\b(?:hybrid\w*|hibrido|ibrido|teilweise|teils|partially|partly|partiel\w*|parcial\w*)\b")
 
 
 def fold(text: str) -> str:
@@ -54,6 +73,13 @@ def keyword_regex(keywords: list[str]) -> re.Pattern[str] | None:
     but not "Remote - US". Accents are ignored on both sides (see fold): the pattern
     must be searched in fold()-ed text.
     """
+    return _keyword_regex(tuple(keywords))
+
+
+# Nearly every company has the same word lists: built once, not once per company (loading the config
+# took 44 s at 4,439 companies).
+@lru_cache(maxsize=1024)
+def _keyword_regex(keywords: tuple[str, ...]) -> re.Pattern[str] | None:
     parts = []
     for raw in keywords:
         k = fold(raw.strip())
@@ -197,6 +223,12 @@ class Filters:
         title = fold(job.title)
         if self._include and not self._include.search(title):
             return False
+        # Without student words (the full-time search) every job would be a candidate, so there the
+        # link's title must already name the field, and no senior role gets its page opened.
+        if not self._include and self.only_field and not self.in_field(job):
+            return False
+        if self._level and self._level.search(title):
+            return False
         return not (self._exclude and self._exclude.search(title)) and self.location_ok(job.location)
 
     def abroad_ok(self, job: Job) -> bool:
@@ -204,10 +236,14 @@ class Filters:
         that names Germany too ("München; Wien"), any remote job, and an unknown place are kept."""
         if not self._abroad or not job.location:
             return True
-        place = fold(job.location)
+        place, title = fold(job.location), fold(job.title)
         if not self._abroad.search(place) or (self._home and self._home.search(place)):
             return True
-        return bool(self._remote and (self._remote.search(place) or self._remote.search(fold(job.title))))
+        # Some days on site abroad are not remote, "kein Homeoffice" isn't either, and "Remote Sensing"
+        # is a subject.
+        if _HYBRID.search(place) or _HYBRID.search(title):
+            return False
+        return bool(self._remote and any(self._remote.search(_NOT_REMOTE.sub(" ", x)) for x in (place, title)))
 
     def matches(self, job: Job, ignore_level: bool = False) -> bool:
         title = fold(job.title)
@@ -231,6 +267,18 @@ class Company:
     options: dict[str, Any]
     filters: Filters
     enabled: bool = True
+    # The full-time search, while it is on: its filters for this company's jobs (None: not judged for
+    # it), whether the student search reads them too, and whether only junior titles are alerted.
+    fulltime: Filters | None = None
+    student: bool = True
+    fulltime_junior_only: bool = False
+
+    def judges(self) -> list[tuple[bool, Filters]]:
+        """The searches this company's jobs are judged by, as (full-time?, filters)."""
+        return ([(False, self.filters)] if self.student else []) + ([(True, self.fulltime)] if self.fulltime else [])
+
+    def wants(self, job: Job) -> bool:
+        return any(f.matches(job) for _, f in self.judges())
 
     def fingerprint(self) -> str:
         """Short id of what is fetched for this company. When it changes (other board, search words,
@@ -249,6 +297,14 @@ class Company:
 
 
 @dataclass
+class FullTime:
+    """The full-time search (fulltime.toml): its own alert channel, and the extra searches it needs."""
+
+    notify: dict[str, dict[str, Any]]
+    searches: list[Company]
+
+
+@dataclass
 class Config:
     path: Path
     interval_minutes: float
@@ -259,6 +315,7 @@ class Config:
     # Owner's choice (2026-12-19): an employer's job dated at night (22:00-06:00 German time) or on a
     # weekend is held back, except theses (watcher.off_hours).
     skip_off_hours: bool
+    retire: bool             # False: a company without matching jobs is still checked once a day, never dropped
     # Platform type -> minutes between checks, for heavy search-based platforms (default: every round)
     check_every: dict[str, float]
     search_terms: list[str]
@@ -269,6 +326,8 @@ class Config:
     # name this watcher writes into each line ("student", "fulltime").
     market_log: Path | None = None
     watcher: str = "student"
+    fulltime: FullTime | None = None   # None: switched off
+    fulltime_problem: str = ""         # why it is off although it should be on
 
 
 def resolve_secret(value: Any) -> Any:
@@ -312,6 +371,88 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         own_name=str(table.get("name") or ""),
         level=_str_list(table["level"], f"{where}.level") if "level" in table else fallback.level,
     )
+
+
+_LISTS = ("include", "exclude", "locations", "outside", "avoid", "field", "broad", "home", "abroad", "remote", "level")
+
+
+def _fulltime_filters(table: dict[str, Any], student: Filters) -> Filters:
+    """The student filters with the full-time changes: a list replaces the student one, `NAME_more`
+    adds to it and `NAME_less` takes words out, so a word added for one search helps the other."""
+    lists = {}
+    for key in _LISTS:
+        words = _str_list(table[key], f"fulltime filters.{key}") if key in table else list(getattr(student, key))
+        less = set(_str_list(table.get(f"{key}_less"), f"fulltime filters.{key}_less"))
+        lists[key] = [w for w in words if w not in less] + _str_list(table.get(f"{key}_more"), f"fulltime filters.{key}_more")
+    if table.get("exclude_student_jobs", True):
+        lists["exclude"] += student.include
+    home = {fold(w) for w in lists["home"]}      # a country can't be home and abroad
+    lists["abroad"] = [w for w in lists["abroad"] if fold(w) not in home]
+    return Filters(**lists, only_field=bool(table.get("only_field", student.only_field)))
+
+
+def is_searched(kind: str, options: dict[str, Any]) -> bool:
+    """True if the site is asked for words (so another search needs other words), False if it lists
+    all its jobs, or if its `search` holds page numbers and not words."""
+    if kind not in SEARCHABLE:
+        return False
+    if kind in ("html", "rss", "embedded") and "{search}" not in json.dumps(
+            [options.get("url"), options.get("more_urls"), options.get("payload")]):
+        return False
+    return not all(t.isdigit() for t in _str_list(options.get("search") or ["words"], "search"))
+
+
+def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
+    """Switch the full-time search on when fulltime.toml says `enabled = true`: every company's jobs
+    are then judged twice, and searched sites get a second search with full-time words. Its alerts
+    must have their own ntfy topic: with none, or with the student one, it stays off (owner's rule)."""
+    if not path.exists():
+        return
+    try:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        if not (data.get("enabled") or force):
+            return
+        channels = {}
+        for name, table in (data.get("notify") or {}).items():
+            channels[name] = {k: v if force else resolve_secret(v) for k, v in table.items()} \
+                if table.get("enabled") else table
+        topic = str((channels.get("ntfy") or {}).get("topic") or "")
+        student_topic = str((cfg.notify.get("ntfy") or {}).get("topic") or "")
+        if topic and topic in (student_topic, "" if force else resolve_secret(student_topic)):
+            raise ConfigError("its ntfy topic is the student topic; it needs its own")
+        settings = data.get("settings", {})
+        filters = _fulltime_filters(data.get("filters", {}), cfg.filters)
+        terms = _str_list(settings.get("search_terms"), "fulltime settings.search_terms")
+        by_type = settings.get("search_terms_by_type") or {}
+        every = float(settings.get("check_every_minutes") or 60)
+        overrides: dict[str, dict[str, Any]] = data.get("override") or {}
+        skip = set(_str_list(settings.get("student_only"), "fulltime settings.student_only"))
+        unknown = (set(overrides) | skip) - {c.name for c in cfg.companies}
+        if unknown:
+            log.warning("fulltime.toml names companies that config.toml doesn't have: %s", ", ".join(sorted(unknown)))
+
+        searches = []
+        for c in cfg.companies:
+            if c.name in skip:
+                continue
+            own = dict(overrides.get(c.name) or {})
+            junior = bool(own.pop("junior_only", False))
+            judged = replace(filters, own_name=c.name)
+            if not own and not is_searched(c.type, c.options):
+                c.fulltime, c.fulltime_junior_only = judged, junior
+                continue
+            options = {**c.options, "search": by_type.get(c.type) or terms, **own}
+            options["check_every_minutes"] = own.get("check_every_minutes") or max(
+                every, float(c.options.get("check_every_minutes") or 0), cfg.check_every.get(c.type, 0))
+            searches.append(Company(c.name + FULLTIME_SUFFIX, c.type, options, c.filters, c.enabled,
+                                    fulltime=judged, student=False, fulltime_junior_only=junior))
+        cfg.fulltime = FullTime(channels, searches)
+    except (ConfigError, tomllib.TOMLDecodeError) as e:
+        # Never let the full-time search stop the student one.
+        for c in cfg.companies:
+            c.fulltime = None
+        cfg.fulltime_problem = f"The full-time search is off: {e}"
+        log.error("%s", cfg.fulltime_problem)
 
 
 def load(path: Path) -> Config:
@@ -363,7 +504,7 @@ def load(path: Path) -> Config:
     if market and not market.is_absolute():
         market = path.parent / market
 
-    return Config(
+    cfg = Config(
         path=path,
         interval_minutes=max(1.0, float(settings.get("interval_minutes", 10))),
         database=db,
@@ -371,6 +512,7 @@ def load(path: Path) -> Config:
         request_gap_seconds=max(0.5, float(settings.get("request_gap_seconds", 2))),
         max_parallel=min(32, max(1, int(settings.get("max_parallel", 24)))),
         skip_off_hours=bool(settings.get("skip_off_hours", False)),
+        retire=bool(settings.get("retire", True)),
         check_every={str(k): float(v) for k, v in (settings.get("check_every_minutes") or {}).items()},
         search_terms=search_terms,
         filters=global_filters,
@@ -379,3 +521,5 @@ def load(path: Path) -> Config:
         market_log=market,
         watcher=str(settings.get("watcher") or "student"),
     )
+    add_fulltime(cfg, path.parent / FULLTIME_CONFIG)
+    return cfg

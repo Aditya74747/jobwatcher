@@ -84,6 +84,8 @@ jobs:
         timeout-minutes: 25   # a round takes ~5-10 min; this cap makes sure the steps below always run
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
+          # The full-time search's own topic (fulltime.toml); without it that search stays off.
+          JOBWATCHER_NTFY_TOPIC_FULLTIME: ${{ secrets.JOBWATCHER_NTFY_TOPIC_FULLTIME }}
         # Workday is read from each site's sitemap, with OpenSSL's standard cipher list (http.WIDE_CIPHER_HOSTS).
         run: |
           uv run --frozen jobwatcher check --summary last-run.md

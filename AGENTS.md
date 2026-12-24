@@ -11,6 +11,8 @@ Two goals rank above everything else:
 1. **Never get blocked by a site.** Be a slow, well-behaved visitor (see "Politeness rules").
 2. **Never miss or spam.** Alerts go out only for genuinely new, matching jobs. A flood of old jobs is a bug.
 
+**One project, two searches** (owner's decision, 2026-12-24): the student search runs now; from **January 2027** this project also searches **full-time IT jobs** ([fulltime.toml](fulltime.toml), switched off until the owner says so; see "Full-time search"). Every reader, employer and idea added here must serve both. Countries and companies are switched off, never removed.
+
 ## How it runs
 
 - **Production: GitHub Actions** in this public repository ([.github/workflows/watch.yml](.github/workflows/watch.yml)). It runs at minutes 7, 22, 37 and 52 of every hour (GitHub delays runs set for busy minutes), with `uv run jobwatcher check --summary last-run.md`.
@@ -29,7 +31,7 @@ Two goals rank above everything else:
 | File | What it does |
 |---|---|
 | `cli.py` | All commands: `init add add-many remove detect discover verify companies-md check watch list export status test-notify` |
-| `config.py` | Loads `config.toml`; `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
+| `config.py` | Loads `config.toml` and `fulltime.toml` (`add_fulltime`); `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
 | `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, softgarden, dvinci, onlyfy, beesite, jibe, deel, oracle, dynatrace, bsh, html |
 | `detect.py` | Works out the platform from a careers URL or page |
 | `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
@@ -41,13 +43,14 @@ Two goals rank above everything else:
 | `market.py` | The job-market log: one JSON line per new matching job (also held-back ones), with technologies, role family, level, country, remote, German asked for, salary and up to 1,200 characters of description; `jobwatcher market` writes the summary MARKET.md |
 | `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
 
-Tests: `uv run pytest` (about 140 tests, no network). Lint: `uvx ruff check src tests --select F,E9,B` must pass.
+Tests: `uv run pytest` (about 215 tests, no network, 15 s). Word lists are compiled once and shared (`_keyword_regex`): loading the config took 44 s before 2026-12-24, now 0.2 s. Lint: `uvx ruff check src tests --select F,E9,B` must pass.
 
 ## Data files
 
 | File | Purpose | Edit by hand? |
 |---|---|---|
 | `config.toml` | **Source of truth**: settings, filters, alert channels, every watched `[[company]]` | Yes, but prefer `add` / `add-many` / `remove` |
+| `fulltime.toml` | The full-time search: only what differs from `config.toml`; switched off until January 2027 | Yes |
 | `COMPANIES.md` | Generated list of watched companies with careers links and live counts | No: `uv run jobwatcher companies-md --verify` |
 | `EMAIL-ALERTS.md` | How to forward employers' own email job alerts to ntfy, for sites jobwatcher can't read | Yes |
 | `CAREER-SITES.md` | Hand-kept list of career sites that can't be read automatically, for the owner to check by hand | Yes |
@@ -102,6 +105,9 @@ Tests: `uv run pytest` (about 140 tests, no network). Lint: `uvx ruff check src 
     - **CHECK24:** its own site, student level only (`career_levels=studentin`), as `html` (16 tech student jobs on day one).
     - **ING** (Radancy TalentBrew): robots.txt disallows `/search-jobs/` and there is no sitemap, so it's left out. **Puma**'s jobs come from Workday (address not found yet). **ASML** loads jobs by script from an address not yet found.
     - The "Amazon" Personio board was another company (3 London jobs) and was removed.
+12c. **Deutsche Bahn** has its own reader (`type = "deutschebahn"`, since 2026-12-24): the generic link reader took the whole card as the title and found no place. A page with a count but no cards is an error, not "no jobs".
+12d. **Finding employers with career-ops' map** (2026-12-24): the public search server of the open-source project [career-ops](https://github.com/career-ops-hq/career-ops) knows about 60,000 job boards (its registry is CC BY 4.0: name it as the source). Use it now and then to find employers we don't watch, never as a source checked every round: its catalogue is rebuilt about once a day, and an employer's own board is faster. At most about 20 requests a time, one after the other, and stop at the first refusal.
+
 13. **Sites that refuse or can't be read** (Bayer 403, Airbus and IBM bot checks, Microsoft 429, Telekom) are left alone. List them in `CAREER-SITES.md`.
 
 14. **Universities (HiWi jobs):** each runs its own site, so look for a feed first.
@@ -113,6 +119,19 @@ Tests: `uv run pytest` (about 140 tests, no network). Lint: `uvx ruff check src 
 A searched board (SmartRecruiters, RSS, Phenom, Eightfold) with no student jobs today still passes `add-many` and `verify` if the board itself is real. A plain HTML search page with 0 results fails, because there 0 can mean a wrong `link_pattern`.
 
 Company names must be unique; a duplicate makes the config invalid. `add`, `add-many` and `remove` handle this, using a write lock. Don't hand-append blocks while an `add-many` is running.
+
+## Full-time search ([fulltime.toml](fulltime.toml), switched off until January 2027)
+
+- **Replaces** the separate project [fulltimejobwatcher](https://github.com/Aditya74747/fulltimejobwatcher) (created and paused 2026-12-23). Everything worth keeping from it is here; don't develop it further.
+- **One reading, two searches:** each company is read once and its new jobs are judged by the student filters and by the full-time filters (`Company.judges`, `watcher.judge`). Only sites that must be asked for words (171: SAP, Zalando, SuccessFactors feeds, Phenom, the Agency…) get a second search with full-time words, saved under "NAME [full-time]" (`config.FULLTIME_SUFFIX`), at most hourly. The two searches of one company never count as duplicates of each other (`base_name` in `store.py`).
+- **Short file:** it holds only what differs. A filter list replaces the student list of the same name, `NAME_more` adds to it, `NAME_less` takes words out; the student words are excluded by themselves. A word or an employer added to `config.toml` therefore helps both searches. `[override."Company"]` changes a company's options for this search.
+- **Never on the student topic** (owner's rule, 2026-12-23): alerts go to the topic in the secret `JOBWATCHER_NTFY_TOPIC_FULLTIME`. Without that secret, with the student topic in it, or with an error in the file, the full-time search stays off, the student search runs on, and the run report says why.
+- **Filters:** the title must name IT, software, data or AI. Senior and lead roles (`level`) and non-junior jobs from job boards (`junior_only`) aren't alerted, only written to the market log (`"watcher": "fulltime"`). Home is Germany, Austria, Switzerland and France; remote jobs elsewhere in Europe count. PhD positions count (paid jobs).
+- **Decide before switching it on:** on 21-23 December about 240 jobs a day passed, near ntfy.sh's free limit of about 250 messages a day and far too many to read. Only Germany plus remote: about 150; of those, titles naming data, AI, Python or analysis: about 55.
+- **Missing sources:** CHECK24, Siemens Energy, Brose, Fresenius and the 7 Beesite boards (Mercedes-Benz, Porsche, Commerzbank, Lufthansa, Daimler Truck, KfW, Union Investment) are read through student-only addresses or career-level codes. They need an `[override]` with the address or codes for professional jobs.
+- **EURES** answered every request with a redirect to the Commission's "sorry" page since 2026-12-23: don't work around it.
+- **To switch on:** make the topic and the secret, set `enabled = true`. Jobs already saved by then aren't alerted; the second searches save silently on their first check. Watch the load report on the first day.
+- **Tests:** `tests/test_fulltime.py` checks the real file as if it were switched on.
 
 ## Job-market log (owner's request, 2026-12-23)
 
@@ -129,6 +148,7 @@ Company names must be unique; a duplicate makes the config invalid. `add`, `add-
 - **Workable:** a few hundred guesses earned a **23-hour ban** (429 with `Retry-After: 83853`). `discover` no longer tries Workable.
 - **One 429 is enough:** any "too many requests" makes the run stop contacting that site (every company on it) for the rest of the run, with no retries. The backoff then rests the companies. Only 502/503/504 (temporary server trouble) are retried. Infineon refused 8 requests on 2026-12-15 before this rule, so Eightfold now uses 5 search words and runs every 60 minutes.
 - **Failing companies are rested:** they're skipped for 1, 3, 7, then up to 12 rounds (state in the DB). After 3 failures in a row with an error that means the board is gone or changed (HTTP 404/410, no sitemap, no job links, no entries, invalid feed, oversized; `watcher.PERMANENT_ERROR`), a company is tried once a day (96 rounds) until it answers again.
+- **A changed answer is an error, not an empty board:** Greenhouse, Ashby and SmartRecruiters answers without their job list raise (`sources._rows`), so a format change shows up in the report. A 502/503/504 that asks for more than a minute's pause isn't waited for.
 - **Downloads are capped at 25 MB** (`http.MAX_RESPONSE_BYTES`; d.vinci files reach 7 MB). Emplyfy's Recruitee board answered with 90 MB and broke off (2026-12-18); it was removed.
 - **Workday addresses:** language codes before the site name are skipped in any case (`en-US`, `de-DE`, `en-en`). If a site's sitemap is missing, the host's robots.txt is read once: when it lists exactly one site, that site is used (Carhartt WIP's address ended in `/en-en`; its site is `CarharttWIP`). FAU is read from its own job feed (`jobs.fau.de/jobs/feed/`), since its job list page sometimes showed no job links.
 - **Settings changes don't spam:** when a company's settings fingerprint changes (other board, search words, countries), its next check records the jobs now visible without alerting. Keep this, or a settings change will flood the owner's phone.
@@ -140,6 +160,7 @@ Company names must be unique; a duplicate makes the config invalid. `add`, `add-
   - **trial:** first 14 days after its first check (or after a settings change): checked at full speed.
   - **active:** has listed a job that passed its filters at any check, or saved before the groups existed; kept at full speed for good. Agency, Arbeitnow, `many_employers` and `keep = true` companies are always active.
   - **quiet:** past its trial with no matching job yet: checked once a day (`QUIET_EVERY_MINUTES`). One match makes it active.
+  - **Nothing is retired at the moment:** `[settings] retire = false` (owner, 2026-12-24: every company is kept for the full-time search), so "retired" companies stay quiet, checked once a day.
   - **retired:** no matching job in 60 days (`RETIRE_DAYS`): not checked at all. `jobwatcher prune --db state.db` (with the `state` branch's database: `git show origin/state:jobwatcher.db.gz | gunzip > state.db`) takes them out of `config.toml` and keeps their blocks in `retired-companies.toml`.
   - The `useful` table holds each company's last matching time; on first use it's filled from the saved jobs (about 17 s once). The run report shows the four counts. Why: rounds were nearing the 15-minute gap at about 1,900 companies, and many small companies never post a tech student job. On 2026-12-16, 346 companies were already active and the rest on trial.
 - **Load report:** each run's report lists requests per site and any 403/429. Check it after changes, on the `state` branch README.
@@ -189,6 +210,7 @@ A round lasts as long as its **longest single-site queue**, because each site ge
 - **Part-time student jobs:** a title needs a student word; "studienbegleitend" counts. Plain "Teilzeit", "Aushilfe" or "Minijob" don't: in the data those were regular staff jobs ("Senior Data Architect, part-time"). The Agency is also searched for "Studentenjob", "Studentische Hilfskraft", "Studierende" and "Bachelorarbeit", which is how part-time jobs for students are often listed there. Descriptions are read only for generic titles (see above): opening every job would multiply requests.
 - **A company's own name is not a field word:** "sap" is a field word, so every SAP title used to pass. `Filters.own_name` removes the name from the title before the field check.
 - **Agency search words** (`tags`) count as a field match only when neither title nor occupation is in `avoid`.
+- **Remote abroad:** a job elsewhere in Europe is kept only if it is really remote. "(no remote)", "kein Homeoffice", "Remote Sensing" and "Hybrid Remote - Madrid" don't count (`config._NOT_REMOTE`, `_HYBRID`). Ashby's `isRemote` is also true for hybrid jobs, so `workplaceType` decides; Lever's and Teamtailor's remote marks and all places of a job are read too.
 - **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").
 - **Locations:**
   - **Germany only, for now** (owner's choice, 2026-12-19, "until I tell you"): `[filters]` has `home` (German places), `abroad` (the other European countries, codes and cities) and `remote` (remote, home office, mobiles Arbeiten, télétravail…). A job whose place matches `abroad` and no `home` place is dropped unless its place or title names a `remote` word (`Filters.abroad_ok`): remote internships, theses and working-student jobs elsewhere in Europe still come through, on-site jobs there don't. A place matching neither list (a small German town) and an empty place are kept, as before. To get all of Europe back, set `abroad = []`. Jobs dropped meanwhile are saved as seen, so they won't alert later.

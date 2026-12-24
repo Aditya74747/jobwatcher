@@ -162,6 +162,11 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         f"- Companies: {companies}, of which {len(result.failed)} failed and {len(result.skipped)} are resting after errors",
         f"- New student jobs in Europe: **{new}**",
     ]
+    fulltime = getattr(result, "fulltime", None) or {}
+    if fulltime:
+        lines.append(f"- New full-time jobs (own alert channel): **{sum(len(v) for v in fulltime.values())}**")
+    if getattr(result, "fulltime_note", ""):
+        lines.append(f"- **{result.fulltime_note}**")
     if interval_note:
         lines.append(f"- {interval_note}")
     groups = getattr(result, "groups", None)
@@ -172,9 +177,10 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
                      f"{groups.get('retired', 0)} retired (none in 60 days, not checked)")
     if result.baselined:
         lines.append(f"- First check (no alerts) for: {', '.join(sorted(result.baselined))}")
-    if result.alerted:
-        lines += ["", "### New jobs", "", "| Company | Job |", "|---|---|"]
-        for company, jobs in sorted(result.alerted.items()):
+    for heading, found in (("New jobs", result.alerted), ("New full-time jobs", fulltime)):
+        if found:
+            lines += ["", f"### {heading}", "", "| Company | Job |", "|---|---|"]
+        for company, jobs in sorted(found.items()):
             for j in jobs:
                 title = j.title.replace("|", "/")
                 loc = f" ({j.location.replace('|', '/')})" if j.location else ""

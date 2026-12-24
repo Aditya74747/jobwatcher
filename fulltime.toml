@@ -1,0 +1,111 @@
+# The full-time search: full-time IT, software, data and AI jobs in Germany, Austria, Switzerland and
+# France. It uses the same companies, readers and rules as the student search (config.toml): each site
+# is read once and its jobs are judged by both searches. Only what differs is written here.
+#
+# To switch it on (planned for January 2027):
+#   1. make a new ntfy topic and save it as the repository secret JOBWATCHER_NTFY_TOPIC_FULLTIME
+#      (never the student topic: with that one, or with none, this search stays off);
+#   2. set enabled = true.
+# Jobs already seen by then are not alerted.
+enabled = false
+
+[settings]
+# Sites that must be asked for words (SAP, Zalando, the Agency...) get a second search with these.
+search_terms = ["Software", "Developer", "Entwickler", "Data", "Cloud", "SAP", "KI", "AI"]
+search_terms_by_type = { eightfold = ["Software", "Data", "Developer"] }
+check_every_minutes = 60   # how often those second searches run (at least)
+# Sources that list student jobs only. The ones marked "own page" have full-time jobs elsewhere on
+# their site: they need an [override] with that address, or with the codes for professional levels.
+student_only = [
+  "University chair thesis topics (CS, data, AI)", "Stellenticket (university job portals)",
+  "European tech internships (GitHub list)",
+  "Mastodon research hashtags (fediscience.org)", "Universität Duisburg-Essen",
+  "Salesforce (Futureforce internships)", "Lazard Student Careers",
+  "Samsung Research America Internship", "ACLU - Internships",
+  # own page needed:
+  "CHECK24", "Siemens Energy", "Brose", "Fresenius",
+  "Mercedes-Benz", "Porsche", "Commerzbank", "Lufthansa Group", "Daimler Truck", "KfW", "Union Investment",
+]
+
+[filters]
+# A list here replaces the student list of the same name; NAME_more adds to it, NAME_less takes out.
+# All student words of config.toml (`include`) are excluded (exclude_student_jobs).
+exclude_student_jobs = true
+include = []       # no required words: the title must name IT, software, data or AI (`field`)
+broad = []         # "digital", "automation"...: too many full-time jobs; only clear IT titles count
+exclude_more = ["minijob*", "aushilfe*", "nebenjob*", "ferienjob*", "trainee intern*"]
+exclude_less = ["phd student*", "phd position*", "phd candidate*", "doktorand*", "promotionsstelle*"]   # paid jobs
+field_more = [
+  "data analyst*", "business analyst*", "it analyst*", "systems analyst*", "bi analyst*", "quant analyst*",
+  "administrator*", "systemadministrator*", "sysadmin*", "netzwerkadministrator*", "network engineer*",
+  "site reliability", "sre", "platform engineer*", "infrastructure engineer*", "fachinformatiker*",
+  "it consultant*", "it berater*", "consultant it", "solution engineer*", "solutions engineer*", "qa engineer*",
+  "test engineer*", "softwaretest*", "product owner", "scrum master", "ios", "android", "mobile developer*",
+  "game developer*", "golang", "rust", "kotlin", "node", "react", "angular", "vue", "php", ".net", "dotnet",
+  "data scientist*", "data engineer*", "machine learning engineer*", "ingenieur logiciel", "ingenieur donnees",
+  "ingenieur data", "chef de projet it", "informaticien*", "informaticienne*",
+]
+field_less = ["analyst*", "dat", "datova*", "datove*", "datovych"]
+# Not alerted, but written into the job-market log.
+level = [
+  "senior*", "sr", "lead", "leads", "teamlead*", "team lead*", "tech lead*", "technical lead*",
+  "head", "head of", "principal*", "staff engineer*", "staff software*", "staff data*", "director*", "direktor*",
+  "vp", "vice president*", "chief*", "cto", "cio", "cdo", "leiter", "leiterin",
+  "leitung*", "bereichsleit*", "abteilungsleit*", "teamleit*", "gruppenleit*", "expert", "experte", "expertin",
+  "experts", "architect*", "architekt*", "erfahren*", "engineering manager*", "responsable*", "confirme*", "confirmee*",
+]
+# Home: Germany (from config.toml) plus these. On-site jobs elsewhere in Europe are dropped, remote
+# ones kept. For more countries, add them here; config.toml still lists all of them under `abroad`.
+home_more = [
+  "austria", "osterreich", "oesterreich", ", at", "aut", "vienna", "wien", "graz", "linz", "salzburg", "innsbruck",
+  "klagenfurt", "villach", "st. polten", "st polten", "dornbirn", "wels", "leoben",
+  "switzerland", "schweiz", "suisse", "svizzera", ", ch", "che", "zurich", "geneva", "geneve", "genf", "basel",
+  "bern", "lausanne", "zug", "lugano", "winterthur", "luzern", "lucerne", "st. gallen", "st gallen", "baar", "schaffhausen",
+  "france", "frankreich", ", fr", "fra", "paris", "lyon", "toulouse", "marseille", "sophia antipolis", "grenoble",
+  "nantes", "bordeaux", "lille", "strasbourg", "rennes", "montpellier", "saclay", "palaiseau", "la defense",
+  "issy les moulineaux", "boulogne billancourt", "levallois", "nanterre", "puteaux", "courbevoie", "ile de france",
+  "rouen", "nancy", "metz", "mulhouse", "valbonne", "aix en provence",
+]
+locations_more = [
+  "st. polten", "st polten", "dornbirn", "wels", "leoben", "luzern", "lucerne", "st. gallen", "st gallen", "baar",
+  "schaffhausen", "rennes", "montpellier", "saclay", "palaiseau", "la defense", "issy les moulineaux",
+  "boulogne billancourt", "levallois", "nanterre", "puteaux", "courbevoie", "ile de france", "rouen", "nancy",
+  "metz", "mulhouse", "valbonne", "aix en provence",
+]
+
+[notify.ntfy]
+enabled = true
+topic = "env:JOBWATCHER_NTFY_TOPIC_FULLTIME"
+server = "https://ntfy.sh"
+priority = 4
+
+# ---- Companies that need other settings for this search (the options of config.toml, changed) ----
+
+# junior_only: the job boards list hundreds of full-time IT jobs a day (the Agency 686 on 2026-12-23, 473
+# past the filters; ntfy.sh allows about 250 messages a day), so only junior, graduate and trainee
+# titles are alerted from them. The rest go into the market log.
+[override."Jobbörse Arbeitsagentur"]
+junior_only = true
+params = { angebotsart = 1 }   # jobs only, no apprenticeships or internships
+check_every_minutes = 60
+search = [
+  "Softwareentwickler", "Software Engineer", "Informatiker", "Data Scientist", "Data Engineer", "Data Analyst",
+  "Machine Learning", "Künstliche Intelligenz", "DevOps", "Cloud Engineer", "Backend Entwickler",
+  "Frontend Entwickler", "Full Stack", "Python", "Java Entwickler", "SAP Berater", "IT Consultant",
+  "IT Administrator", "Fachinformatiker", "Junior Entwickler",
+]
+
+[override."EURES (EU job portal)"]
+junior_only = true
+countries = ["at", "fr", "ch"]   # Germany's come from the Agency
+search = ["software", "developer", "developpeur", "entwickler", "data", "donnees", "devops", "cloud",
+          "informatique", "informatiker", "machine learning", "python", "java"]
+
+[override."Arbeitnow"]
+junior_only = true
+
+[override."Mastodon job hashtags"]
+search = ["fedihire", "getfedihired", "hiring", "techjobs"]
+
+[override."European Space Agency"]
+url = "https://jobs.esa.int/search/?q={search}&sortColumn=referencedate&sortDirection=desc"

@@ -40,6 +40,16 @@ def _join(*parts: object) -> str:
 
 # --- Greenhouse -----------------------------------------------------------
 
+def _rows(data: object, key: str, source: str) -> list[dict]:
+    """The job list of an answer. A missing or wrong-typed list means the format changed, which must
+    not look like a board without jobs; an empty list is a board without jobs."""
+    rows = data.get(key) if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        found = ", ".join(list(data)[:6]) if isinstance(data, dict) else type(data).__name__
+        raise FetchError(f"{source} answered without its list {key!r} (found: {found})")
+    return rows
+
+
 def greenhouse(c: Company) -> list[Job]:
     board = c.require("board")
     data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{quote(board)}/jobs")
@@ -51,7 +61,7 @@ def greenhouse(c: Company) -> list[Job]:
             location=((j.get("location") or {}).get("name") or "").strip(),
             posted=j.get("first_published") or j.get("updated_at") or "",
         )
-        for j in data.get("jobs", [])
+        for j in _rows(data, "jobs", "Greenhouse")
     ]
 
 
@@ -73,7 +83,8 @@ def lever(c: Company) -> list[Job]:
             id=str(j["id"]),
             title=(j.get("text") or "").strip(),
             url=j.get("hostedUrl") or "",
-            location=cats.get("location") or "",
+            location=_join("; ".join(cats.get("allLocations") or []) or cats.get("location"),
+                           "Remote" if j.get("workplaceType") == "remote" else ""),
             posted=posted,
         ))
     return jobs
@@ -85,11 +96,14 @@ def ashby(c: Company) -> list[Job]:
     board = c.require("board")
     data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{quote(board)}")
     jobs = []
-    for j in data.get("jobs", []):
+    for j in _rows(data, "jobs", "Ashby"):
         if j.get("isListed") is False:
             continue
-        loc = j.get("location") or ""
-        if j.get("isRemote") and "remote" not in loc.lower():
+        loc = "; ".join(dict.fromkeys(x.strip() for x in [j.get("location") or "", *(
+            (s or {}).get("location") or "" for s in j.get("secondaryLocations") or [])] if x.strip()))
+        # `isRemote` is also true for hybrid jobs (all 46 of Taktile's, 2026-12-24): the workplace decides.
+        remote = j["workplaceType"] == "Remote" if j.get("workplaceType") else j.get("isRemote")
+        if remote and "remote" not in loc.lower():
             loc = _join(loc, "Remote")
         jobs.append(Job(
             id=str(j.get("id") or j.get("jobUrl")),
@@ -138,7 +152,7 @@ def smartrecruiters(c: Company) -> list[Job]:
                 params["country"] = country
             data = get_json(f"https://api.smartrecruiters.com/v1/companies/{quote(company_id)}/postings?"
                             + urlencode(params))
-            page = data.get("content", [])
+            page = _rows(data, "content", "SmartRecruiters")
             for j in page:
                 loc = j.get("location") or {}
                 location = loc.get("fullLocation") or _join(loc.get("city"), loc.get("region"), loc.get("country"))
@@ -446,6 +460,8 @@ def rss_jobs(xml: bytes) -> list[Job]:
                     part = {ch.tag.rsplit("}", 1)[-1]: (ch.text or "").strip() for ch in el}
                     places.append(_join(part.get("city") or part.get("name"), part.get("country")))
             location = "; ".join(dict.fromkeys(p for p in places[:3] if p))
+            if text("remoteStatus") == "fully" and "remote" not in location.lower():
+                location = _join(location, "Remote")
         # The description (often the department, e.g. "Fachbereich Informatik") is the category,
         # which the field filter reads only when the title is generic ("Studentische Hilfskraft").
         about = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_lib.unescape(text("description")))).strip()
@@ -645,7 +661,7 @@ def arbeitsagentur(c: Company) -> list[Job]:
     for term in [t for t in _search_terms(c) if t]:
         for page in range(1, max_pages + 1):
             items, total = agency_page({"was": term, "veroeffentlichtseit": days, "size": 100, "page": page,
-                                        "zeitarbeit": "false", "pav": "false"})
+                                        "zeitarbeit": "false", "pav": "false", **(c.options.get("params") or {})})
             jobs += [job for job in (agency_job(j, term) for j in items) if job]
             if len(items) < 100 or page * 100 >= total:
                 break
@@ -898,7 +914,7 @@ def page_location(url: str) -> str:
     page = get_text(url, headers=_HTML)
     for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
         try:
-            data = json.loads(block.strip())
+            data = json.loads(block.strip(), strict=False)   # pages often break lines inside texts
         except ValueError:
             continue
         for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
@@ -1179,6 +1195,33 @@ def bsh(c: Company) -> list[Job]:
     return jobs
 
 
+DB_SEARCH = "https://db.jobs/service/search/de-de/5441588?qli=true&query={term}&sort=pubExternalDate_tdt&itemsPerPage=100&pageNum=0"
+
+
+def deutschebahn(c: Company) -> list[Job]:
+    """Deutsche Bahn's own search, newest first, one page of 100 per word. The generic link reader took
+    the whole card as the title and found no place (all 51 saved jobs, 2026-12-24)."""
+    clean = lambda s: re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", s))).strip()   # noqa: E731
+    jobs: dict[str, Job] = {}
+    for term in [t for t in _search_terms(c) if t]:
+        page = get_text(DB_SEARCH.format(term=quote(term)), headers=_HTML)
+        count = re.search(r'data-count="([\d.]+)"', page)
+        cards = re.split(r'<a\s+href="(?=/de-de/Suche/)', page)[1:]
+        for card in cards:
+            link, jid = re.match(r'([^"]+)"', card), re.search(r'data-job-id="(\d+)"', card)
+            title = re.search(r'm-search-hit__title-text"\s*>(.*?)</span>', card, re.S)
+            if not (link and jid and title):
+                continue
+            place = re.search(r'aria-label="Arbeitsort"></i>(.*?)</li>', card, re.S)
+            jobs.setdefault(jid[1], Job(id=jid[1], title=clean(title[1]), url="https://db.jobs" + html_lib.unescape(link[1]),
+                                        location=clean(place[1]) if place else ""))
+        # One posting the site can't show blanks the whole page: no cards and no count is a broken
+        # answer, only a count of 0 means no jobs.
+        if not count or (count[1] != "0" and not cards):
+            raise FetchError(f"No Deutsche Bahn job cards for {term!r}")
+    return list(jobs.values())
+
+
 def oracle(c: Company) -> list[Job]:
     """Oracle Recruiting's public Candidate Experience board, newest 100 in one request."""
     board = c.require("url").rstrip("/").removesuffix("/jobs")
@@ -1379,6 +1422,7 @@ READERS = {
     "hn_hiring": hn_hiring,
     "pagewatch": pagewatch,
     "bsh": bsh,
+    "deutschebahn": deutschebahn,
     "oracle": oracle,
     "dynatrace": dynatrace,
     "greenhouse": greenhouse,

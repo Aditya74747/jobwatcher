@@ -14,8 +14,8 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
 
 from . import http, market
-from .alert_text import KINDS, _find
-from .config import fold, Company, Config
+from .alert_text import is_junior, kind_of
+from .config import Company, Config, Filters, base_name, fold
 from .models import Job
 from .notify import Notifier, send_all
 from .sources import fetch_jobs, page_description, page_location, page_posting
@@ -35,6 +35,8 @@ PERMANENT_SKIP_ROUNDS = 96
 @dataclass
 class CheckResult:
     alerted: dict[str, list[Job]] = field(default_factory=dict)
+    fulltime: dict[str, list[Job]] = field(default_factory=dict)   # alerted by the full-time search
+    fulltime_note: str = ""                                        # why the full-time search is off, if it should be on
     failed: dict[str, str] = field(default_factory=dict)
     baselined: dict[str, int] = field(default_factory=dict)
     skipped: list[str] = field(default_factory=list)
@@ -179,7 +181,7 @@ def _with_page_location(job: Job) -> Job:
 
 # These sources show only the newest jobs (20 per word in a SuccessFactors feed, 300 on SmartRecruiters).
 # When a job closes, an older one moves up into view: never seen by us, but not new.
-CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded", "jibe", "oracle", "bsh",
+CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded", "jibe", "oracle", "bsh", "deutschebahn",
                 "workday"}
 OLD_JOB_DAYS = 21
 
@@ -348,7 +350,7 @@ def within_budget(companies: list[Company], groups: dict[str, str], last: dict[s
     return now, later
 
 
-def company_groups(companies: list[Company], store: Store) -> dict[str, str]:
+def company_groups(companies: list[Company], store: Store, retire: bool = True) -> dict[str, str]:
     """Group of each company. The first time (an empty `useful` table), the saved jobs are read
     once to find which companies already listed a matching job."""
     last_match = store.last_matches()
@@ -356,24 +358,28 @@ def company_groups(companies: list[Company], store: Store) -> dict[str, str]:
         by_name = {c.name: c for c in companies}
         for name, saved in store.saved_jobs().items():
             c = by_name.get(name)
-            seen = [s for s, j in saved if c and c.filters.matches(j)]
+            seen = [s for s, j in saved if c and c.wants(j)]
             if seen:
                 store.mark_useful(name, max(seen))
         last_match = store.last_matches()
     since = store.watched_since()
     now = datetime.now(timezone.utc)
-    return {c.name: group(c, since.get(c.name), last_match.get(c.name), now) for c in companies}
+    groups = {c.name: group(c, since.get(c.name), last_match.get(c.name), now) for c in companies}
+    return groups if retire else {n: "quiet" if g == "retired" else g for n, g in groups.items()}
 
 
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
-               backoff: Backoff | None = None, force_all: bool = False) -> CheckResult:
-    result = CheckResult()
+               backoff: Backoff | None = None, force_all: bool = False,
+               fulltime_notifiers: list[Notifier] | None = None) -> CheckResult:
+    """`notifiers` get the student jobs, `fulltime_notifiers` the full-time ones (fulltime.toml)."""
+    result = CheckResult(fulltime_note=cfg.fulltime_problem)
     http.set_min_gap(cfg.request_gap_seconds)
-    companies = [c for c in cfg.companies if c.enabled]
+    searches = cfg.fulltime.searches if cfg.fulltime else []
+    companies = [c for c in cfg.companies + searches if c.enabled]
     if not companies:
         log.warning("No companies to watch. Add one with `jobwatcher add <careers page URL>`.")
         return result
-    groups = company_groups(companies, store)
+    groups = company_groups(companies, store, cfg.retire)
     result.groups = dict(Counter(groups.values()))
     result.retired = sorted(n for n, g in groups.items() if g == "retired")
     companies = [c for c in companies if groups[c.name] != "retired"]
@@ -398,19 +404,20 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
     http.set_round_deadline(None if deadline is None else deadline + ROUND_GRACE_SECONDS)
     http.exempt_this_thread()   # this thread only reads job pages for location and description
     try:
-        return _run_round(cfg, store, notifiers, backoff, companies, groups, last_seen, deadline, result, force_all)
+        return _run_round(cfg, store, notifiers, fulltime_notifiers or [], backoff, companies, groups, last_seen, deadline, result, force_all)
     finally:
         http.set_round_deadline(None)
         http.exempt_this_thread(False)
 
 
-def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Backoff | None,
+def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], fulltime_notifiers: list[Notifier],
+               backoff: Backoff | None,
                companies: list[Company], groups: dict[str, str], last_seen: dict[str, float],
                deadline: float | None, result: CheckResult, force_all: bool) -> CheckResult:
     mlog = market.MarketLog(cfg.market_log, cfg.watcher)
     try:
-        return _run_companies(cfg, store, notifiers, backoff, companies, groups, last_seen, deadline, result,
-                              mlog)
+        return _run_companies(cfg, store, notifiers, fulltime_notifiers, backoff, companies, groups, last_seen,
+                              deadline, result, mlog)
     finally:
         try:
             written = mlog.flush()
@@ -422,11 +429,8 @@ def _run_round(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Ba
             log.exception("Market log could not be written")
 
 
-def _kind(title: str) -> str:
-    return " / ".join(label for _, label in _find(KINDS, fold(title))[:2])
-
-
-def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], backoff: Backoff | None,
+def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltime_notifiers: list[Notifier],
+                   backoff: Backoff | None,
                    companies: list[Company], groups: dict[str, str], last_seen: dict[str, float],
                    deadline: float | None, result: CheckResult, mlog: market.MarketLog) -> CheckResult:
     pages_left = [DESCRIPTION_PAGES_PER_RUN]
@@ -440,12 +444,92 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], backoff
                 and "myworkdayjobs.com" not in job.url):
             market_pages[0] -= 1
             job = _with_description(job)
-        mlog.add(company.name, company.type, job, status, _kind(job.title))
+        mlog.add(base_name(company.name), company.type, job, status, kind_of(job))
 
     def fetch_in_time(c: Company) -> list[Job]:
         if deadline is not None and time.monotonic() > deadline:
             raise _TooLate()
         return fetch_jobs(c)
+
+    def judge(company: Company, new: list[Job], filters: Filters, fulltime: bool) -> None:
+        """Alert the new jobs that pass one search's filters (student, or full-time)."""
+        matching = [j for j in new if filters.matches(j) and not is_old_posting(company, j)]
+        for j in new:
+            if (pages_left[0] > 0 and j.url and filters.needs_description(j)
+                    and not is_old_posting(company, j)):
+                pages_left[0] -= 1
+                described = _with_description(j)
+                if filters.matches(described):
+                    log.info("Field found in the description: %s | %s", company.name, j.title)
+                    matching.append(described)
+        if company.type in PAGE_DETAIL_TYPES:
+            # The title from the link has lost letters such as ü, so every new student job is
+            # judged on its own page's title, not only those that passed the filters already.
+            candidates = [j for j in new if filters.student_candidate(j)]
+            matching = [d for d in (_with_page_details(j) for j in candidates)
+                        if filters.matches(d) and not is_old_posting(company, d)]
+        matching = [j for j in (_with_page_location(j) for j in matching)
+                    if filters.location_ok(j.location) and filters.abroad_ok(j)]
+        new_ids = {j.id for j in new}
+        fresh = []
+        for j in matching:
+            many = company.type in MANY_EMPLOYERS or company.options.get("many_employers")
+            when = off_hours(j) if cfg.skip_off_hours and not many else ""
+            if when:
+                # Owner's choice: a job dated at night or on a weekend is likely not a real new
+                # opening. Job boards' and social posts' times aren't the employer's, so they're exempt.
+                result.off_hours.setdefault(company.name, []).append((j, when))
+                note(company, j, "held: dated at night or on a weekend")
+                log.info("OFF HOURS (dated %s, not alerted)  %s | %s", when, company.name, j.title)
+                continue
+            first = store.seen_elsewhere(company.name, j)
+            if not first and (company.type in MANY_EMPLOYERS or company.options.get("many_employers")):
+                first = store.listed_by_employer(company.name, j)
+            if first:
+                result.duplicates.setdefault(company.name, []).append((j, first))
+                note(company, j, "held: same job on another watched site")
+                log.info("SAME JOB (already listed by %s, not alerted)  %s | %s", first, company.name, j.title)
+                continue
+            age = repost_age_days(store, company, j, new_ids)
+            if age is not None and age < DUPLICATE_DAYS:
+                result.duplicates.setdefault(company.name, []).append((j, f"{company.name} ({age} d earlier)"))
+                note(company, j, "held: posted twice")
+                log.info("SAME JOB (same company listed it %d days ago, not alerted)  %s | %s",
+                         age, company.name, j.title)
+                continue
+            if age is not None and age >= REPOST_MAX_DAYS:
+                result.reposts.setdefault(company.name, []).append((j, age))
+                note(company, j, "held: repost")
+                log.info("REPOST (first up %d days ago, not alerted)  %s | %s", age, company.name, j.title)
+            elif age is not None:
+                when = "today" if age == 0 else "1 day ago" if age == 1 else f"{age} days ago"
+                fresh.append(replace(j, note=f"↻ Reposted: first copy went up {when}"))
+            else:
+                fresh.append(j)
+        matching = fresh
+        if fulltime and company.fulltime_junior_only:
+            # Job boards list hundreds of full-time IT jobs a day (the Agency: about 470); only junior,
+            # graduate and trainee titles are alerted, the rest go into the market log.
+            for j in [j for j in matching if not is_junior(j.title)]:
+                note(company, j, "not alerted: job board, junior titles only")
+            matching = [j for j in matching if is_junior(j.title)]
+        for j in matching:
+            note(company, j, "alerted", describe=True)
+        if mlog.folder and filters.level:
+            # Senior and lead roles aren't alerted, but they show what the market asks for.
+            for j in new:
+                if (not filters.matches(j) and filters.matches(j, ignore_level=True)
+                        and not is_old_posting(company, j)):
+                    note(company, j, "not alerted: senior or lead role")
+        skipped = len(new) - len(matching)
+        shown = base_name(company.name)
+        if matching:
+            (result.fulltime if fulltime else result.alerted)[shown] = matching
+            for j in matching:
+                log.info("%s  %s | %s | %s | %s", "NEW FULL-TIME" if fulltime else "NEW", shown, j.title, j.location or "-", j.url)
+            send_all(fulltime_notifiers if fulltime else notifiers, shown, matching)
+        if skipped:
+            log.debug("%s: %d new job(s) did not match your filters", company.name, skipped)
 
     with ThreadPoolExecutor(max_workers=min(cfg.max_parallel, len(companies))) as pool:
         futures = {pool.submit(fetch_in_time, c): c for c in companies}
@@ -469,7 +553,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], backoff
                 continue
             if backoff:
                 backoff.succeeded(company.name)
-            if groups[company.name] != "active" and any(company.filters.matches(j) for j in jobs):
+            if groups[company.name] != "active" and any(company.wants(j) for j in jobs):
                 store.mark_useful(company.name)
             every = check_every_minutes(company, cfg, groups[company.name] == "quiet")
             checked_at = time.time()
@@ -506,82 +590,15 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], backoff
                         log.info("%s: %d new blocks on %s at once (page changed?), saved without alerts",
                                  company.name, count, url)
                 new = [j for j in new if per_page[j.url] <= PAGEWATCH_MAX_NEW]
-            matching = [j for j in new if company.filters.matches(j) and not is_old_posting(company, j)]
-            for j in new:
-                if (pages_left[0] > 0 and j.url and company.filters.needs_description(j)
-                        and not is_old_posting(company, j)):
-                    pages_left[0] -= 1
-                    described = _with_description(j)
-                    if company.filters.matches(described):
-                        log.info("Field found in the description: %s | %s", company.name, j.title)
-                        matching.append(described)
-            if company.type in PAGE_DETAIL_TYPES:
-                # The title from the link has lost letters such as ü, so every new student job is
-                # judged on its own page's title, not only those that passed the filters already.
-                candidates = [j for j in new if company.filters.student_candidate(j)]
-                matching = [d for d in (_with_page_details(j) for j in candidates)
-                            if company.filters.matches(d) and not is_old_posting(company, d)]
-            matching = [j for j in (_with_page_location(j) for j in matching)
-                        if company.filters.location_ok(j.location) and company.filters.abroad_ok(j)]
-            new_ids = {j.id for j in new}
-            fresh = []
-            for j in matching:
-                many = company.type in MANY_EMPLOYERS or company.options.get("many_employers")
-                when = off_hours(j) if cfg.skip_off_hours and not many else ""
-                if when:
-                    # Owner's choice: a job dated at night or on a weekend is likely not a real new
-                    # opening. Job boards' and social posts' times aren't the employer's, so they're exempt.
-                    result.off_hours.setdefault(company.name, []).append((j, when))
-                    note(company, j, "held: dated at night or on a weekend")
-                    log.info("OFF HOURS (dated %s, not alerted)  %s | %s", when, company.name, j.title)
-                    continue
-                first = store.seen_elsewhere(company.name, j)
-                if not first and (company.type in MANY_EMPLOYERS or company.options.get("many_employers")):
-                    first = store.listed_by_employer(company.name, j)
-                if first:
-                    result.duplicates.setdefault(company.name, []).append((j, first))
-                    note(company, j, "held: same job on another watched site")
-                    log.info("SAME JOB (already listed by %s, not alerted)  %s | %s", first, company.name, j.title)
-                    continue
-                age = repost_age_days(store, company, j, new_ids)
-                if age is not None and age < DUPLICATE_DAYS:
-                    result.duplicates.setdefault(company.name, []).append((j, f"{company.name} ({age} d earlier)"))
-                    note(company, j, "held: posted twice")
-                    log.info("SAME JOB (same company listed it %d days ago, not alerted)  %s | %s",
-                             age, company.name, j.title)
-                    continue
-                if age is not None and age >= REPOST_MAX_DAYS:
-                    result.reposts.setdefault(company.name, []).append((j, age))
-                    note(company, j, "held: repost")
-                    log.info("REPOST (first up %d days ago, not alerted)  %s | %s", age, company.name, j.title)
-                elif age is not None:
-                    when = "today" if age == 0 else "1 day ago" if age == 1 else f"{age} days ago"
-                    fresh.append(replace(j, note=f"↻ Reposted: first copy went up {when}"))
-                else:
-                    fresh.append(j)
-            matching = fresh
-            for j in matching:
-                note(company, j, "alerted", describe=True)
-            if mlog.folder and company.filters.level:
-                # Senior and lead roles aren't alerted, but they show what the market asks for.
-                for j in new:
-                    if (not company.filters.matches(j) and company.filters.matches(j, ignore_level=True)
-                            and not is_old_posting(company, j)):
-                        note(company, j, "not alerted: senior or lead role")
-            skipped = len(new) - len(matching)
-            if matching:
-                result.alerted[company.name] = matching
-                for j in matching:
-                    log.info("NEW  %s | %s | %s | %s", company.name, j.title, j.location or "-", j.url)
-                send_all(notifiers, company.name, matching)
-            if skipped:
-                log.debug("%s: %d new job(s) did not match your filters", company.name, skipped)
+            for fulltime, filters in company.judges():
+                judge(company, [replace(j, fulltime=True) for j in new] if fulltime else new, filters, fulltime)
             if not new:
                 log.debug("%s: no new jobs (%d listed)", company.name, len(jobs))
     return result
 
 
-def watch(cfg: Config, store: Store, notifiers: list[Notifier], interval_minutes: float) -> None:
+def watch(cfg: Config, store: Store, notifiers: list[Notifier], interval_minutes: float,
+          fulltime_notifiers: list[Notifier] | None = None) -> None:
     seconds = max(60.0, interval_minutes * 60)
     backoff = Backoff(store)
     log.info("Watching %d companies every %g minutes. Press Ctrl+C to stop.",
@@ -589,8 +606,8 @@ def watch(cfg: Config, store: Store, notifiers: list[Notifier], interval_minutes
     while True:
         started = time.monotonic()
         try:
-            result = check_once(cfg, store, notifiers, backoff)
-            total_new = sum(len(v) for v in result.alerted.values())
+            result = check_once(cfg, store, notifiers, backoff, fulltime_notifiers=fulltime_notifiers)
+            total_new = sum(len(v) for found in (result.alerted, result.fulltime) for v in found.values())
             log.info("Round done in %.0fs: %d new matching job(s), %d site error(s), %d site(s) resting.",
                      time.monotonic() - started, total_new, len(result.failed), len(result.skipped))
         except Exception:  # noqa: BLE001 - keep watching; the next round may well work
