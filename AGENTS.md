@@ -57,6 +57,7 @@ Tests: `uv run pytest` (about 215 tests, no network, 15 s). Word lists are compi
 | `NOT-WATCHED.md` | Companies not watched, grouped by reason (not allowed, refuse visits, jobs loaded by script, universities), for the owner to find other ways in. Its Workday tables come from `config.toml` and `workday-queue.txt` | Yes; update it when a company is added or found unreadable |
 | `companies-germany.txt` | Hand-verified sources in `add-many` format (`Name \| value \| type \| key=value`; columns separated by space-pipe-space; `search=a;b;c` gives a list) | Yes |
 | `company-names-germany.txt` | Plain company names for `discover` | Yes |
+| `boards-germany-candidates.tsv` | 8,038 German-looking job boards not watched yet (career-ops registry, CC BY 4.0), kept for the full-time search | No |
 | `workday-queue.txt` | Workday boards found but not yet added | Yes: remove a line when it's added |
 
 ## How to add companies
@@ -106,7 +107,7 @@ Tests: `uv run pytest` (about 215 tests, no network, 15 s). Word lists are compi
     - **ING** (Radancy TalentBrew): robots.txt disallows `/search-jobs/` and there is no sitemap, so it's left out. **Puma**'s jobs come from Workday (address not found yet). **ASML** loads jobs by script from an address not yet found.
     - The "Amazon" Personio board was another company (3 London jobs) and was removed.
 12c. **Deutsche Bahn** has its own reader (`type = "deutschebahn"`, since 2026-12-24): the generic link reader took the whole card as the title and found no place. A page with a count but no cards is an error, not "no jobs".
-12d. **Finding employers with career-ops' map** (2026-12-24): the public search server of the open-source project [career-ops](https://github.com/career-ops-hq/career-ops) knows about 60,000 job boards (its registry is CC BY 4.0: name it as the source). Use it now and then to find employers we don't watch, never as a source checked every round: its catalogue is rebuilt about once a day, and an employer's own board is faster. At most about 20 requests a time, one after the other, and stop at the first refusal.
+12d. **Finding employers with career-ops' map** (2026-12-24): the public search server of the open-source project [career-ops](https://github.com/career-ops-hq/career-ops) knows about 60,000 job boards (its registry is CC BY 4.0: name it as the source). Use it now and then to find employers we don't watch, never as a source checked every round: its catalogue is rebuilt about once a day, and an employer's own board is faster. At most about 20 requests a time, one after the other, and stop at the first refusal. `scripts/find_employers.py` does all of this and writes a list for `add-many` (`--fulltime` judges by the full-time filters); its catalogue lags about a day. On 2026-12-24 it gave 239 employers with student tech jobs in Germany that we did not watch. `boards-germany-candidates.tsv` keeps 8,038 more German-looking boards, unchecked, for the full-time search.
 
 13. **Sites that refuse or can't be read** (Bayer 403, Airbus and IBM bot checks, Microsoft 429, Telekom) are left alone. List them in `CAREER-SITES.md`.
 
