@@ -51,7 +51,7 @@ _FOLD = str.maketrans({"ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "œ": "oe",
 
 _HOME = r"(?:remote|home ?office|teletravail|teletrabajo|telelavoro|thuiswerk|mobiles? arbeit\w*)"
 _NOT_REMOTE = re.compile(rf"\b(?:no|not|non|nicht|kein\w*|ohne|without|pas de|sans|sin|senza|geen|niet)(?: \w+){{0,2}} {_HOME}"
-                         rf"|{_HOME}\s*[:-]?\s*(?:is |ist )?(?:not?\b|nicht|nein|non\b)[\w ]*|\bremote[- ](?:sensing|control\w*)")
+                         rf"|{_HOME}(?: work(?:ing)?)?\s*[:-]?\s*(?:is |ist )?(?:leider |currently |derzeit )?(?:not?\b|isn['’]?t\b|nicht|nein|non\b)[\w ]*|\bremote[- ](?:sensing|control\w*)")
 _HYBRID = re.compile(r"\b(?:hybrid\w*|hibrido|ibrido|teilweise|teils|partially|partly|partiel\w*|parcial\w*)\b")
 
 

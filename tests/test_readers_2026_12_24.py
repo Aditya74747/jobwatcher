@@ -153,3 +153,47 @@ def test_real_config_knows_newer_names_for_software_work(monkeypatch):
                           ("Werkstudent Systemintegration", True), ("Praktikant Site Reliability", True),
                           ("Werkstudent Vertrieb", False), ("Forward Deployed Engineer", False)):
         assert filters.matches(Job("1", title, "", "Berlin")) is wanted, title
+
+
+def test_html_list_in_pages(monkeypatch):
+    asked = []
+    def page(url):
+        asked.append(url)
+        start = int(url.split("offset=")[1]) if "offset=" in url else 0
+        return "".join(f'<a href="/job/{i}">Werkstudent {i}</a>' for i in range(start, min(start + 6, 14)))
+    monkeypatch.setattr(sources, "get_text", page)
+    c = company("html", url="https://x.example/list/{search}", search=["Werkstudent"], link_pattern=r"/job/\d+", page_param="offset")
+    assert len(sources.html(c)) == 14
+    assert asked == ["https://x.example/list/Werkstudent", "https://x.example/list/Werkstudent?offset=6",
+                     "https://x.example/list/Werkstudent?offset=12"]
+    asked.clear()   # a site that ignores the offset sends the first page again: stop
+    monkeypatch.setattr(sources, "get_text", lambda url: asked.append(url) or page("https://x.example/list"))
+    assert len(sources.html(c)) == 6
+
+
+def test_wp_job_manager_feed_names_employer_and_place():
+    xml = b"""<rss xmlns:job_listing="https://wpjobmanager.com"><channel><item><title>Werkstudent KI</title><link>https://x.example/1</link>
+      <job_listing:location><![CDATA[Stuttgart]]></job_listing:location><job_listing:company><![CDATA[Institut A]]></job_listing:company>
+      </item></channel></rss>"""
+    job = sources.rss_jobs(xml)[0]
+    assert (job.location, job.employer) == ("Stuttgart", "Institut A")
+
+
+def test_every_place_reaches_the_filter_and_the_alert_shortens_them(monkeypatch):
+    from jobwatcher import alert_text
+    names = ["Budapest", "Timisoara", "Vienna", "Munich"]
+    row = {"id": 7, "position": "Werkstudent", "jobPublicationURL": None, "applicationFormURL": "https://a.example/de/jobs/7/apply",
+           "jobOpening": {"locations": [{"name": n} for n in names]}}
+    monkeypatch.setattr(sources, "get_json", lambda url: [row])
+    job = sources.dvinci(company("dvinci", url="https://a.example"))[0]
+    assert job.location == "Budapest; Timisoara; Vienna; Munich" and job.url == "https://a.example/de/jobs/7"
+    assert alert_text.short_places("A; B; C; D; E; F; G") == "A; B; C; D; E (+2 more)"
+    assert alert_text.short_places("Berlin, Germany") == "Berlin, Germany"
+
+
+def test_deel_remote_jobs_say_so(monkeypatch):
+    item = {"id": "x1", "title": "Intern", "job": {"workArrangementEnum": "REMOTE", "jobLocations": [
+        {"location": {"name": "Madrid", "country": {"name": "Spain"}}}]}}
+    monkeypatch.setattr(sources, "get_text", lambda url: "")
+    monkeypatch.setattr(sources, "embedded_jobs", lambda *a, **k: [item])
+    assert sources.deel(company("deel", url="https://jobs.deel.com/a"))[0].location == "Madrid, Spain; Remote"

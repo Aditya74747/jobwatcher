@@ -83,3 +83,17 @@ def test_check_round_writes_market_log(tmp_path, monkeypatch):
     assert lines["Senior Developer"]["status"] == "not alerted: senior or lead role"
     assert [j.title for _, sent in rec.sent for j in sent] == ["Python Developer"]
     store.close()
+
+
+def test_no_homeoffice_is_not_remote_and_funding_is_no_salary():
+    def line(text):
+        return market.entry("student", "Acme", "html", Job("1", "Werkstudent Data", "", "Berlin", category=text), "new")
+    assert line("Kein Homeoffice möglich.")["remote"] == ""
+    assert line("Homeoffice möglich.")["remote"] == "remote"
+    assert line("We raised EUR 120.000.000 in funding")["salary"] == ""
+    assert line("EUR 55.000 bis 65.000 im Jahr")["salary"] == "eur 55.000 bis 65.000"
+    assert line("Du bekommst 1.200 € pro Monat")["salary"] == "1.200 € pro monat"
+    assert line("We pay €17.50 per hour")["salary"] == "€17.50 per hour"
+    for text in ("Remote work is not possible", "Remote work not available", "Remote isn't possible", "Homeoffice ist leider nicht möglich"):
+        assert line(text)["remote"] == "", text
+    assert line("Remote work is possible")["remote"] == "remote"

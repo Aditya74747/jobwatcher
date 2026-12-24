@@ -356,6 +356,11 @@ name = "Siemens"
 type = "html"
 url = "https://jobs.siemens.com/en_US/externaljobs/SearchJobs/{search}"
 link_pattern = "/externaljobs/JobDetail/\\d+$"
+# 6 jobs a page (52 for "Werkstudent" on 2026-12-24; only the first 6 were read until then)
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Internship", "Abschlussarbeit", "Masterarbeit", "Bachelorarbeit", "Thesis"]
+page_param = "folderOffset"
+max_pages = 10
+check_every_minutes = 60
 
 [[company]]
 name = "Bosch"
@@ -3447,6 +3452,9 @@ name = "TenneT"
 type = "html"
 url = "https://careers.tennet.eu/en_US/careers/SearchJobs/{search}"
 link_pattern = "/JobDetail\\?"
+page_param = "jobOffset"
+max_pages = 5
+check_every_minutes = 60
 
 [[company]]
 name = "Schwäbisch Hall"
@@ -3585,6 +3593,9 @@ name = "Rohde & Schwarz"
 type = "html"
 url = "https://jobs.rohde-schwarz.com/en_US/careers/SearchJobs/{search}"
 link_pattern = "/JobDetail/"
+page_param = "jobOffset"
+max_pages = 5
+check_every_minutes = 60
 
 [[company]]
 name = "Segeberger Kliniken GmbH"

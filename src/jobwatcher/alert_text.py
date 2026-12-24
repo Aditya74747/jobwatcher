@@ -118,6 +118,11 @@ def is_junior(title: str) -> bool:
     return bool(_find(FULLTIME_KINDS, fold(title)))
 
 
+def short_places(location: str, most: int = 5) -> str:
+    places = location.split("; ")
+    return "; ".join(places[:most]) + (f" (+{len(places) - most} more)" if len(places) > most else "")
+
+
 def describe(company: str, job: Job, openings: int = 1, now: datetime | None = None) -> tuple[str, str]:
     """(title, message) of the alert for one job."""
     now = now or datetime.now(timezone.utc)
@@ -145,7 +150,7 @@ def describe(company: str, job: Job, openings: int = 1, now: datetime | None = N
         lines.append(" · ".join(f"{e} {label}" for e, label in fields))
     where = []
     if job.location:
-        where.append(f"📍 {job.location}")
+        where.append(f"📍 {short_places(job.location)}")
     if _REMOTE.search(text + " " + fold(job.location)):
         where.append("🏠 remote/hybrid")
     age = _when(job.posted, now)

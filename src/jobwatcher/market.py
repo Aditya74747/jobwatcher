@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable
 
-from .config import fold
+from .config import _NOT_REMOTE, fold
 from .models import Job
 
 log = logging.getLogger(__name__)
@@ -120,7 +120,10 @@ _GERMAN_PLUS = re.compile(r"german[^.]{0,30}(plus|advantage|nice to have|benefic
 _ENGLISH = re.compile(r"(fluent|very good|good|excellent|business)[^.]{0,20}english|englisch\w*")
 _REMOTE = re.compile(r"(?<!\w)(remote|home ?office|mobiles? arbeit\w*|work from home|teletravail|anywhere)(?!\w)")
 _HYBRID = re.compile(r"(?<!\w)(hybrid\w*)(?!\w)")
-_SALARY = re.compile(r"(?:€|eur|chf)\s?\d{2,3}[.,']?\d{3}(?:\s?(?:-|–|bis|to)\s?(?:€|eur|chf)?\s?\d{2,3}[.,']?\d{3})?"
+# Pay per hour or month in either order; a longer number ("EUR 120.000.000 in funding") is no salary.
+_SALARY = re.compile(r"(?:€|eur)\s?\d[\d.,]*\s?(?:/|pro|per|an?)\s?(?:h|std|stunde|hour|monat|month)\b"
+                     r"|(?<![\d.,])\d[\d.,]*\s?(?:€|eur)\s?(?:brutto\s?)?(?:/|pro|per|im)\s?(?:monat|month)\b"
+                     r"|(?:€|eur|chf)\s?\d{2,3}[.,']?\d{3}(?![.,']?\d)(?:\s?(?:-|–|bis|to)\s?(?:€|eur|chf)?\s?\d{2,3}[.,']?\d{3})?"
                      r"|\d{2,3}[.,']?\d{3}\s?(?:-|–|bis|to)\s?\d{2,3}[.,']?\d{3}\s?(?:€|eur|chf)"
                      r"|\d{2,3}\s?k\s?(?:-|–|to)\s?\d{2,3}\s?k\s?(?:€|eur|chf)?|\d{1,3}(?:[.,]\d{1,2})?\s?(?:€|eur)\s?(?:/|pro|per)\s?(?:h|std|stunde|hour)")
 _STOP_DE = re.compile(r"(?<!\w)(und|wir|sie|die|der|das|mit|fur|ihre|deine|bei|eine?)(?!\w)")
@@ -167,7 +170,8 @@ def entry(watcher: str, company: str, source: str, job: Job, status: str, kind: 
     text = f"{job.title} {desc}"
     folded = fold(text)
     german = "required" if _GERMAN_REQUIRED.search(folded) else "plus" if _GERMAN_PLUS.search(folded) else ""
-    remote = "remote" if _REMOTE.search(fold(f"{job.title} {job.location}")) or _REMOTE.search(fold(desc)[:600]) \
+    where = [_NOT_REMOTE.sub(" ", fold(x)) for x in (f"{job.title} {job.location}", desc)]   # "kein Homeoffice"
+    remote = "remote" if _REMOTE.search(where[0]) or _REMOTE.search(where[1][:600]) \
         else "hybrid" if _HYBRID.search(folded) else ""
     salary = _SALARY.search(folded)
     return {

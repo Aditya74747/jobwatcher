@@ -311,7 +311,7 @@ def check_cost(company: Company) -> int:
     if t == "jibe":
         from .sources import JIBE_PAGES
         return int(o.get("max_pages") or JIBE_PAGES)
-    pages = int(o.get("max_pages") or 10) if t == "embedded" and o.get("page_param") else 1
+    pages = int(o.get("max_pages") or 10) if t in ("embedded", "html") and o.get("page_param") else 1
     return feeds * (terms if searched else 1) * pages
 
 

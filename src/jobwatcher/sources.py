@@ -34,6 +34,8 @@ def fetch_jobs(company: Company) -> list[Job]:
     return list(unique.values())
 
 
+# Readers give every place of a job: the filter must see a German one that comes fourth (2026-12-24).
+# The alert shortens the list (alert_text.short_places).
 def _join(*parts: object) -> str:
     return ", ".join(str(p).strip() for p in parts if p and str(p).strip())
 
@@ -469,7 +471,7 @@ def eightfold(c: Company) -> list[Job]:
                     id=str(j["id"]),
                     title=(j.get("name") or "").strip(),
                     url=base + (j.get("positionUrl") or f"/careers/job/{j['id']}"),
-                    location="; ".join(locs[:3]) + (f" (+{len(locs) - 3} more)" if len(locs) > 3 else ""),
+                    location="; ".join(locs),
                     posted=datetime.fromtimestamp(posted, tz=timezone.utc).isoformat()
                     if isinstance(posted, (int, float)) else "",
                 ))
@@ -565,14 +567,17 @@ def rss_jobs(xml: bytes) -> list[Job]:
             for el in item.iter():
                 if isinstance(el.tag, str) and el.tag.endswith("}location"):
                     part = {ch.tag.rsplit("}", 1)[-1]: (ch.text or "").strip() for ch in el}
-                    places.append(_join(part.get("city") or part.get("name"), part.get("country")))
-            location = "; ".join(dict.fromkeys(p for p in places[:3] if p))
+                    places.append(_join(part.get("city") or part.get("name"), part.get("country"))
+                                  or (el.text or "").strip())   # WP Job Manager: the place as plain text
+            location = "; ".join(dict.fromkeys(p for p in places if p))
             if text("remoteStatus") == "fully" and "remote" not in location.lower():
                 location = _join(location, "Remote")
         # The description (often the department, e.g. "Fachbereich Informatik") is the category,
         # which the field filter reads only when the title is generic ("Studentische Hilfskraft").
         about = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_lib.unescape(text("description")))).strip()
-        jobs.append(Job(id=guid, title=title, url=link, location=location, posted=text("pubDate"),
+        employer = next((el.text.strip() for el in item
+                         if isinstance(el.tag, str) and el.tag.endswith("}company") and el.text), "")
+        jobs.append(Job(id=guid, title=title, url=link, location=location, posted=text("pubDate"), employer=employer,
                         category=about[:400]))
     return jobs + atom_jobs(root)
 
@@ -668,7 +673,7 @@ def _first(obj: dict, keys: tuple[str, ...]) -> object:
 
 def _place(value: object) -> str:
     if isinstance(value, list):
-        return "; ".join(_place(v) for v in value[:3] if v)
+        return "; ".join(_place(v) for v in value if v)
     if isinstance(value, dict):
         country = value.get("country")
         return _join(value.get("city") or value.get("name") or value.get("label") or value.get("displayName"),
@@ -750,7 +755,7 @@ def agency_job(j: dict, term: str) -> Job | None:
         id=ref,
         title=str(j.get("stellenangebotsTitel") or j.get("titel") or "").strip(),
         url=f"https://www.arbeitsagentur.de/jobsuche/jobdetail/{ref}",
-        location="; ".join(dict.fromkeys(places[:3])),
+        location="; ".join(dict.fromkeys(places)),
         posted=str(j.get("datumErsteVeroeffentlichung") or j.get("aktuelleVeroeffentlichungsdatum") or ""),
         employer=str(j.get("firma") or j.get("arbeitgeber") or "").strip(),
         category=str(j.get("hauptberuf") or j.get("beruf") or ""),
@@ -880,13 +885,15 @@ def dvinci(c: Company) -> list[Job]:
         opening = j.get("jobOpening") or {}
         places = [_join(p.get("name"), (p.get("country") or {}).get("name"))
                   for p in opening.get("locations") or [] if isinstance(p, dict)]
-        if not j.get("id") or not j.get("jobPublicationURL"):
+        # A board can switch its job pages off: then only the form's address is given ("…/jobs/12/apply").
+        link = str(j.get("jobPublicationURL") or re.sub(r"/apply/?$", "", str(j.get("applicationFormURL") or "")))
+        if not j.get("id") or not link:
             continue
         jobs.append(Job(
             id=str(j["id"]),
             title=str(j.get("position") or j.get("pageTitle") or "").strip(),
-            url=str(j["jobPublicationURL"]),
-            location="; ".join(places[:3]) or str(opening.get("location") or ""),
+            url=link,
+            location="; ".join(places) or str(opening.get("location") or ""),
             posted=str(j.get("startDate") or ""),
         ))
     return jobs
@@ -949,7 +956,7 @@ def beesite(c: Company) -> list[Job]:
                 id=str(j.get("PositionID") or j.get("ID")),   # Mercedes posts one job under several IDs
                 title=str(j.get("PositionTitle") or "").strip(),
                 url=str(j["PositionURI"]),
-                location="; ".join(dict.fromkeys(p for p in places[:3] if p)),
+                location="; ".join(dict.fromkeys(p for p in places if p)),
                 posted=str(j.get("PublicationStartDate") or ""),
             ))
         if len(items) < size or (page + 1) * size >= int(result.get("SearchResultCountAll") or 0):
@@ -1148,8 +1155,17 @@ def html(c: Company) -> list[Job]:
     else:
         urls = [template]
     jobs: list[Job] = []
+    # A list in pages (Avature: always 6 jobs a page): `page_param` is the site's offset parameter.
+    param, size = c.options.get("page_param"), int(c.options.get("page_size") or 6)
     for url in urls:
-        jobs += html_links(url, get_text(url), pattern)
+        seen: set[str] = set()
+        for page in range(int(c.options.get("max_pages") or 10) if param else 1):
+            address = f"{url}{'&' if '?' in url else '?'}{param}={page * size}" if page else url
+            found = html_links(address, get_text(address), pattern)
+            jobs += [j for j in found if j.id not in seen]
+            if len(found) < size or seen.issuperset(j.id for j in found):   # the last page, or the same again
+                break
+            seen.update(j.id for j in found)
     # Some sites wrap a whole job card in its link: `title_end` cuts the title where the card's other
     # text starts (CHECK24: "<title> Teilen <unit> <city> Was Du mitbringst ..."). `location` names the
     # place of every job, for sites whose jobs are all in one country.
@@ -1250,6 +1266,8 @@ def deel(c: Company) -> list[Job]:
             place = ", ".join(x for x in (str(where.get("name") or ""), str(country or "")) if x)
             if place and place not in places:
                 places.append(place)
+        if str((j.get("job") or {}).get("workArrangementEnum") or "").upper() == "REMOTE":
+            places.append("Remote")
         jobs.append(Job(id=str(j["id"]), title=str(j.get("title") or "").strip(),
                         url=f"{base}/job-details/{j['id']}/overview", location="; ".join(places),
                         posted=str(j.get("createdAt") or "")))
