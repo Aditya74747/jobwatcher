@@ -139,13 +139,23 @@ def is_due(company: Company, cfg: Config, last_checked: float | None, now: float
 # Generic titles ("Werkstudent (m/w/d)") name no field; their pages are read for the description,
 # at most this many per run so a big new batch cannot cost hundreds of requests.
 DESCRIPTION_PAGES_PER_RUN = 30
+# A new job that can only be judged by its own page is judged again on the next checks when that page
+# could not be read (timeout, 5xx, a pause, the limit above); it used to be saved as seen and lost.
+PAGE_TRIES = 5
 
 
-def _with_description(job: Job) -> Job:
+def _unreadable(error: Exception, job: Job, unread: set[str] | None) -> None:
+    """Note a page worth another try; one that is gone (HTTP 404/410) is not."""
+    if unread is not None and not re.match(r"HTTP (404|410)\b", str(error)):
+        unread.add(job.id)
+
+
+def _with_description(job: Job, unread: set[str] | None = None) -> Job:
     """The job with its page's description as its category (so the field check can read it)."""
     try:
         text = page_description(job.url)
-    except Exception:  # noqa: BLE001 - a page that cannot be read leaves the job as it was
+    except Exception as error:  # noqa: BLE001 - a page that cannot be read leaves the job as it was
+        _unreadable(error, job, unread)
         return job
     return replace(job, category=text) if text else job
 
@@ -157,10 +167,11 @@ PAGE_DETAIL_TYPES = {"workday", "successfactors"}
 PAGEWATCH_MAX_NEW = 10   # more new text blocks on one watched page at once means the page was redesigned
 
 
-def _with_page_details(job: Job) -> Job:
+def _with_page_details(job: Job, unread: set[str] | None = None) -> Job:
     try:
         found = page_posting(job.url)
-    except Exception:  # noqa: BLE001 - keep the job as the list gave it when its page cannot be read
+    except Exception as error:  # noqa: BLE001 - keep the job as the list gave it when its page cannot be read
+        _unreadable(error, job, unread)
         return job
     return replace(job, title=found.get("title") or job.title, location=found.get("location") or job.location,
                    posted=found.get("posted") or job.posted)
@@ -451,27 +462,32 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             raise _TooLate()
         return fetch_jobs(c)
 
-    def judge(company: Company, new: list[Job], filters: Filters, fulltime: bool) -> None:
-        """Alert the new jobs that pass one search's filters (student, or full-time)."""
+    def judge(company: Company, new: list[Job], filters: Filters, fulltime: bool) -> tuple[set[str], set[str]]:
+        """Alert the new jobs that pass one search's filters (student, or full-time). Returns the ids of
+        the jobs whose page could not be read, and of those that passed the filters all the same."""
         listed = new
+        unread: set[str] = set()
         if company.type in PAGE_DETAIL_TYPES:
             # The link gives only a rough title and place, so every new job that may match is judged
             # by its own page, not only those that pass the filters already.
-            new = [_with_page_details(j) for j in listed if filters.student_candidate(j)]
+            new = [_with_page_details(j, unread) for j in listed if filters.student_candidate(j)]
             for j in new:
                 store.refine(company.name, j)
         matching = [j for j in new if filters.matches(j) and not is_old_posting(company, j)]
         for j in new:
-            if (pages_left[0] > 0 and j.url and filters.needs_description(j)
-                    and not is_old_posting(company, j)):
+            if j.url and filters.needs_description(j) and not is_old_posting(company, j):
+                if pages_left[0] <= 0:
+                    unread.add(j.id)
+                    continue
                 pages_left[0] -= 1
-                described = _with_description(j)
+                described = _with_description(j, unread)
                 if filters.matches(described):
                     log.info("Field found in the description: %s | %s", company.name, j.title)
                     matching.append(described)
         matching = [j for j in (_with_page_location(j) for j in matching)
                     if filters.location_ok(j.location) and filters.abroad_ok(j)]
         new_ids = {j.id for j in listed}
+        passed = {j.id for j in matching}
         fresh = []
         for j in matching:
             many = company.type in MANY_EMPLOYERS or company.options.get("many_employers")
@@ -531,6 +547,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             send_all(fulltime_notifiers if fulltime else notifiers, shown, matching)
         if skipped:
             log.debug("%s: %d new job(s) did not match your filters", company.name, skipped)
+        return unread, passed
 
     with ThreadPoolExecutor(max_workers=min(cfg.max_parallel, len(companies))) as pool:
         futures = {pool.submit(fetch_in_time, c): c for c in companies}
@@ -591,8 +608,15 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                         log.info("%s: %d new blocks on %s at once (page changed?), saved without alerts",
                                  company.name, count, url)
                 new = [j for j in new if per_page[j.url] <= PAGEWATCH_MAX_NEW]
+            unread, passed = set(), set()
             for fulltime, filters in company.judges():
-                judge(company, [replace(j, fulltime=True) for j in new] if fulltime else new, filters, fulltime)
+                missing, ok = judge(company, [replace(j, fulltime=True) for j in new] if fulltime else new, filters, fulltime)
+                unread |= missing
+                passed |= ok
+            # Never a job that passed one of the searches: it would be alerted twice.
+            again = store.judge_again(company.name, unread - passed, PAGE_TRIES)
+            if again:
+                log.info("%s: the page of %d new job(s) could not be read; judged again next time", company.name, again)
             if not new:
                 log.debug("%s: no new jobs (%d listed)", company.name, len(jobs))
     return result

@@ -97,3 +97,45 @@ def test_no_homeoffice_is_not_remote_and_funding_is_no_salary():
     for text in ("Remote work is not possible", "Remote work not available", "Remote isn't possible", "Homeoffice ist leider nicht möglich"):
         assert line(text)["remote"] == "", text
     assert line("Remote work is possible")["remote"] == "remote"
+
+
+def test_job_whose_page_cannot_be_read_is_judged_again(tmp_path, monkeypatch):
+    from jobwatcher.config import load
+    from jobwatcher.http import FetchError
+    from jobwatcher.store import Store
+    from jobwatcher.watcher import PAGE_TRIES, check_once
+    from test_jobwatcher import Recorder, write_config
+
+    cfg = load(write_config(tmp_path))
+    c = cfg.companies[0]
+    c.type, c.options = "greenhouse", {"company": "acme"}
+    c.filters = Filters(include=["werkstudent*"], field=["python"], only_field=True)
+    jobs, error, asked = [], ["HTTP 503 from https://a"], []
+
+    def page(url):
+        asked.append(url)
+        if error[0]:
+            raise FetchError(error[0])
+        return "Python"
+
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda co: list(jobs))
+    monkeypatch.setattr("jobwatcher.watcher.page_description", page)
+    store, rec = Store(cfg.database), Recorder()
+
+    def titles():
+        return [j.id for _, sent in rec.sent for j in sent]
+    check_once(cfg, store, [rec])
+    jobs.append(Job("1", "Werkstudent (m/w/d)", "https://a/1", "Berlin"))
+    check_once(cfg, store, [rec])
+    assert titles() == []
+    error[0] = ""
+    for _ in range(3):
+        check_once(cfg, store, [rec])
+    assert titles() == ["1"]                                    # second try worked; alerted once only
+    for job_id, error[0], tries in (("2", "HTTP 404 from https://a", 1), ("3", "Timed out", PAGE_TRIES)):
+        asked.clear()
+        jobs.append(Job(job_id, "Werkstudent (m/w/d)", f"https://a/{job_id}", "Berlin"))
+        for _ in range(PAGE_TRIES + 3):
+            check_once(cfg, store, [rec])
+        assert len(asked) == tries
+    store.close()

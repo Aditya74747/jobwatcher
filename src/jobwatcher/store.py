@@ -35,6 +35,12 @@ CREATE TABLE IF NOT EXISTS useful (
     name        TEXT PRIMARY KEY,
     last_match  TEXT NOT NULL      -- last time this company listed a job that passed its filters
 );
+CREATE TABLE IF NOT EXISTS unread (
+    company  TEXT NOT NULL,        -- new jobs whose own page could not be read yet, and how often it was tried
+    job_id   TEXT NOT NULL,
+    tries    INTEGER NOT NULL,
+    PRIMARY KEY (company, job_id)
+);
 CREATE TABLE IF NOT EXISTS backoff (
     name      TEXT PRIMARY KEY,
     failures  INTEGER NOT NULL,
@@ -124,6 +130,22 @@ class Store:
                 if cur.rowcount:
                     new.append(job)
         return new
+
+    def judge_again(self, company: str, job_ids: set[str], most: int) -> int:
+        """Forget these new jobs, so the next check judges them again: they need their own page to be
+        judged and it could not be read. After `most` tries a job stays as it is. Returns how many."""
+        again = 0
+        with self.db:
+            for job_id in job_ids:
+                row = self.db.execute("SELECT tries FROM unread WHERE company = ? AND job_id = ?", (company, job_id)).fetchone()
+                tries = (row[0] if row else 0) + 1
+                if tries >= most:
+                    self.db.execute("DELETE FROM unread WHERE company = ? AND job_id = ?", (company, job_id))
+                    continue
+                self.db.execute("INSERT OR REPLACE INTO unread (company, job_id, tries) VALUES (?, ?, ?)", (company, job_id, tries))
+                self.db.execute("DELETE FROM jobs WHERE company = ? AND job_id = ?", (company, job_id))
+                again += 1
+        return again
 
     def refine(self, company: str, job: Job) -> None:
         """Replace a title and place taken from a link by the exact ones of the job's own page, so

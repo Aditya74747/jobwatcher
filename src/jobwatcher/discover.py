@@ -12,7 +12,7 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
-from .config import Company, Filters
+from .config import _FOLD, Company, Filters
 from .models import Job
 from .sources import fetch_jobs
 
@@ -32,7 +32,7 @@ PLATFORMS = {
 
 # "GmbH & Co. KG" goes as a whole, before & becomes "and"; otherwise "Boge GmbH & Co. KG" gives "boge-and".
 _LEGAL_PAIR = r"\b(gmbh|ag|se|ug|mbh)?\s*(&|\+|und|u\.)\s*co\b\.?(\s*(kgaa|kg|ohg)\b)?|\(haftungsbeschr\w*\)|\be\.\s?[vg]\."
-_LEGAL = r"\b(gmbh|ggmbh|mbh|ag|se|ug|ohg|kgaa|kg|co|inc|ltd|group|gruppe|holding|deutschland|germany)\b"
+_LEGAL = r"\b(gmbh|ggmbh|mbh|ag|se|ug|ohg|kgaa|kg|co(?!-)|inc|ltd|group|gruppe|holding|deutschland|germany)\b"
 
 
 @dataclass
@@ -55,8 +55,14 @@ def _teamtailor_feed(slug: str) -> str:
 
 
 def slugs(name: str, platform: str) -> list[str]:
-    """Likely board names for a company on a platform."""
-    plain = unicodedata.normalize("NFKD", re.sub(_LEGAL_PAIR, " ", name, flags=re.I).replace("ß", "ss").replace("&", " and "))
+    """Likely board names for a company on a platform; "Müller" is tried as "muller" and "mueller"."""
+    name = unicodedata.normalize("NFC", name)
+    if re.search("[äöüÄÖÜ]", name):
+        short = name.translate(str.maketrans("äöüÄÖÜ", "aouAOU"))
+        long = name.translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"}))
+        return list(dict.fromkeys(slugs(short, platform) + slugs(long, platform)))
+    # Letters such as "Ø" and "Ł" have no base letter in Unicode and used to vanish ("rsted").
+    plain = unicodedata.normalize("NFKD", re.sub(_LEGAL_PAIR, " ", name, flags=re.I).replace("ß", "ss").replace("&", " and ").translate(_FOLD))
     plain = "".join(ch for ch in plain if not unicodedata.combining(ch))
     words = re.sub(_LEGAL, " ", plain, flags=re.I).split()
     words = [re.sub(r"[^A-Za-z0-9]", "", w) for w in words]

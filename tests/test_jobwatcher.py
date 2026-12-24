@@ -940,7 +940,10 @@ def test_run_summary_lists_new_jobs_and_errors():
 
 def test_discover_slugs():
     from jobwatcher.discover import slugs
-    assert slugs("Würth Elektronik GmbH", "greenhouse") == ["wurthelektronik", "wurth-elektronik"]
+    assert slugs("Würth Elektronik GmbH", "greenhouse") == [
+        "wurthelektronik", "wurth-elektronik", "wuerthelektronik", "wuerth-elektronik"]
+    assert slugs("Ørsted", "greenhouse") == ["orsted"]                          # was "rsted"
+    assert slugs("Co-op Group", "greenhouse") == ["coop"]                       # was "op", another company
     assert slugs("Rohde & Schwarz", "lever") == ["rohdeandschwarz", "rohde-and-schwarz"]
     assert slugs("Deutsche Börse", "smartrecruiters")[0] == "DeutscheBorse"
     assert slugs("Trade Republic", "personio") == ["traderepublic", "trade-republic", "trade-republic-gmbh"]
