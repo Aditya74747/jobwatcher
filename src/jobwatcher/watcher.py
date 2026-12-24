@@ -47,6 +47,7 @@ class CheckResult:
     retired: list[str] = field(default_factory=list)       # not checked any more (see `group`)
     deferred: list[str] = field(default_factory=list)      # due, but over their site's time budget: next round
     duplicates: dict[str, list[tuple[Job, str]]] = field(default_factory=dict)  # (job, company that listed it first)
+    unsent: int = 0                                        # alerts still to be sent (tried again next round)
 
 
 class Backoff:
@@ -379,12 +380,35 @@ def company_groups(companies: list[Company], store: Store, retire: bool = True) 
     return groups if retire else {n: "quiet" if g == "retired" else g for n, g in groups.items()}
 
 
+UNSENT_DAYS = 3   # an alert that could not be sent for this long is given up
+
+
+def send_unsent(store: Store, notifiers: list[Notifier], fulltime_notifiers: list[Notifier]) -> None:
+    """Send what an earlier round could not. The jobs are saved as seen, so nothing else would ever
+    alert them. Full-time jobs go only to the full-time channel, never to the student one."""
+    waiting: dict[tuple[str, str, bool], list[Job]] = {}
+    for channel, company, job, since in store.unsent():
+        if datetime.now(timezone.utc) - _date(since) > timedelta(days=UNSENT_DAYS):
+            log.error("Alert given up after %d days: %s | %s", UNSENT_DAYS, company, job.title)
+            store.drop_unsent(channel, company, job)
+        else:
+            waiting.setdefault((channel, company, job.fulltime), []).append(job)
+    for (channel, company, fulltime), jobs in waiting.items():
+        targets = [n for n in (fulltime_notifiers if fulltime else notifiers) if n.name == channel]
+        if targets:
+            left = [j for _, j in send_all(targets, company, jobs)]
+            for j in jobs:
+                if j not in left:
+                    store.drop_unsent(channel, company, j)
+
+
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                backoff: Backoff | None = None, force_all: bool = False,
                fulltime_notifiers: list[Notifier] | None = None) -> CheckResult:
     """`notifiers` get the student jobs, `fulltime_notifiers` the full-time ones (fulltime.toml)."""
     result = CheckResult(fulltime_note=cfg.fulltime_problem)
     http.set_min_gap(cfg.request_gap_seconds)
+    send_unsent(store, notifiers, fulltime_notifiers or [])
     searches = cfg.fulltime.searches if cfg.fulltime else []
     companies = [c for c in cfg.companies + searches if c.enabled]
     if not companies:
@@ -544,7 +568,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             (result.fulltime if fulltime else result.alerted)[shown] = matching
             for j in matching:
                 log.info("%s  %s | %s | %s | %s", "NEW FULL-TIME" if fulltime else "NEW", shown, j.title, j.location or "-", j.url)
-            send_all(fulltime_notifiers if fulltime else notifiers, shown, matching)
+            store.keep_unsent(shown, send_all(fulltime_notifiers if fulltime else notifiers, shown, matching))
         if skipped:
             log.debug("%s: %d new job(s) did not match your filters", company.name, skipped)
         return unread, passed

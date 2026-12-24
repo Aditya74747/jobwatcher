@@ -167,6 +167,8 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         lines.append(f"- New full-time jobs (own alert channel): **{sum(len(v) for v in fulltime.values())}**")
     if getattr(result, "fulltime_note", ""):
         lines.append(f"- **{result.fulltime_note}**")
+    if getattr(result, "unsent", 0):
+        lines.append(f"- **{result.unsent} alert(s) could not be sent; the next round sends them again**")
     if interval_note:
         lines.append(f"- {interval_note}")
     groups = getattr(result, "groups", None)

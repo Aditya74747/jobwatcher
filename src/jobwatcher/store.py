@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -34,6 +36,13 @@ CREATE TABLE IF NOT EXISTS checked (
 CREATE TABLE IF NOT EXISTS useful (
     name        TEXT PRIMARY KEY,
     last_match  TEXT NOT NULL      -- last time this company listed a job that passed its filters
+);
+CREATE TABLE IF NOT EXISTS unsent (
+    channel  TEXT NOT NULL,        -- alerts that could not be sent; tried again every round
+    company  TEXT NOT NULL,
+    job      TEXT NOT NULL,        -- the whole job as JSON
+    since    TEXT NOT NULL,
+    PRIMARY KEY (channel, company, job)
 );
 CREATE TABLE IF NOT EXISTS unread (
     company  TEXT NOT NULL,        -- new jobs whose own page could not be read yet, and how often it was tried
@@ -130,6 +139,22 @@ class Store:
                 if cur.rowcount:
                     new.append(job)
         return new
+
+    def keep_unsent(self, company: str, unsent: list[tuple[str, Job]]) -> None:
+        with self.db:
+            for channel, job in unsent:
+                self.db.execute("INSERT OR IGNORE INTO unsent (channel, company, job, since) VALUES (?, ?, ?, ?)",
+                                (channel, company, json.dumps(asdict(job), sort_keys=True), _now()))
+
+    def unsent(self) -> list[tuple[str, str, Job, str]]:
+        """(channel, company, job, since) of every alert still to be sent, oldest first."""
+        rows = self.db.execute("SELECT channel, company, job, since FROM unsent ORDER BY since, rowid").fetchall()
+        return [(channel, company, Job(**json.loads(job)), since) for channel, company, job, since in rows]
+
+    def drop_unsent(self, channel: str, company: str, job: Job) -> None:
+        with self.db:
+            self.db.execute("DELETE FROM unsent WHERE channel = ? AND company = ? AND job = ?",
+                            (channel, company, json.dumps(asdict(job), sort_keys=True)))
 
     def judge_again(self, company: str, job_ids: set[str], most: int) -> int:
         """Forget these new jobs, so the next check judges them again: they need their own page to be

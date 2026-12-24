@@ -484,6 +484,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     fulltime = notify.build(cfg.fulltime.notify) if cfg.fulltime else []
     try:
         result = check_once(cfg, store, notifiers, Backoff(store), force_all=args.all, fulltime_notifiers=fulltime)
+        result.unsent = len(store.unsent())
     finally:
         store.close()
     total = sum(len(v) for found in (result.alerted, result.fulltime) for v in found.values())

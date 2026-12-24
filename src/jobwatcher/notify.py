@@ -31,6 +31,14 @@ def _line(job: Job) -> str:
     return f"{text} ({job.location})" if job.location else text
 
 
+class NotSent(Exception):
+    """Some of the jobs could not be sent; the others were."""
+
+    def __init__(self, jobs: list[Job], reason: Exception) -> None:
+        super().__init__(str(reason))
+        self.jobs = jobs
+
+
 class Notifier:
     name = "notifier"
 
@@ -51,13 +59,25 @@ class PushStyle(Notifier):
         for job in jobs:
             groups.setdefault((job.title.strip().casefold(), job.location.strip().casefold()), []).append(job)
         ordered = list(groups.values())
+        failed: list[Job] = []
+        reason: Exception | None = None
         for same in ordered[:MAX_SEPARATE]:
             job = same[0]
             title, message = describe(company, job, openings=len(same))
-            self.push(title, message, job.url)
+            try:
+                self.push(title, message, job.url)
+            except Exception as e:  # noqa: BLE001 - the next job may still get through
+                failed += same
+                reason = e
         rest = ordered[MAX_SEPARATE:]
         if rest:
-            self.push_list(f"{sum(len(g) for g in rest)} more new jobs at {company}", [g[0] for g in rest])
+            try:
+                self.push_list(f"{sum(len(g) for g in rest)} more new jobs at {company}", [g[0] for g in rest])
+            except Exception as e:  # noqa: BLE001
+                failed += [j for g in rest for j in g]
+                reason = e
+        if reason:
+            raise NotSent(failed, reason)
 
     def push(self, title: str, message: str, url: str) -> None:
         raise NotImplementedError
@@ -253,10 +273,14 @@ def build(notify_cfg: dict[str, dict[str, Any]]) -> list[Notifier]:
     return notifiers
 
 
-def send_all(notifiers: list[Notifier], company: str, jobs: list[Job]) -> None:
-    """Send to every channel; one failing channel does not stop the others."""
+def send_all(notifiers: list[Notifier], company: str, jobs: list[Job]) -> list[tuple[str, Job]]:
+    """Send to every channel; one failing channel does not stop the others.
+    Returns what could not be sent, as (channel, job), so it can be sent again later."""
+    unsent: list[tuple[str, Job]] = []
     for n in notifiers:
         try:
             n.send(company, jobs)
         except Exception as e:  # noqa: BLE001 - report and carry on
             log.error("Could not send %s alert: %s", n.name, e)
+            unsent += [(n.name, j) for j in (e.jobs if isinstance(e, NotSent) else jobs)]
+    return unsent

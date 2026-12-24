@@ -192,3 +192,51 @@ def test_every_setting_in_the_config_is_known():
         for block in [data.get("settings", {}), *data.get("company", []), *data.get("override", {}).values()]:
             unknown |= {f"{name}: {key}" for key in block if f'"{key}"' not in code and f"'{key}'" not in code}
     assert not unknown
+
+
+def test_an_alert_that_fails_is_sent_again_once(tmp_path, monkeypatch):
+    from dataclasses import replace
+    from jobwatcher.config import load
+    from jobwatcher.notify import PushStyle
+    from jobwatcher.store import Store
+    from jobwatcher.watcher import check_once
+    from test_jobwatcher import write_config
+
+    class Phone(PushStyle):
+        name = "ntfy"
+
+        def __init__(self):
+            self.down, self.got = set(), []
+
+        def push(self, title, message, url):
+            if url in self.down:
+                raise RuntimeError("HTTP 429")
+            self.got.append(url)
+
+    cfg = load(write_config(tmp_path))
+    c = cfg.companies[0]
+    c.type, c.options = "greenhouse", {"company": "acme"}
+    c.filters = Filters(include=["werkstudent*"])
+    jobs = []
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda co: list(jobs))
+    store, phone, other = Store(cfg.database), Phone(), Phone()
+    check_once(cfg, store, [phone], fulltime_notifiers=[other])
+    jobs += [Job("1", "Werkstudent A", "https://a/1", "Berlin"), Job("2", "Werkstudent B", "https://a/2", "Berlin")]
+    phone.down = {"https://a/1"}
+    check_once(cfg, store, [phone], fulltime_notifiers=[other])
+    assert phone.got == ["https://a/2"] and len(store.unsent()) == 1       # the other job still got through
+    check_once(cfg, store, [phone], fulltime_notifiers=[other])
+    assert len(store.unsent()) == 1                                       # still down: kept
+    phone.down = set()
+    for _ in range(3):
+        check_once(cfg, store, [phone], fulltime_notifiers=[other])
+    assert phone.got == ["https://a/2", "https://a/1"] and not store.unsent() and not other.got
+
+    full = replace(jobs[0], fulltime=True)
+    store.keep_unsent("Acme", [("ntfy", full)])
+    check_once(cfg, store, [phone])                                       # no full-time channel: never the student one
+    assert len(phone.got) == 2 and len(store.unsent()) == 1
+    store.db.execute("UPDATE unsent SET since = '2026-01-01T00:00:00+00:00'")
+    check_once(cfg, store, [phone], fulltime_notifiers=[other])
+    assert not store.unsent() and not other.got                           # too old: given up
+    store.close()
