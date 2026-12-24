@@ -322,6 +322,89 @@ def workday(c: Company) -> list[Job]:
     return jobs
 
 
+# --- SuccessFactors career sites (SAP): the sitemap ---------------------------
+
+_SF_JOB = re.compile(r"/job/([^/]+)/(\d+)/?$")
+_US_STATES = set("AL AK AZ AR CA CO CT FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH "
+                 "OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split())
+
+
+def _sf_words(slug: str) -> list[str]:
+    # The links write a dot as "_" ("Industrie 4_0") and a job without a place as "DefaultSFJobLocation".
+    text = html_lib.unescape(unquote(slug)).replace("_", ".")
+    return [w for w in re.split(r"[-\s]+", text) if w and w != "DefaultSFJobLocation"]
+
+
+def _sf_tail(words: list[str]) -> tuple[list[str], str]:
+    """The link's words without the state and postcode at the end, and the place these name:
+    "Elgin Sales Engineer Intern IL 60123" -> "IL" is in the USA, "NW 32339" in Germany."""
+    rest = words[:-1] if len(words) > 2 and re.fullmatch(r"\d{4,6}", words[-1]) else words
+    state = rest[-1] if len(rest) > 2 else ""
+    if state in _GERMAN_STATES:
+        return rest[:-1], "Germany"
+    if state in _US_STATES and len(words[-1]) == 5 and rest is not words:
+        return rest[:-1], "USA"
+    return rest, ""
+
+
+def successfactors(c: Company) -> list[Job]:
+    """An SAP SuccessFactors career site, read from its sitemap: every open job in one request, as
+    /job/<place>-<title>-<state>-<postcode>/<id>/. Its feed and job API lie under /services/, which the
+    sites' robots.txt disallows, and cost one request per search word. The sitemap is live (its
+    `lastmod` dates are not). A new job that may match gets its own page opened once for the exact
+    title, place and date (watcher.PAGE_DETAIL_TYPES). `path` keeps one brand of a shared site ("/HPI/")."""
+    base = c.require("url").rstrip("/")
+    path = str(c.options.get("path") or "/")
+    texts = [get_text(f"{base}/sitemap.xml")]
+    if "<sitemapindex" in texts[0]:
+        texts = [get_text(html_lib.unescape(u)) for u in re.findall(r"<loc>\s*([^<\s]+)", texts[0])[:5]]
+    if not any("<urlset" in t for t in texts):
+        raise FetchError(f"No sitemap at {base}/sitemap.xml")
+    jobs: dict[str, Job] = {}
+    for loc in (u for t in texts for u in re.findall(r"<loc>\s*([^<\s]+)", t)):
+        url = html_lib.unescape(loc)
+        m = _SF_JOB.search(urlparse(url).path)
+        if not m or not urlparse(url).path.startswith(path):
+            continue
+        words, country = _sf_tail(_sf_words(m[1]))
+        # Where the place ends and the title begins isn't marked, so the title keeps the place here.
+        jobs.setdefault(m[2], Job(id=m[2], title=" ".join(words), url=url, location=country))
+    return list(jobs.values())
+
+
+def _sf_posting(url: str, page: str) -> dict:
+    """Title, place and date on a SuccessFactors job page. Newer sites state no place in the page's
+    data; there it is what the link says besides the title."""
+    m = _SF_JOB.search(urlparse(url).path)
+    title = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]*)"', page)
+    if not m or not title or not title[1].strip():
+        return {}
+    title = html_lib.unescape(title[1]).strip()
+    data = dict(re.findall(r'<meta itemprop="(streetAddress|addressLocality|addressRegion|addressCountry|datePosted)" content="([^"]*)"',
+                           page))
+    place = _join(data.get("addressLocality"), data.get("addressRegion"), data.get("addressCountry")) \
+        or data.get("streetAddress") or ""
+    if place:
+        parts = [p for p in re.split(r"\s*,\s*", html_lib.unescape(place)) if p and not re.fullmatch(r"[\d -]+", p)]
+        if parts:   # "Koblenz, RP, DE" -> "Koblenz, RP, Germany"
+            parts[-1] = _COUNTRY_CODES.get(parts[-1], parts[-1])
+        place = ", ".join(parts)
+    else:
+        words, country = _sf_tail(_sf_words(m[1]))
+        def key(w: str) -> str:
+            return re.sub(r"\W", "", w).lower()
+        known = [k for k in (key(w) for w in re.split(r"[-\s]+", title)) if k]
+        slug = [key(w) for w in words]
+        start = next((i for i in range(1, len(slug)) if known and slug[i] == known[0] and slug[i + 1:i + 2] == known[1:2]), 0)
+        place = _join(" ".join(words[:start]), country)
+    posted = ""
+    try:   # "Tue Dec 15 02:00:00 UTC 2026": the hour is a nightly batch's, so only the day counts
+        posted = datetime.strptime(data.get("datePosted", ""), "%a %b %d %H:%M:%S UTC %Y").strftime("%Y-%m-%d")
+    except ValueError:
+        pass
+    return {"title": title, "location": place, "posted": posted}
+
+
 def page_posting(url: str) -> dict:
     """The schema.org JobPosting on a job's own page: {"title", "location", "posted"} (empty if none)."""
     page = get_text(url, headers=_HTML)
@@ -335,7 +418,7 @@ def page_posting(url: str) -> dict:
                 return {"title": html_lib.unescape(str(item.get("title") or "")).strip(),
                         "location": posting_location(item),
                         "posted": str(item.get("datePosted") or "")}
-    return {}
+    return _sf_posting(url, page)
 
 
 # --- Eightfold (Infineon, Deutsche Telekom, Vodafone, ...) ------------------
@@ -1423,6 +1506,7 @@ READERS = {
     "pagewatch": pagewatch,
     "bsh": bsh,
     "deutschebahn": deutschebahn,
+    "successfactors": successfactors,
     "oracle": oracle,
     "dynatrace": dynatrace,
     "greenhouse": greenhouse,

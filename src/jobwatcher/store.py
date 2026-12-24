@@ -123,6 +123,13 @@ class Store:
                     new.append(job)
         return new
 
+    def refine(self, company: str, job: Job) -> None:
+        """Replace a title and place taken from a link by the exact ones of the job's own page, so
+        reposts and other sites' copies of the job are recognised by them."""
+        with self.db:
+            self.db.execute("UPDATE jobs SET title = ?, location = ? WHERE company = ? AND job_id = ?",
+                            (job.title, job.location, company, job.id))
+
     def seen_elsewhere(self, company: str, job: Job) -> str | None:
         """Another watched company that already listed this very job (same id and title), if any.
         Two entries can read the same board (SAP's own site and its SmartRecruiters board), and group

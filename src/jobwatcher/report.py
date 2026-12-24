@@ -270,6 +270,8 @@ def careers_link(company: Company) -> str:
         return "https://" + re.sub(r"^https?://", "", url).split("/")[0]
     if t == "softgarden" and ".softgarden.io" in url:
         return f"{url.rstrip('/')}/de/vacancies"
+    if t == "successfactors":
+        return url.rstrip("/") + str(o.get("path") or "/") + "search/?q=Werkstudent"
     if t == "rss" and "/services/rss/" in url:   # the feed's own search page
         return url.split("/services/rss/")[0] + "/search/?q=Werkstudent"
     return url.replace("{search}", "Werkstudent")

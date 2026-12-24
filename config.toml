@@ -31,7 +31,7 @@ max_parallel = 24
 # stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
 # Workday refuses GitHub's shared servers ("too many requests") almost every time, so it is
 # only tried every 4 hours: one request per attempt, and alerts still come if it gets through.
-check_every_minutes = { workday = 120, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30 }
+check_every_minutes = { workday = 120, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30, successfactors = 30 }
 
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the
@@ -391,9 +391,8 @@ url = "https://jobs.pwc.de/de/en"
 
 [[company]]
 name = "Fraunhofer"
-type = "html"
-url = "https://jobs.fraunhofer.de/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+/?$"
+type = "successfactors"
+url = "https://jobs.fraunhofer.de"
 
 [[company]]
 name = "Deutsche Bank"
@@ -419,9 +418,8 @@ url = "https://steeleurope.wd3.myworkdayjobs.com/Job_Board"
 
 [[company]]
 name = "Rewe Group"
-type = "html"
-url = "https://karriere.rewe-group.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+/?$"
+type = "successfactors"
+url = "https://karriere.rewe-group.com"
 
 [[company]]
 name = "Allianz"
@@ -954,9 +952,8 @@ board = "adyen"
 
 [[company]]
 name = "DZ Bank"
-type = "html"
-url = "https://jobs.dzbank.de/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+"
+type = "successfactors"
+url = "https://jobs.dzbank.de"
 
 [[company]]
 name = "Aumovio"
@@ -970,9 +967,8 @@ board = "bitpanda"
 
 [[company]]
 name = "Munich Re"
-type = "html"
-url = "https://careerstore.munichre.com/search/?q={search}&locationsearch=Germany&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+"
+type = "successfactors"
+url = "https://careerstore.munichre.com"
 
 [[company]]
 name = "Mollie"
@@ -1142,9 +1138,8 @@ board = "housinganywhere"
 
 [[company]]
 name = "Hannover Re"
-type = "html"
-url = "https://jobs.hannover-re.com/search/?q={search}&locationsearch=Germany&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+"
+type = "successfactors"
+url = "https://jobs.hannover-re.com"
 
 [[company]]
 name = "Ratepay"
@@ -1238,9 +1233,9 @@ board = "1password"
 
 [[company]]
 name = "EY Germany"
-type = "html"
-url = "https://careers.ey.com/ey/search/?q={search}&locationsearch=Germany&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/ey/job/[^/]+/\\d+"
+type = "successfactors"
+url = "https://careers.ey.com"
+path = "/ey/"
 
 [[company]]
 name = "AppLovin"
@@ -1400,23 +1395,19 @@ url = "https://careers.hugoboss.com/global/en"
 
 [[company]]
 name = "MediaMarktSaturn"
-type = "html"
-url = "https://careers.mediamarktsaturn.com/MediaMarktSaturn/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/MediaMarktSaturn/job/[^/]+/\\d+"
-search = "Werkstudent"
+type = "successfactors"
+url = "https://careers.mediamarktsaturn.com"
+path = "/MediaMarktSaturn/"
 
 [[company]]
 name = "ProSiebenSat.1"
-type = "html"
-url = "https://jobs.prosiebensat1.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+"
-search = "Werkstudent"
+type = "successfactors"
+url = "https://jobs.prosiebensat1.com"
 
 [[company]]
 name = "Aldi Süd"
-type = "html"
-url = "https://jobs.aldi-sued.de/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+"
+type = "successfactors"
+url = "https://jobs.aldi-sued.de"
 
 [[company]]
 name = "Zalando"
@@ -1427,18 +1418,18 @@ search = "Werkstudent"
 
 [[company]]
 name = "KPMG Germany"
-type = "rss"
-url = "https://jobs.kpmg.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.kpmg.de"
 
 [[company]]
 name = "Telefonica Germany"
-type = "rss"
-url = "https://jobs.telefonica.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.telefonica.com"
 
 [[company]]
 name = "Douglas"
-type = "rss"
-url = "https://jobs.douglas.group/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.douglas.group"
 
 [[company]]
 name = "JetBrains"
@@ -1447,18 +1438,18 @@ board = "jetbrains"
 
 [[company]]
 name = "ZF"
-type = "rss"
-url = "https://jobs.zf.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.zf.com"
 
 [[company]]
 name = "adidas"
-type = "rss"
-url = "https://jobs.adidas-group.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.adidas-group.com"
 
 [[company]]
 name = "Schaeffler"
-type = "rss"
-url = "https://jobs.schaeffler.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.schaeffler.com"
 
 [[company]]
 name = "freiheit.com technologies"
@@ -1512,8 +1503,8 @@ account = "prewave"
 
 [[company]]
 name = "Mahle"
-type = "rss"
-url = "https://careers.mahle.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.mahle.com"
 
 [[company]]
 name = "Kickmaker"
@@ -1583,18 +1574,18 @@ site = "Fairmat"
 
 [[company]]
 name = "KUKA"
-type = "rss"
-url = "https://jobs.kuka.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.kuka.com"
 
 [[company]]
 name = "Hensoldt"
-type = "rss"
-url = "https://jobs.hensoldt.net/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.hensoldt.net"
 
 [[company]]
 name = "Claas"
-type = "rss"
-url = "https://recruiting.claas.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://recruiting.claas.com"
 
 [[company]]
 name = "RobCo"
@@ -1976,8 +1967,8 @@ account = "pickware"
 
 [[company]]
 name = "Schott"
-type = "rss"
-url = "https://join.schott.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://join.schott.com"
 
 [[company]]
 name = "Canva"
@@ -1991,8 +1982,8 @@ account = "driveblocks"
 
 [[company]]
 name = "Fuchs"
-type = "rss"
-url = "https://jobs.fuchs.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.fuchs.com"
 
 [[company]]
 name = "Neon"
@@ -2001,8 +1992,8 @@ account = "neon"
 
 [[company]]
 name = "Uniper"
-type = "rss"
-url = "https://jobs.uniper.energy/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.uniper.energy"
 
 [[company]]
 name = "ServiceNow"
@@ -2041,13 +2032,13 @@ company = "SevenSenders"
 
 [[company]]
 name = "RWE"
-type = "rss"
-url = "https://jobs.rwe.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.rwe.com"
 
 [[company]]
 name = "Enercon"
-type = "rss"
-url = "https://career.enercon.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://career.enercon.de"
 
 [[company]]
 name = "Home24"
@@ -2066,8 +2057,8 @@ company = "KaiaHealth"
 
 [[company]]
 name = "BioNTech"
-type = "rss"
-url = "https://jobs.biontech.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.biontech.com"
 
 [[company]]
 name = "Sennder"
@@ -2081,24 +2072,18 @@ company = "Picnic"
 
 [[company]]
 name = "Festo"
-type = "html"
-url = "https://jobs.festo.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+"
-search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+type = "successfactors"
+url = "https://jobs.festo.com"
 
 [[company]]
 name = "Kärcher"
-type = "html"
-url = "https://careers.kaercher.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+"
-search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+type = "successfactors"
+url = "https://careers.kaercher.com"
 
 [[company]]
 name = "Nordex"
-type = "html"
-url = "https://jobs.nordex-online.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
-link_pattern = "/job/[^/]+/\\d+"
-search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+type = "successfactors"
+url = "https://jobs.nordex-online.com"
 
 [[company]]
 name = "Wavestone"
@@ -2420,8 +2405,8 @@ search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit", "Thesis
 
 [[company]]
 name = "Bertelsmann"
-type = "rss"
-url = "https://jobsearch.createyourowncareer.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobsearch.createyourowncareer.com"
 
 [[company]]
 name = "Fresenius Medical Care"
@@ -2502,8 +2487,8 @@ company = "VONQ"
 
 [[company]]
 name = "Dachser"
-type = "rss"
-url = "https://careers.dachser.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.dachser.com"
 
 [[company]]
 name = "SOLEDOS"
@@ -2662,8 +2647,8 @@ account = "consileon"
 
 [[company]]
 name = "Krauss-Maffei"
-type = "rss"
-url = "https://jobs.kraussmaffei.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.kraussmaffei.com"
 
 [[company]]
 name = "Vössing Ingenieurgesellschaft"
@@ -2756,8 +2741,8 @@ url = "https://msd.wd5.myworkdayjobs.com/SearchJobs"
 
 [[company]]
 name = "Grundfos"
-type = "rss"
-url = "https://jobs.grundfos.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.grundfos.com"
 
 [[company]]
 name = "Vossloh"
@@ -2786,8 +2771,8 @@ url = "https://santander.wd3.myworkdayjobs.com/de-DE/SantanderCareers"
 
 [[company]]
 name = "Worldline"
-type = "rss"
-url = "https://jobs.worldline.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.worldline.com"
 
 [[company]]
 name = "Postbank"
@@ -3229,8 +3214,8 @@ company = "exco"
 
 [[company]]
 name = "HDI Group (Talanx)"
-type = "rss"
-url = "https://job.hdi.group/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://job.hdi.group"
 
 [[company]]
 name = "InnoSenT"
@@ -3259,39 +3244,38 @@ company = "salz-automation"
 
 [[company]]
 name = "BMW Group"
-type = "rss"
-url = "https://jobs.bmwgroup.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.bmwgroup.com"
 
 [[company]]
 name = "Volkswagen Group"
-type = "rss"
-url = "https://jobs.volkswagen-group.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.volkswagen-group.com"
 
 [[company]]
 name = "Traton"
-type = "rss"
-url = "https://jobs.traton.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.traton.com"
 
 [[company]]
 name = "Deutsche Börse"
-type = "rss"
-url = "https://career.deutsche-boerse.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://career.deutsche-boerse.com"
 
 [[company]]
 name = "BASF"
-type = "rss"
-url = "https://basf.jobs/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://basf.jobs"
 
 [[company]]
 name = "DLR"
-type = "rss"
-url = "https://jobs.dlr.de/services/rss/job/?keywords=({search})"
-search = ["Student", "Werkstudent", "Praktikum", "Masterarbeit", "Thesis"]
+type = "successfactors"
+url = "https://jobs.dlr.de"
 
 [[company]]
 name = "Knorr-Bremse"
-type = "rss"
-url = "https://careers.knorr-bremse.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.knorr-bremse.com"
 
 [[company]]
 name = "Mercedes-Benz"
@@ -3337,8 +3321,8 @@ careers_url = "https://jobs.kfw.de"
 
 [[company]]
 name = "DekaBank"
-type = "rss"
-url = "https://karriere.deka.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://karriere.deka.de"
 
 [[company]]
 name = "Union Investment"
@@ -3369,8 +3353,8 @@ url = "https://jobs.eos-karriere.de"
 
 [[company]]
 name = "B. Braun"
-type = "rss"
-url = "https://jobs.bbraun.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.bbraun.com"
 
 [[company]]
 name = "KOMSA"
@@ -3409,8 +3393,8 @@ url = "https://lokschuppen-marburg.softgarden.io"
 
 [[company]]
 name = "Wacker Chemie"
-type = "rss"
-url = "https://jobs.wacker.com/services/rss/category/?catid=4153801"
+type = "successfactors"
+url = "https://jobs.wacker.com"
 
 [[company]]
 name = "Max Planck Society"
@@ -3550,13 +3534,13 @@ search = ["0", "20", "40", "60", "80"]
 
 [[company]]
 name = "Stadtwerke Düsseldorf AG"
-type = "rss"
-url = "https://jobs.swd-ag.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.swd-ag.de"
 
 [[company]]
 name = "NextPharma GmbH"
-type = "rss"
-url = "https://careers.nextpharma.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.nextpharma.com"
 
 [[company]]
 name = "Lidl"
@@ -3567,13 +3551,13 @@ careers_url = "https://jobs.lidl.de"
 
 [[company]]
 name = "VDM Metals GmbH"
-type = "rss"
-url = "https://jobs.vdm-metals.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.vdm-metals.com"
 
 [[company]]
 name = "MAN Truck & Bus"
-type = "rss"
-url = "https://jobs.man.eu/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.man.eu"
 
 [[company]]
 name = "Fresenius"
@@ -3673,8 +3657,8 @@ url = "https://wvv.career.softgarden.de"
 
 [[company]]
 name = "HOERBIGER Deutschland Holding GmbH"
-type = "rss"
-url = "https://careers.hoerbiger.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.hoerbiger.com"
 
 [[company]]
 name = "exyte Management GmbH"
@@ -4213,11 +4197,9 @@ careers_url = "https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/
 
 [[company]]
 name = "Hasso-Plattner-Institut"
-type = "html"
-url = "https://jobs.plattnerfoundation.org/HPI/search/?q={search}"
-link_pattern = "/HPI/job/"
-search = ["Werkstudent", "Hilfskraft", "Praktikum", "Student", "Intern", "Thesis", "Masterarbeit"]
-careers_url = "https://jobs.plattnerfoundation.org/HPI/search/"
+type = "successfactors"
+url = "https://jobs.plattnerfoundation.org"
+path = "/HPI/"
 
 [[company]]
 name = "Plansee Group"
@@ -4356,23 +4338,23 @@ careers_url = "https://jobportal.uni-koeln.de/"
 
 [[company]]
 name = "Ferrari"
-type = "rss"
-url = "https://jobs.ferrari.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.ferrari.com"
 
 [[company]]
 name = "Nemetschek"
-type = "rss"
-url = "https://careers.nemetschek.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.nemetschek.com"
 
 [[company]]
 name = "Nestlé"
-type = "rss"
-url = "https://jobdetails.nestle.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobdetails.nestle.com"
 
 [[company]]
 name = "Novo Nordisk"
-type = "rss"
-url = "https://careers.novonordisk.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.novonordisk.com"
 
 [[company]]
 name = "Schindler"
@@ -4381,23 +4363,23 @@ url = "https://job.schindler.com/services/rss/job/?keywords=({search})"
 
 [[company]]
 name = "Stada"
-type = "rss"
-url = "https://jobs.stada.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.stada.com"
 
 [[company]]
 name = "Vestas"
-type = "rss"
-url = "https://careers.vestas.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.vestas.com"
 
 [[company]]
 name = "Volvo Cars"
-type = "rss"
-url = "https://jobs.volvocars.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.volvocars.com"
 
 [[company]]
 name = "Vonovia"
-type = "rss"
-url = "https://jobs.vonovia.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.vonovia.de"
 
 [[company]]
 name = "CD PROJEKT RED"
@@ -5326,8 +5308,8 @@ url = "https://rvkjobs.career.softgarden.de"
 
 [[company]]
 name = "Universitätsklinikum Carl Gustav Carus Dresden"
-type = "rss"
-url = "https://karriere.ukdd.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://karriere.ukdd.de"
 
 [[company]]
 name = "BEWITAL petfood GmbH & Co. KG"
@@ -5407,8 +5389,8 @@ url = "https://gdata.onlyfy.jobs"
 
 [[company]]
 name = "CHANGE PAIN"
-type = "rss"
-url = "https://careers.grunenthal.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.grunenthal.com"
 
 [[company]]
 name = "KLEUSBERG GmbH & Co. KG"
@@ -5457,8 +5439,8 @@ url = "https://eisenwerk-bassum.softgarden.io"
 
 [[company]]
 name = "Maler-Einkauf Rhein-Ruhr eG"
-type = "rss"
-url = "https://karriere.mega.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://karriere.mega.de"
 
 [[company]]
 name = "rt Revision + Treuhand GmbH & Co. KG"
@@ -5590,8 +5572,8 @@ url = "https://zweirad-stadler.career.softgarden.de"
 
 [[company]]
 name = "BPW Bergische Achsen KG"
-type = "rss"
-url = "https://stellen.bpw.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://stellen.bpw.de"
 
 [[company]]
 name = "gepe Gebäudedienste Peterhoff GmbH"
@@ -5770,8 +5752,8 @@ url = "https://avag.dvinci-easy.com"
 
 [[company]]
 name = "Gameforge"
-type = "rss"
-url = "https://corporate.gameforge.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://corporate.gameforge.com"
 
 [[company]]
 name = "GBG Unternehmensgruppe"
@@ -5810,8 +5792,8 @@ url = "https://hardyschmitzgmbh.softgarden.io"
 
 [[company]]
 name = "BINDER GmbH"
-type = "rss"
-url = "https://jobs.binder-world.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.binder-world.com"
 
 [[company]]
 name = "360T"
@@ -5847,8 +5829,8 @@ domain = "jobs.personio.com"
 
 [[company]]
 name = "KWS Group"
-type = "rss"
-url = "https://jobs.kws.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.kws.com"
 
 [[company]]
 name = "Diakonie-Klinikum Stuttgart"
@@ -5877,8 +5859,8 @@ url = "https://neura-mobile-robots.career.softgarden.de"
 
 [[company]]
 name = "EASA - European Union Aviation Safety Agency"
-type = "rss"
-url = "https://careers.easa.europa.eu/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.easa.europa.eu"
 
 [[company]]
 name = "Klinik Dr. Hancken"
@@ -5948,8 +5930,8 @@ url = "https://ebk-gruppe.softgarden.io"
 
 [[company]]
 name = "PERI 3D Construction"
-type = "rss"
-url = "https://jobs.peri.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.peri.com"
 
 [[company]]
 name = "Schmetterling International GmbH & Co. KG"
@@ -5983,8 +5965,8 @@ url = "https://careers.wbd.com/global/en"
 
 [[company]]
 name = "Festool"
-type = "rss"
-url = "https://www.festool-group.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://www.festool-group.com"
 
 [[company]]
 name = "Lehnhoff Hartstahl GmbH"
@@ -6023,8 +6005,8 @@ board = "prophet"
 
 [[company]]
 name = "Brückner Maschinenbau GmbH"
-type = "rss"
-url = "https://jobs.brueckner-group.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.brueckner-group.com"
 
 [[company]]
 name = "AAF International (American Air Filter) Europe & Dinair"
@@ -6033,8 +6015,8 @@ url = "https://aafdinair.teamtailor.com/jobs.rss"
 
 [[company]]
 name = "tts - we empower people"
-type = "rss"
-url = "https://careers.tt-s.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.tt-s.com"
 
 [[company]]
 name = "Department of Cardiology, University Hospital Freiburg"
@@ -6098,13 +6080,13 @@ account = "trustedshops"
 
 [[company]]
 name = "Federal Company for Radioactive Waste Disposal"
-type = "rss"
-url = "https://karriere.bge.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://karriere.bge.de"
 
 [[company]]
 name = "LAUDA"
-type = "rss"
-url = "https://lauda.jobs.hr.cloud.sap/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://lauda.jobs.hr.cloud.sap"
 
 [[company]]
 name = "sdm Sicherheitsdienste München Gmbh & Co. KG"
@@ -6163,8 +6145,8 @@ url = "https://eickhoff.onlyfy.jobs"
 
 [[company]]
 name = "QinetiQ GmbH"
-type = "rss"
-url = "https://careers.qinetiq.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.qinetiq.com"
 
 [[company]]
 name = "Scopevisio AG"
@@ -6199,8 +6181,8 @@ url = "https://sikla.career.softgarden.de"
 
 [[company]]
 name = "Bechtle IT-Systemhaus Mannheim"
-type = "rss"
-url = "https://jobs.bechtle.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.bechtle.com"
 
 [[company]]
 name = "DELA Lebensversicherungen"
@@ -6319,8 +6301,8 @@ url = "https://grieshaberlog.softgarden.io"
 
 [[company]]
 name = "Sysmex Europe"
-type = "rss"
-url = "https://sysmex.jobs.hr.cloud.sap/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://sysmex.jobs.hr.cloud.sap"
 
 [[company]]
 name = "FREIgeist Hotels"
@@ -6580,8 +6562,8 @@ url = "https://serviceplan.softgarden.io"
 
 [[company]]
 name = "GFT Technologies"
-type = "rss"
-url = "https://jobs.gft.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.gft.com"
 
 [[company]]
 name = "Hochschule Geisenheim University"
@@ -6627,8 +6609,8 @@ account = "harke"
 
 [[company]]
 name = "Klinikum Saarbrücken gGmbH"
-type = "rss"
-url = "https://karriere.klinikum-saarbruecken.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://karriere.klinikum-saarbruecken.de"
 
 [[company]]
 name = "EMBRACE"
@@ -6919,8 +6901,8 @@ url = "https://careers.marsh.com/global/en"
 
 [[company]]
 name = "BestSecret Group"
-type = "rss"
-url = "https://careersportal.bestsecret.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careersportal.bestsecret.com"
 
 [[company]]
 name = "BeteiligungsHolding Hanau GmbH"
@@ -7319,8 +7301,8 @@ board = "orbem"
 
 [[company]]
 name = "4process AG"
-type = "rss"
-url = "https://karriere.4process.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://karriere.4process.de"
 
 [[company]]
 name = "Kayzen"
@@ -7532,8 +7514,8 @@ account = "fintus-gmbh"
 
 [[company]]
 name = "CloudRail"
-type = "rss"
-url = "https://careers.belden.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.belden.com"
 
 [[company]]
 name = "Fincite"
@@ -7735,8 +7717,8 @@ account = "gustileder"
 
 [[company]]
 name = "Mercedes-AMG GmbH"
-type = "rss"
-url = "https://jobs.mercedes-amg.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.mercedes-amg.com"
 
 [[company]]
 name = "Sozialstiftung Bamberg"
@@ -7765,8 +7747,8 @@ url = "https://metzner.onlyfy.jobs"
 
 [[company]]
 name = "itelligence"
-type = "rss"
-url = "https://careers.nttdata-solutions.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.nttdata-solutions.com"
 
 [[company]]
 name = "AL-KO Therm GmbH"
@@ -7795,8 +7777,8 @@ url = "https://awo-chemnitz.career.softgarden.de"
 
 [[company]]
 name = "Stiftung Bethel"
-type = "rss"
-url = "https://karriere.bethel.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://karriere.bethel.de"
 
 [[company]]
 name = "PMX GmbH"
@@ -7978,8 +7960,8 @@ account = "deutscheextraktkaffeegmbh"
 
 [[company]]
 name = "Arkema"
-type = "rss"
-url = "https://jobs.arkema.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.arkema.com"
 
 [[company]]
 name = "Schütz GmbH & Co. KGaA"
@@ -8073,8 +8055,8 @@ account = "emil-group-gmbh"
 
 [[company]]
 name = "ORAFOL"
-type = "rss"
-url = "https://careers.orafol.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.orafol.com"
 
 [[company]]
 name = "RRC power solutions GmbH"
@@ -8088,8 +8070,8 @@ url = "https://gesundheitnord1.career.softgarden.de"
 
 [[company]]
 name = "Octapharma Pharmazeutika Produktionsges.m.b.H."
-type = "rss"
-url = "https://careers.octapharma.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.octapharma.com"
 
 [[company]]
 name = "Dunia Innovations"
@@ -8130,8 +8112,8 @@ account = "aicuris"
 
 [[company]]
 name = "Lactalis"
-type = "rss"
-url = "https://jobs.lactalisexperience.fr/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.lactalisexperience.fr"
 
 [[company]]
 name = "Heinrich-Braun-Klinikum gGmbH"
@@ -11423,8 +11405,8 @@ account = "aucuron-pa"
 
 [[company]]
 name = "ifa systems AG"
-type = "rss"
-url = "https://careers.nexus-ag.de/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://careers.nexus-ag.de"
 
 [[company]]
 name = "Goodlife Company"
@@ -11652,8 +11634,8 @@ account = "nhu-europe-gmbh"
 
 [[company]]
 name = "BFL Leasing GmbH"
-type = "rss"
-url = "https://jobs.bawaggroup.at/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.bawaggroup.at"
 
 [[company]]
 name = "Policen Direkt Maklergruppe GmbH"
@@ -12064,8 +12046,8 @@ account = "telekonnekt-gmbh"
 
 [[company]]
 name = "AVL SET GmbH"
-type = "rss"
-url = "https://jobs.avl.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.avl.com"
 
 [[company]]
 name = "RIMASYS GROUP"
@@ -15202,8 +15184,8 @@ url = "https://herba-chemosan.onlyfy.jobs"
 
 [[company]]
 name = "Fluvius"
-type = "rss"
-url = "https://jobs.fluvius.be/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.fluvius.be"
 
 [[company]]
 name = "ITS Kanal Services"
@@ -15212,8 +15194,8 @@ url = "https://itskanal.softgarden.io"
 
 [[company]]
 name = "Kogel Trailer"
-type = "rss"
-url = "https://jobs.humbaurkoegel.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.humbaurkoegel.com"
 
 [[company]]
 name = "Polaroid"
@@ -17438,8 +17420,8 @@ company = "LGCGroup"
 
 [[company]]
 name = "REHAU Industries SE & Co. KG"
-type = "rss"
-url = "https://www.rehau.jobs/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://www.rehau.jobs"
 
 [[company]]
 name = "spotixx GmbH"
@@ -17558,8 +17540,8 @@ url = "https://pro-idee.softgarden.io"
 
 [[company]]
 name = "Excelitas Deutschland GmbH Kelheim"
-type = "rss"
-url = "https://jobs.excelitas.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.excelitas.com"
 
 [[company]]
 name = "Dürr Group"
@@ -22601,8 +22583,8 @@ url = "https://fnz.wd3.myworkdayjobs.com/fnz_careers"
 
 [[company]]
 name = "FRoSTA"
-type = "rss"
-url = "https://career.frosta-ag.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://career.frosta-ag.com"
 
 [[company]]
 name = "IQM Quantum Computers"
@@ -22662,8 +22644,8 @@ board = "taxfix.com"
 
 [[company]]
 name = "Sennheiser"
-type = "rss"
-url = "https://jobs.sennheiser.com/services/rss/job/?keywords=({search})"
+type = "successfactors"
+url = "https://jobs.sennheiser.com"
 
 [[company]]
 name = "osapiens"

@@ -120,6 +120,8 @@ def _detect_platform_page(url: str, page: str) -> Detected | None:
         return Detected("oracle", "url", origin + board.group() + "/jobs", (("site_number", site[1]),))
     if re.search(r"pcw-(?:font)?cdn\.softgarden\.de", page):   # a career site built with softgarden
         return Detected("softgarden", "url", origin)
+    if "rmkcdn.successfactors.com" in page or re.search(r"\bj2w\.\w", page):   # SAP SuccessFactors
+        return Detected("successfactors", "url", origin)
     if "jibecdn.com" in page:   # an iCIMS Jibe career site; its job list is /<client>/jobs
         m = re.search(r'href="(?:https?://[^/"]+)?/([a-z0-9-]+)/jobs"', page)
         path = parsed.path.rstrip("/")

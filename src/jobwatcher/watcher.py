@@ -153,7 +153,7 @@ def _with_description(job: Job) -> Job:
 # Sources whose list gives only a rough title and place (Workday's sitemap: words from the link).
 # A new job that passes the filters gets its own page opened once for the exact title, place and
 # date; the filters then run again on those.
-PAGE_DETAIL_TYPES = {"workday"}
+PAGE_DETAIL_TYPES = {"workday", "successfactors"}
 PAGEWATCH_MAX_NEW = 10   # more new text blocks on one watched page at once means the page was redesigned
 
 
@@ -453,6 +453,13 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
 
     def judge(company: Company, new: list[Job], filters: Filters, fulltime: bool) -> None:
         """Alert the new jobs that pass one search's filters (student, or full-time)."""
+        listed = new
+        if company.type in PAGE_DETAIL_TYPES:
+            # The link gives only a rough title and place, so every new job that may match is judged
+            # by its own page, not only those that pass the filters already.
+            new = [_with_page_details(j) for j in listed if filters.student_candidate(j)]
+            for j in new:
+                store.refine(company.name, j)
         matching = [j for j in new if filters.matches(j) and not is_old_posting(company, j)]
         for j in new:
             if (pages_left[0] > 0 and j.url and filters.needs_description(j)
@@ -462,15 +469,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 if filters.matches(described):
                     log.info("Field found in the description: %s | %s", company.name, j.title)
                     matching.append(described)
-        if company.type in PAGE_DETAIL_TYPES:
-            # The title from the link has lost letters such as ü, so every new student job is
-            # judged on its own page's title, not only those that passed the filters already.
-            candidates = [j for j in new if filters.student_candidate(j)]
-            matching = [d for d in (_with_page_details(j) for j in candidates)
-                        if filters.matches(d) and not is_old_posting(company, d)]
         matching = [j for j in (_with_page_location(j) for j in matching)
                     if filters.location_ok(j.location) and filters.abroad_ok(j)]
-        new_ids = {j.id for j in new}
+        new_ids = {j.id for j in listed}
         fresh = []
         for j in matching:
             many = company.type in MANY_EMPLOYERS or company.options.get("many_employers")
@@ -517,11 +518,11 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             note(company, j, "alerted", describe=True)
         if mlog.folder and filters.level:
             # Senior and lead roles aren't alerted, but they show what the market asks for.
-            for j in new:
+            for j in listed:
                 if (not filters.matches(j) and filters.matches(j, ignore_level=True)
                         and not is_old_posting(company, j)):
                     note(company, j, "not alerted: senior or lead role")
-        skipped = len(new) - len(matching)
+        skipped = len(listed) - len(matching)
         shown = base_name(company.name)
         if matching:
             (result.fulltime if fulltime else result.alerted)[shown] = matching

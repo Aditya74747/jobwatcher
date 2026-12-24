@@ -98,7 +98,7 @@ def test_searches(cfg):
     for name in ("CHECK24", "Mercedes-Benz", "University chair thesis topics (CS, data, AI)"):
         assert by_name[name].fulltime is None and name not in searches
     judged = sum(bool(c.fulltime) for c in cfg.companies)
-    assert judged > 4000 and 100 < len(searches) < 250
+    assert judged > 4000 and 50 < len(searches) < 250
     # Everything else about a search is the company's: only what is fetched for it changes.
     assert searches["SAP"].options["url"] == by_name["SAP"].options["url"]
 
