@@ -215,12 +215,20 @@ def _german_time(when: datetime) -> datetime:
     return utc.astimezone(timezone(timedelta(hours=2 if summer else 1)))
 
 
+# SuccessFactors feeds (BMW, Nestlé, adidas...) stamp jobs "2:00:00 GMT", some 2:01 or 2:02, written
+# without a leading zero: the time of a nightly batch, not of the posting.
+_BATCH_STAMP = re.compile(r"\s2:0[0-2]:00 GMT$")
+
+
 def off_hours(job: Job) -> str:
     """"Sat 23:10" when the employer's own system dates this job at night (22:00-06:00) or on a weekend
     in German time, else "". Only an exact time counts: a date alone ("2026-12-15", or midnight UTC,
-    as Phenom and Eightfold send) says nothing about the hour. Theses are never held back."""
+    as Phenom and Eightfold send, or SuccessFactors' batch time) says nothing about the hour.
+    Theses are never held back."""
     text = (job.posted or "").strip()
     if not re.search(r"\d{1,2}:\d{2}", text) or _THESIS.search(fold(job.title)):
+        return ""
+    if _BATCH_STAMP.search(text):
         return ""
     when = _date(text)
     if when is None or (when.hour, when.minute, when.second) == (0, 0, 0):

@@ -248,6 +248,11 @@ def test_off_hours_postings_are_held_back_except_theses():
     assert when("2026-12-15T00:00:00.000+0000") == ""                       # a date alone (Phenom)
     assert when("Fri, 18 Dec 2026 0:00:00 GMT") == "" and when("2026-12-19") == ""
     assert when("2026-12-19T22:30:00+01:00", "Masterarbeit KI-Agenten") == ""   # theses are exempt
+    # SuccessFactors' nightly batch time is a date alone too (seven BMW jobs were held back, 2026-12-24)
+    assert when("Thu, 24 Dec 2026 2:00:00 GMT") == "" and when("Sun, 06 Dec 2026 2:01:00 GMT") == ""
+    assert when("Sat, 19 Dec 2026 2:02:00 GMT") == ""
+    assert when("Thu, 24 Dec 2026 2:17:00 GMT") == "Thu 03:17"              # a real night time still counts
+    assert when("Thu, 24 Dec 2026 12:00:00 GMT") == "" and when("Thu, 24 Dec 2026 22:00:00 GMT") == "Thu 23:00"
 
 
 def test_workday_reads_the_sitemap(monkeypatch):
