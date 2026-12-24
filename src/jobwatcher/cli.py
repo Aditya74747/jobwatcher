@@ -496,7 +496,9 @@ def cmd_check(args: argparse.Namespace) -> int:
     for target in targets:
         with open(target, "a", encoding="utf-8") as f:
             f.write(summary)
-    return 1 if result.failed and len(result.failed) == len([c for c in cfg.companies if c.enabled]) else 0
+    # Most companies aren't due in a given round, so only those contacted count: all failed = an outage.
+    waiting = len(result.skipped) + len(result.not_due) + len(result.deferred) + len(result.retired)
+    return 1 if result.failed and len(result.failed) >= enabled - waiting else 0
 
 
 def _single_instance(lock_path: Path):

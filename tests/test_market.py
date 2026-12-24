@@ -163,3 +163,32 @@ def test_an_answer_that_breaks_off_is_an_error(monkeypatch):
         http.request(url)
     assert http.request(url) == b"x" * 10          # broke off once, whole at the second try
     server.close()
+
+
+def test_check_fails_when_every_contacted_site_fails(tmp_path, monkeypatch):
+    from jobwatcher import cli
+    from jobwatcher.watcher import CheckResult
+    from test_jobwatcher import write_config
+    path = write_config(tmp_path)
+    names = [c.name for c in cli.load(path).companies]
+    monkeypatch.setattr(cli, "make_notifiers", lambda *a, **k: [], raising=False)
+
+    def run(**found):
+        monkeypatch.setattr(cli, "check_once", lambda *a, **k: CheckResult(**found))
+        return cli.main(["--config", str(path), "check"])
+    assert run(failed={names[0]: "timed out"}, not_due=names[1:]) == 1
+    assert run(failed={}, not_due=names) == 0
+
+
+def test_every_setting_in_the_config_is_known():
+    """A misspelled key ("max_page") would be ignored without a word."""
+    import tomllib
+    from pathlib import Path
+    root = Path(__file__).parent.parent
+    code = "".join(p.read_text(encoding="utf-8") for p in (root / "src" / "jobwatcher").glob("*.py"))
+    unknown = set()
+    for name in ("config.toml", "fulltime.toml"):
+        data = tomllib.loads((root / name).read_text(encoding="utf-8-sig"))
+        for block in [data.get("settings", {}), *data.get("company", []), *data.get("override", {}).values()]:
+            unknown |= {f"{name}: {key}" for key in block if f'"{key}"' not in code and f"'{key}'" not in code}
+    assert not unknown
