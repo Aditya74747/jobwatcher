@@ -164,7 +164,7 @@ def cmd_add_many(args: argparse.Namespace) -> int:
     germany = Filters(locations=cfg.filters.locations, outside=cfg.filters.outside)
 
     added, failed = 0, []
-    lines = Path(args.file).read_text(encoding="utf-8").splitlines()
+    lines = Path(args.file).read_text(encoding="utf-8-sig").splitlines()
     for raw in lines:
         line = raw.split("#", 1)[0].strip() if raw.lstrip().startswith("#") else raw.strip()
         if not line:
@@ -329,7 +329,7 @@ def cmd_discover(args: argparse.Namespace) -> int:
     http.set_min_gap(args.gap if args.gap is not None else cfg.request_gap_seconds)
     have = {c.name.lower() for c in cfg.companies}
     names = []
-    for raw in Path(args.file).read_text(encoding="utf-8").splitlines():
+    for raw in Path(args.file).read_text(encoding="utf-8-sig").splitlines():
         name = raw.split("#", 1)[0].strip()
         if name and name.lower() not in have and name not in names:
             names.append(name)

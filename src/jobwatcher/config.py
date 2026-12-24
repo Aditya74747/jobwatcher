@@ -52,6 +52,8 @@ _FOLD = str.maketrans({"ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "œ": "oe",
 _HOME = r"(?:remote|home ?office|teletravail|teletrabajo|telelavoro|thuiswerk|mobiles? arbeit\w*)"
 _NOT_REMOTE = re.compile(rf"\b(?:no|not|non|nicht|kein\w*|ohne|without|pas de|sans|sin|senza|geen|niet)(?: \w+){{0,2}} {_HOME}"
                          rf"|{_HOME}(?: work(?:ing)?)?\s*[:-]?\s*(?:is |ist )?(?:leider |currently |derzeit )?(?:not?\b|isn['’]?t\b|nicht|nein|non\b)[\w ]*|\bremote[- ](?:sensing|control\w*)")
+_NO_LEVEL = re.compile(r"\blead[- ]gen(?:eration)?\b|\bsenior living\b|\bhead ?office\b")   # not a senior role
+_JUNIOR = re.compile(r"\b(?:junior\w*|jr|entry[- ]level|einsteiger\w*|berufseinsteiger\w*|absolvent\w*|graduate\w*|trainee\w*)\b")
 _HYBRID = re.compile(r"\b(?:hybrid\w*|hibrido|ibrido|teilweise|teils|partially|partly|partiel\w*|parcial\w*)\b")
 
 
@@ -235,9 +237,16 @@ class Filters:
         # link's title must already name the field, and no senior role gets its page opened.
         if not self._include and self.only_field and not self.in_field(job):
             return False
-        if self._level and self._level.search(title):
+        if self._senior(title):
             return False
         return not (self._exclude and self._exclude.search(title)) and self.location_ok(job.location)
+
+    def _senior(self, title: str) -> bool:
+        """True if a folded title names a senior level. The first level word decides: "Junior Data
+        Engineer (Head Office)" is a junior role, "Senior Manager Graduate Program" a senior one."""
+        found = self._level.search(_NO_LEVEL.sub(lambda m: "." * len(m[0]), title)) if self._level else None
+        junior = _JUNIOR.search(title)
+        return bool(found) and not (junior and junior.start() < found.start())
 
     def abroad_ok(self, job: Job) -> bool:
         """False for an on-site job elsewhere in Europe while `abroad` is set (Germany only). A place
@@ -259,7 +268,7 @@ class Filters:
             return False
         if self._exclude and self._exclude.search(title):
             return False
-        if not ignore_level and self._level and self._level.search(title):
+        if not ignore_level and self._senior(title):
             return False
         if self._avoid and self._avoid.search(title) and not self.in_field(job, strong_only=True):
             return False
@@ -417,7 +426,7 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
     if not path.exists():
         return
     try:
-        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        data = tomllib.loads(path.read_text(encoding="utf-8-sig"))
         if not (data.get("enabled") or force):
             return
         channels = {}
@@ -480,7 +489,7 @@ def load(path: Path) -> Config:
     if not path.exists():
         raise ConfigError(f"No config file at {path}. Run `jobwatcher init` to create one.")
     try:
-        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        data = tomllib.loads(path.read_text(encoding="utf-8-sig"))
     except tomllib.TOMLDecodeError as e:
         raise ConfigError(f"{path} is not valid TOML: {e}") from e
 

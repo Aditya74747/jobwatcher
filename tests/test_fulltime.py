@@ -75,6 +75,22 @@ def test_senior_roles_are_logged_not_alerted(filters, title):
     assert not filters.student_candidate(job)      # and their Workday pages stay closed
 
 
+@pytest.mark.parametrize("title, senior", [
+    ("Junior Data Engineer (Head Office)", False), ("Data Analyst - Lead Generation", False),
+    ("Junior Software Engineer - Architect Team", False), ("Senior Manager Data Graduate Program", True),
+    ("Lead Data Engineer, Lead Generation", True)])
+def test_the_first_level_word_decides(filters, title, senior):
+    assert filters.matches(Job("x", title, "u", "Berlin")) is not senior
+
+
+def test_a_file_saved_by_powershell_still_loads(tmp_path):
+    from jobwatcher.config import load
+    from test_jobwatcher import write_config
+    path = write_config(tmp_path)
+    path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())       # its UTF-8 starts with a byte-order mark
+    assert load(path).companies
+
+
 def test_a_workday_page_is_opened_only_for_it_titles(filters):
     assert filters.student_candidate(Job("x", "Data Engineer", "u", "Berlin"))
     assert not filters.student_candidate(Job("x", "Nurse", "u", "Berlin"))
