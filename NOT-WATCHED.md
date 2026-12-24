@@ -53,6 +53,7 @@ Workday career sites are watched again since 2026-12-16, read from the sitemap e
 |---|---|
 | PayPal | Its Workday site is on `wd1.myworkdaysite.com/recruiting/paypal/jobs`, a form the reader doesn't handle yet |
 | Dell, Puma | Their Workday addresses weren't found |
+| 15 employers found through career-ops (Unilever, ING, Aptiv, Cadence, Analog Devices, Mondelēz…) | Workday answered 429 on 2026-12-24 while they were being added; they wait in `workday-queue.txt` |
 
 ## 4. Jobs load by script, from an address not found yet
 
@@ -242,3 +243,10 @@ The feed listed German openings. Each sample job pointed to a different host. Th
 
 - **The listing address returned HTTP 404** — [e-mobilio](https://e-mobilio.jobs.personio.com/), [SCOUTASTIC](https://scoutastic.jobs.personio.com/), [JAAI Group](https://justaddai.jobs.personio.com/), [SmartStep Consulting](https://smartstep.jobs.personio.com/), [STARFACE](https://starface-gmbh.jobs.personio.com/), [moovin](https://moovin.jobs.personio.com/), [rewoso](https://rewoso.jobs.personio.com/).
 - **Site rules exclude this request. Do not automate** — [velio](https://velio.jobs.personio.com/).
+
+### Employers from career-ops not added, 24 December 2026
+
+- **Job system without a reader here:** Broadpin and Titanom (Workable), Critical Software (breezy), Analysys Mason (Pinpoint).
+- **Board empty when checked:** AI for Hamburg, Lülf+ Premergency, bitaggregat, Glorya, dieBauingenieure, coma, Himbeer Media, JawBuddy, Langlauf Security Automation (JOIN); Digital Beat (Recruitee); Earlybird (Ashby).
+- **Other:** SW Digital Tax (Recruitee board gone, 404); ATLAS (Ashby, no jobs in Europe).
+- **Booking.com** (watched until now, still in `config.toml`): its job site `jobs.booking.com` no longer exists (48 failed checks in a row); the new one, `careers.booking.com`, answers 403, so check it by hand.

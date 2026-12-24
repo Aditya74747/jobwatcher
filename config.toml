@@ -2883,6 +2883,8 @@ name = "Jobbörse Arbeitsagentur"
 type = "arbeitsagentur"
 only_field = true
 published_days = 1
+# 34 = the whole "internship / trainee" category, read without a search word
+offer_types = [34]
 search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit", "Working Student", "Internship",
           "Werkstudent KI", "Werkstudent Data", "Praktikum KI", "Praktikum Data",
           # part-time jobs meant for students are often listed under these words instead
@@ -23224,3 +23226,1127 @@ location = "Germany"
 only_field = false
 many_employers = true
 check_every_minutes = 360
+
+[[company]]
+name = "RINKE TREUHAND GmbH"
+type = "personio"
+account = "rinke-treuhand-gmbh"
+
+[[company]]
+name = "SIGNAL IDUNA Gruppe"
+type = "successfactors"
+url = "https://jobs.signal-iduna.de"
+
+[[company]]
+name = "Incoretex GmbH"
+type = "join"
+company = "incoretex"
+
+[[company]]
+name = "HARTING Technology Group"
+type = "successfactors"
+url = "https://jobs.harting.com"
+
+[[company]]
+name = "MarketDialog GmbH"
+type = "personio"
+account = "marketdialog"
+
+[[company]]
+name = "Elia Group"
+type = "successfactors"
+url = "https://jobs.eliagroup.eu"
+
+[[company]]
+name = "cureVision GmbH"
+type = "join"
+company = "curevision"
+
+[[company]]
+name = "Bültel Fashion Group"
+type = "personio"
+account = "bueltel"
+
+[[company]]
+name = "nextAudit"
+type = "join"
+company = "next-audit"
+
+[[company]]
+name = "Koch-Chemie"
+type = "personio"
+account = "kcx"
+
+[[company]]
+name = "Rolls-Royce"
+type = "workday"
+url = "https://rollsroyce.wd3.myworkdayjobs.com/Apprentice"
+
+[[company]]
+name = "Summitas Gruppe GmbH"
+type = "personio"
+account = "summitas"
+
+[[company]]
+name = "sera Gruppe"
+type = "join"
+company = "sera-web"
+
+[[company]]
+name = "Pentland Firth Software GmbH"
+type = "personio"
+account = "pentland-firth-software-gmbh"
+
+[[company]]
+name = "DataClue GmbH"
+type = "join"
+company = "datacluebi"
+
+[[company]]
+name = "Multa Medio Informationssysteme AG"
+type = "personio"
+account = "multamedio"
+
+[[company]]
+name = "prenode GmbH"
+type = "personio"
+account = "prenode"
+
+[[company]]
+name = "Waldemar Link GmbH & Co. KG"
+type = "join"
+company = "link-ortho"
+
+[[company]]
+name = "Audi Business Innovation GmbH"
+type = "personio"
+account = "audi-business-innovation-gmbh"
+
+[[company]]
+name = "Leisure One GmbH"
+type = "join"
+company = "leisure"
+
+[[company]]
+name = "Inwerk GmbH"
+type = "personio"
+account = "inwerk-gmbh"
+
+[[company]]
+name = "BS Akademie GmbH"
+type = "personio"
+account = "bsakademie"
+
+[[company]]
+name = "Memodo"
+type = "join"
+company = "memodo"
+
+[[company]]
+name = "Bürkert"
+type = "workday"
+url = "https://burkert.wd502.myworkdayjobs.com/burkert-career"
+
+[[company]]
+name = "360Volt GmbH"
+type = "personio"
+account = "360volt-gmbh"
+
+[[company]]
+name = "aurivus GmbH"
+type = "join"
+company = "aurivus"
+
+[[company]]
+name = "SINN Power GmbH"
+type = "personio"
+account = "sinn-power"
+
+[[company]]
+name = "Vimerox Real Estate Management GmbH"
+type = "join"
+company = "eb-immo"
+
+[[company]]
+name = "contentbird GmbH"
+type = "personio"
+account = "contentbird"
+
+[[company]]
+name = "Bunte & Klein GmbH"
+type = "personio"
+account = "bunte-klein"
+
+[[company]]
+name = "Nhas City Chicken (1993)"
+type = "join"
+company = "citychickennhas490"
+
+[[company]]
+name = "Blackboat Internet GmbH"
+type = "personio"
+account = "blackboat"
+
+[[company]]
+name = "ABB"
+type = "phenom"
+url = "https://careers.abb/global/en"
+
+[[company]]
+name = "Rocket Factory Augsburg"
+type = "greenhouse"
+board = "rocketfactoryaugsburgag"
+
+[[company]]
+name = "WTW"
+type = "oracle"
+url = "https://eedu.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/jobs"
+
+[[company]]
+name = "VERTANICAL"
+type = "ashby"
+board = "vertanical"
+
+[[company]]
+name = "Mischok GmbH"
+type = "join"
+company = "mischok"
+
+[[company]]
+name = "MGA Zapf Creation GmbH"
+type = "personio"
+account = "zapf-creation-ag"
+
+[[company]]
+name = "Jabil"
+type = "workday"
+url = "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers"
+
+[[company]]
+name = "Bertrandt"
+type = "successfactors"
+url = "https://bertrandt.jobs.hr.cloud.sap"
+
+[[company]]
+name = "INSTINCT3 GmbH"
+type = "personio"
+account = "instinct3"
+
+[[company]]
+name = "DZ PRIVATBANK"
+type = "successfactors"
+url = "https://jobs.dz-privatbank.com"
+
+[[company]]
+name = "Machineseeker Group GmbH"
+type = "join"
+company = "maschinensucher"
+
+[[company]]
+name = "Schmidt Kranz Group"
+type = "recruitee"
+account = "skgroup"
+
+[[company]]
+name = "hiko systems GmbH"
+type = "personio"
+account = "hiko-systems"
+
+[[company]]
+name = "The Adaptavist Group"
+type = "smartrecruiters"
+company = "TheAdaptavistGroup"
+
+[[company]]
+name = "Knauf Group"
+type = "rss"
+url = "https://knaufdeutschland.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "GWAdriga"
+type = "personio"
+account = "gwadriga"
+
+[[company]]
+name = "HAIAR GmbH"
+type = "join"
+company = "haiar"
+
+[[company]]
+name = "Berliner Wasserbetriebe"
+type = "successfactors"
+url = "https://jobs.bwb.de"
+
+[[company]]
+name = "Verhaltenstherapie Falkenried MVZ GmbH"
+type = "personio"
+account = "vt-falkenried"
+
+[[company]]
+name = "PARSA Beauty"
+type = "successfactors"
+url = "https://jobs.parsa-beauty.de"
+
+[[company]]
+name = "acteno energy GmbH"
+type = "join"
+company = "acteno"
+
+[[company]]
+name = "KI group GmbH"
+type = "recruitee"
+account = "kigroup"
+
+[[company]]
+name = "Alpers Maack & Wessel GmbH Steuerberatungsgesellschaft"
+type = "personio"
+account = "alpers-maack-wessel-gmbh"
+
+[[company]]
+name = "WSA EMEA"
+type = "rss"
+url = "https://wsa1.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Uncountable"
+type = "ashby"
+board = "uncountable"
+
+[[company]]
+name = "Holzhey-Consulting GmbH"
+type = "join"
+company = "holzhey-consulting"
+
+[[company]]
+name = "Stadtwerke Neuss GmbH"
+type = "personio"
+account = "stadtwerke-neuss"
+
+[[company]]
+name = "Codesphere"
+type = "ashby"
+board = "codesphere"
+
+[[company]]
+name = "VÆRIDION"
+type = "ashby"
+board = "vaeridion"
+
+[[company]]
+name = "Wullkopf & Eckelmann Immobilien GmbH & Co. KG"
+type = "personio"
+account = "wullkopf-eckelmann"
+
+[[company]]
+name = "Barry-Wehmiller"
+type = "workday"
+url = "https://barrywehmiller.wd1.myworkdayjobs.com/BWCareers"
+
+[[company]]
+name = "Hydrive Engineering GmbH"
+type = "recruitee"
+account = "hydriveengineeringgmbh"
+
+[[company]]
+name = "MANSKE Rechtsanwälte Steuerberater"
+type = "join"
+company = "manske-taxlaw"
+
+[[company]]
+name = "ANTON"
+type = "personio"
+account = "anton"
+
+[[company]]
+name = "forward earth"
+type = "recruitee"
+account = "forwardearth"
+
+[[company]]
+name = "Uplane"
+type = "ashby"
+board = "uplane"
+
+[[company]]
+name = "Friendventure"
+type = "personio"
+account = "friendventure"
+
+[[company]]
+name = "DBA Digital Business Akademie"
+type = "join"
+company = "akademie-db"
+
+[[company]]
+name = "Constructor TECH"
+type = "greenhouse"
+board = "constructortech"
+
+[[company]]
+name = "Qontext"
+type = "ashby"
+board = "qontext"
+
+[[company]]
+name = "sqior medical GmbH"
+type = "personio"
+account = "sqior"
+
+[[company]]
+name = "Impossible Cloud"
+type = "lever"
+site = "impossiblecloud"
+
+[[company]]
+name = "Ayunis"
+type = "join"
+company = "locaboo"
+
+[[company]]
+name = "ENERVIE – Südwestfalen Energie und Wasser AG"
+type = "recruitee"
+account = "enerviesudwestfalenenergieundwasserag"
+
+[[company]]
+name = "INFICON"
+type = "smartrecruiters"
+company = "INFICON2"
+
+[[company]]
+name = "Elephant Digital"
+type = "recruitee"
+account = "elephantdigital"
+
+[[company]]
+name = "Silvernova GmbH"
+type = "join"
+company = "silvernovaai"
+
+[[company]]
+name = "RENEWA GmbH"
+type = "personio"
+account = "renewa"
+
+[[company]]
+name = "ARCUS Planung + Beratung Bauplanungsgesellschaft mbH"
+type = "recruitee"
+account = "arcus"
+
+[[company]]
+name = "just experts GmbH"
+type = "personio"
+account = "justexperts"
+
+[[company]]
+name = "Canon Production Printing"
+type = "successfactors"
+url = "https://jobs.cpp.canon"
+
+[[company]]
+name = "Autoliv"
+type = "rss"
+url = "https://autolivgermany.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Ankercloud GmbH"
+type = "join"
+company = "ankercloud"
+
+[[company]]
+name = "SpAItial"
+type = "ashby"
+board = "spaitial"
+
+[[company]]
+name = "FOSTEC & Company"
+type = "personio"
+account = "fostec-company"
+
+[[company]]
+name = "Mesalvo"
+type = "workday"
+url = "https://mesalvo.wd103.myworkdayjobs.com/Mesalvo"
+
+[[company]]
+name = "Exponential Security Labs"
+type = "ashby"
+board = "exponential"
+
+[[company]]
+name = "TNG Technology Consulting"
+type = "personio"
+account = "tngtech"
+
+[[company]]
+name = "SOMFY Group"
+type = "smartrecruiters"
+company = "somfygroup"
+
+[[company]]
+name = "CMA CGM Group"
+type = "successfactors"
+url = "https://jobs.cmacgm-group.com"
+
+[[company]]
+name = "Digitale Leute School"
+type = "join"
+company = "digitale-leute441"
+
+[[company]]
+name = "Audi Formula Racing GmbH"
+type = "personio"
+account = "audi-formula-racing"
+
+[[company]]
+name = "Stiftung kreuznacher diakonie"
+type = "successfactors"
+url = "https://jobs.kreuznacherdiakonie.de"
+
+[[company]]
+name = "CONZE"
+type = "personio"
+account = "conze"
+
+[[company]]
+name = "Schwarz Produktion"
+type = "successfactors"
+url = "https://jobs.schwarz-produktion.com"
+
+[[company]]
+name = "Areus GmbH"
+type = "personio"
+account = "areus-gmbh"
+
+[[company]]
+name = "TÜV SÜD Group"
+type = "successfactors"
+url = "https://jobs.tuvsud.com"
+
+[[company]]
+name = "SUXXEED Sales for your Success GmbH"
+type = "join"
+company = "suxxeed"
+
+[[company]]
+name = "SEFE Securing Energy for Europe Group"
+type = "successfactors"
+url = "https://careers.sefe.eu"
+
+[[company]]
+name = "LEA Partners"
+type = "personio"
+account = "leapartners"
+
+[[company]]
+name = "EBZ Gruppe"
+type = "successfactors"
+url = "https://careers.ebz-group.com"
+
+[[company]]
+name = "Loopario"
+type = "join"
+company = "logistikbude"
+
+[[company]]
+name = "Caritasverband der Erzdiözese München und Freising e.V."
+type = "successfactors"
+url = "https://jobs.caritas-nah-am-naechsten.de"
+
+[[company]]
+name = "Armira"
+type = "personio"
+account = "armira-beteiligungen-gmbh-co-kg"
+
+[[company]]
+name = "INBESO Consulting GmbH"
+type = "join"
+company = "inbeso-consulting"
+
+[[company]]
+name = "HEIDELBERG"
+type = "workday"
+url = "https://heidelberg.wd502.myworkdayjobs.com/careersHEIDELBERG"
+
+[[company]]
+name = "En-Concept Energy Consultancy GmbH"
+type = "personio"
+account = "en-concept"
+
+[[company]]
+name = "Projektron GmbH"
+type = "join"
+company = "projektron"
+
+[[company]]
+name = "Risiq GmbH"
+type = "personio"
+account = "risiq-gmbh"
+
+[[company]]
+name = "PwC Strategy& (Germany) GmbH"
+type = "phenom"
+url = "https://jobs.strategyand.pwc.de/de/de"
+
+[[company]]
+name = "PROLIANCE GmbH"
+type = "personio"
+account = "proliance"
+
+[[company]]
+name = "KD Pharma"
+type = "join"
+company = "kd-pharma"
+
+[[company]]
+name = "Aluminium Norf GmbH"
+type = "successfactors"
+url = "https://jobs.alunorf.de"
+
+[[company]]
+name = "VERBI Software GmbH"
+type = "personio"
+account = "verbi-software-gmbh"
+
+[[company]]
+name = "EXPLOSERV GmbH"
+type = "join"
+company = "exploserv"
+
+[[company]]
+name = "EnopAI"
+type = "personio"
+account = "enopai"
+
+[[company]]
+name = "Käsmayr GmbH"
+type = "join"
+company = "heizung-billiger"
+
+[[company]]
+name = "sigo green GmbH"
+type = "personio"
+account = "sigo"
+
+[[company]]
+name = "Digitale Offensive GmbH"
+type = "join"
+company = "digitale-offensive"
+
+[[company]]
+name = "juna.ai GmbH"
+type = "personio"
+account = "juna-ai"
+
+[[company]]
+name = "Messe München"
+type = "workday"
+url = "https://messemuenchen.wd103.myworkdayjobs.com/messe"
+
+[[company]]
+name = "Plutos Vermögensverwaltung AG"
+type = "personio"
+account = "plutos"
+
+[[company]]
+name = "SpielundLern"
+type = "join"
+company = "spielundlernde"
+
+[[company]]
+name = "Founders Foundation gGmbH"
+type = "personio"
+account = "founders-foundation-ggmbh"
+
+[[company]]
+name = "JoinPolitics"
+type = "personio"
+account = "joinpolitics"
+
+[[company]]
+name = "acemate.ai"
+type = "join"
+company = "acemate"
+
+[[company]]
+name = "UXMA GmbH & Co. KG"
+type = "personio"
+account = "uxma"
+
+[[company]]
+name = "Nulegal GmbH"
+type = "join"
+company = "nulegalde"
+
+[[company]]
+name = "FACTUREE"
+type = "personio"
+account = "facturee"
+
+[[company]]
+name = "aicorn GmbH"
+type = "join"
+company = "aicorn"
+
+[[company]]
+name = "Munich Private Equity AG"
+type = "personio"
+account = "munich-private-equity-ag"
+
+[[company]]
+name = "asgoodasnew electronics GmbH"
+type = "personio"
+account = "asgoodasnew-electronics-gmbh"
+
+[[company]]
+name = "INC Innovation Center GmbH"
+type = "join"
+company = "innovation-centercom"
+
+[[company]]
+name = "PATRIZIA"
+type = "workday"
+url = "https://patrizia.wd502.myworkdayjobs.com/PATRIZIA"
+
+[[company]]
+name = "Radlabor GmbH"
+type = "personio"
+account = "radlabor"
+
+[[company]]
+name = "11+"
+type = "join"
+company = "11plusmedia"
+
+[[company]]
+name = "SWMP PartGmbB"
+type = "personio"
+account = "swmp"
+
+[[company]]
+name = "Digital Trendteam"
+type = "join"
+company = "digital-trendteam"
+
+[[company]]
+name = "ROTHENBERGER GRUPPE"
+type = "personio"
+account = "rothenberger-gruppe"
+
+[[company]]
+name = "VOSS Kliniken"
+type = "personio"
+account = "voss-kliniken-gmbh"
+
+[[company]]
+name = "Doctario GmbH"
+type = "join"
+company = "doctariode"
+
+[[company]]
+name = "Reneo Group GmbH"
+type = "personio"
+account = "condo-group"
+
+[[company]]
+name = "DJE Kapital AG"
+type = "personio"
+account = "dje-kapital-ag"
+
+[[company]]
+name = "Taxforce Services"
+type = "join"
+company = "taxforceai"
+
+[[company]]
+name = "Lime Connect"
+type = "personio"
+account = "lime-tech"
+
+[[company]]
+name = "Enzo"
+type = "join"
+company = "heyenzo"
+
+[[company]]
+name = "deeploi"
+type = "personio"
+account = "deeploi"
+
+[[company]]
+name = "Die Gesellschaft für eine gute Zukunft mbH"
+type = "personio"
+account = "diegesellschaft"
+
+[[company]]
+name = "inca"
+type = "join"
+company = "get-incacom"
+
+[[company]]
+name = "mute-labs GmbH"
+type = "personio"
+account = "mute-labs-gmbh"
+
+[[company]]
+name = "Finton"
+type = "join"
+company = "fintonai"
+
+[[company]]
+name = "Aeyde GmbH"
+type = "personio"
+account = "aeyde"
+
+[[company]]
+name = "qado GmbH"
+type = "join"
+company = "qadoai"
+
+[[company]]
+name = "PlanD: Die Software für Gebäudedienstleister"
+type = "join"
+company = "pland"
+
+[[company]]
+name = "LocateRisk GmbH"
+type = "join"
+company = "locaterisk"
+
+[[company]]
+name = "Dr.-Ing. Phillip Käser Consulting GmbH"
+type = "join"
+company = "ims-concepts"
+
+[[company]]
+name = "Flexus AG"
+type = "join"
+company = "flexusnet"
+
+[[company]]
+name = "Implify"
+type = "join"
+company = "implify"
+
+[[company]]
+name = "Theobald Software GmbH"
+type = "join"
+company = "theobald-software"
+
+[[company]]
+name = "U-Glow GmbH"
+type = "join"
+company = "u-glowde"
+
+[[company]]
+name = "ad fontes Solartechnik"
+type = "join"
+company = "adfontes-kiel"
+
+[[company]]
+name = "Arla"
+type = "phenom"
+url = "https://jobs.arla.com/global/en"
+
+[[company]]
+name = "haebmau ag"
+type = "join"
+company = "haebmau"
+
+[[company]]
+name = "Ford Motor Company"
+type = "oracle"
+url = "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "10x Value Partners GmbH"
+type = "smartrecruiters"
+company = "10xValuePartnersGmbH"
+
+[[company]]
+name = "Myosotis GmbH"
+type = "join"
+company = "myo"
+
+[[company]]
+name = "HKK Bionics GmbH"
+type = "join"
+company = "hkk-bionics"
+
+[[company]]
+name = "nuvie GmbH"
+type = "join"
+company = "nuvie-pflegedienst"
+
+[[company]]
+name = "ETHCL Food Labs GmbH"
+type = "join"
+company = "ethclfoodlabs"
+
+[[company]]
+name = "Pure Beverage GmbH"
+type = "join"
+company = "pure-beveragede"
+
+[[company]]
+name = "Gini GmbH"
+type = "personio"
+account = "gini"
+feed = "page"
+
+[[company]]
+name = "Nexus Gruppe"
+type = "join"
+company = "desch-digitalde"
+
+[[company]]
+name = "Finanztip Verbraucherinformation GmbH"
+type = "personio"
+account = "finanztip"
+feed = "page"
+
+[[company]]
+name = "Model Engineering Solutions GmbH"
+type = "personio"
+account = "model-engineering-solutions-gmbh"
+feed = "page"
+
+[[company]]
+name = "FLC-GROUP"
+type = "join"
+company = "flc-groupde"
+
+[[company]]
+name = "ZD Automotive GmbH"
+type = "personio"
+account = "zd-automotive"
+feed = "page"
+
+[[company]]
+name = "HORSCH Gruppe"
+type = "successfactors"
+url = "https://jobs.horsch.com"
+
+[[company]]
+name = "Sinus - Büro für Kommunikation GmbH"
+type = "join"
+company = "sinus-bfk"
+
+[[company]]
+name = "Brayn.io"
+type = "personio"
+account = "brayn"
+feed = "page"
+
+[[company]]
+name = "elaboratum GmbH"
+type = "personio"
+account = "elaboratum"
+feed = "page"
+
+[[company]]
+name = "sic architekten gmbh"
+type = "join"
+company = "sic-gmbh"
+
+[[company]]
+name = "IFA Berlin"
+type = "personio"
+account = "ifa-berlin"
+feed = "page"
+
+[[company]]
+name = "MUTH Treuhand PartGmbB Wirtschaftsprüfer / Steuerberater"
+type = "join"
+company = "muth-treuhand"
+
+[[company]]
+name = "Reservix GmbH"
+type = "personio"
+account = "reservix-gmbh"
+feed = "page"
+
+[[company]]
+name = "Netze BW GmbH"
+type = "phenom"
+url = "https://careers.netze-bw.de/de/de"
+
+[[company]]
+name = "Zertificon Solutions GmbH"
+type = "personio"
+account = "zertificon"
+feed = "page"
+
+[[company]]
+name = "DRONANIA pharmaceuticals GmbH"
+type = "personio"
+account = "dronania"
+feed = "page"
+
+[[company]]
+name = "Barrabytes GmbH"
+type = "personio"
+account = "barra-technologies"
+feed = "page"
+
+[[company]]
+name = "ramblr.ai"
+type = "personio"
+account = "ramblr"
+feed = "page"
+
+[[company]]
+name = "BIRKENSTOCK Group"
+type = "phenom"
+url = "https://careers.birkenstock-group.com/us/en"
+
+[[company]]
+name = "Uniserv GmbH"
+type = "personio"
+account = "uniserv"
+feed = "page"
+
+[[company]]
+name = "BONAGO"
+type = "personio"
+account = "bonago-incentive"
+feed = "page"
+
+[[company]]
+name = "Merantix Capital"
+type = "personio"
+account = "merantix-capital"
+feed = "page"
+
+[[company]]
+name = "CibusCell Technology GmbH"
+type = "personio"
+account = "cibuscell"
+feed = "page"
+
+[[company]]
+name = "gitti GmbH"
+type = "personio"
+account = "gitti"
+feed = "page"
+
+[[company]]
+name = "SmartStep Consulting GmbH"
+type = "personio"
+account = "smartstep"
+feed = "page"
+
+[[company]]
+name = "Smile.AI"
+type = "personio"
+account = "smileai"
+feed = "page"
+
+[[company]]
+name = "automate365 - ein Geschäftsbereich der Ahlert+Siemers+Brinkmann GmbH"
+type = "personio"
+account = "ahlertsiemersbrinkmann-gmbh"
+feed = "page"
+
+[[company]]
+name = "Fahrrad XXL Stores GmbH"
+type = "personio"
+account = "fahrrad-xxl-stores"
+feed = "page"
+
+[[company]]
+name = "Motel a Miio"
+type = "personio"
+account = "motelamiio"
+feed = "page"
+
+[[company]]
+name = "MEMPHIS Electronic"
+type = "personio"
+account = "memphis"
+feed = "page"
+
+[[company]]
+name = "twelve x twelve"
+type = "personio"
+account = "360x-music-ag"
+feed = "page"
+
+[[company]]
+name = "Boosta"
+type = "greenhouse"
+board = "boosta"
+
+[[company]]
+name = "Coalition"
+type = "greenhouse"
+board = "coalition"
+
+[[company]]
+name = "DIAL GmbH"
+type = "personio"
+account = "dial-gmbh"
+
+[[company]]
+name = "Epikur Software GmbH & Co. KG"
+type = "rss"
+url = "https://epikur.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Eventinc GmbH"
+type = "join"
+company = "eventinc"
+
+[[company]]
+name = "Impower GmbH"
+type = "personio"
+account = "impower"
+
+[[company]]
+name = "MD-IT GmbH"
+type = "personio"
+account = "mditgmbh"
+
+[[company]]
+name = "Open-Xchange"
+type = "personio"
+account = "open-xchange-gmbh"
+
+[[company]]
+name = "Parts Europe GmbH"
+type = "rss"
+url = "https://partseurope-1661956441.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "SGB-SMIT Group"
+type = "recruitee"
+account = "sgbsmitgroup"
+
+[[company]]
+name = "SOLVARES GROUP GmbH"
+type = "personio"
+account = "solvares"
+
+[[company]]
+name = "Sigma Software"
+type = "smartrecruiters"
+company = "sigmasoftware2"
+
+[[company]]
+name = "Steuerpreneure Deutschland Steuerberatungsgesellschaft mbH"
+type = "personio"
+account = "steuerpreneure"
+
+[[company]]
+name = "edding Group"
+type = "personio"
+account = "edding-group"
+
+[[company]]
+name = "smartmicro"
+type = "join"
+company = "smartmicro"
+
+[[company]]
+name = "think about IT GmbH"
+type = "join"
+company = "think-about"

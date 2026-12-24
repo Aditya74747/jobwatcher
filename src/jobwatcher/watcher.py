@@ -305,7 +305,7 @@ def check_cost(company: Company) -> int:
     if t == "phenom":
         return terms
     if t == "arbeitsagentur":
-        return terms * 2
+        return (terms + len(o.get("offer_types") or [])) * 2
     feeds = 1 + len([u for u in (o.get("more_urls") or []) if u])
     searched = "{search}" in str(o.get("url") or "") + str(o.get("payload") or "")
     if t == "jibe":

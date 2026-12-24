@@ -106,3 +106,28 @@ def test_a_long_pause_asked_by_a_busy_server_is_not_slept_through(monkeypatch):
     monkeypatch.setattr(http.time, "sleep", lambda s: pytest.fail("slept"))
     with pytest.raises(FetchError, match="wait 60 min"):
         http.get_json("https://busy.example/api")
+
+
+def test_personio_board_with_its_feed_switched_off(monkeypatch):
+    def no_feed(url, **kw):
+        raise FetchError(f"HTTP 404 from {url}")
+    card = ('<li><a class="job-box" href="/job/{}"><h3 class="x jb-title">{}</h3><span class="page_jobMetaText__5y">Berlin, '
+            'München</span><span class="page_jobMetaText__5y">Teilzeit</span></a></li>')
+    pages = {"https://acme.jobs.personio.de/": card.format(11, "Werkstudent:in App &amp; Data") + card.format(12, "Koch")}
+    monkeypatch.setattr(sources, "request", no_feed)
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: pages[url])
+    expected = [Job("11", "Werkstudent:in App & Data", "https://acme.jobs.personio.de/job/11", "Berlin, München"),
+                Job("12", "Koch", "https://acme.jobs.personio.de/job/12", "Berlin, München")]
+    assert sources.personio(company("personio", account="acme")) == expected
+    monkeypatch.setattr(sources, "request", lambda url, **kw: pytest.fail("feed asked"))
+    assert sources.personio(company("personio", account="acme", feed="page")) == expected
+    pages["https://acme.jobs.personio.de/"] = '<a href="/job/11">new design</a>'
+    with pytest.raises(FetchError, match="No job cards"):
+        sources.personio(company("personio", account="acme", feed="page"))
+
+
+def test_agency_reads_whole_categories_too(monkeypatch):
+    asked = []
+    monkeypatch.setattr(sources, "agency_page", lambda params: asked.append(params) or ([], 0))
+    sources.arbeitsagentur(company("arbeitsagentur", search=["Werkstudent"], offer_types=[34]))
+    assert [(p.get("was"), p.get("angebotsart")) for p in asked] == [("Werkstudent", None), (None, 34)]

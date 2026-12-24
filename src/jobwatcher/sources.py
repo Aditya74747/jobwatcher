@@ -177,8 +177,15 @@ def personio(c: Company) -> list[Job]:
     account = c.require("account")
     domain = str(c.options.get("domain") or "jobs.personio.de")
     base = f"https://{quote(account)}.{domain}"
+    if c.options.get("feed") == "page":
+        return personio_page(base)
     try:
         root = ElementTree.fromstring(request(f"{base}/xml?language=en"))
+    except FetchError as e:
+        # An employer can switch the XML feed off; its board's page still lists the jobs.
+        if "HTTP 404" not in str(e):
+            raise
+        return personio_page(base)
     except ElementTree.ParseError as e:
         raise FetchError(f"{base}/xml did not return a job list") from e
     jobs = []
@@ -200,6 +207,23 @@ def personio(c: Company) -> list[Job]:
             location=_join(*dict.fromkeys(o for o in offices if o)),
             posted=text(pos, "createdAt"),
         ))
+    return jobs
+
+
+def personio_page(base: str) -> list[Job]:
+    """The jobs on a Personio board's own page: each card has the title, the places and the contract."""
+    page = get_text(f"{base}/", headers=_HTML)
+    jobs = []
+    for card in re.split(r'<a\s[^>]*?(?=href="/job/\d+)', page)[1:]:
+        card = card.split("</a>")[0]
+        title = re.search(r'jb-title[^>]*>(.*?)</h\d>', card, re.S)
+        place = re.search(r'jobMetaText[^>]*>(.*?)</span>', card, re.S)
+        job_id = re.match(r'href="/job/(\d+)', card)[1]
+        if title:
+            jobs.append(Job(id=job_id, title=_plain(title[1]), url=f"{base}/job/{job_id}",
+                            location=_plain(place[1]) if place else ""))
+    if not jobs and "/job/" in page:
+        raise FetchError(f"No job cards on {base} (the page changed)")
     return jobs
 
 
@@ -741,10 +765,15 @@ def arbeitsagentur(c: Company) -> list[Job]:
     days = int(c.options.get("published_days") or 1)
     max_pages = int(c.options.get("max_pages") or 5)
     jobs: list[Job] = []
-    for term in [t for t in _search_terms(c) if t]:
+    base = {"veroeffentlichtseit": days, "size": 100, "zeitarbeit": "false", "pav": "false",
+            **(c.options.get("params") or {})}
+    searches = [(term, {**base, "was": term}) for term in _search_terms(c) if term]
+    # Whole categories, without a word: 34 = internships and trainees. It finds what no word does
+    # ("Praktikant Digitale Vermögensverwaltung": the search for "Praktikum" leaves it out).
+    searches += [("", {**base, "angebotsart": kind}) for kind in c.options.get("offer_types") or []]
+    for term, params in searches:
         for page in range(1, max_pages + 1):
-            items, total = agency_page({"was": term, "veroeffentlichtseit": days, "size": 100, "page": page,
-                                        "zeitarbeit": "false", "pav": "false", **(c.options.get("params") or {})})
+            items, total = agency_page({**params, "page": page})
             jobs += [job for job in (agency_job(j, term) for j in items) if job]
             if len(items) < 100 or page * 100 >= total:
                 break
