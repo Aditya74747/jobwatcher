@@ -3150,6 +3150,7 @@ board = "twilio"
 name = "ubitium"
 type = "join"
 company = "ubitium"
+company_id = 141906
 
 [[company]]
 name = "uipath"
@@ -3160,6 +3161,7 @@ board = "uipath"
 name = "unity"
 type = "join"
 company = "unity"
+company_id = 101147
 
 [[company]]
 name = "univention"
@@ -3240,26 +3242,31 @@ account = "valuenet-group"
 name = "360 Consulting"
 type = "join"
 company = "360-consulting"
+company_id = 48198
 
 [[company]]
 name = "actago"
 type = "join"
 company = "actago"
+company_id = 33112
 
 [[company]]
 name = "AUTO1 Group"
 type = "join"
 company = "auto1"
+company_id = 1692
 
 [[company]]
 name = "DATAGROUP"
 type = "join"
 company = "datagroup"
+company_id = 10338
 
 [[company]]
 name = "EXCO"
 type = "join"
 company = "exco"
+company_id = 6778
 
 [[company]]
 name = "HDI Group (Talanx)"
@@ -3270,26 +3277,31 @@ url = "https://job.hdi.group"
 name = "InnoSenT"
 type = "join"
 company = "innosent"
+company_id = 58629
 
 [[company]]
 name = "Modern Drive Technology"
 type = "join"
 company = "moderndrivetechnology"
+company_id = 43583
 
 [[company]]
 name = "PlantaCorp"
 type = "join"
 company = "plantacorp"
+company_id = 9484
 
 [[company]]
 name = "REVOIC"
 type = "join"
 company = "revoic"
+company_id = 36315
 
 [[company]]
 name = "SALZ Automation"
 type = "join"
 company = "salz-automation"
+company_id = 65968
 
 [[company]]
 name = "BMW Group"
@@ -3781,6 +3793,7 @@ account = "ahw"
 name = "ANOVA GmbH"
 type = "join"
 company = "anova"
+company_id = 17585
 
 [[company]]
 name = "Aramark Deutschland"
@@ -3886,6 +3899,7 @@ account = "konzepthaus-consulting-gmbh"
 name = "Lekkerland SE"
 type = "join"
 company = "lekkerland"
+company_id = 75980
 
 [[company]]
 name = "LESORA GmbH"
@@ -3941,6 +3955,7 @@ account = "rwt"
 name = "Schuster Maschinenbau GmbH"
 type = "join"
 company = "schuster-maschinenbau"
+company_id = 133117
 
 [[company]]
 name = "the nu company GmbH"
@@ -4208,6 +4223,7 @@ board = "smartlyio"
 name = "Smava"
 type = "join"
 company = "smava"
+company_id = 31225
 
 [[company]]
 name = "Statista"
@@ -4308,6 +4324,7 @@ account = "alexander-thamm-gmbh"
 name = "Careship"
 type = "join"
 company = "careship"
+company_id = 4556
 
 [[company]]
 name = "Comma Soft"
@@ -4318,6 +4335,7 @@ account = "comma-soft"
 name = "Fincompare"
 type = "join"
 company = "fincompare"
+company_id = 9659
 
 [[company]]
 name = "Jameda"
@@ -4490,6 +4508,7 @@ account = "swisscom"
 name = "Symrise (France)"
 type = "join"
 company = "symrise"
+company_id = 95418
 
 [[company]]
 name = "R+V Allgemeine Versicherung AG"
@@ -5509,6 +5528,7 @@ url = "https://rut-kiel1.softgarden.io"
 name = "BAG Allgäu-Oberschwaben eG"
 type = "join"
 company = "bag-bad-waldsee"
+company_id = 33784
 
 [[company]]
 name = "ATLAS Weyhausen GmbH"
@@ -6040,6 +6060,7 @@ url = "https://schultz-gruppe.softgarden.io"
 name = "GONDER Group"
 type = "join"
 company = "gonder"
+company_id = 107494
 
 [[company]]
 name = "DRK Kreisverband Bad Doberan e.V."
@@ -6050,6 +6071,7 @@ url = "https://drk-dbr.softgarden.io"
 name = "Master of Business Development (MBD) @ Hochschule Hannover"
 type = "join"
 company = "muvn"
+company_id = 137061
 
 [[company]]
 name = "Knipping Kunststofftechnik"
@@ -6115,6 +6137,7 @@ url = "https://spie.dvinci-hr.com"
 name = "Faculty of Engineering"
 type = "join"
 company = "twk"
+company_id = 53241
 
 [[company]]
 name = "Franz Fischer Spedition GmbH"
@@ -6860,6 +6883,7 @@ url = "https://tbwa.softgarden.io"
 name = "DaVita Deutschland AG"
 type = "join"
 company = "davita"
+company_id = 2645
 
 [[company]]
 name = "Pfannenberg"
@@ -6971,6 +6995,7 @@ url = "https://bhg-hanau.softgarden.io"
 name = "casando"
 type = "join"
 company = "holz-richter"
+company_id = 82627
 
 [[company]]
 name = "Koelnmesse GmbH"
@@ -7093,6 +7118,7 @@ company = "ElatecGmbH"
 name = "TAXMARO"
 type = "join"
 company = "taxmaro"
+company_id = 67180
 
 [[company]]
 name = "Fashion Cloud"
@@ -7128,6 +7154,7 @@ account = "blueforte"
 name = "creativestyle GmbH"
 type = "join"
 company = "creativestyle"
+company_id = 34593
 
 [[company]]
 name = "Myra Security GmbH"
@@ -7144,6 +7171,7 @@ domain = "jobs.personio.com"
 name = "Neuffer Fenster + Türen GmbH"
 type = "join"
 company = "neuffer"
+company_id = 5823
 
 [[company]]
 name = "Wire"
@@ -7159,6 +7187,7 @@ account = "i22"
 name = "NT Neue Technologie AG"
 type = "join"
 company = "nt-ag"
+company_id = 7822
 
 [[company]]
 name = "OpenSynergy"
@@ -7431,6 +7460,7 @@ account = "financialcom"
 name = "Riege Software"
 type = "join"
 company = "riege"
+company_id = 61681
 
 [[company]]
 name = "BRANDAD Group AG"
@@ -7539,6 +7569,7 @@ account = "tech11"
 name = "Palturai"
 type = "join"
 company = "palturai"
+company_id = 11206
 
 [[company]]
 name = "finAPI"
@@ -7630,6 +7661,7 @@ url = "https://holvi.teamtailor.com/jobs.rss"
 name = "Rentablo"
 type = "join"
 company = "wealthapi"
+company_id = 41214
 
 [[company]]
 name = "getquin"
@@ -7687,11 +7719,13 @@ url = "https://hansanord.softgarden.io"
 name = "MintCode Solutions GmbH"
 type = "join"
 company = "mintcode-solutions"
+company_id = 169552
 
 [[company]]
 name = "MINTANO GmbH"
 type = "join"
 company = "mintano"
+company_id = 56113
 
 [[company]]
 name = "Diakonie Westsachsen Stiftung"
@@ -7712,6 +7746,7 @@ account = "a2mac1"
 name = "Vicoland"
 type = "join"
 company = "vicoland"
+company_id = 21836
 
 [[company]]
 name = "SAEKI"
@@ -7792,6 +7827,7 @@ url = "https://fishbull.dvinci-easy.com"
 name = "E-M-C-direct GmbH & Co. KG"
 type = "join"
 company = "emc-direct"
+company_id = 20017
 
 [[company]]
 name = "KÖ-KLINIK GmbH"
@@ -7822,6 +7858,7 @@ url = "https://mcpaper.softgarden.io"
 name = "Yekta IT GmbH"
 type = "join"
 company = "yekta-it"
+company_id = 92957
 
 [[company]]
 name = "Wichtelteam GmbH"
@@ -8080,6 +8117,7 @@ url = "https://der-brotmacher.softgarden.io"
 name = "QMH Consulting GmbH"
 type = "join"
 company = "qmh-group"
+company_id = 55968
 
 [[company]]
 name = "INVERTO (A BCG Company)"
@@ -8302,6 +8340,7 @@ board = "lawzero"
 name = "Multiverse"
 type = "join"
 company = "multiverse"
+company_id = 5511
 
 [[company]]
 name = "TRUSTEQ GmbH"
@@ -8357,6 +8396,7 @@ board = "stackfuel"
 name = "Sonova Group"
 type = "join"
 company = "sonova"
+company_id = 7707
 
 [[company]]
 name = "Neptune Software"
@@ -8422,6 +8462,7 @@ account = "europ-assistance"
 name = "PartSpace"
 type = "join"
 company = "partspace"
+company_id = 87625
 
 [[company]]
 name = "Reonic"
@@ -8562,6 +8603,7 @@ board = "enginy"
 name = "Elektrovorteil"
 type = "join"
 company = "elektrovorteil"
+company_id = 75918
 
 [[company]]
 name = "Fistrek"
@@ -8727,6 +8769,7 @@ account = "seederdeboer"
 name = "Remmert GmbH"
 type = "join"
 company = "remmert"
+company_id = 35965
 
 [[company]]
 name = "Socket"
@@ -8932,6 +8975,7 @@ url = "https://beproduct.teamtailor.com/jobs.rss"
 name = "BaehrBots GmbH"
 type = "join"
 company = "baehrbots"
+company_id = 158870
 
 [[company]]
 name = "BeReal."
@@ -9042,6 +9086,7 @@ url = "https://converteo.teamtailor.com/jobs.rss"
 name = "Code17 GmbH"
 type = "join"
 company = "code17"
+company_id = 50928
 
 [[company]]
 name = "CORIUS Gruppe"
@@ -9067,6 +9112,7 @@ account = "customssupport"
 name = "Convercus"
 type = "join"
 company = "convercus"
+company_id = 29757
 
 [[company]]
 name = "DeepHealth"
@@ -9112,6 +9158,7 @@ board = "digitalservice"
 name = "DELABO.GROUP GmbH"
 type = "join"
 company = "delabo"
+company_id = 14670
 
 [[company]]
 name = "Easyfairs"
@@ -9122,6 +9169,7 @@ url = "https://easyfairs.teamtailor.com/jobs.rss"
 name = "DocMorris"
 type = "join"
 company = "docmorris"
+company_id = 3574
 
 [[company]]
 name = "SET Management Consulting"
@@ -9147,6 +9195,7 @@ url = "https://epicompany.teamtailor.com/jobs.rss"
 name = "Edtelligent GmbH"
 type = "join"
 company = "edtelligent"
+company_id = 127439
 
 [[company]]
 name = "IT Search"
@@ -9257,6 +9306,7 @@ url = "https://grupoclave.teamtailor.com/jobs.rss"
 name = "GREEN SHIRTS"
 type = "join"
 company = "green-shirts"
+company_id = 25036
 
 [[company]]
 name = "ADI Solutions GmbH"
@@ -9277,6 +9327,7 @@ company = "Primark"
 name = "handly"
 type = "join"
 company = "handly"
+company_id = 28893
 
 [[company]]
 name = "Howspace"
@@ -9322,6 +9373,7 @@ url = "https://instabee.teamtailor.com/jobs.rss"
 name = "IDEEMATEC"
 type = "join"
 company = "ideematec"
+company_id = 145102
 
 [[company]]
 name = "Inscribe AI"
@@ -9332,6 +9384,7 @@ board = "inscribeai"
 name = "immocloud GmbH"
 type = "join"
 company = "immocloud"
+company_id = 17372
 
 [[company]]
 name = "atania Group"
@@ -9462,21 +9515,25 @@ account = "mijndomein"
 name = "marswalk"
 type = "join"
 company = "marswalk"
+company_id = 98520
 
 [[company]]
 name = "medic assist"
 type = "join"
 company = "medicassist"
+company_id = 125120
 
 [[company]]
 name = "Mediform"
 type = "join"
 company = "mediform"
+company_id = 155274
 
 [[company]]
 name = "Medirion"
 type = "join"
 company = "medirion"
+company_id = 149450
 
 [[company]]
 name = "calliora"
@@ -9517,6 +9574,7 @@ url = "https://nieuwestroom.teamtailor.com/jobs.rss"
 name = "MORE MONEY MORE LOVE"
 type = "join"
 company = "moremoneymorelove"
+company_id = 92129
 
 [[company]]
 name = "No Isolation"
@@ -9552,6 +9610,7 @@ board = "orcristtechnologies"
 name = "Nickel"
 type = "join"
 company = "nickel"
+company_id = 78232
 
 [[company]]
 name = "Pasqal"
@@ -9577,6 +9636,7 @@ board = "pelico"
 name = "Omnisent"
 type = "join"
 company = "omnisent"
+company_id = 157757
 
 [[company]]
 name = "COMPREDICT"
@@ -9592,6 +9652,7 @@ account = "pharmapartners"
 name = "Organifarms"
 type = "join"
 company = "organifarms"
+company_id = 17399
 
 [[company]]
 name = "Powens Group"
@@ -9642,11 +9703,13 @@ account = "pvcase"
 name = "Placetel"
 type = "join"
 company = "placetel"
+company_id = 95337
 
 [[company]]
 name = "Plantura"
 type = "join"
 company = "plantura"
+company_id = 16249
 
 [[company]]
 name = "Quooker"
@@ -9677,6 +9740,7 @@ url = "https://ridder.teamtailor.com/jobs.rss"
 name = "Predium"
 type = "join"
 company = "predium"
+company_id = 56218
 
 [[company]]
 name = "Rhythm Pharmaceuticals Inc."
@@ -9687,6 +9751,7 @@ board = "rhythmpharmaceuticals"
 name = "Prenomics"
 type = "join"
 company = "prenomics"
+company_id = 153598
 
 [[company]]
 name = "RTB House"
@@ -9707,6 +9772,7 @@ url = "https://reseau-def.teamtailor.com/jobs.rss"
 name = "PureLink GmbH"
 type = "join"
 company = "purelink"
+company_id = 3985
 
 [[company]]
 name = "Ayming"
@@ -9737,6 +9803,7 @@ url = "https://sarawakfrance.teamtailor.com/jobs.rss"
 name = "relyon AG"
 type = "join"
 company = "relyon"
+company_id = 54229
 
 [[company]]
 name = "Schuberg Philis"
@@ -9747,6 +9814,7 @@ board = "schubergphilis"
 name = "Right Search"
 type = "join"
 company = "right-search"
+company_id = 120983
 
 [[company]]
 name = "Seedtag"
@@ -9762,6 +9830,7 @@ company = "Believe"
 name = "S.M.A.R.T.S Engineering GmbH"
 type = "join"
 company = "smarts-engineering"
+company_id = 62569
 
 [[company]]
 name = "ShiftKey"
@@ -9792,6 +9861,7 @@ url = "https://sparteo.teamtailor.com/jobs.rss"
 name = "Seppelec"
 type = "join"
 company = "seppelec"
+company_id = 90206
 
 [[company]]
 name = "Stratio"
@@ -9897,6 +9967,7 @@ account = "vanoers"
 name = "TradeLink"
 type = "join"
 company = "tradelink"
+company_id = 21803
 
 [[company]]
 name = "Vonage"
@@ -9927,6 +9998,7 @@ board = "wescale"
 name = "Valcon"
 type = "join"
 company = "valcon"
+company_id = 145509
 
 [[company]]
 name = "Young Colfield"
@@ -9947,21 +10019,25 @@ board = "zeal-network"
 name = "WE BUILD AI"
 type = "join"
 company = "we-build-ai"
+company_id = 151083
 
 [[company]]
 name = "WEEWOO"
 type = "join"
 company = "weewoo"
+company_id = 63505
 
 [[company]]
 name = "Werfen"
 type = "join"
 company = "werfen"
+company_id = 18544
 
 [[company]]
 name = "Altruan GmbH"
 type = "join"
 company = "altruan"
+company_id = 44446
 
 [[company]]
 name = "EasyVista"
@@ -10002,6 +10078,7 @@ url = "https://markant.teamtailor.com/jobs.rss"
 name = "PAUL Tech AG"
 type = "join"
 company = "paul-tech"
+company_id = 160567
 
 [[company]]
 name = "Legalhero"
@@ -10017,6 +10094,7 @@ account = "legartis"
 name = "Niologic GmbH"
 type = "join"
 company = "niologic"
+company_id = 36837
 
 [[company]]
 name = "Meetingselect"
@@ -10042,6 +10120,7 @@ account = "messring"
 name = "twomynds GmbH"
 type = "join"
 company = "twomynds"
+company_id = 64143
 
 [[company]]
 name = "Omnora"
@@ -10627,6 +10706,7 @@ url = "https://ekco.teamtailor.com/jobs.rss"
 name = "Fugro"
 type = "join"
 company = "fugro"
+company_id = 51840
 
 [[company]]
 name = "HeadFirst Group"
@@ -10747,6 +10827,7 @@ site = "walkme"
 name = "ABH24®"
 type = "join"
 company = "abh24"
+company_id = 17366
 
 [[company]]
 name = "adjoe"
@@ -10757,6 +10838,7 @@ board = "adjoe"
 name = "Aclue GmbH"
 type = "join"
 company = "aclue"
+company_id = 156580
 
 [[company]]
 name = "AIMMS"
@@ -10767,6 +10849,7 @@ account = "aimms"
 name = "agap2"
 type = "join"
 company = "agap2"
+company_id = 38148
 
 [[company]]
 name = "Armada"
@@ -10812,11 +10895,13 @@ board = "checkatrade"
 name = "Caya"
 type = "join"
 company = "caya"
+company_id = 1619
 
 [[company]]
 name = "CBRE Germany"
 type = "join"
 company = "cbre"
+company_id = 2394
 
 [[company]]
 name = "ClearBank"
@@ -10987,6 +11072,7 @@ board = "lotusworks"
 name = "LAUDO"
 type = "join"
 company = "laudo"
+company_id = 47434
 
 [[company]]
 name = "MKS Inc."
@@ -11137,6 +11223,7 @@ board = "zowie"
 name = "Xylem"
 type = "join"
 company = "xylem"
+company_id = 26125
 
 [[company]]
 name = "TELUS Digital"
@@ -11380,6 +11467,7 @@ board = "baltgroup"
 name = "BBQ Baumann Bildung & Qualifizierung"
 type = "join"
 company = "bbq"
+company_id = 2922
 
 [[company]]
 name = "ZIM Aircraft Seating"
@@ -11577,6 +11665,7 @@ account = "schoeller"
 name = "tradias"
 type = "join"
 company = "tradias"
+company_id = 133272
 
 [[company]]
 name = "Interlead GmbH"
@@ -11869,6 +11958,7 @@ account = "dfvag"
 name = "Odendahl & Heise GmbH"
 type = "join"
 company = "odendahl-heise"
+company_id = 106438
 
 [[company]]
 name = "German Chemical Industry Association VCI"
@@ -12015,6 +12105,7 @@ board = "constellrgmbh"
 name = "Ingenieurbüros der agc-gruppe"
 type = "join"
 company = "agc-gruppe"
+company_id = 84378
 
 [[company]]
 name = "vitroconnect GmbH"
@@ -12168,6 +12259,7 @@ account = "kultolymphades"
 name = "MY Humancapital GmbH"
 type = "join"
 company = "my-humancapital"
+company_id = 12385
 
 [[company]]
 name = "Greenvolt Group"
@@ -15420,11 +15512,13 @@ url = "https://2care.teamtailor.com/jobs.rss"
 name = "21bitcoin"
 type = "join"
 company = "21bitcoin"
+company_id = 93742
 
 [[company]]
 name = "8tree"
 type = "join"
 company = "8tree"
+company_id = 27697
 
 [[company]]
 name = "A-hub"
@@ -15450,6 +15544,7 @@ url = "https://aftral.teamtailor.com/jobs.rss"
 name = "ADVITOS GmbH"
 type = "join"
 company = "advitos"
+company_id = 17349
 
 [[company]]
 name = "AIDADOMI"
@@ -15460,6 +15555,7 @@ url = "https://aidadomi.teamtailor.com/jobs.rss"
 name = "AITAD GmbH"
 type = "join"
 company = "aitad"
+company_id = 31443
 
 [[company]]
 name = "ASSIFEP"
@@ -15470,6 +15566,7 @@ account = "assifep"
 name = "ASBI"
 type = "join"
 company = "asbi"
+company_id = 94121
 
 [[company]]
 name = "Actic Sverige"
@@ -15555,11 +15652,13 @@ board = "atolls"
 name = "Arvana"
 type = "join"
 company = "arvana"
+company_id = 76508
 
 [[company]]
 name = "Assecor GmbH"
 type = "join"
 company = "assecor"
+company_id = 1459
 
 [[company]]
 name = "Aveco de Bondt"
@@ -15575,6 +15674,7 @@ url = "https://awaze.teamtailor.com/jobs.rss"
 name = "Augletics GmbH"
 type = "join"
 company = "augletics"
+company_id = 14309
 
 [[company]]
 name = "B3 Consulting Poland"
@@ -15600,6 +15700,7 @@ url = "https://boylesports.teamtailor.com/jobs.rss"
 name = "B1 Medical"
 type = "join"
 company = "b1-medical"
+company_id = 109894
 
 [[company]]
 name = "Bankdata"
@@ -15630,6 +15731,7 @@ account = "beweging30"
 name = "Beglaubigt.de"
 type = "join"
 company = "beglaubigtde"
+company_id = 181152
 
 [[company]]
 name = "Biisoni"
@@ -15640,6 +15742,7 @@ url = "https://biisoni.teamtailor.com/jobs.rss"
 name = "Bela Aqua GmbH"
 type = "join"
 company = "bela-aqua"
+company_id = 15857
 
 [[company]]
 name = "Birn+Partners"
@@ -15685,11 +15788,13 @@ account = "brabantzorg"
 name = "Bling"
 type = "join"
 company = "bling"
+company_id = 36999
 
 [[company]]
 name = "Bobcat"
 type = "join"
 company = "bobcat"
+company_id = 46215
 
 [[company]]
 name = "Brut. France"
@@ -15725,11 +15830,13 @@ url = "https://cogep.teamtailor.com/jobs.rss"
 name = "Buro Happold"
 type = "join"
 company = "burohappold"
+company_id = 83519
 
 [[company]]
 name = "Busch PROtective Germany GmbH & Co. KG"
 type = "join"
 company = "busch-protective"
+company_id = 21420
 
 [[company]]
 name = "BRUNNER + CO"
@@ -15750,11 +15857,13 @@ account = "careyn"
 name = "CONCAPE"
 type = "join"
 company = "concape"
+company_id = 54368
 
 [[company]]
 name = "CTG Consulting GmbH"
 type = "join"
 company = "ctgconsulting"
+company_id = 843
 
 [[company]]
 name = "Cityz Media"
@@ -15775,6 +15884,7 @@ url = "https://cofoco.teamtailor.com/jobs.rss"
 name = "Cartonplast Group GmbH"
 type = "join"
 company = "cartonplast"
+company_id = 75540
 
 [[company]]
 name = "Coolbet"
@@ -15790,6 +15900,7 @@ board = "complir"
 name = "Checkmyguest"
 type = "join"
 company = "checkmyguest"
+company_id = 105670
 
 [[company]]
 name = "CrazyGames"
@@ -15815,6 +15926,7 @@ board = "crisp"
 name = "Concular"
 type = "join"
 company = "concular"
+company_id = 54056
 
 [[company]]
 name = "Current Global"
@@ -15840,6 +15952,7 @@ url = "https://dentalum.teamtailor.com/jobs.rss"
 name = "DIHAG Holding GmbH"
 type = "join"
 company = "dihag"
+company_id = 76795
 
 [[company]]
 name = "Die Kolping Akademie"
@@ -15880,6 +15993,7 @@ url = "https://estreem.teamtailor.com/jobs.rss"
 name = "Digizt GmbH"
 type = "join"
 company = "digizt"
+company_id = 125416
 
 [[company]]
 name = "Ecura Bo og Habilitering"
@@ -15890,6 +16004,7 @@ url = "https://ecurabooghabilitering.teamtailor.com/jobs.rss"
 name = "Doopic GmbH"
 type = "join"
 company = "doopic"
+company_id = 48871
 
 [[company]]
 name = "Element Logic"
@@ -15900,6 +16015,7 @@ url = "https://elementlogic.teamtailor.com/jobs.rss"
 name = "DuDeChem GmbH"
 type = "join"
 company = "dudechem"
+company_id = 47951
 
 [[company]]
 name = "Ela Games"
@@ -15930,6 +16046,7 @@ account = "envida"
 name = "ETA PLUS GmbH"
 type = "join"
 company = "etaplus"
+company_id = 21680
 
 [[company]]
 name = "Etam"
@@ -15945,6 +16062,7 @@ account = "eraneosiberia"
 name = "Ecopals"
 type = "join"
 company = "ecopals"
+company_id = 31402
 
 [[company]]
 name = "EveryMatrix"
@@ -15955,11 +16073,13 @@ url = "https://everymatrix.teamtailor.com/jobs.rss"
 name = "Edelmut Media GmbH"
 type = "join"
 company = "edelmutmedia"
+company_id = 108702
 
 [[company]]
 name = "Effizienzpioniere GmbH"
 type = "join"
 company = "effizienzpioniere"
+company_id = 45835
 
 [[company]]
 name = "FAIN"
@@ -16010,11 +16130,13 @@ url = "https://frosundapersonligassistans.teamtailor.com/jobs.rss"
 name = "FCR Immobilien AG"
 type = "join"
 company = "fcr-immobilien"
+company_id = 9023
 
 [[company]]
 name = "FLS Tax"
 type = "join"
 company = "fls-tax"
+company_id = 132187
 
 [[company]]
 name = "GGZ"
@@ -16035,6 +16157,7 @@ account = "ggzcentraal"
 name = "Fahrengold GmbH"
 type = "join"
 company = "fahrengold"
+company_id = 73396
 
 [[company]]
 name = "GR8 Tech"
@@ -16100,6 +16223,7 @@ account = "groupemondialtissus"
 name = "GECKO mbH"
 type = "join"
 company = "gecko"
+company_id = 22932
 
 [[company]]
 name = "Gyldendal"
@@ -16110,11 +16234,13 @@ url = "https://gyldendal.teamtailor.com/jobs.rss"
 name = "Gatcom"
 type = "join"
 company = "gatcom"
+company_id = 12166
 
 [[company]]
 name = "Gillet Baustoffe GmbH"
 type = "join"
 company = "gillet-baustoffe"
+company_id = 36339
 
 [[company]]
 name = "Hall Tabakwaren e.K"
@@ -16140,6 +16266,7 @@ url = "https://hero.teamtailor.com/jobs.rss"
 name = "Grupo Ginestar"
 type = "join"
 company = "grupoginestar"
+company_id = 66399
 
 [[company]]
 name = "Hospital Clínic"
@@ -16150,6 +16277,7 @@ url = "https://hospitalclinic.teamtailor.com/jobs.rss"
 name = "HEY HOLY GmbH"
 type = "join"
 company = "heyholy"
+company_id = 62205
 
 [[company]]
 name = "Huntress"
@@ -16160,6 +16288,7 @@ board = "huntress"
 name = "HUMMEL AG"
 type = "join"
 company = "hummel"
+company_id = 106521
 
 [[company]]
 name = "Hyperscale Power"
@@ -16180,11 +16309,13 @@ url = "https://ivcevidensia.teamtailor.com/jobs.rss"
 name = "Hartmann JCE GmbH"
 type = "join"
 company = "hartmann-jce"
+company_id = 44436
 
 [[company]]
 name = "Hauptstadtkinder"
 type = "join"
 company = "hauptstadtkinder"
+company_id = 53447
 
 [[company]]
 name = "Inera"
@@ -16205,6 +16336,7 @@ url = "https://innoha.teamtailor.com/jobs.rss"
 name = "Hey Little GmbH"
 type = "join"
 company = "heylittle"
+company_id = 132089
 
 [[company]]
 name = "Devexperts"
@@ -16215,11 +16347,13 @@ company = "Devexperts"
 name = "Holland Bikes"
 type = "join"
 company = "hollandbikes"
+company_id = 75306
 
 [[company]]
 name = "Hotel Gude GmbH & Co. KG"
 type = "join"
 company = "hotel-gude"
+company_id = 33721
 
 [[company]]
 name = "Jeugdprofessionals Nederland"
@@ -16230,6 +16364,7 @@ account = "jeugdprofessionalsnederland"
 name = "Humify GmbH"
 type = "join"
 company = "humify"
+company_id = 88648
 
 [[company]]
 name = "Jost"
@@ -16240,6 +16375,7 @@ account = "jost"
 name = "INKLUSIVA Leipzig e. V."
 type = "join"
 company = "inklusiva-leipzig"
+company_id = 63352
 
 [[company]]
 name = "KEYES"
@@ -16250,6 +16386,7 @@ account = "keyes"
 name = "IQ Plus AG"
 type = "join"
 company = "iqplus"
+company_id = 69885
 
 [[company]]
 name = "Kambi"
@@ -16260,6 +16397,7 @@ url = "https://kambi.teamtailor.com/jobs.rss"
 name = "IRISO Bau AG"
 type = "join"
 company = "irisobau"
+company_id = 138022
 
 [[company]]
 name = "K.I.T. Group GmbH"
@@ -16270,6 +16408,7 @@ board = "kit"
 name = "ITM Power"
 type = "join"
 company = "itm-power"
+company_id = 132815
 
 [[company]]
 name = "Everience"
@@ -16310,6 +16449,7 @@ account = "kinly"
 name = "Italia Marketing GmbH"
 type = "join"
 company = "italia-marketing"
+company_id = 41692
 
 [[company]]
 name = "FELFEL"
@@ -16340,6 +16480,7 @@ url = "https://leaseweb.teamtailor.com/jobs.rss"
 name = "KBL GmbH"
 type = "join"
 company = "kbl"
+company_id = 18458
 
 [[company]]
 name = "Leroy Merlin Greece"
@@ -16375,11 +16516,13 @@ account = "louwman"
 name = "Klar Seifen GmbH"
 type = "join"
 company = "klarseifen"
+company_id = 76485
 
 [[company]]
 name = "Kleeblatt Medien GmbH"
 type = "join"
 company = "kleeblatt-medien"
+company_id = 6032
 
 [[company]]
 name = "Etablissementspublicspourlintegration"
@@ -16390,11 +16533,13 @@ company = "Etablissementspublicspourlintegration"
 name = "Kokenschmidt GmbH"
 type = "join"
 company = "kokenschmidt"
+company_id = 117353
 
 [[company]]
 name = "KomCon GmbH"
 type = "join"
 company = "komcon"
+company_id = 39287
 
 [[company]]
 name = "M+S Gruppe"
@@ -16405,6 +16550,7 @@ account = "ms"
 name = "Kvinne Consulting"
 type = "join"
 company = "kvinneconsulting"
+company_id = 78204
 
 [[company]]
 name = "Evolution"
@@ -16425,6 +16571,7 @@ url = "https://maisonoptions.teamtailor.com/jobs.rss"
 name = "LEPO Consulting GmbH"
 type = "join"
 company = "lepo-consulting"
+company_id = 25044
 
 [[company]]
 name = "Experian"
@@ -16435,11 +16582,13 @@ company = "Experian"
 name = "LIGANOVA GmbH"
 type = "join"
 company = "liganova"
+company_id = 58678
 
 [[company]]
 name = "LPP Deutschland GmbH"
 type = "join"
 company = "lpp"
+company_id = 108187
 
 [[company]]
 name = "Mayflower"
@@ -16505,11 +16654,13 @@ site = "larian"
 name = "MORITZ Consulting GmbH"
 type = "join"
 company = "moritzconsulting"
+company_id = 30397
 
 [[company]]
 name = "MSC Cruises GmbH"
 type = "join"
 company = "msccruises"
+company_id = 35895
 
 [[company]]
 name = "Nordic Wellness"
@@ -16535,6 +16686,7 @@ url = "https://nouvellegarde.teamtailor.com/jobs.rss"
 name = "Marador"
 type = "join"
 company = "marador"
+company_id = 33497
 
 [[company]]
 name = "Nytida"
@@ -16545,11 +16697,13 @@ url = "https://nytida.teamtailor.com/jobs.rss"
 name = "Maredo"
 type = "join"
 company = "maredo"
+company_id = 38593
 
 [[company]]
 name = "Marketplace Maniacs GmbH"
 type = "join"
 company = "marketplacemaniacs"
+company_id = 137744
 
 [[company]]
 name = "OmaSp"
@@ -16570,6 +16724,7 @@ url = "https://onni.teamtailor.com/jobs.rss"
 name = "MicroHarvest"
 type = "join"
 company = "microharvest"
+company_id = 35602
 
 [[company]]
 name = "OrderYOYO"
@@ -16590,6 +16745,7 @@ account = "onstweedethuis"
 name = "Mission Solar GmbH"
 type = "join"
 company = "mission-solar"
+company_id = 103687
 
 [[company]]
 name = "Gameloft"
@@ -16600,11 +16756,13 @@ company = "Gameloft"
 name = "Moby Digg GmbH"
 type = "join"
 company = "mobydigg"
+company_id = 114718
 
 [[company]]
 name = "Momox"
 type = "join"
 company = "momox"
+company_id = 1574
 
 [[company]]
 name = "P1 Travel"
@@ -16625,6 +16783,7 @@ board = "ouihelp"
 name = "NCC"
 type = "join"
 company = "ncc"
+company_id = 3706
 
 [[company]]
 name = "Pandektes"
@@ -16635,6 +16794,7 @@ board = "pandektes"
 name = "Neurawork GmbH & Co. KG"
 type = "join"
 company = "neurawork"
+company_id = 145928
 
 [[company]]
 name = "Perspectief"
@@ -16660,6 +16820,7 @@ board = "patronus"
 name = "Noah Labs"
 type = "join"
 company = "noah-labs"
+company_id = 133206
 
 [[company]]
 name = "Porkkana ja Keppi Oy"
@@ -16680,6 +16841,7 @@ url = "https://prevas.teamtailor.com/jobs.rss"
 name = "Novatera GmbH"
 type = "join"
 company = "novatera"
+company_id = 155183
 
 [[company]]
 name = "Musixmatch"
@@ -16690,6 +16852,7 @@ site = "musixmatch"
 name = "Novu"
 type = "join"
 company = "novu"
+company_id = 26969
 
 [[company]]
 name = "PlantingSpace"
@@ -16700,6 +16863,7 @@ board = "plantingspace"
 name = "OBJECTS Manufacturing"
 type = "join"
 company = "objectsmanufacturing"
+company_id = 49167
 
 [[company]]
 name = "Puuilo"
@@ -16715,6 +16879,7 @@ account = "prijsvrijvakanties"
 name = "Ocasa"
 type = "join"
 company = "ocasa"
+company_id = 161807
 
 [[company]]
 name = "PrepayPower"
@@ -16745,11 +16910,13 @@ account = "reinaerde"
 name = "PaKo Consulting"
 type = "join"
 company = "pako-consulting"
+company_id = 3618
 
 [[company]]
 name = "Particula"
 type = "join"
 company = "particula"
+company_id = 140805
 
 [[company]]
 name = "Rode Kruis Ziekenhuis"
@@ -16760,6 +16927,7 @@ account = "rodekruisziekenhuis"
 name = "Passion4Business GmbH"
 type = "join"
 company = "passion4business"
+company_id = 25349
 
 [[company]]
 name = "SATS"
@@ -16805,11 +16973,13 @@ account = "sidensiannoreade"
 name = "Picture Puzzle Medien GmbH & Co. KG"
 type = "join"
 company = "picturepuzzlemedien"
+company_id = 1431
 
 [[company]]
 name = "Pixida Group"
 type = "join"
 company = "pixida"
+company_id = 41392
 
 [[company]]
 name = "KBC"
@@ -16825,11 +16995,13 @@ board = "sanity"
 name = "ProChema GmbH"
 type = "join"
 company = "prochema"
+company_id = 32787
 
 [[company]]
 name = "Projekt 3T GmbH"
 type = "join"
 company = "projekt-3t"
+company_id = 8057
 
 [[company]]
 name = "Six Robotics"
@@ -16840,6 +17012,7 @@ url = "https://sixrobotics.teamtailor.com/jobs.rss"
 name = "Pulse Advertising GmbH"
 type = "join"
 company = "pulse-advertising"
+company_id = 46799
 
 [[company]]
 name = "Sollentunahem"
@@ -16855,11 +17028,13 @@ account = "silverein"
 name = "QualityMinds GmbH"
 type = "join"
 company = "qualityminds"
+company_id = 24496
 
 [[company]]
 name = "Radio P.O.S."
 type = "join"
 company = "radio-pos"
+company_id = 70404
 
 [[company]]
 name = "Placemakr"
@@ -16880,11 +17055,13 @@ url = "https://spottingmeab.teamtailor.com/jobs.rss"
 name = "ReSus Consult GmbH"
 type = "join"
 company = "resus-consult"
+company_id = 2365
 
 [[company]]
 name = "RentSales"
 type = "join"
 company = "rentsales"
+company_id = 3533
 
 [[company]]
 name = "Suara Cooperativa"
@@ -16895,6 +17072,7 @@ url = "https://suaracooperativa.teamtailor.com/jobs.rss"
 name = "Retail.me GmbH"
 type = "join"
 company = "retailme"
+company_id = 31338
 
 [[company]]
 name = "IOTAGROUP"
@@ -16910,6 +17088,7 @@ url = "https://svevia.teamtailor.com/jobs.rss"
 name = "Rockstardevelopers GmbH"
 type = "join"
 company = "rockstardevelopers"
+company_id = 26041
 
 [[company]]
 name = "TARGET ITALIA"
@@ -16920,11 +17099,13 @@ url = "https://targetitalia.teamtailor.com/jobs.rss"
 name = "SAPPLIER GmbH"
 type = "join"
 company = "sapplier"
+company_id = 19611
 
 [[company]]
 name = "SC Media House"
 type = "join"
 company = "scmediahouse"
+company_id = 15003
 
 [[company]]
 name = "Telenor Sweden"
@@ -16935,6 +17116,7 @@ url = "https://telenorsweden.teamtailor.com/jobs.rss"
 name = "SKINBRO GmbH"
 type = "join"
 company = "skinbro"
+company_id = 130269
 
 [[company]]
 name = "Table du Sud"
@@ -16945,6 +17127,7 @@ account = "tabledusud"
 name = "SOPREMA"
 type = "join"
 company = "soprema"
+company_id = 102600
 
 [[company]]
 name = "Tet"
@@ -16955,11 +17138,13 @@ url = "https://tet.teamtailor.com/jobs.rss"
 name = "SaleLab GmbH"
 type = "join"
 company = "salelab"
+company_id = 110122
 
 [[company]]
 name = "Salesfive GmbH"
 type = "join"
 company = "salesfive"
+company_id = 20297
 
 [[company]]
 name = "The SpitJack"
@@ -16970,31 +17155,37 @@ url = "https://thespitjack.teamtailor.com/jobs.rss"
 name = "Schilling Roofbar GmbH & Co. KG"
 type = "join"
 company = "schillingroofbar"
+company_id = 24237
 
 [[company]]
 name = "Schlossgarten Catering"
 type = "join"
 company = "schlossgarten-catering"
+company_id = 58402
 
 [[company]]
 name = "Schmutz + Sohn GmbH & Co. KG"
 type = "join"
 company = "schmutz-sohn"
+company_id = 102325
 
 [[company]]
 name = "Schrankerl GmbH"
 type = "join"
 company = "schrankerl"
+company_id = 57359
 
 [[company]]
 name = "Schulz Digital GmbH"
 type = "join"
 company = "schulz-digital"
+company_id = 99628
 
 [[company]]
 name = "Schußmann Kranservice GmbH"
 type = "join"
 company = "schussmann-kranservice"
+company_id = 17521
 
 [[company]]
 name = "The Super Nice People"
@@ -17010,6 +17201,7 @@ url = "https://transdev.teamtailor.com/jobs.rss"
 name = "Seqana GmbH"
 type = "join"
 company = "seqana"
+company_id = 47054
 
 [[company]]
 name = "Topgeschenken Nederland B.V."
@@ -17035,6 +17227,7 @@ account = "lichtblick-eaas"
 name = "Smarketer Group"
 type = "join"
 company = "smarketer"
+company_id = 3499
 
 [[company]]
 name = "UniLaSalle"
@@ -17045,11 +17238,13 @@ url = "https://unilasalle.teamtailor.com/jobs.rss"
 name = "So Bang"
 type = "join"
 company = "so-bang"
+company_id = 75353
 
 [[company]]
 name = "Solarize"
 type = "join"
 company = "solarize"
+company_id = 74187
 
 [[company]]
 name = "Urbaser"
@@ -17065,16 +17260,19 @@ account = "umane"
 name = "Sparkasse Passau"
 type = "join"
 company = "sparkasse-passau"
+company_id = 21911
 
 [[company]]
 name = "Spedition Zurek GmbH"
 type = "join"
 company = "spedition-zurek"
+company_id = 10958
 
 [[company]]
 name = "Spirit of Liebs"
 type = "join"
 company = "spiritofliebs"
+company_id = 30531
 
 [[company]]
 name = "Université de Technologie de Compiègne"
@@ -17090,6 +17288,7 @@ url = "https://vardaga.teamtailor.com/jobs.rss"
 name = "SquareNeo"
 type = "join"
 company = "squareneo"
+company_id = 139233
 
 [[company]]
 name = "Van Cranenbroek"
@@ -17115,6 +17314,7 @@ url = "https://vingsverige.teamtailor.com/jobs.rss"
 name = "Stellantis &You Deutschland GmbH"
 type = "join"
 company = "stellantisandyou"
+company_id = 4667
 
 [[company]]
 name = "Voyage Privé"
@@ -17150,6 +17350,7 @@ company = "Kiabi"
 name = "TEKPOINT GmbH"
 type = "join"
 company = "tekpoint"
+company_id = 43952
 
 [[company]]
 name = "Werksta Sweden"
@@ -17180,6 +17381,7 @@ url = "https://yths.teamtailor.com/jobs.rss"
 name = "TenMedia GmbH"
 type = "join"
 company = "tenmedia"
+company_id = 1408
 
 [[company]]
 name = "McDonald's"
@@ -17195,51 +17397,61 @@ url = "https://zeekreu.teamtailor.com/jobs.rss"
 name = "The Better Cat"
 type = "join"
 company = "thebettercat"
+company_id = 107350
 
 [[company]]
 name = "The SISS BLISS GmbH"
 type = "join"
 company = "thesissbliss"
+company_id = 21060
 
 [[company]]
 name = "TimeLapse Go"
 type = "join"
 company = "timelapsego"
+company_id = 120718
 
 [[company]]
 name = "Tom&Cherries GmbH"
 type = "join"
 company = "tomandcherries"
+company_id = 51259
 
 [[company]]
 name = "Tomorrow Biostasis GmbH"
 type = "join"
 company = "tomorrowbiostasis"
+company_id = 13344
 
 [[company]]
 name = "Transferdata GmbH"
 type = "join"
 company = "transferdata"
+company_id = 73790
 
 [[company]]
 name = "Triga Consulting GmbH & Co KG"
 type = "join"
 company = "triga-consulting"
+company_id = 10808
 
 [[company]]
 name = "Trinity Music GmbH"
 type = "join"
 company = "trinitymusic"
+company_id = 50645
 
 [[company]]
 name = "Trivium Packaging Germany GmbH"
 type = "join"
 company = "triviumpackaging"
+company_id = 89206
 
 [[company]]
 name = "UNITY Operations AG"
 type = "join"
 company = "unity-operations"
+company_id = 82878
 
 [[company]]
 name = "equal1"
@@ -17270,11 +17482,13 @@ company = "Lely1"
 name = "VIVIANUM Holding GmbH"
 type = "join"
 company = "vivianum"
+company_id = 6976
 
 [[company]]
 name = "Valeo Gesundheitszentrum"
 type = "join"
 company = "valeo-gesundheitszentrum"
+company_id = 134664
 
 [[company]]
 name = "optimum GmbH"
@@ -17285,21 +17499,25 @@ board = "optimum"
 name = "ValuMedia GmbH"
 type = "join"
 company = "valumedia"
+company_id = 31200
 
 [[company]]
 name = "Vivalyx GmbH"
 type = "join"
 company = "vivalyx"
+company_id = 126501
 
 [[company]]
 name = "Wabcon"
 type = "join"
 company = "wabcon"
+company_id = 49837
 
 [[company]]
 name = "Webmatch GmbH"
 type = "join"
 company = "webmatch"
+company_id = 77508
 
 [[company]]
 name = "Unlimit"
@@ -17315,31 +17533,37 @@ company = "MADIFFPolska"
 name = "Workist GmbH"
 type = "join"
 company = "workist"
+company_id = 35933
 
 [[company]]
 name = "Yummy"
 type = "join"
 company = "yummy"
+company_id = 133911
 
 [[company]]
 name = "addfame GmbH"
 type = "join"
 company = "addfame"
+company_id = 44370
 
 [[company]]
 name = "allaboutHRLaw GmbH"
 type = "join"
 company = "allabouthrlaw"
+company_id = 1940
 
 [[company]]
 name = "alunir"
 type = "join"
 company = "alunir"
+company_id = 159178
 
 [[company]]
 name = "anocus GmbH"
 type = "join"
 company = "anocus"
+company_id = 89230
 
 [[company]]
 name = "WINAMAX"
@@ -17350,76 +17574,91 @@ site = "winamax"
 name = "beckconsult GmbH"
 type = "join"
 company = "beckconsult"
+company_id = 83763
 
 [[company]]
 name = "costdata GmbH"
 type = "join"
 company = "costdata"
+company_id = 15715
 
 [[company]]
 name = "farmconnect"
 type = "join"
 company = "farmconnect"
+company_id = 80342
 
 [[company]]
 name = "fidelis hospitality GmbH"
 type = "join"
 company = "fidelis-hospitality"
+company_id = 7857
 
 [[company]]
 name = "fitbox GmbH"
 type = "join"
 company = "fitbox"
+company_id = 7230
 
 [[company]]
 name = "isento GmbH"
 type = "join"
 company = "isento"
+company_id = 4682
 
 [[company]]
 name = "leakshield GmbH"
 type = "join"
 company = "leakshield"
+company_id = 93916
 
 [[company]]
 name = "meta five GmbH"
 type = "join"
 company = "meta-five"
+company_id = 5912
 
 [[company]]
 name = "oneLOG GmbH"
 type = "join"
 company = "onelog"
+company_id = 88326
 
 [[company]]
 name = "samedi GmbH"
 type = "join"
 company = "samedi"
+company_id = 1778
 
 [[company]]
 name = "starmobile GmbH"
 type = "join"
 company = "starmobile"
+company_id = 46258
 
 [[company]]
 name = "unisite ag"
 type = "join"
 company = "unisite"
+company_id = 16808
 
 [[company]]
 name = "visuSolution GmbH"
 type = "join"
 company = "visusolution"
+company_id = 26550
 
 [[company]]
 name = "xdeck GmbH"
 type = "join"
 company = "xdeck"
+company_id = 52271
 
 [[company]]
 name = "zChocolat"
 type = "join"
 company = "zchocolat"
+company_id = 133344
 
 [[company]]
 name = "NEMERA"
@@ -17485,6 +17724,7 @@ url = "https://www.rehau.jobs"
 name = "spotixx GmbH"
 type = "join"
 company = "spotixxcom"
+company_id = 176789
 
 [[company]]
 name = "Mittelrhein Verlag GmbH"
@@ -19908,6 +20148,7 @@ board = "4psnl"
 name = "7Nxt Gmbh"
 type = "join"
 company = "7nxt"
+company_id = 9475
 
 [[company]]
 name = "Acturis"
@@ -19933,11 +20174,13 @@ account = "aikidosecurity"
 name = "Ajat Gmbh"
 type = "join"
 company = "ajat"
+company_id = 134652
 
 [[company]]
 name = "Akari Capital"
 type = "join"
 company = "akaricapital"
+company_id = 189715
 
 [[company]]
 name = "Akur8"
@@ -19973,6 +20216,7 @@ board = "amo"
 name = "Andermatt Music"
 type = "join"
 company = "andermattmusic"
+company_id = 82733
 
 [[company]]
 name = "Atempo"
@@ -20023,6 +20267,7 @@ board = "axiom"
 name = "B Works"
 type = "join"
 company = "b-works"
+company_id = 19419
 
 [[company]]
 name = "Battri"
@@ -20033,6 +20278,7 @@ account = "battri"
 name = "Better Sell Online Gmbh"
 type = "join"
 company = "bettersellonline"
+company_id = 121392
 
 [[company]]
 name = "Bettermile"
@@ -20053,6 +20299,7 @@ account = "bohnen-it-gmbh"
 name = "Boringlegal Gmbh"
 type = "join"
 company = "boringlegal"
+company_id = 189300
 
 [[company]]
 name = "Brandung Gmbh"
@@ -20113,6 +20360,7 @@ account = "christundcompany"
 name = "Citema Group Gmbh"
 type = "join"
 company = "citema"
+company_id = 38000
 
 [[company]]
 name = "Classpass"
@@ -20198,6 +20446,7 @@ account = "cureosity-gmbh"
 name = "Cyber Insight Gmbh"
 type = "join"
 company = "cyber-insight"
+company_id = 92123
 
 [[company]]
 name = "Cyclomedia Technology"
@@ -20208,6 +20457,7 @@ account = "cyclomediatechnology"
 name = "Cyrus Digital Gmbh"
 type = "join"
 company = "cyrusdigital"
+company_id = 128594
 
 [[company]]
 name = "Datacamp"
@@ -20278,6 +20528,7 @@ board = "duvo"
 name = "Dxm Gmbh Co Kg"
 type = "join"
 company = "dxm"
+company_id = 138308
 
 [[company]]
 name = "Dyflexis"
@@ -20303,6 +20554,7 @@ board = "eh-energy"
 name = "Ekipa Gmbh"
 type = "join"
 company = "ekipa"
+company_id = 31620
 
 [[company]]
 name = "Elliptic"
@@ -20323,6 +20575,7 @@ board = "endorlabs"
 name = "Enshift Ag"
 type = "join"
 company = "enshift"
+company_id = 159860
 
 [[company]]
 name = "Epic Brands Gmbh"
@@ -20338,6 +20591,7 @@ site = "equativ"
 name = "Etg24 Gmbh"
 type = "join"
 company = "etg24"
+company_id = 28691
 
 [[company]]
 name = "Fastned"
@@ -20353,11 +20607,13 @@ account = "feather"
 name = "Fhunziker Co Ag"
 type = "join"
 company = "fhunziker"
+company_id = 151470
 
 [[company]]
 name = "Flexit Consulting Gmbh"
 type = "join"
 company = "flexit-consulting"
+company_id = 13524
 
 [[company]]
 name = "Foleon"
@@ -20403,16 +20659,19 @@ board = "gomotive"
 name = "Gornation Gmbh"
 type = "join"
 company = "gornation"
+company_id = 96935
 
 [[company]]
 name = "Gowago Ag"
 type = "join"
 company = "gowago"
+company_id = 74
 
 [[company]]
 name = "Gqs Gmbh"
 type = "join"
 company = "gqs"
+company_id = 11816
 
 [[company]]
 name = "Gradematch"
@@ -20428,6 +20687,7 @@ board = "graswald"
 name = "Green Got"
 type = "join"
 company = "green-got"
+company_id = 87109
 
 [[company]]
 name = "Gumgum"
@@ -20458,6 +20718,7 @@ board = "infinitesima"
 name = "Infometis Ag"
 type = "join"
 company = "infometis"
+company_id = 145265
 
 [[company]]
 name = "Inmobi"
@@ -20473,6 +20734,7 @@ account = "innovamarketinsights"
 name = "Innowerft"
 type = "join"
 company = "innowerft"
+company_id = 44066
 
 [[company]]
 name = "Institut Mines Telecom"
@@ -20498,6 +20760,7 @@ board = "iovancebiotherapeutics"
 name = "Itconfigall Gmbh"
 type = "join"
 company = "itconfigall"
+company_id = 35775
 
 [[company]]
 name = "Jedox Gmbh"
@@ -20533,6 +20796,7 @@ board = "kandou-ai"
 name = "Keyperformance Gmbh"
 type = "join"
 company = "keyperformance"
+company_id = 46345
 
 [[company]]
 name = "Kyp"
@@ -20568,6 +20832,7 @@ board = "lemrock"
 name = "Leyselect Gmbh"
 type = "join"
 company = "leyselect"
+company_id = 100781
 
 [[company]]
 name = "Life360"
@@ -20593,6 +20858,7 @@ account = "limeflight"
 name = "Linis Bites"
 type = "join"
 company = "linisbites"
+company_id = 159302
 
 [[company]]
 name = "Linro"
@@ -20603,11 +20869,13 @@ board = "linro"
 name = "Lionflence"
 type = "join"
 company = "lionflence"
+company_id = 39886
 
 [[company]]
 name = "Livello Gmbh"
 type = "join"
 company = "livello"
+company_id = 14746
 
 [[company]]
 name = "Livestorm"
@@ -20628,6 +20896,7 @@ board = "lupapets"
 name = "Lux Point Partners"
 type = "join"
 company = "luxpointpartners"
+company_id = 91968
 
 [[company]]
 name = "M Kopa"
@@ -20653,6 +20922,7 @@ account = "mdcrecrutement"
 name = "Medical Magnesium Gmbh"
 type = "join"
 company = "medical-magnesium"
+company_id = 66114
 
 [[company]]
 name = "Metaview"
@@ -20713,6 +20983,7 @@ board = "networkoptix"
 name = "Novasina Ag"
 type = "join"
 company = "novasina"
+company_id = 138110
 
 [[company]]
 name = "Nts"
@@ -20758,6 +21029,7 @@ board = "openfx"
 name = "P4B"
 type = "join"
 company = "p4b"
+company_id = 378
 
 [[company]]
 name = "Panteia Bv"
@@ -20768,6 +21040,7 @@ company = "PanteiaBv"
 name = "Paretolabs"
 type = "join"
 company = "paretolabs"
+company_id = 130844
 
 [[company]]
 name = "Payflows"
@@ -20778,16 +21051,19 @@ account = "payflows"
 name = "Pets Nature Gmbh"
 type = "join"
 company = "petsnature"
+company_id = 128868
 
 [[company]]
 name = "Pflegehelden"
 type = "join"
 company = "pflegehelden"
+company_id = 98952
 
 [[company]]
 name = "Pheenetz Gmbh"
 type = "join"
 company = "pheenetz"
+company_id = 63115
 
 [[company]]
 name = "Planeco"
@@ -20798,6 +21074,7 @@ board = "planeco"
 name = "Planet A"
 type = "join"
 company = "planet-a"
+company_id = 27930
 
 [[company]]
 name = "Polarsteps"
@@ -20808,6 +21085,7 @@ board = "polarsteps"
 name = "Power Korn Gmbh"
 type = "join"
 company = "power-korn"
+company_id = 138142
 
 [[company]]
 name = "Powerprozesse"
@@ -20833,6 +21111,7 @@ board = "prelude"
 name = "Prestinfo Maintenance"
 type = "join"
 company = "prestinfo-maintenance"
+company_id = 69326
 
 [[company]]
 name = "Prima"
@@ -20848,6 +21127,7 @@ board = "prolific"
 name = "Provipanda Gmbh"
 type = "join"
 company = "provipanda"
+company_id = 159941
 
 [[company]]
 name = "Qant"
@@ -20868,6 +21148,7 @@ board = "quantware"
 name = "Raucherpausede"
 type = "join"
 company = "raucherpausede"
+company_id = 171118
 
 [[company]]
 name = "Reacher"
@@ -20933,11 +21214,13 @@ board = "roompricegenie"
 name = "Rovativ Gmbh"
 type = "join"
 company = "rovativ"
+company_id = 114001
 
 [[company]]
 name = "Rsa Media Gmbh"
 type = "join"
 company = "rsa-media"
+company_id = 26913
 
 [[company]]
 name = "Sandtechholdingslimited"
@@ -20953,6 +21236,7 @@ account = "scholz-friends"
 name = "Selectline Group"
 type = "join"
 company = "selectline"
+company_id = 21815
 
 [[company]]
 name = "Sensor Tower"
@@ -20973,6 +21257,7 @@ board = "shipbobinc"
 name = "Sidekick Network Gmbh Co Kg"
 type = "join"
 company = "sidekick-network"
+company_id = 10184
 
 [[company]]
 name = "Sifflet"
@@ -21023,6 +21308,7 @@ account = "spotmyenergy"
 name = "Spoud Ag"
 type = "join"
 company = "spoud"
+company_id = 239
 
 [[company]]
 name = "Spread Group"
@@ -21033,16 +21319,19 @@ account = "spread-gmbh"
 name = "Ssc Consulting"
 type = "join"
 company = "sscconsulting"
+company_id = 15667
 
 [[company]]
 name = "Stadtritter Gmbh"
 type = "join"
 company = "stadtritter"
+company_id = 50299
 
 [[company]]
 name = "Stausberg Vosding Gmbh"
 type = "join"
 company = "stausberg-vosding"
+company_id = 115905
 
 [[company]]
 name = "Staycation"
@@ -21133,11 +21422,13 @@ account = "topchrono"
 name = "Trolleymaker Gmbh"
 type = "join"
 company = "trolleymaker"
+company_id = 42913
 
 [[company]]
 name = "Truckscout24"
 type = "join"
 company = "truckscout24"
+company_id = 39484
 
 [[company]]
 name = "Trulioo"
@@ -21163,6 +21454,7 @@ board = "uncovr"
 name = "Upconsult"
 type = "join"
 company = "upconsult"
+company_id = 12522
 
 [[company]]
 name = "Veezu"
@@ -21213,6 +21505,7 @@ board = "whalarinc"
 name = "Wiemeyer Partners"
 type = "join"
 company = "wiemeyer-partners"
+company_id = 75377
 
 [[company]]
 name = "Williamblair"
@@ -21243,11 +21536,13 @@ board = "xebiadach"
 name = "Xorlab Ag"
 type = "join"
 company = "xorlab"
+company_id = 3501
 
 [[company]]
 name = "Yeastup Ag"
 type = "join"
 company = "yeastup"
+company_id = 26736
 
 [[company]]
 name = "Yfood Labs Gmbh"
@@ -21263,6 +21558,7 @@ board = "ygo"
 name = "Yoga Outside"
 type = "join"
 company = "yoga-outside"
+company_id = 108416
 
 [[company]]
 name = "Youngones"
@@ -21288,6 +21584,7 @@ account = "zukunftsmotor-gmbh"
 name = "Zweidigital Gmbh"
 type = "join"
 company = "zweidigital"
+company_id = 24925
 
 [[company]]
 name = "Urban Arrow"
@@ -21308,11 +21605,13 @@ board = "catonetworks"
 name = "Winteler Consulting GmbH"
 type = "join"
 company = "wintelerconsulting"
+company_id = 14483
 
 [[company]]
 name = "Ventoo AG"
 type = "join"
 company = "ventoo"
+company_id = 154257
 
 [[company]]
 name = "Point One Navigation"
@@ -21343,6 +21642,7 @@ site = "wingtra-2"
 name = "Zeilenwerk"
 type = "join"
 company = "zeilenwerk"
+company_id = 5566
 
 [[company]]
 name = "epilot GmbH"
@@ -21353,11 +21653,13 @@ account = "epilot"
 name = "aspaara AG"
 type = "join"
 company = "aspaara"
+company_id = 1642
 
 [[company]]
 name = "AzureAgency GmbH"
 type = "join"
 company = "azureagency"
+company_id = 137416
 
 [[company]]
 name = "Lio"
@@ -21368,6 +21670,7 @@ board = "lio"
 name = "Jenpix GmbH"
 type = "join"
 company = "jenpix"
+company_id = 10974
 
 [[company]]
 name = "GreenFlux"
@@ -21393,6 +21696,7 @@ account = "priva"
 name = "Insurgo GmbH"
 type = "join"
 company = "insurgo"
+company_id = 22618
 
 [[company]]
 name = "BACKHAUS SCHRÖER GmbH"
@@ -21403,16 +21707,19 @@ account = "backhausschroer"
 name = "Peakora"
 type = "join"
 company = "peakora"
+company_id = 30353
 
 [[company]]
 name = "mammaly"
 type = "join"
 company = "mammaly"
+company_id = 17969
 
 [[company]]
 name = "Softr"
 type = "join"
 company = "softr"
+company_id = 23856
 
 [[company]]
 name = "Veepee"
@@ -21433,6 +21740,7 @@ account = "swisslifeselect"
 name = "Oxford PV Germany GmbH"
 type = "join"
 company = "oxfordpv"
+company_id = 4063
 
 [[company]]
 name = "Cinder"
@@ -21443,11 +21751,13 @@ board = "cinder"
 name = "Ray Sono GmbH"
 type = "join"
 company = "raysono"
+company_id = 32177
 
 [[company]]
 name = "Solarscouts"
 type = "join"
 company = "solarscouts"
+company_id = 120754
 
 [[company]]
 name = "Digitalagentur1 GmbH"
@@ -21458,6 +21768,7 @@ account = "digitalagentur1"
 name = "getmomo"
 type = "join"
 company = "getmomo"
+company_id = 32791
 
 [[company]]
 name = "Integral De"
@@ -21473,6 +21784,7 @@ board = "pergolux"
 name = "Amapharm GmbH"
 type = "join"
 company = "amapharm"
+company_id = 101306
 
 [[company]]
 name = "Puur Data"
@@ -21508,6 +21820,7 @@ board = "stream"
 name = "Karriereweg GmbH"
 type = "join"
 company = "karriereweg"
+company_id = 33615
 
 [[company]]
 name = "Wearemove"
@@ -21523,11 +21836,13 @@ account = "claus"
 name = "LogaRec GmbH"
 type = "join"
 company = "logarec"
+company_id = 59340
 
 [[company]]
 name = "BodyFast GmbH"
 type = "join"
 company = "bodyfast"
+company_id = 35740
 
 [[company]]
 name = "Ingestro"
@@ -21538,6 +21853,7 @@ account = "ingestro"
 name = "getspecialfasteners.com"
 type = "join"
 company = "getspecialfastenerscom"
+company_id = 171877
 
 [[company]]
 name = "Secondfoundationgermany"
@@ -21548,6 +21864,7 @@ board = "secondfoundationgermany"
 name = "Headsquare"
 type = "join"
 company = "headsquare"
+company_id = 18591
 
 [[company]]
 name = "Vivenu"
@@ -21613,11 +21930,13 @@ account = "logex"
 name = "Waxcat GmbH"
 type = "join"
 company = "waxcat"
+company_id = 33853
 
 [[company]]
 name = "YUVENDA"
 type = "join"
 company = "yuvenda"
+company_id = 157552
 
 [[company]]
 name = "Nomios"
@@ -21638,6 +21957,7 @@ company = "AvedoEineMarkeDerStroerXGmbH"
 name = "Rapid Pioneers"
 type = "join"
 company = "rapid-pioneers"
+company_id = 19827
 
 [[company]]
 name = "Sitsgroup"
@@ -21663,6 +21983,7 @@ account = "skytree"
 name = "brandneo GmbH"
 type = "join"
 company = "brandneo"
+company_id = 10662
 
 [[company]]
 name = "Conflux"
@@ -21723,11 +22044,13 @@ board = "voyfai"
 name = "Testbenutzer.online"
 type = "join"
 company = "testbenutzeronline"
+company_id = 190144
 
 [[company]]
 name = "findling GmbH"
 type = "join"
 company = "findling"
+company_id = 56215
 
 [[company]]
 name = "Terraquantum"
@@ -21748,6 +22071,7 @@ board = "gotphoto"
 name = "Naturbummler GmbH"
 type = "join"
 company = "naturbummler"
+company_id = 70353
 
 [[company]]
 name = "Livekit"
@@ -21808,6 +22132,7 @@ board = "artemis"
 name = "BOLD & EPIC GmbH"
 type = "join"
 company = "boldandepic"
+company_id = 117119
 
 [[company]]
 name = "Signal Ai"
@@ -21838,6 +22163,7 @@ account = "joivy"
 name = "Moyn Media GmbH"
 type = "join"
 company = "moyn-media"
+company_id = 48546
 
 [[company]]
 name = "Coreweaveu"
@@ -21853,21 +22179,25 @@ board = "wundermanthompson"
 name = "MILES Mobility"
 type = "join"
 company = "miles-mobility"
+company_id = 2222
 
 [[company]]
 name = "MotionMiners GmbH"
 type = "join"
 company = "motionminers"
+company_id = 32659
 
 [[company]]
 name = "Quaker Houghton"
 type = "join"
 company = "quakerhoughton"
+company_id = 11660
 
 [[company]]
 name = "eviit GmbH"
 type = "join"
 company = "eviit"
+company_id = 86870
 
 [[company]]
 name = "Cordes Consulting GmbH"
@@ -21878,6 +22208,7 @@ account = "cordesconsulting"
 name = "Codefy GmbH"
 type = "join"
 company = "codefy"
+company_id = 139153
 
 [[company]]
 name = "Paragon Partners GmbH"
@@ -21888,6 +22219,7 @@ account = "paragonpartners"
 name = "greenventory GmbH"
 type = "join"
 company = "greenventory"
+company_id = 24401
 
 [[company]]
 name = "SALTYBRANDS"
@@ -21898,6 +22230,7 @@ account = "saltybrands"
 name = "AviloX GmbH"
 type = "join"
 company = "avilox"
+company_id = 147509
 
 [[company]]
 name = "VertiGIS Group"
@@ -21923,6 +22256,7 @@ account = "cesi"
 name = "Stenon GmbH"
 type = "join"
 company = "stenon"
+company_id = 7137
 
 [[company]]
 name = "CENTREON"
@@ -21943,6 +22277,7 @@ account = "lespepites"
 name = "PCI EXPERTS"
 type = "join"
 company = "pci-experts"
+company_id = 147748
 
 [[company]]
 name = "Aloyoga"
@@ -21963,11 +22298,13 @@ board = "launchdarkly"
 name = "promosie GmbH"
 type = "join"
 company = "promosie"
+company_id = 37419
 
 [[company]]
 name = "bettervest GmbH"
 type = "join"
 company = "bettervest"
+company_id = 31311
 
 [[company]]
 name = "9Fin"
@@ -21983,6 +22320,7 @@ board = "bitwarden"
 name = "prettyTELCO GmbH"
 type = "join"
 company = "prettytelco"
+company_id = 34884
 
 [[company]]
 name = "Upflow"
@@ -21998,6 +22336,7 @@ board = "dotfile"
 name = "hey contact heroes GmbH"
 type = "join"
 company = "hey-contact-heroes"
+company_id = 26562
 
 [[company]]
 name = "Dataguard"
@@ -22018,6 +22357,7 @@ site = "apryse"
 name = "Lettria"
 type = "join"
 company = "lettria"
+company_id = 75322
 
 [[company]]
 name = "Onebrief"
@@ -22038,6 +22378,7 @@ board = "engagedmd"
 name = "Knowtion GmbH"
 type = "join"
 company = "knowtion"
+company_id = 63797
 
 [[company]]
 name = "Optro"
@@ -22078,16 +22419,19 @@ board = "sonymusicentertainment"
 name = "NVISO"
 type = "join"
 company = "nviso"
+company_id = 52808
 
 [[company]]
 name = "FourEnergy GmbH"
 type = "join"
 company = "fourenergy"
+company_id = 26809
 
 [[company]]
 name = "bradzel GmbH"
 type = "join"
 company = "bradzel"
+company_id = 122993
 
 [[company]]
 name = "EnnovationHUB"
@@ -22118,21 +22462,25 @@ board = "sonicwall"
 name = "TMCE Deutschland GmbH"
 type = "join"
 company = "tmce"
+company_id = 144228
 
 [[company]]
 name = "GETAWAY"
 type = "join"
 company = "getaway"
+company_id = 1187
 
 [[company]]
 name = "Coffee Circle"
 type = "join"
 company = "coffeecircle"
+company_id = 2627
 
 [[company]]
 name = "Brand Upgrade GmbH"
 type = "join"
 company = "brandupgrade"
+company_id = 15866
 
 [[company]]
 name = "Evolve Digital GmbH"
@@ -22148,6 +22496,7 @@ account = "n2jsoft"
 name = "VanSprint GmbH"
 type = "join"
 company = "vansprint"
+company_id = 29160
 
 [[company]]
 name = "pendo"
@@ -22173,11 +22522,13 @@ url = "https://infraneo.teamtailor.com/jobs.rss"
 name = "Réunir"
 type = "join"
 company = "reunir"
+company_id = 156342
 
 [[company]]
 name = "France d'Or"
 type = "join"
 company = "francedor"
+company_id = 150370
 
 [[company]]
 name = "Mimica"
@@ -22188,6 +22539,7 @@ board = "mimica"
 name = "PluginEnergy GmbH"
 type = "join"
 company = "pluginenergy"
+company_id = 45457
 
 [[company]]
 name = "Precisionmedicinegroup"
@@ -22218,6 +22570,7 @@ board = "cambridge-aerospace"
 name = "Sumax"
 type = "join"
 company = "sumax"
+company_id = 7912
 
 [[company]]
 name = "Sysdig"
@@ -22228,11 +22581,13 @@ site = "sysdig"
 name = "Deutscher Bauservice GmbH"
 type = "join"
 company = "deutscher-bauservice"
+company_id = 11549
 
 [[company]]
 name = "DriveCon GmbH"
 type = "join"
 company = "drivecon"
+company_id = 112991
 
 [[company]]
 name = "LEGALFLY"
@@ -22283,6 +22638,7 @@ board = "sparta-commodities"
 name = "Martin Technology GmbH"
 type = "join"
 company = "martintechnology"
+company_id = 113174
 
 [[company]]
 name = "Scarlet"
@@ -22293,11 +22649,13 @@ board = "scarlet"
 name = "NXT Hero GmbH"
 type = "join"
 company = "nxt-hero"
+company_id = 17642
 
 [[company]]
 name = "group24 AG"
 type = "join"
 company = "group24"
+company_id = 74114
 
 [[company]]
 name = "Connectwise"
@@ -22318,6 +22676,7 @@ board = "coinbase"
 name = "Hrmony GmbH"
 type = "join"
 company = "hrmony"
+company_id = 525
 
 [[company]]
 name = "Fireworks"
@@ -22333,11 +22692,13 @@ board = "pmmalliance"
 name = "Lecos GmbH"
 type = "join"
 company = "lecos"
+company_id = 23886
 
 [[company]]
 name = "WasteSide GmbH"
 type = "join"
 company = "wasteside"
+company_id = 146390
 
 [[company]]
 name = "Patsnap"
@@ -22353,11 +22714,13 @@ board = "84674th44metrea9999"
 name = "KassenKompass GmbH"
 type = "join"
 company = "kassenkompass"
+company_id = 150036
 
 [[company]]
 name = "Little Dot Studios Deutschland"
 type = "join"
 company = "littledotstudios"
+company_id = 51675
 
 [[company]]
 name = "Ensono"
@@ -22383,6 +22746,7 @@ account = "techbizglobal"
 name = "Pflegia"
 type = "join"
 company = "pflegia"
+company_id = 22808
 
 [[company]]
 name = "Salience Labs"
@@ -22393,6 +22757,7 @@ board = "salience-labs"
 name = "Textildruck Europa GmbH"
 type = "join"
 company = "textildruck-europa"
+company_id = 49725
 
 [[company]]
 name = "FMI"
@@ -22408,6 +22773,7 @@ board = "teton"
 name = "Taynie"
 type = "join"
 company = "taynie"
+company_id = 46153
 
 [[company]]
 name = "Tracksuit"
@@ -22418,6 +22784,7 @@ board = "tracksuit"
 name = "zetcom group"
 type = "join"
 company = "zetcom"
+company_id = 4110
 
 [[company]]
 name = "Semperis"
@@ -22438,6 +22805,7 @@ board = "hirehire"
 name = "Iconic Heads"
 type = "join"
 company = "iconic-heads"
+company_id = 113336
 
 [[company]]
 name = "Delos Data"
@@ -22483,11 +22851,13 @@ board = "summittherapeutics"
 name = "Renergo GmbH"
 type = "join"
 company = "renergo"
+company_id = 81047
 
 [[company]]
 name = "AdKochMarketing GmbH"
 type = "join"
 company = "adkochmarketing"
+company_id = 64775
 
 [[company]]
 name = "Sitetracker"
@@ -22498,6 +22868,7 @@ site = "sitetracker"
 name = "netTrek GmbH & Co. KG"
 type = "join"
 company = "nettrek"
+company_id = 57370
 
 [[company]]
 name = "Bounteous"
@@ -22513,21 +22884,25 @@ site = "caseware"
 name = "IDIMEX"
 type = "join"
 company = "idimex"
+company_id = 71103
 
 [[company]]
 name = "Lebepur"
 type = "join"
 company = "lebepur"
+company_id = 92363
 
 [[company]]
 name = "chatmarks GmbH"
 type = "join"
 company = "chatmarks"
+company_id = 76923
 
 [[company]]
 name = "HANS Brainfood GmbH"
 type = "join"
 company = "hans-brainfood"
+company_id = 15949
 
 [[company]]
 name = "Claneo GmbH"
@@ -22538,6 +22913,7 @@ account = "claneo"
 name = "Luzern eCommerce Group"
 type = "join"
 company = "luzernecommerce"
+company_id = 134093
 
 [[company]]
 name = "ATIS systems GmbH"
@@ -23297,6 +23673,7 @@ url = "https://jobs.signal-iduna.de"
 name = "Incoretex GmbH"
 type = "join"
 company = "incoretex"
+company_id = 30160
 
 [[company]]
 name = "HARTING Technology Group"
@@ -23317,6 +23694,7 @@ url = "https://jobs.eliagroup.eu"
 name = "cureVision GmbH"
 type = "join"
 company = "curevision"
+company_id = 112271
 
 [[company]]
 name = "Bültel Fashion Group"
@@ -23327,6 +23705,7 @@ account = "bueltel"
 name = "nextAudit"
 type = "join"
 company = "next-audit"
+company_id = 10069
 
 [[company]]
 name = "Koch-Chemie"
@@ -23347,6 +23726,7 @@ account = "summitas"
 name = "sera Gruppe"
 type = "join"
 company = "sera-web"
+company_id = 3643
 
 [[company]]
 name = "Pentland Firth Software GmbH"
@@ -23357,6 +23737,7 @@ account = "pentland-firth-software-gmbh"
 name = "DataClue GmbH"
 type = "join"
 company = "datacluebi"
+company_id = 172530
 
 [[company]]
 name = "Multa Medio Informationssysteme AG"
@@ -23372,6 +23753,7 @@ account = "prenode"
 name = "Waldemar Link GmbH & Co. KG"
 type = "join"
 company = "link-ortho"
+company_id = 110272
 
 [[company]]
 name = "Audi Business Innovation GmbH"
@@ -23382,6 +23764,7 @@ account = "audi-business-innovation-gmbh"
 name = "Leisure One GmbH"
 type = "join"
 company = "leisure"
+company_id = 155280
 
 [[company]]
 name = "Inwerk GmbH"
@@ -23397,6 +23780,7 @@ account = "bsakademie"
 name = "Memodo"
 type = "join"
 company = "memodo"
+company_id = 81212
 
 [[company]]
 name = "Bürkert"
@@ -23412,6 +23796,7 @@ account = "360volt-gmbh"
 name = "aurivus GmbH"
 type = "join"
 company = "aurivus"
+company_id = 21187
 
 [[company]]
 name = "SINN Power GmbH"
@@ -23422,6 +23807,7 @@ account = "sinn-power"
 name = "Vimerox Real Estate Management GmbH"
 type = "join"
 company = "eb-immo"
+company_id = 33711
 
 [[company]]
 name = "contentbird GmbH"
@@ -23437,6 +23823,7 @@ account = "bunte-klein"
 name = "Nhas City Chicken (1993)"
 type = "join"
 company = "citychickennhas490"
+company_id = 153475
 
 [[company]]
 name = "Blackboat Internet GmbH"
@@ -23467,6 +23854,7 @@ board = "vertanical"
 name = "Mischok GmbH"
 type = "join"
 company = "mischok"
+company_id = 9409
 
 [[company]]
 name = "MGA Zapf Creation GmbH"
@@ -23497,6 +23885,7 @@ url = "https://jobs.dz-privatbank.com"
 name = "Machineseeker Group GmbH"
 type = "join"
 company = "maschinensucher"
+company_id = 2977
 
 [[company]]
 name = "Schmidt Kranz Group"
@@ -23527,6 +23916,7 @@ account = "gwadriga"
 name = "HAIAR GmbH"
 type = "join"
 company = "haiar"
+company_id = 124567
 
 [[company]]
 name = "Berliner Wasserbetriebe"
@@ -23547,6 +23937,7 @@ url = "https://jobs.parsa-beauty.de"
 name = "acteno energy GmbH"
 type = "join"
 company = "acteno"
+company_id = 86412
 
 [[company]]
 name = "KI group GmbH"
@@ -23572,6 +23963,7 @@ board = "uncountable"
 name = "Holzhey-Consulting GmbH"
 type = "join"
 company = "holzhey-consulting"
+company_id = 14592
 
 [[company]]
 name = "Stadtwerke Neuss GmbH"
@@ -23607,6 +23999,7 @@ account = "hydriveengineeringgmbh"
 name = "MANSKE Rechtsanwälte Steuerberater"
 type = "join"
 company = "manske-taxlaw"
+company_id = 49186
 
 [[company]]
 name = "ANTON"
@@ -23632,6 +24025,7 @@ account = "friendventure"
 name = "DBA Digital Business Akademie"
 type = "join"
 company = "akademie-db"
+company_id = 137551
 
 [[company]]
 name = "Constructor TECH"
@@ -23657,6 +24051,7 @@ site = "impossiblecloud"
 name = "Ayunis"
 type = "join"
 company = "locaboo"
+company_id = 106739
 
 [[company]]
 name = "ENERVIE – Südwestfalen Energie und Wasser AG"
@@ -23677,6 +24072,7 @@ account = "elephantdigital"
 name = "Silvernova GmbH"
 type = "join"
 company = "silvernovaai"
+company_id = 165115
 
 [[company]]
 name = "RENEWA GmbH"
@@ -23707,6 +24103,7 @@ url = "https://autolivgermany.teamtailor.com/jobs.rss"
 name = "Ankercloud GmbH"
 type = "join"
 company = "ankercloud"
+company_id = 49258
 
 [[company]]
 name = "SpAItial"
@@ -23747,6 +24144,7 @@ url = "https://jobs.cmacgm-group.com"
 name = "Digitale Leute School"
 type = "join"
 company = "digitale-leute441"
+company_id = 157387
 
 [[company]]
 name = "Audi Formula Racing GmbH"
@@ -23782,6 +24180,7 @@ url = "https://jobs.tuvsud.com"
 name = "SUXXEED Sales for your Success GmbH"
 type = "join"
 company = "suxxeed"
+company_id = 1074
 
 [[company]]
 name = "SEFE Securing Energy for Europe Group"
@@ -23802,6 +24201,7 @@ url = "https://careers.ebz-group.com"
 name = "Loopario"
 type = "join"
 company = "logistikbude"
+company_id = 111244
 
 [[company]]
 name = "Caritasverband der Erzdiözese München und Freising e.V."
@@ -23817,6 +24217,7 @@ account = "armira-beteiligungen-gmbh-co-kg"
 name = "INBESO Consulting GmbH"
 type = "join"
 company = "inbeso-consulting"
+company_id = 112366
 
 [[company]]
 name = "HEIDELBERG"
@@ -23832,6 +24233,7 @@ account = "en-concept"
 name = "Projektron GmbH"
 type = "join"
 company = "projektron"
+company_id = 6621
 
 [[company]]
 name = "Risiq GmbH"
@@ -23852,6 +24254,7 @@ account = "proliance"
 name = "KD Pharma"
 type = "join"
 company = "kd-pharma"
+company_id = 73248
 
 [[company]]
 name = "Aluminium Norf GmbH"
@@ -23867,6 +24270,7 @@ account = "verbi-software-gmbh"
 name = "EXPLOSERV GmbH"
 type = "join"
 company = "exploserv"
+company_id = 37720
 
 [[company]]
 name = "EnopAI"
@@ -23877,6 +24281,7 @@ account = "enopai"
 name = "Käsmayr GmbH"
 type = "join"
 company = "heizung-billiger"
+company_id = 22488
 
 [[company]]
 name = "sigo green GmbH"
@@ -23887,6 +24292,7 @@ account = "sigo"
 name = "Digitale Offensive GmbH"
 type = "join"
 company = "digitale-offensive"
+company_id = 20846
 
 [[company]]
 name = "juna.ai GmbH"
@@ -23907,6 +24313,7 @@ account = "plutos"
 name = "SpielundLern"
 type = "join"
 company = "spielundlernde"
+company_id = 182942
 
 [[company]]
 name = "Founders Foundation gGmbH"
@@ -23922,6 +24329,7 @@ account = "joinpolitics"
 name = "acemate.ai"
 type = "join"
 company = "acemate"
+company_id = 144453
 
 [[company]]
 name = "UXMA GmbH & Co. KG"
@@ -23932,6 +24340,7 @@ account = "uxma"
 name = "Nulegal GmbH"
 type = "join"
 company = "nulegalde"
+company_id = 174355
 
 [[company]]
 name = "FACTUREE"
@@ -23942,6 +24351,7 @@ account = "facturee"
 name = "aicorn GmbH"
 type = "join"
 company = "aicorn"
+company_id = 158879
 
 [[company]]
 name = "Munich Private Equity AG"
@@ -23957,6 +24367,7 @@ account = "asgoodasnew-electronics-gmbh"
 name = "INC Innovation Center GmbH"
 type = "join"
 company = "innovation-centercom"
+company_id = 168501
 
 [[company]]
 name = "PATRIZIA"
@@ -23972,6 +24383,7 @@ account = "radlabor"
 name = "11+"
 type = "join"
 company = "11plusmedia"
+company_id = 16993
 
 [[company]]
 name = "SWMP PartGmbB"
@@ -23982,6 +24394,7 @@ account = "swmp"
 name = "Digital Trendteam"
 type = "join"
 company = "digital-trendteam"
+company_id = 19829
 
 [[company]]
 name = "ROTHENBERGER GRUPPE"
@@ -23997,6 +24410,7 @@ account = "voss-kliniken-gmbh"
 name = "Doctario GmbH"
 type = "join"
 company = "doctariode"
+company_id = 170022
 
 [[company]]
 name = "Reneo Group GmbH"
@@ -24012,6 +24426,7 @@ account = "dje-kapital-ag"
 name = "Taxforce Services"
 type = "join"
 company = "taxforceai"
+company_id = 170334
 
 [[company]]
 name = "Lime Connect"
@@ -24022,6 +24437,7 @@ account = "lime-tech"
 name = "Enzo"
 type = "join"
 company = "heyenzo"
+company_id = 30641
 
 [[company]]
 name = "deeploi"
@@ -24037,6 +24453,7 @@ account = "diegesellschaft"
 name = "inca"
 type = "join"
 company = "get-incacom"
+company_id = 162190
 
 [[company]]
 name = "mute-labs GmbH"
@@ -24047,6 +24464,7 @@ account = "mute-labs-gmbh"
 name = "Finton"
 type = "join"
 company = "fintonai"
+company_id = 165304
 
 [[company]]
 name = "Aeyde GmbH"
@@ -24057,46 +24475,55 @@ account = "aeyde"
 name = "qado GmbH"
 type = "join"
 company = "qadoai"
+company_id = 173326
 
 [[company]]
 name = "PlanD: Die Software für Gebäudedienstleister"
 type = "join"
 company = "pland"
+company_id = 31069
 
 [[company]]
 name = "LocateRisk GmbH"
 type = "join"
 company = "locaterisk"
+company_id = 14236
 
 [[company]]
 name = "Dr.-Ing. Phillip Käser Consulting GmbH"
 type = "join"
 company = "ims-concepts"
+company_id = 13707
 
 [[company]]
 name = "Flexus AG"
 type = "join"
 company = "flexusnet"
+company_id = 179363
 
 [[company]]
 name = "Implify"
 type = "join"
 company = "implify"
+company_id = 62531
 
 [[company]]
 name = "Theobald Software GmbH"
 type = "join"
 company = "theobald-software"
+company_id = 153067
 
 [[company]]
 name = "U-Glow GmbH"
 type = "join"
 company = "u-glowde"
+company_id = 160918
 
 [[company]]
 name = "ad fontes Solartechnik"
 type = "join"
 company = "adfontes-kiel"
+company_id = 57456
 
 [[company]]
 name = "Arla"
@@ -24107,6 +24534,7 @@ url = "https://jobs.arla.com/global/en"
 name = "haebmau ag"
 type = "join"
 company = "haebmau"
+company_id = 3516
 
 [[company]]
 name = "Ford Motor Company"
@@ -24122,26 +24550,31 @@ company = "10xValuePartnersGmbH"
 name = "Myosotis GmbH"
 type = "join"
 company = "myo"
+company_id = 78770
 
 [[company]]
 name = "HKK Bionics GmbH"
 type = "join"
 company = "hkk-bionics"
+company_id = 45566
 
 [[company]]
 name = "nuvie GmbH"
 type = "join"
 company = "nuvie-pflegedienst"
+company_id = 109705
 
 [[company]]
 name = "ETHCL Food Labs GmbH"
 type = "join"
 company = "ethclfoodlabs"
+company_id = 3352
 
 [[company]]
 name = "Pure Beverage GmbH"
 type = "join"
 company = "pure-beveragede"
+company_id = 167340
 
 [[company]]
 name = "Gini GmbH"
@@ -24153,6 +24586,7 @@ feed = "page"
 name = "Nexus Gruppe"
 type = "join"
 company = "desch-digitalde"
+company_id = 167803
 
 [[company]]
 name = "Finanztip Verbraucherinformation GmbH"
@@ -24170,6 +24604,7 @@ feed = "page"
 name = "FLC-GROUP"
 type = "join"
 company = "flc-groupde"
+company_id = 178535
 
 [[company]]
 name = "ZD Automotive GmbH"
@@ -24186,6 +24621,7 @@ url = "https://jobs.horsch.com"
 name = "Sinus - Büro für Kommunikation GmbH"
 type = "join"
 company = "sinus-bfk"
+company_id = 29895
 
 [[company]]
 name = "Brayn.io"
@@ -24203,6 +24639,7 @@ feed = "page"
 name = "sic architekten gmbh"
 type = "join"
 company = "sic-gmbh"
+company_id = 77105
 
 [[company]]
 name = "IFA Berlin"
@@ -24214,6 +24651,7 @@ feed = "page"
 name = "MUTH Treuhand PartGmbB Wirtschaftsprüfer / Steuerberater"
 type = "join"
 company = "muth-treuhand"
+company_id = 11281
 
 [[company]]
 name = "Reservix GmbH"
@@ -24351,6 +24789,7 @@ url = "https://epikur.teamtailor.com/jobs.rss"
 name = "Eventinc GmbH"
 type = "join"
 company = "eventinc"
+company_id = 1124
 
 [[company]]
 name = "Impower GmbH"
@@ -24401,11 +24840,13 @@ account = "edding-group"
 name = "smartmicro"
 type = "join"
 company = "smartmicro"
+company_id = 4002
 
 [[company]]
 name = "think about IT GmbH"
 type = "join"
 company = "think-about"
+company_id = 64023
 
 [[company]]
 name = "AMETEK"
@@ -24860,6 +25301,7 @@ check_every_minutes = "240"
 name = "EASE"
 type = "join"
 company = "ease-systemsde"
+company_id = 167652
 check_every_minutes = "60"
 
 [[company]]
@@ -24884,6 +25326,7 @@ check_every_minutes = "240"
 name = "encosa"
 type = "join"
 company = "encosa615"
+company_id = 155416
 check_every_minutes = "60"
 
 [[company]]
@@ -25136,6 +25579,7 @@ check_every_minutes = "60"
 name = "ZAUBAR"
 type = "join"
 company = "zaubar"
+company_id = 45303
 check_every_minutes = "60"
 
 [[company]]
@@ -25235,12 +25679,14 @@ check_every_minutes = "60"
 name = "summ"
 type = "join"
 company = "summ-ai"
+company_id = 57783
 check_every_minutes = "60"
 
 [[company]]
 name = "Vestlane"
 type = "join"
 company = "vestlane"
+company_id = 79615
 check_every_minutes = "60"
 
 [[company]]
@@ -25270,6 +25716,7 @@ board = "qdrant.tech"
 name = "Accountable"
 type = "join"
 company = "accountable"
+company_id = 30501
 check_every_minutes = "60"
 
 [[company]]
