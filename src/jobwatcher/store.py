@@ -62,6 +62,13 @@ CREATE TABLE IF NOT EXISTS unread (
     tries    INTEGER NOT NULL,
     PRIMARY KEY (company, job_id)
 );
+CREATE TABLE IF NOT EXISTS listed (
+    name    TEXT PRIMARY KEY,
+    jobs    INTEGER NOT NULL,      -- how many jobs the last check listed
+    before  INTEGER NOT NULL,      -- how many it listed before it lost half of them or more, else the same
+    since   TEXT NOT NULL,         -- when it lost them
+    sample  TEXT NOT NULL          -- three of the jobs it lists now
+);
 CREATE TABLE IF NOT EXISTS backoff (
     name      TEXT PRIMARY KEY,
     failures  INTEGER NOT NULL,
@@ -129,6 +136,12 @@ def _cities(location: str) -> set[str]:
 def _places(location: str) -> frozenset[str]:
     """The places of a job in any order: "Berlin; Munich" is "Munich; Berlin"."""
     return frozenset(k for k in (same_job_key(p) for p in re.split(r"[;|]", location or "")) if k)
+
+
+# A board that suddenly lists half its jobs or fewer has often moved, or is read wrongly now. Small
+# boards halve all the time. After SHRUNK_DAYS the new number is taken as normal.
+SHRUNK_MIN_JOBS = 10
+SHRUNK_DAYS = 7
 
 
 def _now() -> str:
@@ -332,6 +345,30 @@ class Store:
                                 (name, failures, wait))
             else:
                 self.db.execute("DELETE FROM backoff WHERE name = ?", (name,))
+
+    def note_listed(self, name: str, jobs: list[Job], reset: bool = False) -> None:
+        """Remember how many jobs a board lists. A sudden loss of half or more keeps the earlier number for
+        SHRUNK_DAYS, so shrunken() can report it; a board that shrinks slowly is never reported."""
+        row = self.db.execute("SELECT jobs, before, since FROM listed WHERE name = ?", (name,)).fetchone()
+        before, since, sample = len(jobs), _now(), ""
+        if row and not reset and row[1] >= SHRUNK_MIN_JOBS and len(jobs) <= row[1] / 2:
+            lost_at = row[2] if row[0] < row[1] else since
+            if lost_at >= self._shrunk_since():
+                before, since = row[1], lost_at
+                shown = jobs[:3] or [j for _, _, j in self.recent(3, name)]
+                sample = "; ".join(f"{j.title} ({j.location})" if j.location else j.title for j in shown)
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO listed (name, jobs, before, since, sample) VALUES (?, ?, ?, ?, ?)",
+                            (name, len(jobs), before, since, sample))
+
+    def shrunken(self) -> list[tuple[str, int, int, str, str]]:
+        """Boards that suddenly lost half their jobs or more: (name, before, now, since, sample), biggest loss first."""
+        return self.db.execute("SELECT name, before, jobs, since, sample FROM listed WHERE before > jobs AND since >= ? "
+                               "ORDER BY before - jobs DESC, name", (self._shrunk_since(),)).fetchall()
+
+    @staticmethod
+    def _shrunk_since() -> str:
+        return (datetime.now(timezone.utc) - timedelta(days=SHRUNK_DAYS)).isoformat(timespec="seconds")
 
     def last_checked(self) -> dict[str, float]:
         return dict(self.db.execute("SELECT name, at FROM checked"))

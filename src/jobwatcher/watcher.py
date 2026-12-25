@@ -48,6 +48,7 @@ class CheckResult:
     retired: list[str] = field(default_factory=list)       # not checked any more (see `group`)
     deferred: list[str] = field(default_factory=list)      # due, but over their site's time budget: next round
     duplicates: dict[str, list[tuple[Job, str]]] = field(default_factory=dict)  # (job, company that listed it first)
+    shrunken: list[tuple[str, int, int, str, str]] = field(default_factory=list)  # boards that lost half their jobs (Store.shrunken)
     unsent: int = 0                                        # alerts still to be sent (tried again next round)
 
 
@@ -617,6 +618,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             seen_before = store.is_baselined(company.name)
             first_run = not store.is_baselined(company.name, fingerprint)
             new = store.record(company.name, jobs)
+            if company.type not in MANY_EMPLOYERS and not company.options.get("many_employers"):
+                store.note_listed(company.name, jobs, reset=first_run)   # job boards list only the last days' jobs
 
             if first_run:
                 store.mark_baselined(company.name, fingerprint)
@@ -648,6 +651,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 log.info("%s: the page of %d new job(s) could not be read; judged again next time", company.name, again)
             if not new:
                 log.debug("%s: no new jobs (%d listed)", company.name, len(jobs))
+    watched = {c.name for c in cfg.companies}
+    result.shrunken = [row for row in store.shrunken() if base_name(row[0]) in watched]
     return result
 
 

@@ -152,6 +152,9 @@ def _host(url: str) -> str:
     return urlsplit(url).netloc.lower()
 
 
+SHRUNKEN_SHOWN = 30
+
+
 def run_summary(result, companies: int, interval_note: str = "") -> str:
     """Markdown report of one check round (shown on the GitHub Actions run page)."""
     when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -211,6 +214,14 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         for company, err in sorted(result.failed.items()):
             times = f" **({in_a_row[company]} times in a row)**" if in_a_row.get(company, 0) >= 3 else ""
             lines.append(f"| {company} | {err.replace('|', '/')}{times} |")
+    shrunken = getattr(result, "shrunken", None) or []
+    if shrunken:
+        lines += ["", "### Boards that suddenly lost half their jobs or more (moved, or read wrongly?)", "",
+                  "| Company | Before | Now | Since | Lists now (or listed last) |", "|---|---:|---:|---|---|"]
+        for company, before, now, since, sample in shrunken[:SHRUNKEN_SHOWN]:
+            lines.append(f"| {company} | {before} | {now} | {since[:10]} | {sample.replace('|', '/')[:300]} |")
+        if len(shrunken) > SHRUNKEN_SHOWN:
+            lines.append(f"\n... and {len(shrunken) - SHRUNKEN_SHOWN} more")
     if result.skipped:
         lines += ["", f"Resting this round: {', '.join(sorted(result.skipped))}"]
     if getattr(result, "retired", None):
