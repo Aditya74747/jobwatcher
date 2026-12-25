@@ -123,10 +123,10 @@ _CODE_END = re.compile(r"(?:^|(?<!&)(?:[,.-]\s*|\s))([A-Z]{2,3})$")
 _CODE_START = re.compile(r"([A-Z]{2,3})(\s*-\s*|\s+)(?=[A-Z]\w*[^\W\dA-Z])")   # "CHN Hebei", not "RIO CLARO"
 
 
-@lru_cache(maxsize=50000)
 _UK_POSTCODE = re.compile(r"\b[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}\b")   # "Winnersh, Berkshire, RG41 5TP"
 
 
+@lru_cache(maxsize=50000)
 def place_text(location: str) -> str:
     """A job's place, folded, with the countries its codes stand for added: "Buffalo NY" is in the USA,
     "Auckland, NZ" in New Zealand. Only capital codes at the start or end of a place count, and an unknown
