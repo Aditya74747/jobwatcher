@@ -29113,3 +29113,101 @@ type = "personio"
 account = "bitgrip-gmbh"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "Closed"
+type = "personio"
+account = "closed"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Cresco Real Estate"
+type = "personio"
+account = "cresco"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "CodeCamp:N"
+type = "personio"
+account = "codecampn"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Cofinpro"
+type = "personio"
+account = "cofinproag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "COM-IN Telekommunikations"
+type = "personio"
+account = "comin"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "DE group"
+type = "personio"
+account = "de-group"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "DIERCK GROUP"
+type = "personio"
+account = "dierck-gruppe"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "DRIVE Consulting"
+type = "personio"
+account = "drive-consulting"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Developer Akademie"
+type = "personio"
+account = "developer-akademie"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "EIDU"
+type = "personio"
+account = "eidu"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "EPI-USE"
+type = "personio"
+account = "epi-use"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ERHARDT Unternehmensgruppe"
+type = "personio"
+account = "erhardt-unternehmensgruppe"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Education Partners (Personio)"
+type = "personio"
+account = "education-partners"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "EM Networks"
+type = "personio"
+account = "emnetworksgmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
