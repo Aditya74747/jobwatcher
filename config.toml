@@ -24709,3 +24709,492 @@ name = "Rosenberger"
 type = "successfactors"
 url = "https://career.rosenberger.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "KAESER"
+type = "successfactors"
+url = "https://careers.kaeser.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Aareal Bank"
+type = "onlyfy"
+url = "https://aareal-bank-group.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "KNAPP"
+type = "successfactors"
+url = "https://careers.knapp.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Gelsenwasser"
+type = "softgarden"
+url = "https://gelsenwasser.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Prym"
+type = "successfactors"
+url = "https://careers.prym.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "BRUNATA-METRONA"
+type = "successfactors"
+url = "https://jobs-hamburg.brunata-metrona.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Grenzebach"
+type = "softgarden"
+url = "https://grenzebach.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "BG-Phoenics"
+type = "successfactors"
+url = "https://jobs.bg-phoenics.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "allnatura"
+type = "personio"
+account = "allnatura-vertriebs-gmbh-co-kg"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Big Dutchman"
+type = "successfactors"
+url = "https://jobs.bigdutchman.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "virtualQ"
+type = "softgarden"
+url = "https://virtualq.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "K+S"
+type = "workday"
+url = "https://kpluss.wd3.myworkdayjobs.com/de-DE/Career-KplusS"
+
+[[company]]
+name = "DKMS"
+type = "successfactors"
+url = "https://jobs.dkms.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Wirelane"
+type = "personio"
+account = "wirelane"
+check_every_minutes = "60"
+
+[[company]]
+name = "FernUniversität in Hagen"
+type = "successfactors"
+url = "https://jobs.fernuni-hagen.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Kelvion"
+type = "softgarden"
+url = "https://kelvion.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Gebhardt Group"
+type = "successfactors"
+url = "https://jobs.gebhardt-group.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "RESONIKS"
+type = "personio"
+account = "resoniks"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Groz-Beckert"
+type = "successfactors"
+url = "https://jobs.groz-beckert.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Minebea Intec"
+type = "successfactors"
+url = "https://jobs.minebea-intec.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "EASE"
+type = "join"
+company = "ease-systemsde"
+check_every_minutes = "60"
+
+[[company]]
+name = "SAF-HOLLAND"
+type = "successfactors"
+url = "https://jobs.safholland.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Rehaklinik Bellikon"
+type = "successfactors"
+url = "https://karriere.rehabellikon.ch"
+check_every_minutes = "240"
+
+[[company]]
+name = "Stiebel Eltron"
+type = "successfactors"
+url = "https://karriere.stiebel-eltron.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "encosa"
+type = "join"
+company = "encosa615"
+check_every_minutes = "60"
+
+[[company]]
+name = "BGV Badische Versicherungen"
+type = "successfactors"
+url = "https://stellenangebote.bgv.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Secfix"
+type = "ashby"
+board = "secfix"
+
+[[company]]
+name = "WGV"
+type = "successfactors"
+url = "https://stellenangebote.wgv.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Hawesko Holding"
+type = "dvinci"
+url = "https://hawesko-gruppe.dvinci-easy.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Fielmann"
+type = "workday"
+url = "https://fielmann.wd3.myworkdayjobs.com/External"
+
+[[company]]
+name = "ams OSRAM GmbH"
+type = "successfactors"
+url = "https://jobboard.osram.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "marta"
+type = "personio"
+account = "marta"
+check_every_minutes = "60"
+
+[[company]]
+name = "Jenoptik"
+type = "successfactors"
+url = "https://careers.jenoptik.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Zurich Insurance"
+type = "successfactors"
+url = "https://www.careers.zurich.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Nordwestgruppe"
+type = "personio"
+account = "nordwestgruppe"
+check_every_minutes = "60"
+
+[[company]]
+name = "Getinge"
+type = "successfactors"
+url = "https://careers.getinge.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Neodigital"
+type = "softgarden"
+url = "https://neodigital.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Danfoss"
+type = "successfactors"
+url = "https://jobs.danfoss.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "HiveMQ"
+type = "ashby"
+board = "hivemq"
+
+[[company]]
+name = "Vitesco Technologies"
+type = "successfactors"
+url = "https://jobs.vitesco-technologies.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Witzenmann"
+type = "successfactors"
+url = "https://jobs.witzenmann.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "ANDRITZ"
+type = "successfactors"
+url = "https://careers.andritz.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Chiesi"
+type = "successfactors"
+url = "https://careers.chiesi.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Constantia Flexibles"
+type = "successfactors"
+url = "https://career.cflex.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "OPmobility"
+type = "successfactors"
+url = "https://careers.opmobility.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "ElringKlinger"
+type = "workday"
+url = "https://elringklinger.wd3.myworkdayjobs.com/de-DE/External"
+
+[[company]]
+name = "Gebrüder Weiss"
+type = "successfactors"
+url = "https://greatjobs.gw-world.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Vector Informatik"
+type = "successfactors"
+url = "https://join.vector.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Landesbank Baden-Württemberg"
+type = "successfactors"
+url = "https://karriere.lbbw.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Huf Hülsbeck & Fürst"
+type = "successfactors"
+url = "https://jobs.huf-group.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Dormakaba"
+type = "successfactors"
+url = "https://jobs.dormakaba.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Dr. Oetker"
+type = "successfactors"
+url = "https://jobs.oetker.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Triodos Bank"
+type = "successfactors"
+url = "https://careers.triodos.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Siegwerk Druckfarben"
+type = "successfactors"
+url = "https://careers.siegwerk.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "SGL Carbon SE"
+type = "successfactors"
+url = "https://jobs.sglcarbon.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "West Pharmaceutical Services"
+type = "successfactors"
+url = "https://careers.westpharma.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Techem"
+type = "workday"
+url = "https://techem.wd3.myworkdayjobs.com/de-DE/TechemGermanyExternalCareerSiteAllJobs"
+
+[[company]]
+name = "Hübner"
+type = "successfactors"
+url = "https://jobs.hubner-group.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Staedtler"
+type = "successfactors"
+url = "https://jobs.staedtler.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Philip Morris GmbH"
+type = "phenom"
+url = "https://join.pmicareers.com/gb/en"
+
+[[company]]
+name = "Bauerfeind"
+type = "successfactors"
+url = "https://jobs.bauerfeind.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "enabl"
+type = "personio"
+account = "enabl-technologies-gmbh"
+check_every_minutes = "60"
+
+[[company]]
+name = "Lemken"
+type = "successfactors"
+url = "https://jobs.lemken.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Peter Cremer"
+type = "dvinci"
+url = "https://cremer.dvinci-hr.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Helm AG"
+type = "successfactors"
+url = "https://jobs.helmag.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Schattdecor SE"
+type = "softgarden"
+url = "https://schattdecor.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Thomas Magnete"
+type = "successfactors"
+url = "https://jobs.thomas-group.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "ZAUBAR"
+type = "join"
+company = "zaubar"
+check_every_minutes = "60"
+
+[[company]]
+name = "Edel SE & Co. KGaA"
+type = "personio"
+account = "edel"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "anybill"
+type = "personio"
+account = "anybill"
+check_every_minutes = "60"
+
+[[company]]
+name = "LexisNexis"
+type = "workday"
+url = "https://relx.wd3.myworkdayjobs.com/en-US/LexisNexisLegal"
+
+[[company]]
+name = "akirolabs"
+type = "smartrecruiters"
+company = "Akirolabs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Resourcify"
+type = "rss"
+url = "https://resourcify.teamtailor.com/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "eddyson"
+type = "personio"
+account = "eddyson"
+check_every_minutes = "60"
+
+[[company]]
+name = "ARS Altmann"
+type = "dvinci"
+url = "https://altmann.dvinci-easy.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Westfälischer Anzeiger"
+type = "onlyfy"
+url = "https://westfaelischer-anzeiger.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Zwiesel Kristallglas"
+type = "softgarden"
+url = "https://zwiesel-fortessa.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Qorelo"
+type = "ashby"
+board = "qorelo"
+
+[[company]]
+name = "CELUS"
+type = "personio"
+account = "celus"
+check_every_minutes = "60"
+
+[[company]]
+name = "Differential Bio"
+type = "ashby"
+board = "differential.bio"
+
+[[company]]
+name = "GETEC heat & power"
+type = "workday"
+url = "https://getec.wd103.myworkdayjobs.com/en-US/External_Careers"
+
+[[company]]
+name = "einwert"
+type = "personio"
+account = "einwert"
+check_every_minutes = "60"
+
+[[company]]
+name = "Emidat"
+type = "ashby"
+board = "emidat"

@@ -80,7 +80,9 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
     if (company.filters.locations, company.filters.outside) != (germany.locations, germany.outside):
         germany = Filters(locations=company.filters.locations, outside=company.filters.outside)
     v.with_location = sum(1 for j in jobs if j.location)
-    v.in_germany = sum(1 for j in jobs if j.location and germany.matches(j))
+    # A SuccessFactors link names the place inside the title; only a few jobs have it apart (ams OSRAM was refused).
+    in_title = company.type == "successfactors"
+    v.in_germany = sum(1 for j in jobs if (j.location and germany.matches(j)) or (in_title and not j.location and germany.location_ok(j.title)))
     matching = [j for j in jobs if company.filters.matches(j)]
     v.matching = len(matching)
     if matching:

@@ -116,3 +116,16 @@ def test_successfactors_sites_share_one_lane_and_stop_after_three_timeouts(monke
         assert len(asked) == 3   # the fourth site isn't contacted
     finally:
         http.reset_stats()
+
+
+def test_a_place_that_stands_only_in_the_title_counts(monkeypatch):
+    from jobwatcher import report
+    from jobwatcher.config import Company, Filters
+    from jobwatcher.models import Job
+    filters = Filters(locations=["garching", "germany"], outside=["penang", "malaysia"])
+    company = Company(name="X", type="successfactors", options={"url": "https://x.example"}, filters=filters)
+    jobs = [Job("1", "Penang Engineer", "u", "Malaysia"), Job("2", "Garching Werkstudent in", "u")]
+    monkeypatch.setattr(report, "fetch_jobs", lambda c: jobs)
+    assert report.verify_company(company, filters, open_link=False).in_germany == 1
+    jobs.pop()
+    assert not report.verify_company(company, filters, open_link=False).ok
