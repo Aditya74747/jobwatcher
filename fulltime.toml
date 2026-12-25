@@ -9,7 +9,8 @@
 # Jobs already seen by then are not alerted.
 enabled = true
 
-# ONLY REMOTE JOBS FOR NOW (owner's choice, 2026-12-25): fully remote jobs for people in the ten countries below,
+# ONLY REMOTE JOBS FOR NOW (owner's choice, 2026-12-25): fully remote jobs for people in the ten countries below, full-time
+# ones and also internships and other student jobs (those in Germany stand in the student list already),
 # on a page of their own (OPEN-FULLTIME.md, and the "Full-time jobs" tab of the Apply Assistant). No phone alerts,
 # so no topic is needed, and no second searches with full-time words.
 # For the whole full-time search (planned for January 2027): enabled = false here, and step 1 above. Everything
@@ -18,8 +19,6 @@ enabled = true
 enabled = true
 # Words that call a job remote. Home office on some days, "mobiles Arbeiten" and hybrid jobs don't count.
 remote = ["remote", "fully remote", "work from home", "work from anywhere", "home based", "anywhere", "worldwide", "remoto", "telecommute"]
-# Regions that people in Germany belong to; Germany's own places are in config.toml.
-open_to_germany = ["europe", "european union", "eu", "emea", "dach", "worldwide", "world wide", "global", "globally", "anywhere", "cet", "all locations"]
 # Titles seen in remote lists that are no IT jobs: paid AI training by the hour (one ad per city), sales.
 exclude_more = [
   "ai training", "ai task*", "flexible hours", "no experience required", "ai trainer*", "ai tutor*", "freelance*", "contributor*", "annotat*", "transcription*", "fluent speaker*", "native speaker*",
@@ -27,7 +26,13 @@ exclude_more = [
   "sales*", "seller*", "vertrieb*", "account executive*", "account manager*", "account director*", "business development*", "marketing*",
 ]
 
-abroad_more = ["asia", "africa", "oceania", "latin america", "south america", "middle east"]
+abroad_more = ["africa", "oceania", "latin america", "south america", "middle east"]
+
+# Regions a job can be open to. "Worldwide" fits everyone, "Europe" people in Germany, "Asia" people in India.
+[remote_only.regions]
+Worldwide = ["worldwide", "world wide", "global", "globally", "anywhere", "all locations", "all countries"]
+Europe = ["europe", "european union", "eu", "emea", "dach", "cet"]
+Asia = ["asia", "apac", "asia pacific"]
 
 # The ten countries: large tech markets with many remote jobs that are done in English. A remote job for any other
 # country only ("Portugal, Remote") is dropped; to add one, write a line. Towns are known from towns.txt.

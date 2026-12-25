@@ -2060,20 +2060,27 @@ def markdown(c: Company) -> list[Job]:
     return list(jobs.values())
 
 
+_LARGE = ("Germany", "United States", "United Kingdom", "Canada", "India", "Netherlands", "Switzerland", "Sweden", "Israel", "Singapore")
+
+
 def _live_in(places: list[str]) -> str:
     """The place of a remote job from the list of countries whose people may apply (none: everywhere)."""
     places = [p for p in places if p]
     if not places:
         return "Remote - Worldwide"
-    if len(places) > 6 and "Germany" in places:
-        return f"Remote - Germany and {len(places) - 1} other countries"
-    return "Remote - " + "; ".join(places[:12])
+    if len(places) > 100:
+        return "Remote - Worldwide"
+    # A long list keeps the countries that the filters know (fulltime.toml, remote_only.countries).
+    places = [p for p in _LARGE if p in places] + [p for p in places if p not in _LARGE]
+    more = f" and {len(places) - 12} other countries" if len(places) > 12 else ""
+    return "Remote - " + "; ".join(places[:12]) + more
 
 
 def _himalayas(c: Company) -> list[Job]:
-    """All remote jobs open to people in Germany, newest first, and the newest of all countries."""
+    """All remote jobs open to people in Germany and in India, newest first, and the newest of all countries."""
     found: dict[str, Job] = {}
     feeds = (("Germany", "https://himalayas.app/jobs/api/search?country=DE&sort=recent&page={page}"),
+             ("India", "https://himalayas.app/jobs/api/search?country=IN&sort=recent&page={page}"),
              ("all countries", "https://himalayas.app/jobs/api?limit=20&cursor={cursor}"))
     for what, form in feeds:
         cursor, ids = "", []

@@ -31,20 +31,26 @@ def test_it_needs_no_topic_and_asks_no_site_twice(cfg):
     assert sum(bool(c.fulltime) for c in cfg.companies) > 4000
 
 
-@pytest.mark.parametrize("title,place,germany", [
-    ("Software Engineer", "Remote - Germany", True),
-    ("Data Engineer", "Europe, Remote", True),
-    ("Backend Developer", "Remote, worldwide", True),
-    ("Python Developer", "Remote", None),
-    ("Python Developer (Remote)", "", None),
-    ("Data Scientist", "Remote - US", False),
-    ("Software Engineer", "Remote, India", False),
-    ("Machine Learning Engineer", "Toronto, Canada (Remote)", False),
-    ("DevOps Engineer", "Remote; Berlin", True),
+@pytest.mark.parametrize("title,place,live", [
+    ("Software Engineer", "Remote - Germany", ["Germany"]),
+    ("Data Engineer", "Europe, Remote", ["Europe"]),
+    ("Backend Developer", "Remote, worldwide", ["Worldwide"]),
+    ("Python Developer", "Remote", []),
+    ("Python Developer (Remote)", "", []),
+    ("Data Scientist", "Remote - US", ["USA"]),
+    ("Software Engineer", "Remote, India", ["India"]),
+    ("Machine Learning Engineer", "Toronto, Canada (Remote)", ["Canada"]),
+    ("DevOps Engineer", "Remote; Berlin", ["Germany"]),
+    ("DevOps Engineer", "Remote - APAC", ["Asia"]),
+    ("Data Engineer", "Remote - United States; India", ["USA", "India"]),
+    # Internships and other student jobs too, when the student list doesn't have them (owner, 2026-12-25).
+    ("Software Engineering Intern", "Remote - US", ["USA"]),
+    ("Data Science Intern", "Remote - India", ["India"]),
+    ("Master Thesis Machine Learning", "Remote - Canada", ["Canada"]),
 ])
-def test_remote_jobs_in_the_ten_countries_pass(remote, title, place, germany):
+def test_remote_jobs_in_the_ten_countries_pass(remote, title, place, live):
     job = Job("x", title, "u", place)
-    assert remote.why_not(job) == "" and remote.from_germany(job) is germany
+    assert remote.why_not(job) == "" and sorted(remote.live_in(job)) == sorted(live)
 
 
 @pytest.mark.parametrize("title,place", [
@@ -59,9 +65,25 @@ def test_remote_jobs_in_the_ten_countries_pass(remote, title, place, germany):
     ("Accountant", "Remote - Germany"),
     ("Werkstudent Software Engineering", "Remote - Germany"),
     ("AI Training Contributor", "Remote - US"),
+    ("Software Engineer - Brazil", "Remote"),
+    ("Software Engineering Intern", "New York"),            # not remote
+    ("Marketing Intern", "Remote - US"),                    # no IT
+    ("Software Engineering Intern", "Remote - Brazil"),
 ])
 def test_everything_else_stays_out(remote, title, place):
     assert not remote.matches(Job("x", title, "u", place))
+
+
+def test_a_job_stands_in_one_list_only(cfg, remote):
+    for title, place in (("Werkstudent Software Engineering", "Remote - Germany"), ("Data Science Intern", "Remote, France"), ("Data Science Intern", "Remote - US"), ("Software Engineer", "Remote - US")):
+        job = Job("x", title, "u", place)
+        assert cfg.filters.matches(job) != remote.matches(job), (title, place)
+
+
+def test_a_long_list_of_countries_keeps_the_ones_we_know():
+    many = [f"Land {n}" for n in range(30)] + ["India", "Germany"]
+    assert sources._live_in(many).startswith("Remote - Germany; India; Land 0") and sources._live_in(many).endswith("and 20 other countries")
+    assert sources._live_in([f"Land {n}" for n in range(120)]) == "Remote - Worldwide" == sources._live_in([])
 
 
 def test_the_student_search_never_takes_a_full_time_job(cfg):
@@ -194,7 +216,7 @@ def test_a_round_puts_them_on_their_own_page_only(tmp_path, monkeypatch):
     page = (tmp_path / "OPEN-FULLTIME.md").read_text(encoding="utf-8")
     assert "x.example/2" in page and "x.example/1" not in page and "x.example/3" not in page
     [row] = [json.loads(line) for line in (tmp_path / "open-jobs-fulltime.json").read_text(encoding="utf-8").splitlines() if '"title"' in line]
-    assert row["from_germany"] is False
+    assert row["from_germany"] is False and row["live"] == ["USA"]
 
 
 def test_one_ad_per_city_is_one_line():

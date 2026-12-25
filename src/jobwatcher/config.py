@@ -254,8 +254,12 @@ class Filters:
     # Only fully remote jobs, also in `home` (the full-time search, owner's choice 2026-12-25). `home` then
     # holds the countries whose remote jobs count, `abroad` all others.
     remote_only: bool = False
-    # Of those, the places whose people include you: Germany, Europe, worldwide. See from_germany.
-    open_to_germany: list[str] = field(default_factory=list)
+    # Of those, the words of each country and region, by its name: where one may live for the job. See live_in.
+    areas: dict[str, list[str]] = field(default_factory=dict)
+    # With remote_only, student jobs are judged by filters of their own: `student` is the student search (what it
+    # takes stands in its list already), `interns` the same rules for remote jobs of all chosen countries.
+    student: Filters | None = None
+    interns: Filters | None = None
     # Seniority words ("senior", "lead"): such a job isn't alerted, but the market log still records
     # it (matches(job, ignore_level=True)). Empty for student jobs.
     level: list[str] = field(default_factory=list)
@@ -282,7 +286,7 @@ class Filters:
         self._broad = keyword_regex(self.broad)
         self._level = keyword_regex(self.level)
         self._abroad_titles = keyword_regex(self.abroad_titles)
-        self._open_to_germany = keyword_regex(self.open_to_germany)
+        self._areas = {name: keyword_regex(words) for name, words in self.areas.items()}
 
     def in_field(self, job: Job, strong_only: bool = False) -> bool:
         """Does the job mention a wanted field? Its title counts; so do the search words that found
@@ -402,15 +406,15 @@ class Filters:
             return False
         return not any(_HYBRID.search(x) for x in texts) and any(says_remote(self._remote, x) for x in texts)
 
-    def from_germany(self, job: Job) -> bool | None:
-        """Can someone living in Germany have this remote job? True if its place or title names Germany, Europe or the
-        whole world, False if it names other countries only ("Remote - US"), None if it names none."""
+    def live_in(self, job: Job) -> list[str]:
+        """Where one may live for this remote job: the countries and regions (`areas`) that its place names, or else its
+        title ("Remote - US": USA). "Elsewhere" if it names only others, empty if it doesn't say."""
         for text in (place_text(job.location), place_text(job.title)):
-            if self._open_to_germany and self._open_to_germany.search(text):
-                return True
-            if (self._home and self._home.search(text)) or (self._abroad and self._abroad.search(text)):
-                return False
-        return None
+            if named := [name for name, words in self._areas.items() if words and words.search(text)]:
+                return named
+            if self._abroad and self._abroad.search(text):
+                return ["Elsewhere"]
+        return []
 
     def matches(self, job: Job, ignore_level: bool = False) -> bool:
         return not self.why_not(job, ignore_level)
@@ -428,6 +432,8 @@ class Filters:
         if self.remote_only and not self.fully_remote(job):   # first, because it settles most jobs
             return "remote", "neither its place nor its title says that it is fully remote (fulltime.toml, remote_only)"
         title = fold(job.title)
+        if self.student and self.interns and self.student._include and self.student._include.search(title):
+            return ("student", "it stands in the student list") if self.student.matches(job) else self.interns._drop(job)
         if self._include and not self._include.search(title):
             return "include", "its title has no student word (filters.include)"
         if self._exclude and (word := self._exclude.search(title)):
@@ -440,6 +446,8 @@ class Filters:
             return "field", "its title names no software, AI, data or tech word (filters.field, filters.broad)"
         if not self.location_ok(job.location):
             return "outside", f'its place "{job.location}" is outside Europe (filters.outside)'
+        if self.remote_only and self.live_in(job) == ["Elsewhere"]:
+            return "abroad", "it is only for people living in other countries (fulltime.toml, remote_only.countries)"
         if not self.abroad_ok(job):
             return "abroad", f'its place "{job.location}" is not in Germany, and the job isn\'t remote (filters.abroad)'
         return "", ""
@@ -586,17 +594,20 @@ def _fulltime_filters(table: dict[str, Any], student: Filters, places: list[str]
     return Filters(**lists, only_field=bool(table.get("only_field", student.only_field)))
 
 
-def _remote_only(table: dict[str, Any], filters: Filters, german: list[str]) -> Filters:
+def _remote_only(table: dict[str, Any], filters: Filters, student: Filters) -> Filters:
     """[remote_only] of fulltime.toml: only fully remote jobs, and only those for people in the chosen countries
-    or in a region with Germany in it ("Remote - Europe"). A remote job that names no country is kept."""
-    countries = table.get("countries") or {}
-    open_to_germany = _str_list(table.get("open_to_germany"), "fulltime remote_only.open_to_germany") + german
-    home = open_to_germany + [w for name, words in countries.items() for w in _str_list(words, f"fulltime remote_only.countries.{name}")]
+    or regions ("Remote - Europe"). A remote job that names no country is kept. Remote student jobs count too."""
+    areas = {name: _str_list(words, f"fulltime remote_only.{part}.{name}") for part in ("regions", "countries") for name, words in (table.get(part) or {}).items()}
+    if "Germany" in areas:
+        areas["Germany"] += student.home
+    home = [w for words in areas.values() for w in words]
     known = {fold(w) for w in home}
     abroad = [w for w in dict.fromkeys(filters.abroad + filters.home + filters.outside + _str_list(table.get("abroad_more"), "fulltime remote_only.abroad_more")) if fold(w) not in known]
-    return replace(filters, home=home, abroad=abroad, locations=[], outside=[], remote_only=True, open_to_germany=open_to_germany,
-                   remote=_str_list(table.get("remote"), "fulltime remote_only.remote") or filters.remote,
-                   exclude=filters.exclude + _str_list(table.get("exclude_more"), "fulltime remote_only.exclude_more"))
+    unwanted = _str_list(table.get("exclude_more"), "fulltime remote_only.exclude_more")
+    anywhere = {"home": home, "abroad": abroad, "locations": [], "outside": [], "remote_only": True, "areas": areas, "abroad_titles": [],
+                "remote": _str_list(table.get("remote"), "fulltime remote_only.remote") or filters.remote}
+    interns = replace(student, exclude=student.exclude + unwanted, **anywhere)
+    return replace(filters, exclude=filters.exclude + unwanted, student=student, interns=interns, **anywhere)
 
 
 def _at_home(home: list[str], abroad: list[str], places: list[str]) -> tuple[list[str], list[str]]:
@@ -660,7 +671,7 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
                      for name, places in (data.get("countries") or {}).items()}
         filters = _fulltime_filters(data.get("filters", {}), cfg.filters, [w for places in countries.values() for w in places])
         if only_remote:
-            filters = _remote_only(only_remote, filters, cfg.filters.home)
+            filters = _remote_only(only_remote, filters, cfg.filters)
         rules = data.get("alert") or {}
         alert = _alert_rules(rules, filters, cfg.filters, countries)
         terms = _str_list(settings.get("search_terms"), "fulltime settings.search_terms")
@@ -674,15 +685,14 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
 
         searches = []
         for c in cfg.companies:
+            c.fulltime = None
             if c.name in skip:
                 continue
             own = dict(overrides.get(c.name) or {})
             junior = bool(own.pop("junior_only", False))
-            judged = replace(filters, own_name=c.name)
-            if not own and not is_searched(c.type, c.options):
+            judged = replace(filters, own_name=c.name, student=c.filters if filters.student else None)
+            if only_remote or (not own and not is_searched(c.type, c.options)):   # remote: also what a search for student words finds
                 c.fulltime, c.fulltime_junior_only = judged, junior
-                continue
-            if only_remote:
                 continue
             options = {**c.options, "search": by_type.get(c.type) or terms, **own}
             options["check_every_minutes"] = own.get("check_every_minutes") or max(

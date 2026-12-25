@@ -83,10 +83,20 @@ def _fitting(rows: list[tuple[str, str, Job]], filters: Filters) -> list[tuple[s
     return [r for r in rows if fits(r[2].location or r[2].title, r[2])]
 
 
-def _from_germany(filters: Filters, found: list[tuple[str, str, Job]]) -> bool | None:
-    """Of an opening listed several times, the best answer counts."""
-    said = {filters.from_germany(j) for _, _, j in found}
-    return True if True in said else None if None in said else False
+def _live_in(filters: Filters, found: list[tuple[str, str, Job]]) -> list[str]:
+    """Where one may live for the job, by all its copies; empty as soon as one of them doesn't say."""
+    said = [filters.live_in(j) for _, _, j in found]
+    return list(dict.fromkeys(x for names in said for x in names)) if all(said) else []
+
+
+def _from_germany(live: list[str]) -> bool | None:
+    return True if {"Germany", "Europe", "Worldwide"} & set(live) else False if live else None
+
+
+def _kind(job: Job, search: str) -> str:
+    """The remote list holds student jobs too: "Internship" before "Full-time junior"."""
+    full = Job(job.id, job.title, job.url, fulltime=search != "student")
+    return (kind_of(Job(job.id, job.title, job.url)) if full.fulltime else "") or kind_of(full)
 
 
 def _link(job: Job) -> str:
@@ -112,18 +122,19 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
         row = {"ids": [_id(c, j) for _, c, j in found],
                "title": _text(job.title), "employer": _text(employer), "place": _text(job.location), "url": _link(job),
                "day": f"{day:%Y-%m-%d}" if day.year > 1 else "", "seen": "" if "" in seen else min(seen),
-               "kind": kind_of(Job(job.id, job.title, job.url, fulltime=search != "student")),
+               "kind": _kind(job, search),
                "field": [name for _, name in _find(FIELDS, fold(job.title))],
                "remote": any(says_remote(_REMOTE, fold(x)) for x in (job.title, job.location)), "board": bool(found[0][2].employer), "openings": copies}
         if at := max((sent.pop((c, j.id), "") for _, c, j in found), default=""):
             row["alerted"] = at
         if best:
             row["best"] = best.matches(replace(job, location=job.location or job.title))
-        if filters.remote_only:      # may someone living in Germany have it? True, False, or None: it doesn't say
-            row["from_germany"] = _from_germany(filters, found)
+        if filters.remote_only:      # where one may live for it ([]: it doesn't say), and whether that includes Germany (None: it doesn't say)
+            row["live"] = _live_in(filters, found)
+            row["from_germany"] = _from_germany(row["live"])
         out.append(row)
     gone = [{"ids": [_id(company, job)], "title": _text(job.title), "employer": _text(job.employer or base_name(company)), "place": _text(job.location),
-             "url": _link(job), "alerted": at, "gone": closed, "kind": kind_of(job), "field": [name for _, name in _find(FIELDS, fold(job.title))]}
+             "url": _link(job), "alerted": at, "gone": closed, "kind": _kind(job, search), "field": [name for _, name in _find(FIELDS, fold(job.title))]}
             for at, closed, company, job in alerts if (company, job.id) in sent]
     head = {"search": search, "written": f"{now or datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ}", "count": len(out), "alerts_gone": gone}
     # One job per line, so git stores only the lines that changed.
@@ -146,12 +157,12 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
     rows = _fitting(rows, filters)
     rows = [(seen, company, replace(j, note=" (no alert: over the day's limit)" if (company, j.id) in over_limit else "")) for seen, company, j in rows]
     jobs = merged(rows)
-    what = "student" if search == "student" else "full-time"
+    what = "student" if search == "student" else "remote" if filters.remote_only else "full-time"
     lines = [f"# Open {what} jobs", "",
              f"{len(jobs)} open jobs that pass the filters, newest first. Written {now:%Y-%m-%d %H:%M} UTC, after every round. "
              "A job disappears when its employer takes it down (on some job boards up to 14 days later).", ""]
     if filters.remote_only:
-        lines += ["Only fully remote jobs. **Most remote jobs are only for people who live in the country they name**; those open to "
+        lines += ["Only fully remote jobs: full-time ones, and internships and other student jobs outside Germany. **Most remote jobs are only for people who live in the country they name**; those open to "
                   "people in Germany stand first in each part. Some come from Himalayas, Jobicy, Remote OK, Working Nomads and "
                   "We Work Remotely; their links lead there.", ""]
     if best:
@@ -163,7 +174,7 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
         part, left = left[:end], left[end:]
         groups = [(title, part)]
         if filters.remote_only:
-            said = [filters.from_germany(j[2]) for j in part]
+            said = [_from_germany(filters.live_in(j[2])) for j in part]
             groups = [(f"{title}: {name}", [j for j, s in zip(part, said, strict=True) if s is answer]) for answer, name in
                       ((True, "open to people in Germany"), (None, "doesn't say where you must live"), (False, "only for people living elsewhere"))]
         if best:
@@ -181,7 +192,7 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
                     lines, size = [f"# Open {what} jobs, page {len(out) + 1}", "", *head], 0
                 more = f" ({copies} openings)" if copies > 1 else ""
                 date = f"{day:%d.%m.%Y}" if day.year > 1 else ""
-                job_kind = kind_of(Job(job.id, job.title, job.url, fulltime=search != "student"))
+                job_kind = _kind(job, search)
                 lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({_link(job)}){more}{job.note} | {_cell(employer)} | {_cell(short_places(job.location, 3))} |")
                 shown += 1
                 size += len(lines[-1].encode()) + 1
