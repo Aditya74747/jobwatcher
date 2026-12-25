@@ -7,14 +7,18 @@ parallel; requests to any one platform still respect the per-site gap.
 
 from __future__ import annotations
 
+import html
 import re
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from urllib.parse import quote
 
-from .config import _FOLD, Company, Filters
+from .config import _FOLD, Company, Filters, fold
+from .http import FetchError, get_json, get_text
 from .models import Job
-from .sources import fetch_jobs
+from .sources import _HTML, fetch_jobs
+from .store import name_key
 
 # Platform -> config setting. Order matters: the first hit per company wins.
 PLATFORMS = {
@@ -43,11 +47,51 @@ class Hit:
     jobs: int
     in_germany: int
     students: int
+    doubt: str = ""    # why the board may belong to another company; add-many skips such a line
 
     def line(self) -> str:
+        if self.doubt:
+            return f"# {self.doubt}: {self.name} | {self.slug} | {self.platform}"
         if self.platform == "teamtailor":
             return f"{self.name} | {_teamtailor_feed(self.slug)} | rss"
         return f"{self.name} | {self.slug} | {self.platform}"
+
+
+# A guessed board can belong to another company with the same short name (AGENTS.md: Allegro, Revolut...).
+# These platforms name a board's owner.
+OWNER_NAMED = ("greenhouse", "ashby", "lever")
+
+
+def board_owner(platform: str, slug: str, region: str = "") -> str:
+    """The company a board says it belongs to: Greenhouse's board name, or the title of the public page
+    ("DeepL Jobs"). "" if it names none. One request."""
+    if platform == "greenhouse":
+        data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{quote(slug)}")
+        return str(data.get("name") or "").strip() if isinstance(data, dict) else ""
+    host = "jobs.ashbyhq.com" if platform == "ashby" else "jobs.eu.lever.co" if region == "eu" else "jobs.lever.co"
+    title = re.search(r"<title[^>]*>(.*?)</title>", get_text(f"https://{host}/{quote(slug)}", headers=_HTML), re.S)
+    return re.sub(r"\s+(jobs|careers)$", "", html.unescape(title[1]).strip(), flags=re.I) if title else ""
+
+
+def same_owner(owner: str, employer: str) -> bool:
+    """True if two names are one company: equal without legal form ("GmbH & Co. KG"), a leading "the", accents
+    and a web ending. Part of a name isn't enough: Mercury is not Mercury Systems."""
+    def keys(name: str) -> set[str]:
+        name = re.sub(r"\s*[\[(][^\])]*[\])]\s*$", "", name)            # "Acme (Germany)"
+        name = re.sub(r"(?i)^the\s+|(?<=\w)\.(com|io|ai|de|eu|org|net|co)\b", "", re.sub(_LEGAL_PAIR, " ", name, flags=re.I))
+        name = re.sub(r"(?i)\b(and|und|et)\b", " ", name)                  # "Rohde & Schwarz"
+        plain = name.translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"}))
+        return {name_key(x) or re.sub(r"\W", "", fold(x)) for x in (name, plain)} - {""}
+    return bool(keys(owner) & keys(employer))
+
+
+def owner_doubt(platform: str, slug: str, employer: str, region: str = "") -> str:
+    """"" if the board's owner is this employer, else what is wrong."""
+    try:
+        owner = board_owner(platform, slug, region)
+    except FetchError as e:
+        return f"owner not checked ({str(e).split(' from ')[0]})"
+    return "" if same_owner(owner, employer) else f'board of "{owner}"' if owner else "the board names no owner"
 
 
 def _teamtailor_feed(slug: str) -> str:
@@ -83,6 +127,14 @@ def slugs(name: str, platform: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+# Only "not found" means that a company has no board there. After one of these we don't know.
+_NOT_ASKED = re.compile(r"HTTP (401|403|429|5\d\d)|timed out|asked for a pause", re.I)
+
+
+class NotAsked(Exception):
+    """The platform gave no answer to a guess (refused, busy, timed out)."""
+
+
 def _try(name: str, platform: str, slug: str, filters: Filters, germany: Filters) -> Hit | None:
     if platform == "teamtailor":
         kind, options = "rss", {"url": _teamtailor_feed(slug)}
@@ -90,7 +142,9 @@ def _try(name: str, platform: str, slug: str, filters: Filters, germany: Filters
         kind, options = platform, {PLATFORMS[platform]: slug}
     try:
         jobs: list[Job] = fetch_jobs(Company(name, kind, options, filters))
-    except Exception:  # noqa: BLE001 - most guesses simply do not exist
+    except Exception as e:  # noqa: BLE001 - most guesses simply do not exist
+        if _NOT_ASKED.search(str(e)):
+            raise NotAsked(str(e)) from e
         return None
     if not jobs:
         return None
@@ -99,19 +153,32 @@ def _try(name: str, platform: str, slug: str, filters: Filters, germany: Filters
     if with_location and not in_germany:
         return None
     return Hit(name, platform, slug, len(jobs), in_germany or len(jobs),
-               sum(1 for j in jobs if filters.matches(j)))
+               sum(1 for j in jobs if filters.matches(j)),
+               owner_doubt(platform, slug, name) if platform in OWNER_NAMED else "")
 
 
 def discover(names: list[str], filters: Filters, progress=print, on_hit=None,
              platforms: list[str] | None = None) -> list[Hit]:
     germany = Filters(locations=filters.locations, outside=filters.outside)
     found: dict[str, Hit] = {}
+    doubtful: list[Hit] = []
 
     def run_platform(platform: str) -> list[Hit]:
-        hits = []
+        hits, unknown = [], []
         for name in names:
             for slug in slugs(name, platform):
-                hit = _try(name, platform, slug, filters, germany)
+                try:
+                    hit = _try(name, platform, slug, filters, germany)
+                except NotAsked as e:
+                    unknown.append(name)
+                    if re.search("429|asked for a pause", str(e)):   # the platform had enough: no more guesses today
+                        progress(f"  {platform} refused; not checked there: {', '.join(names[names.index(name):])}")
+                        return hits
+                    continue
+                if hit and hit.doubt:   # look on: the right board may have another short name
+                    progress(f"  not {name}? {platform} '{slug}': {hit.doubt}")
+                    doubtful.append(hit)
+                    continue
                 if hit:
                     if on_hit:
                         on_hit(hit)
@@ -119,6 +186,8 @@ def discover(names: list[str], filters: Filters, progress=print, on_hit=None,
                              f"{hit.in_germany} in Europe, {hit.students} student jobs now")
                     hits.append(hit)
                     break
+        if unknown:
+            progress(f"  {platform} gave no answer for: {', '.join(dict.fromkeys(unknown))}")
         return hits
 
     # One worker per platform: platforms run side by side, each one's requests stay spaced.
@@ -128,4 +197,5 @@ def discover(names: list[str], filters: Filters, progress=print, on_hit=None,
     for platform in chosen:           # keep the first platform per company, in PLATFORMS order
         for hit in results[platform]:
             found.setdefault(hit.name.lower(), hit)
-    return list(found.values())
+    # Boards of another owner are listed too, commented out, for a person to look at.
+    return list(found.values()) + [h for h in doubtful if h.name.lower() not in found]

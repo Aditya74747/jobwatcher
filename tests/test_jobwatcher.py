@@ -963,6 +963,7 @@ def test_discover_keeps_boards_with_german_jobs(monkeypatch):
             raise sources.FetchError("HTTP 404")
         return boards[key]
     monkeypatch.setattr(d, "fetch_jobs", fake_fetch)
+    monkeypatch.setattr(d, "board_owner", lambda platform, slug, region="": slug)
     f = Filters(include=["werkstud*", "praktikum", "thesis"], locations=["germany", "münchen", "berlin"])
     hits = {h.name: h for h in d.discover(["Acme", "Globex", "Initech", "Nobody"], f, progress=lambda *_: None)}
     assert set(hits) == {"Acme", "Globex", "Initech"}

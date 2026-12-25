@@ -347,8 +347,41 @@ def cmd_discover(args: argparse.Namespace) -> int:
                     platforms=args.platforms.split(",") if args.platforms else None)
     hits.sort(key=lambda h: h.name.lower())
     Path(args.out).write_text("".join(h.line() + "\n" for h in hits), encoding="utf-8")
-    print(f"\nFound {len(hits)} of {len(names)} companies with jobs in Europe; written to {args.out}.")
+    sure = [h for h in hits if not h.doubt]
+    print(f"\nFound {len(sure)} of {len(names)} companies with jobs in Europe; written to {args.out}.")
+    if len(sure) < len(hits):
+        print(f"{len(hits) - len(sure)} more board(s) name another owner or none: commented out there, look at them by hand.")
     print(f"Add them with:  jobwatcher add-many {args.out}")
+    return 0
+
+
+def cmd_owners(args: argparse.Namespace) -> int:
+    """List watched boards whose platform names another owner than the config does. One request per board."""
+    from .discover import OWNER_NAMED, owner_doubt
+    cfg = load(config_path(args.config))
+    http.set_min_gap(max(2.0, cfg.request_gap_seconds))
+    kinds = args.platforms.split(",") if args.platforms else ["greenhouse"]
+    if unknown := set(kinds) - set(OWNER_NAMED):
+        raise ConfigError(f"No owner names on: {', '.join(sorted(unknown))}")
+    companies = [c for c in cfg.companies if c.type in kinds]
+    if args.after:
+        names = [c.name.lower() for c in companies]
+        if args.after.lower() not in names:
+            raise ConfigError(f'No {"/".join(kinds)} company named "{args.after}"')
+        companies = companies[names.index(args.after.lower()) + 1:]
+    companies = companies[:args.limit] if args.limit else companies
+    checked, last = 0, ""
+    for c in companies:
+        slug = str(c.options.get(_SETTING_FOR_TYPE[c.type]))
+        doubt = owner_doubt(c.type, slug, c.name, str(c.options.get("region", "")).lower())
+        if doubt:
+            print(f"  {c.name} | {c.type} {slug} | {doubt}", flush=True)
+        if re.search("HTTP (403|429)|asked for a pause", doubt):
+            print("Refused: stopping here.")
+            break
+        checked, last = checked + 1, c.name
+    print(f"Checked {checked} of {len(companies)} boards."
+          + (f' Go on another day with --after "{last}".' if last and last != companies[-1].name else ""))
     return 0
 
 
@@ -727,6 +760,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--gap", type=float, help="seconds between requests to one platform (default: request_gap_seconds)")
     s.add_argument("--platforms", help="only these platforms, comma separated (e.g. join,personio)")
     s.set_defaults(func=cmd_discover)
+
+    s = sub.add_parser("owners", help="list watched boards that name another owner (one request per board)")
+    s.add_argument("--platforms", help="greenhouse (default), ashby, lever; comma separated")
+    s.add_argument("--limit", type=int, default=0, help="check at most this many boards")
+    s.add_argument("--after", help="start after this company (to go on where the last run stopped)")
+    s.set_defaults(func=cmd_owners)
 
     s = sub.add_parser("companies-md", help="write COMPANIES.md listing every company and its careers page")
     s.add_argument("--out", default="COMPANIES.md")
