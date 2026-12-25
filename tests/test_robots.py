@@ -54,3 +54,13 @@ def test_the_readers_own_addresses_are_checked_without_reading_jobs(monkeypatch)
     text = robots.report(robots.check_sites(companies))
     assert all(u.endswith("/robots.txt") for u in asked) and len(asked) == len(sites)
     assert "1 forbid it, 1 gave no answer" in text and "| feed.example | 1 | `/jobs.rss` |" in text and "30 s" in text
+
+
+def test_a_sitemap_can_be_a_companys_job_list(monkeypatch):
+    from jobwatcher import sources
+    page = ('\ufeff<?xml version="1.0"?><urlset xmlns="x"><url><loc>https://jobs.example/en</loc></url><url><loc>https://jobs.example/en/job/hanau/working-student-ai-m-w-d/3105/46</loc></url>'
+            '<url><loc>https://jobs.example/en/job/k%C3%B6ln/praktikum-f%C3%BCr-r-d/3105/47?a=1&amp;b=2</loc></url></urlset>')
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: page)
+    c = Company(name="X", type="html", options={"url": "https://jobs.example/sitemap.xml", "link_pattern": r"/en/job/[^/]+/(?P<title>[^/]+)/3105/\d+"}, filters=Filters())
+    jobs = sources.fetch_jobs(c)
+    assert [(j.title, j.url[-6:]) for j in jobs] == [("working student ai m w d", "105/46"), ("praktikum für r d", "=1&b=2")]

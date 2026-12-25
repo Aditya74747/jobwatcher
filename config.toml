@@ -1944,9 +1944,9 @@ account = "holy"
 [[company]]
 name = "Heraeus"
 type = "html"
-url = "https://jobs.heraeus.com/en/search-jobs/{search}/3105/1"
-link_pattern = "/job/[^/]+/[^/]+/3105/\\d+"
-search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+url = "https://jobs.heraeus.com/sitemap.xml"   # robots.txt forbids the search pages
+link_pattern = "/en/job/[^/]+/(?P<title>[^/]+)/3105/\\d+"
+careers_url = "https://jobs.heraeus.com/en"
 
 [[company]]
 name = "Ankerkraut"
@@ -2376,10 +2376,9 @@ board = "sorare"
 [[company]]
 name = "SAP"
 type = "embedded"
-url = "https://jobs.sap.com/en/jobs/?search={search}"
+url = "https://jobs.sap.com/en/jobs/"   # every job, newest first, 12 a page; robots.txt forbids ?search=
 page_param = "page"
 max_pages = "8"
-search = ["working student", "Werkstudent", "intern", "internship", "thesis", "Praktikum", "Abschlussarbeit"]
 
 [[company]]
 name = "Carl Zeiss"
@@ -4389,8 +4388,11 @@ url = "https://careers.novonordisk.com"
 
 [[company]]
 name = "Schindler"
-type = "rss"
-url = "https://job.schindler.com/services/rss/job/?keywords=({search})"
+type = "html"   # robots.txt forbids the feed under /services/
+url = "https://job.schindler.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+check_every_minutes = 60
 
 [[company]]
 name = "Stada"

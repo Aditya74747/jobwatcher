@@ -109,14 +109,15 @@ def test_searches(cfg):
     assert agency.options["params"] == {"angebotsart": 1} and "Data Scientist" in agency.options["search"]
     assert agency.fulltime_junior_only and not agency.student and by_name["Jobbörse Arbeitsagentur"].fulltime is None
     assert by_name["Arbeitnow"].fulltime_junior_only and "Arbeitnow" not in searches
-    assert searches["SAP"].options["search"] == ["Software", "Developer", "Entwickler", "Data", "Cloud", "SAP", "KI", "AI"]
+    assert by_name["SAP"].fulltime and "SAP" not in searches          # read without words since 2026-12-25
+    assert searches["Zalando"].options["search"] == ["Software", "Developer", "Entwickler", "Data", "Cloud", "SAP", "KI", "AI"]
     assert by_name["Henkel"].fulltime and "Henkel" not in searches     # its `search` holds page numbers
     for name in ("CHECK24", "Mercedes-Benz", "University chair thesis topics (CS, data, AI)"):
         assert by_name[name].fulltime is None and name not in searches
     judged = sum(bool(c.fulltime) for c in cfg.companies)
     assert judged > 4000 and 50 < len(searches) < 250
     # Everything else about a search is the company's: only what is fetched for it changes.
-    assert searches["SAP"].options["url"] == by_name["SAP"].options["url"]
+    assert searches["Zalando"].options["url"] == by_name["Zalando"].options["url"]
 
 
 def test_every_name_in_the_file_exists(cfg):

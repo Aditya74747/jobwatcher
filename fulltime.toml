@@ -10,7 +10,7 @@
 enabled = false
 
 [settings]
-# Sites that must be asked for words (SAP, Zalando, the Agency...) get a second search with these.
+# Sites that must be asked for words (Zalando, the Agency...) get a second search with these.
 search_terms = ["Software", "Developer", "Entwickler", "Data", "Cloud", "SAP", "KI", "AI"]
 search_terms_by_type = { eightfold = ["Software", "Data", "Developer"] }
 check_every_minutes = 60   # how often those second searches run (at least)

@@ -1163,7 +1163,10 @@ _LINK_LOCATION = re.compile(r"\s+(?:Location|Standort|Ort|Lieu)\s*:\s*(.+?)(?:\s
 def html_links(page_url: str, html: str, pattern: str | None) -> list[Job]:
     regex = re.compile(pattern or DEFAULT_LINK_PATTERN, re.IGNORECASE)
     collector = _LinkCollector()
-    collector.feed(html)
+    if re.match(r"\s*(<\?xml[^>]*>\s*)?<urlset", html.lstrip("\ufeff")):   # a sitemap: addresses without text
+        collector.links = [(html_lib.unescape(u.strip()), "") for u in re.findall(r"<loc>(.*?)</loc>", html, re.S)]
+    else:
+        collector.feed(html)
     base = page_url.split("#")[0].rstrip("/")
     jobs: dict[str, Job] = {}
     for href, text in collector.links:
@@ -1172,9 +1175,12 @@ def html_links(page_url: str, html: str, pattern: str | None) -> list[Job]:
         absolute = urljoin(page_url, href).split("#")[0]
         if not absolute.startswith("http") or absolute.rstrip("/") == base:
             continue
-        if not regex.search(absolute):
+        found = regex.search(absolute)
+        if not found:
             continue
-        title = text or absolute.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
+        # In a sitemap the address names the job; the pattern says where: ".../job/[^/]+/(?P<title>[^/]+)/\\d+".
+        named = found["title"] if "title" in regex.groupindex else ""
+        title = text or unquote(named).replace("-", " ") or absolute.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
         location = ""
         m = _LINK_LOCATION.search(title)
         if m:   # "Intern X Location: Ghent, Belgium Category: R&D" -> title + location
@@ -1187,7 +1193,8 @@ def html_links(page_url: str, html: str, pattern: str | None) -> list[Job]:
 
 def html(c: Company) -> list[Job]:
     """Read job links from a page. A {search} in the URL is replaced by each search term in turn,
-    e.g. https://jobs.example.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"""
+    e.g. https://jobs.example.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc
+    The page can also be a sitemap; then `link_pattern` names the job's title in the address (?P<title>...)."""
     template = c.require("url")
     pattern = c.options.get("link_pattern")
     if "{search}" in template:
