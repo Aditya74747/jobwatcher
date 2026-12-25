@@ -28875,3 +28875,171 @@ type = "personio"
 account = "gantner-electronic"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "STARTPLATZ AI Academy"
+type = "personio"
+account = "ai-academy"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Wilken Software Group"
+type = "personio"
+account = "wilken"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "traide AI"
+type = "personio"
+account = "traide-ai"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "valantic Digital Finance"
+type = "personio"
+account = "valantic-df"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "FNZ Bank"
+type = "personio"
+account = "fnz-bank-se"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "fpt robotics"
+type = "personio"
+account = "fpt-robotik-gmbh-co-kg"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "advasolutions SE"
+type = "personio"
+account = "advasolutions"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "21TORR"
+type = "personio"
+account = "21torr"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "3st kommunikation"
+type = "personio"
+account = "3st-kommunikation"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Achtbytes"
+type = "personio"
+account = "achtbytes"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Newston Automated Solutions"
+type = "personio"
+account = "newston-automated-solutions"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Riesenbeck IT-Lösungen"
+type = "personio"
+account = "riesenbeck-it"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Bertram Elektrotechnik"
+type = "personio"
+account = "bertram"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "indasys IT Systemhaus Gruppe"
+type = "personio"
+account = "indasys"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Public Cloud Group"
+type = "personio"
+account = "publiccloudgroup"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "digital@M"
+type = "personio"
+account = "digitalm-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "3pc"
+type = "personio"
+account = "3pc"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "900GRAD Steuerberatung"
+type = "personio"
+account = "900grad-steuerberatung"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "AFC-Gruppe"
+type = "personio"
+account = "afc-gruppe"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "AGIQON & tilko"
+type = "personio"
+account = "agiqon-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ATD Gruppe"
+type = "personio"
+account = "atd-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "AfB gGmbH"
+type = "personio"
+account = "afb-ggmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Aioi Nissay Dowa Europe"
+type = "personio"
+account = "and-e"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Aioneers"
+type = "personio"
+account = "aioneers"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
