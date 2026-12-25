@@ -57,6 +57,13 @@ CREATE TABLE IF NOT EXISTS board_alerts (
     at        TEXT NOT NULL,
     PRIMARY KEY (employer, title, place, search)
 );
+CREATE TABLE IF NOT EXISTS page_facts (
+    company   TEXT NOT NULL,       -- place and date of open jobs whose list names none, from their own pages; asked for once.
+    job_id    TEXT NOT NULL,       -- Kept apart from `jobs`, so a list without places isn't taken for one that has changed
+    location  TEXT NOT NULL,
+    posted    TEXT NOT NULL,
+    PRIMARY KEY (company, job_id)
+);
 CREATE TABLE IF NOT EXISTS unread (
     company  TEXT NOT NULL,        -- new jobs whose own page could not be read yet, and how often it was tried
     job_id   TEXT NOT NULL,
@@ -454,6 +461,7 @@ class Store:
                                     [(j.location, company, j.id, j.location) for j in fitting if j.id not in known and j.location])
             self.db.executemany("INSERT OR IGNORE INTO open_jobs VALUES (?, ?, ?, ?, -1, ?, '')",
                                 [(company, j.id, search, j.employer, now) for j in unclear or [] if j.id not in known])
+            self.db.execute("DELETE FROM page_facts WHERE company = ? AND job_id IN (SELECT job_id FROM open_jobs WHERE company = ? AND closed != '')", (company, company))
             self.db.execute("DELETE FROM open_jobs WHERE company = ? AND closed != '' AND closed < ?",
                             (company, (today - timedelta(days=KEEP_CLOSED_DAYS)).isoformat(timespec="seconds")))
 
@@ -475,6 +483,19 @@ class Store:
                                (since, limit))
         return [(company, search, Job(i, title, url, place, posted)) for company, search, i, title, url, place, posted in rows]
 
+    def facts_to_read(self, limit: int) -> list[tuple[str, Job]]:
+        """Open jobs whose list names no place, then those without a date, newest first: their own pages may."""
+        rows = self.db.execute("SELECT o.company, j.job_id, j.title, j.url, j.location, j.posted FROM open_jobs o "
+                               "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id "
+                               "LEFT JOIN page_facts p ON p.company = o.company AND p.job_id = o.job_id "
+                               "WHERE o.wanted = 1 AND o.closed = '' AND p.job_id IS NULL AND j.url != '' AND (trim(j.location) = '' OR trim(j.posted) = '') "
+                               "GROUP BY o.company, j.job_id ORDER BY trim(j.location) != '', j.first_seen DESC, j.job_id LIMIT ?", (limit,))
+        return [(company, Job(i, title, url, place, posted)) for company, i, title, url, place, posted in rows]
+
+    def note_facts(self, company: str, job_id: str, location: str, posted: str) -> None:
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO page_facts VALUES (?, ?, ?, ?)", (company, job_id, location, posted))
+
     def page_unread(self, company: str, search: str, job_id: str, most: int) -> None:
         """The page could not be read: tried again in a later round, `most` times in all."""
         with self.db:
@@ -488,8 +509,10 @@ class Store:
         # A job saved by a company's first check (or the first after a settings change) was there before: its age
         # is unknown, so first_seen is "".
         rows = self.db.execute("SELECT CASE WHEN abs(julianday(j.first_seen) - julianday(c.baselined_at)) < 0.002 THEN '' ELSE j.first_seen END, "
-                               "j.company, j.job_id, j.title, j.url, j.location, j.posted, o.employer FROM open_jobs o "
+                               "j.company, j.job_id, j.title, j.url, CASE WHEN trim(j.location) = '' THEN coalesce(p.location, '') ELSE j.location END, "
+                               "CASE WHEN trim(j.posted) = '' THEN coalesce(p.posted, '') ELSE j.posted END, o.employer FROM open_jobs o "
                                "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id LEFT JOIN companies c ON c.name = o.company "
+                               "LEFT JOIN page_facts p ON p.company = o.company AND p.job_id = o.job_id "
                                "WHERE o.search = ? AND o.wanted = 1 AND o.closed = '' AND o.last_listed >= ?", (search, since))
         return [(seen, company, Job(i, title, url, place, posted, employer=employer)) for seen, company, i, title, url, place, posted, employer in rows]
 

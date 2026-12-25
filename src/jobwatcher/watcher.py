@@ -18,7 +18,7 @@ from .alert_text import is_junior, kind_of
 from .config import MANY_EMPLOYERS, Company, Config, Filters, FullTime, base_name, fold
 from .models import Job
 from .notify import Notifier, send_all
-from .sources import fetch_jobs, page_description, page_location, page_posting
+from .sources import fetch_jobs, page_description, page_facts, page_location, page_posting
 from .store import Store
 
 log = logging.getLogger(__name__)
@@ -159,6 +159,8 @@ PAGE_TRIES = 5
 # never reach the page of open jobs. Their pages are read after the round's checks, this many a round.
 FIRST_CHECK_PAGES_PER_RUN = 10
 FIRST_CHECK_PAGES_SECONDS = 60
+FACT_PAGES_PER_RUN = 20   # both kinds of pages together; about 1,900 a day
+FACT_PAGES_PER_SITE = 2
 
 
 def _unreadable(error: Exception, job: Job, unread: set[str] | None) -> None:
@@ -329,6 +331,29 @@ def read_first_check_pages(store: Store, companies: list[Company], deadline: flo
                 store.page_unread(name, search, job.id, PAGE_TRIES)
                 continue
         store.judged(name, search, {job.id: ""} if fits else {}, set() if fits else {job.id})
+    return asked
+
+
+def read_missing_facts(store: Store, companies: list[Company], deadline: float | None, limit: int) -> int:
+    """Place and date of open jobs whose list names none, from their own pages, for the page of open jobs. Never
+    an alert. A few a round, at most two on one site; a page is asked once, whatever it says."""
+    known = {c.name for c in companies if c.type not in ("workday", "pagewatch")}      # Workday's pages are left alone
+    stop, asked, sites = time.monotonic() + FIRST_CHECK_PAGES_SECONDS, 0, Counter()
+    for name, job in store.facts_to_read(4000):
+        site = urlsplit(job.url).netloc
+        if name not in known or sites[site] >= FACT_PAGES_PER_SITE or http.is_paused(job.url):
+            continue
+        if asked >= limit or time.monotonic() > (stop if deadline is None else min(stop, deadline)):
+            break
+        asked, sites[site] = asked + 1, sites[site] + 1
+        try:
+            place, posted = page_facts(job.url)
+        except http.RoundOver:
+            break
+        except Exception as e:  # noqa: BLE001 - one page that can't be read is no reason to stop
+            log.debug("%s: page of %s not read: %s", name, job.id, e)
+            place = posted = ""
+        store.note_facts(name, job.id, place, posted)
     return asked
 
 
@@ -820,7 +845,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 log.info("%s: the page of %d new job(s) could not be read; judged again next time", company.name, again)
             if not new:
                 log.debug("%s: no new jobs (%d listed)", company.name, len(jobs))
-    read_first_check_pages(store, cfg.companies + (cfg.fulltime.searches if cfg.fulltime else []), deadline)
+    everyone = cfg.companies + (cfg.fulltime.searches if cfg.fulltime else [])
+    read = read_first_check_pages(store, everyone, deadline)
+    read_missing_facts(store, everyone, deadline, FACT_PAGES_PER_RUN - read)
     watched = {c.name for c in cfg.companies}
     result.shrunken = [row for row in store.shrunken() if base_name(row[0]) in watched]
     return result

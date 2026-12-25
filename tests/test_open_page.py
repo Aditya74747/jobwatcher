@@ -131,3 +131,26 @@ def test_the_list_for_programs_keeps_every_copy_and_has_no_limit(world, monkeypa
     assert both["kind"] == "Werkstudent" and both["field"] == ["Data"] and both["seen"] == "2026-12-25T08:00:00+00:00"
     old = by["Praktikum KI"]
     assert old["seen"] == "" and old["day"] == "" and "best" not in old and by["Werkstudent (m/w/d) Data & KI"]["field"] == ["AI", "Data"]
+
+
+def test_missing_places_and_dates_come_from_the_jobs_own_pages(world, monkeypatch):
+    lists, store, round_ = world
+    asked = []
+    pages = {"1": ("Berlin, Germany", "2026-12-20"), "2": ("Delhi, India", ""), "4": ("Paris", "2026-12-21")}
+
+    def facts(url):
+        asked.append(url[-1])
+        if url.endswith("3"):
+            raise OSError("no answer")
+        return pages[url[-1]]
+    monkeypatch.setattr(watcher, "page_facts", facts)
+    monkeypatch.setattr(watcher, "FACT_PAGES_PER_SITE", 3)
+    lists["Muster AG"] = [J("1", "Werkstudent Data", ""), J("2", "Praktikum KI", ""), J("3", "Praktikum Data", ""), J("4", "Werkstudent KI", "Berlin")]
+    text = round_()
+    assert len(asked) == 3 and "4" not in asked                             # two or three a site and round, those without a place first
+    assert "| Berlin, Germany |" in text and "20.12.2026" in text and "/2)" not in text and "/3)" in text
+    text = round_()
+    assert sorted(asked) == ["1", "2", "3", "4"] and "| Berlin |" in text   # the list's own place stays
+    round_()
+    assert len(asked) == 4                                                  # each page once, also the one that failed
+    assert store.share_with_place("Muster AG") == 0.25                      # what the list says is untouched

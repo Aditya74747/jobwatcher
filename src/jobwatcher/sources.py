@@ -1228,7 +1228,17 @@ def posting_location(item: dict) -> str:
 
 def page_location(url: str) -> str:
     """Where a job is, read from its own page: schema.org JobPosting data, else a "Location:" label."""
+    return _location_on(*_job_page(url))
+
+
+def page_facts(url: str) -> tuple[str, str]:
+    """(place, posting date) of a job from its own page, in one request; "" for what it doesn't say."""
     page, item = _job_page(url)
+    rough = {} if item else _sf_posting(url, page)
+    return _location_on(page, item) or rough.get("location", ""), str((item or {}).get("datePosted") or "") or rough.get("posted", "")
+
+
+def _location_on(page: str, item: dict | None) -> str:
     found = posting_location(item)
     if found:
         return found
