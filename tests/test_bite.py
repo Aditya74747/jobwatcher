@@ -1,14 +1,16 @@
 """BITE: the list of an employer names only numbers; title, place and date stand on the job's own page."""
 
 import gzip
+import time
 
 import pytest
 
 from jobwatcher import config, detect, http, report, sources, watcher
 from jobwatcher.config import Company, Config, Filters
 from jobwatcher.http import FetchError
+from jobwatcher.models import Job
 from jobwatcher.store import Store
-from jobwatcher.watcher import check_once, read_first_check_pages
+from jobwatcher.watcher import check_once
 
 A, B, C, D = ("a" * 40, "b" * 40, "c" * 40, "d" * 40)
 
@@ -108,7 +110,9 @@ def test_jobs_of_the_first_check_reach_the_page_of_open_jobs_without_an_alert(wo
     broken.add(D)
     result = check_once(cfg, store, [])
     assert not result.alerted
-    assert sorted(opened) == [A, B, C, D]            # read after the checks, not before them
+    assert opened == []                              # the next round reads them, while its checks run
+    assert not check_once(cfg, store, [], force_all=True).alerted
+    assert sorted(opened) == [A, B, C, D]
     wanted = dict(store.db.execute("SELECT job_id, wanted FROM open_jobs"))
     assert wanted == {A: 1, B: 0, C: 1, D: -2}
     assert store.db.execute("SELECT title, posted FROM jobs WHERE job_id = ?", (A,)).fetchone()[:2] == ("Werkstudent Daten (m/w/d)", "2026-12-21")
@@ -123,9 +127,16 @@ def test_only_so_many_pages_a_round(world, monkeypatch):
     monkeypatch.setattr(watcher, "FIRST_CHECK_TITLES_PER_RUN", 1)
     listed += [A, B]
     check_once(cfg, store, [])
-    assert len(opened) == 1
-    read_first_check_pages(store, cfg.companies, None)
+    assert check_once(cfg, store, [], force_all=True).title_pages == 1 == len(opened)
+    check_once(cfg, store, [], force_all=True)
     assert sorted(opened) == [A, B]
+    assert not check_once(cfg, store, [], force_all=True).title_pages
+
+
+def test_no_page_is_opened_after_the_rounds_time(world):
+    cfg, store, listed, opened, _ = world
+    waiting = [("X", "student", Job(A, "", "https://jobs.x.de/jobposting/" + A))]
+    assert watcher.read_first_titles(waiting, {"X": cfg.companies[0]}, time.monotonic() - 1) == {} and not opened
 
 
 def test_an_address_without_a_start_page_is_not_refused(monkeypatch):

@@ -283,6 +283,8 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
             lines.append(f"\n... and {len(incomplete) - INCOMPLETE_SHOWN} more")
     titles, facts = getattr(result, "late_pages", None) or (0, 0)
     lines += ["", f"Jobs' own pages read after the checks: {titles} for a generic title, {facts} for a missing place or date"]
+    if named := getattr(result, "title_pages", 0):
+        lines += ["", f"Pages read for jobs whose list gives no title (first checks): {named}"]
     shrunken = getattr(result, "shrunken", None) or []
     if shrunken:
         lines += ["", "### Boards that suddenly lost half their jobs or more (moved, or read wrongly?)", "",

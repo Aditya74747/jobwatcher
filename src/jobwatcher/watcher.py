@@ -51,6 +51,7 @@ class CheckResult:
     deferred: list[str] = field(default_factory=list)      # due, but over their site's time budget: next round
     duplicates: dict[str, list[tuple[Job, str]]] = field(default_factory=dict)  # (job, company that listed it first)
     shrunken: list[tuple[str, int, int, str, str]] = field(default_factory=list)  # boards that lost half their jobs (Store.shrunken)
+    title_pages: int = 0      # pages of jobs saved without a title, read during the round
     late_pages: tuple[int, int] = (0, 0)      # pages read after the checks: for generic titles, for a missing place or date
     unsent: int = 0                                        # alerts still to be sent (tried again next round)
     # Three results per source: failed (above), incomplete (why some of its jobs may be missing), complete.
@@ -188,10 +189,10 @@ def _with_description(job: Job, unread: set[str] | None = None) -> Job:
 # date; the filters then run again on those.
 PAGE_DETAIL_TYPES = {"workday", "successfactors"}   # and companies with `page_details = true` (BWI)
 # Sources whose list names no title at all (BITE: only numbers). Every new job's page is opened once, before any
-# filter; those of a company's first check a few a round, for the page of open jobs.
+# filter; those of a company's first check during the rounds after it, for the page of open jobs.
 UNTITLED_TYPES = {"bite"}
 TITLE_PAGES_PER_RUN = 40
-FIRST_CHECK_TITLES_PER_RUN = 15
+FIRST_CHECK_TITLES_PER_RUN = 120
 PAGEWATCH_MAX_NEW = 10   # more new text blocks on one watched page at once means the page was redesigned
 
 
@@ -352,42 +353,62 @@ def read_first_check_pages(store: Store, companies: list[Company], deadline: flo
     by_name = {c.name: c for c in companies}
     stop = time.monotonic() + FIRST_CHECK_PAGES_SECONDS
     asked = 0
-    titled: dict[str, Job] = {}    # a page read for one search is not read again for the other
-    for name, search, job in store.pages_to_read(FIRST_CHECK_PAGES_PER_RUN) + store.pages_to_read(FIRST_CHECK_TITLES_PER_RUN, untitled=True):
+    for name, search, job in store.pages_to_read(FIRST_CHECK_PAGES_PER_RUN):
         filters = next((f for full, f in by_name[name].judges() if full == (search == "fulltime")), None) if name in by_name else None
         if filters is None:
             continue
         if time.monotonic() > (stop if deadline is None else min(stop, deadline)):
             break
-        untitled = not job.title.strip()
-        if untitled and job.id in titled:
-            job = titled[job.id]
-        elif untitled:
-            if http.is_paused(job.url):
-                continue
-            asked += 1
-            unread = set()
-            job = _with_page_details(job, unread)
-            if unread:
-                store.page_unread(name, search, job.id, PAGE_TRIES)
-                continue
-            titled[job.id] = job
-            if job.title.strip():
-                store.refine(name, job)
         fits = filters.matches(job)      # the word lists may have changed since
         if not fits and filters.needs_description(job):
             if http.is_paused(job.url):
                 continue
             asked += 1
-            unread = set()
+            unread: set[str] = set()
             fits = filters.matches(_with_description(job, unread))
             if unread:
                 store.page_unread(name, search, job.id, PAGE_TRIES)
                 continue
         store.judged(name, search, {job.id: ""} if fits else {}, set() if fits else {job.id})
-        if fits and untitled:   # its list can't show that it has jobs for us, so it would soon count as quiet
-            store.mark_useful(name)
     return asked
+
+
+def read_first_titles(waiting: list[tuple[str, str, Job]], by_name: dict[str, Company],
+                      deadline: float | None) -> dict[tuple[str, str], tuple[Job, bool]]:
+    """The pages of jobs that a first check saved without a title, read while the round's checks run: their site has
+    time then, and after the checks there would be none (the first round with 270 BITE employers left 4,312 of them).
+    Only reads; judge_first_titles saves. By (company, job id): the job as its page names it, and if a page is still missing."""
+    read: dict[tuple[str, str], tuple[Job, bool]] = {}
+    for name, _search, job in waiting:
+        if name not in by_name or (name, job.id) in read or http.is_paused(job.url):
+            continue
+        if deadline is not None and time.monotonic() > deadline:
+            break
+        unread: set[str] = set()
+        found = _with_page_details(job, unread)
+        if not unread and any(f.needs_description(found) for _, f in by_name[name].judges()):
+            found = _with_description(found, unread)
+        read[name, job.id] = (found, bool(unread))
+    return read
+
+
+def judge_first_titles(store: Store, waiting: list[tuple[str, str, Job]], by_name: dict[str, Company],
+                       read: dict[tuple[str, str], tuple[Job, bool]]) -> None:
+    """Which of them fit, for the page of open jobs. Never an alert."""
+    for name, search, job in waiting:
+        found, unread = read.get((name, job.id), (None, False))
+        filters = next((f for full, f in by_name[name].judges() if full == (search == "fulltime")), None) if found else None
+        if found is None or filters is None:
+            continue
+        if found.title.strip():
+            store.refine(name, found)
+        if unread:
+            store.page_unread(name, search, job.id, PAGE_TRIES)
+            continue
+        fits = filters.matches(found)
+        store.judged(name, search, {job.id: ""} if fits else {}, set() if fits else {job.id})
+        if fits:   # its list can't show that it has jobs for us, so it would soon count as quiet
+            store.mark_useful(name)
 
 
 def read_missing_facts(store: Store, companies: list[Company], deadline: float | None, limit: int) -> int:
@@ -819,6 +840,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         return unread, passed
 
     with ThreadPoolExecutor(max_workers=min(cfg.max_parallel, len(companies))) as pool:
+        by_name = {c.name: c for c in cfg.companies + (cfg.fulltime.searches if cfg.fulltime else [])}
+        untitled = store.pages_to_read(FIRST_CHECK_TITLES_PER_RUN, untitled=True)
+        titles = pool.submit(read_first_titles, untitled, by_name, deadline) if untitled else None
         futures = {pool.submit(fetch_in_time, c): c for c in companies}
         for fut in as_completed(futures):
             company = futures[fut]
@@ -912,6 +936,10 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 log.info("%s: the page of %d new job(s) could not be read; judged again next time", company.name, again)
             if not new:
                 log.debug("%s: no new jobs (%d listed)", company.name, len(jobs))
+        if titles:
+            read_now = titles.result()
+            judge_first_titles(store, untitled, by_name, read_now)
+            result.title_pages = len(read_now)
     everyone = cfg.companies + (cfg.fulltime.searches if cfg.fulltime else [])
     late = time.monotonic() + LATE_PAGES_SECONDS
     http.set_round_deadline(None if deadline is None else late + 15)
