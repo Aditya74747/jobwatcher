@@ -29043,3 +29043,73 @@ type = "personio"
 account = "aioneers"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "Blaser Group"
+type = "personio"
+account = "blaser-group-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Bears with Benefits"
+type = "personio"
+account = "bears-with-benefits"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Bergman Clinics"
+type = "personio"
+account = "bergmanclinics"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Cartken"
+type = "personio"
+account = "cartken"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Axontic"
+type = "personio"
+account = "axontic"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "BSBI"
+type = "personio"
+account = "bsbi"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Berge & Meer"
+type = "personio"
+account = "berge-meer-touristik-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Berrang SE"
+type = "personio"
+account = "karl-berrang-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Bitcap"
+type = "personio"
+account = "bitcap"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Bitgrip"
+type = "personio"
+account = "bitgrip-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
