@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sqlite3
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
+from typing import Callable
 
 from .config import base_name, fold
 from .models import Job
@@ -44,6 +47,15 @@ CREATE TABLE IF NOT EXISTS unsent (
     since    TEXT NOT NULL,
     PRIMARY KEY (channel, company, job)
 );
+CREATE TABLE IF NOT EXISTS board_alerts (
+    employer  TEXT NOT NULL,       -- alerts of job boards: the employer's own site may list the job later
+    title     TEXT NOT NULL,
+    place     TEXT NOT NULL,
+    search    TEXT NOT NULL,       -- student or full-time: each has its own alerts
+    board     TEXT NOT NULL,
+    at        TEXT NOT NULL,
+    PRIMARY KEY (employer, title, place, search)
+);
 CREATE TABLE IF NOT EXISTS unread (
     company  TEXT NOT NULL,        -- new jobs whose own page could not be read yet, and how often it was tried
     job_id   TEXT NOT NULL,
@@ -58,6 +70,7 @@ CREATE TABLE IF NOT EXISTS backoff (
 """
 
 
+@lru_cache(maxsize=20000)
 def name_key(name: str) -> str:
     """An employer's name without legal form, country or group words, for comparing names:
     "Telefónica Germany GmbH & Co. OHG" and "Telefonica Germany" both become "telefonica"."""
@@ -78,12 +91,39 @@ def same_job_key(text: str) -> str:
     text = re.sub(r"^(copy of|kopie von) ", "", text)
     # The same job in two languages, or with other gender tags, is the same job (SAP posted
     # "Werkstudent (f/m/d) - X" and "Working Student (f/m/d) - X" 11 minutes apart, 2026-12-16).
-    text = re.sub(r"\b[mwfdx] [mwfdx]( (?:[mwfdx]|div))?( [mwfdx])?\b|\((?:gn)\)|\bgn$|\b(all genders?|alle geschlechter)\b", " ", text)
+    text = re.sub(r"\b[mwfdx] [mwfdx]( (?:[mwfdx]|div))?( [mwfdx])?\b|\((?:gn)\)|\bgn$|\b[mwfdx]{3}\b|\b(all genders?|alle geschlechter)\b", " ", text)
     for words, same in ((r"werkstudent(in|innen|en)?|working students?|student assistant", "werkstudent"),
                         (r"praktikum|praktikant(in)?|pflichtpraktikum|internship|intern|stage|stagiaire|tirocinio", "intern"),
                         (r"abschlussarbeit|masterarbeit|bachelorarbeit|(master |bachelor )?thesis", "thesis")):
         text = re.sub(rf"\b({words})\b", same, text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def same_employer(a: str, b: str) -> bool:
+    """True if two name_key()s are one employer: "voith" and "voithhydro"."""
+    return len(a) >= 3 and len(b) >= 3 and (a in b or b in a)
+
+
+def same_opening(saved: str, saved_place: str, job: Job) -> bool:
+    """True if a saved title is this job's, also when the saved one carries the place, as some feeds
+    write it: "Werkstudent Reporting (Heidenheim, BW (DE))" is "Werkstudent Reporting" in Heidenheim."""
+    a, b = same_job_key(html.unescape(saved)), same_job_key(html.unescape(job.title))
+    if a == b:
+        return True
+    if len(b.split()) < 3 or f" {b} " not in f" {a} ":
+        return False
+    extra = f" {a} ".replace(f" {b} ", " ", 1).split()
+    place = set(same_job_key(f"{job.location} {saved_place}").split())
+    return any(w in place for w in extra) and all(w in place or len(w) == 2 or w in ("germany", "deutschland") for w in extra)
+
+
+_CITY = {"munich": "munchen", "cologne": "koln", "nuremberg": "nurnberg", "vienna": "wien", "hanover": "hannover", "brunswick": "braunschweig"}
+
+
+def _cities(location: str) -> set[str]:
+    """The town words of each place: "Munich, Bayern, Germany; Köln" gives munchen and koln."""
+    towns = (fold(p).split(",")[0] for p in re.split(r"[;|]", location or ""))
+    return {_CITY.get(w, w) for t in towns for w in re.findall(r"[a-z]{4,}", t)} - {"germany", "deutschland", "remote", "hybrid"}
 
 
 def _places(location: str) -> frozenset[str]:
@@ -194,29 +234,61 @@ class Store:
                 return other
         return None
 
-    def listed_by_employer(self, company: str, job: Job, days: int = 60) -> str | None:
+    def listed_by_employer(self, company: str, job: Job, days: int = 60,
+                           wanted: Callable[[Job], bool] | None = None) -> str | None:
         """A watched company whose own site listed this job (same title) in the last `days`, when a
         job board names it as the employer. The Agency gives every job its own id, so its copy of a
-        Telefónica or BMW job alerted again (owner's report, 2026-12-17)."""
+        Telefónica or BMW job alerted again (owner's report, 2026-12-17). `wanted` says whether a saved
+        copy is in a place that is alerted at all: one that is only in Amsterdam doesn't hold back the
+        job in Düsseldorf."""
         employer = name_key(job.employer)
         title = same_job_key(job.title)
-        words = sorted((w for w in re.findall(r"[a-z0-9]{4,}", title)), key=len, reverse=True)
+        # Not the words same_job_key() has made equal: the saved title may say "Working Student" where
+        # this one says "werkstudent" (5 of 28 alerts were such copies, 2026-12-25).
+        words = sorted((w for w in re.findall(r"[a-z0-9]{4,}", title) if w not in ("werkstudent", "intern", "thesis")),
+                       key=len, reverse=True)
         # Without an employer (hochschul-job.de's feed names none), only a long, specific title
         # counts: "Masterarbeit – Modellierung und Optimierung zukünftiger Strommärkte…" is one job
         # wherever it appears, "Werkstudent Data Analytics" isn't.
         anyone = len(employer) < 3 and len(title) >= 40
-        if (len(employer) < 3 and not anyone) or not words:
+        if len(employer) < 3 and not (anyone and words):
             return None
         since = datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - days * 86400, timezone.utc).isoformat()
-        for other, t in self.db.execute(
-            "SELECT company, title FROM jobs WHERE company != ? AND first_seen >= ? AND title LIKE ?",
-            (company, since, f"%{words[0]}%"),
-        ):
-            if base_name(other) == base_name(company):
+        if anyone:   # letters that may carry an accent in the saved title match any one letter
+            rows = self.db.execute(
+                "SELECT company, title, location FROM jobs WHERE company != ? AND first_seen >= ? AND title LIKE ?",
+                (company, since, "%" + re.sub(r"[aeioucnszyl]", "_", words[0]) + "%"))
+        else:
+            names = [n for (n,) in self.db.execute("SELECT name FROM companies UNION SELECT DISTINCT company FROM jobs")
+                     if n != company and same_employer(name_key(base_name(n)), employer)]
+            rows = (r for n in names for r in self.db.execute(
+                "SELECT company, title, location FROM jobs WHERE company = ? AND first_seen >= ?", (n, since)))
+        for other, t, place in rows:
+            if base_name(other) == base_name(company) or not same_opening(t, place, job):
                 continue
-            own = name_key(base_name(other))
-            if (anyone or (len(own) >= 3 and (own in employer or employer in own))) and same_job_key(t) == title:
+            if wanted is None or wanted(Job("", t, "", place)):
                 return other
+        return None
+
+    def board_alerted(self, board: str, job: Job, search: str) -> None:
+        """Remember that a job board's job was alerted, by its employer, title and place."""
+        if len(name_key(job.employer)) < 3:
+            return
+        with self.db:
+            self.db.execute("DELETE FROM board_alerts WHERE at < ?",
+                            ((datetime.now(timezone.utc) - timedelta(days=60)).isoformat(),))
+            self.db.execute("INSERT OR REPLACE INTO board_alerts VALUES (?, ?, ?, ?, ?, ?)",
+                            (name_key(job.employer), same_job_key(html.unescape(job.title)), job.location, search, board, _now()))
+
+    def alerted_by_board(self, company: str, job: Job, search: str) -> str | None:
+        """The job board whose alert already named this job of this employer, if any. The town must fit:
+        the same title in another town is another opening."""
+        employer, title, towns = name_key(job.employer or base_name(company)), same_job_key(html.unescape(job.title)), _cities(job.location)
+        for who, place, board in self.db.execute(
+            "SELECT employer, place, board FROM board_alerts WHERE title = ? AND search = ?", (title, search)):
+            there = _cities(place)
+            if board != company and same_employer(who, employer) and (not towns or not there or towns & there):
+                return board
         return None
 
     def earlier_copies(self, company: str, job: Job, skip_ids: set[str]) -> list[tuple[str, str]]:

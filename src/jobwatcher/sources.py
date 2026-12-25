@@ -30,6 +30,8 @@ def fetch_jobs(company: Company) -> list[Job]:
     # De-duplicate by id, keeping the first.
     unique: dict[str, Job] = {}
     for job in jobs:
+        if "&" in job.title and ";" in job.title:   # "Reporting &amp; Data" (859 saved titles, 2026-12-25)
+            job = replace(job, title=html_lib.unescape(job.title))
         unique.setdefault(job.id, job)
     return list(unique.values())
 
@@ -537,6 +539,10 @@ _GERMAN_STATES = {"BW", "BY", "BB", "HH", "MV", "NI", "NW", "RP", "SL", "ST", "T
 _RSS_PLACE = re.compile(r"\s*\(([^()]*?),\s*([A-Z]{2})(?:,\s*[^()]*)?\)\s*$")
 
 
+# Voith writes "(Heidenheim, BW (DE))" and "(Garching (DE))": 134 jobs had the place in the title and none of their own.
+_RSS_PLACE_NESTED = re.compile(r"\s*\(([^()]*?)(?:,\s*[^(),]{2,30})?\s*\(([A-Z]{2})\)\)\s*$")
+
+
 def rss_jobs(xml: bytes) -> list[Job]:
     # SuccessFactors' "no jobs" feed leaves the & in a company name ("MAN Truck & Bus") unescaped.
     xml = re.sub(rb"&(?!#?\w+;)", b"&amp;", xml)
@@ -556,10 +562,11 @@ def rss_jobs(xml: bytes) -> list[Job]:
         if not link or guid == "0":   # "No jobs currently available" placeholder
             continue
         location = ""
+        title = _RSS_PLACE_NESTED.sub(r" (\1, \2)", title)
         m = _RSS_PLACE.search(title)
         if m:
             city, code = m.group(1).strip(), m.group(2)
-            country = _COUNTRY_CODES.get(code) or ("Germany" if code in _GERMAN_STATES else code)
+            country = "Germany" if (city, code) == ("Berlin", "BE") else _COUNTRY_CODES.get(code) or ("Germany" if code in _GERMAN_STATES else code)
             location = f"{city}, {country}"
             title = title[:m.start()].strip()
         if not location:   # Teamtailor: <tt:location><tt:city>..</tt:city><tt:country>..</tt:country>

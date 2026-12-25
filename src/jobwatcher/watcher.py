@@ -525,7 +525,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 continue
             first = store.seen_elsewhere(company.name, j)
             if not first and (company.type in MANY_EMPLOYERS or company.options.get("many_employers")):
-                first = store.listed_by_employer(company.name, j)
+                first = store.listed_by_employer(company.name, j, wanted=lambda saved: filters.location_ok(saved.location) and filters.abroad_ok(saved))
+            first = first or store.alerted_by_board(company.name, j, "fulltime" if fulltime else "student")
             if first:
                 result.duplicates.setdefault(company.name, []).append((j, first))
                 note(company, j, "held: same job on another watched site")
@@ -556,6 +557,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             matching = [j for j in matching if is_junior(j.title)]
         for j in matching:
             note(company, j, "alerted", describe=True)
+            if company.type in MANY_EMPLOYERS or company.options.get("many_employers"):
+                store.board_alerted(company.name, j, "fulltime" if fulltime else "student")
         if mlog.folder and filters.level:
             # Senior and lead roles aren't alerted, but they show what the market asks for.
             for j in listed:
