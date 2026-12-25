@@ -28772,3 +28772,106 @@ type = "personio"
 account = "ibs-schreiber-gmbh"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "ELIQUO WATER GROUP"
+type = "rss"
+url = "https://eliquowatergroup.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "LDB Studio (withinmood)"
+type = "personio"
+account = "withinmood"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "MANDARIN MEDIEN GmbH"
+type = "personio"
+account = "mandarin-medien"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "1Q Health Group"
+type = "personio"
+account = "1qhealth"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "DRIMCO.ai"
+type = "personio"
+account = "drimco"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Elco Solutions"
+type = "personio"
+account = "elco-solutions"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "ISPTech"
+type = "personio"
+account = "isptech"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "NODE Robotics"
+type = "personio"
+account = "node-robotics-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Landmarken AG"
+type = "personio"
+account = "landmarken-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Maxim Markenprodukte GmbH & Co. KG"
+type = "personio"
+account = "maxim-markenprodukte"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "teamative Germany GmbH"
+type = "personio"
+account = "teamative"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "audaris GmbH"
+type = "personio"
+account = "audaris"
+check_every_minutes = "240"
+
+[[company]]
+name = "CAIGOS GmbH"
+type = "personio"
+account = "caigos-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Dataunit"
+type = "personio"
+account = "dataunit"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Gantner Electronic"
+type = "personio"
+account = "gantner-electronic"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
