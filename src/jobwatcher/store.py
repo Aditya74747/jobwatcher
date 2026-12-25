@@ -10,7 +10,7 @@ from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterable
 from urllib.parse import urlsplit
 
 from .config import base_name, fold
@@ -92,6 +92,13 @@ CREATE TABLE IF NOT EXISTS fulltime_alerts (
     job_id   TEXT NOT NULL,
     at       TEXT NOT NULL,
     alerted  INTEGER NOT NULL,     -- 0: over the limit, so it is only on the page of open jobs
+    PRIMARY KEY (company, job_id)
+);
+CREATE TABLE IF NOT EXISTS alerts (
+    company  TEXT NOT NULL,        -- every job that went to the phone, for the list of phone alerts (open-jobs.json)
+    job_id   TEXT NOT NULL,
+    search   TEXT NOT NULL,        -- student / fulltime
+    at       TEXT NOT NULL,
     PRIMARY KEY (company, job_id)
 );
 CREATE TABLE IF NOT EXISTS last_round (
@@ -518,6 +525,38 @@ class Store:
                                "LEFT JOIN page_facts p ON p.company = o.company AND p.job_id = o.job_id "
                                "WHERE o.search = ? AND o.wanted = 1 AND o.closed = '' AND o.last_listed >= ?", (search, since))
         return [(seen, company, Job(i, title, url, place, posted, employer=employer)) for seen, company, i, title, url, place, posted, employer in rows]
+
+    def note_alerts(self, company: str, jobs: list[Job], search: str, at: str = "") -> None:
+        """Remember what went to the phone."""
+        old = (datetime.now(timezone.utc) - timedelta(days=KEEP_CLOSED_DAYS)).isoformat(timespec="seconds")
+        with self.db:
+            self.db.executemany("INSERT OR IGNORE INTO alerts VALUES (?, ?, ?, ?)", [(company, j.id, search, at or _now()) for j in jobs])
+            self.db.execute("DELETE FROM alerts WHERE at < ?", (old,))
+
+    def alerts_from_log(self, lines: Iterable[dict]) -> int:
+        """Once, while the table is empty: the alerts sent before it existed (2026-12-25), from the job-market log."""
+        if self.db.execute("SELECT 1 FROM alerts LIMIT 1").fetchone():
+            return 0
+        n = 0
+        for x in lines:
+            if x.get("status") != "alerted" or x.get("watcher") != "student" or not x.get("url"):
+                continue
+            row = self.db.execute("SELECT job_id FROM jobs WHERE company = ? AND url = ?", (x.get("company"), x["url"])).fetchone()
+            if row:
+                self.note_alerts(x["company"], [Job(row[0], "", "")], "student", str(x.get("seen") or ""))
+                n += 1
+        return n
+
+    def alerts(self, search: str, days: float) -> list[tuple[str, bool, str, Job]]:
+        """(when, taken down?, company, job) of the phone alerts of the last days, newest first."""
+        since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
+        rows = self.db.execute("SELECT a.at, coalesce(o.closed, '') != '', a.company, a.job_id, j.title, j.url, "
+                               "CASE WHEN trim(j.location) = '' THEN coalesce(p.location, '') ELSE j.location END, j.posted, coalesce(o.employer, '') "
+                               "FROM alerts a JOIN jobs j ON j.company = a.company AND j.job_id = a.job_id "
+                               "LEFT JOIN open_jobs o ON o.company = a.company AND o.job_id = a.job_id AND o.search = a.search "
+                               "LEFT JOIN page_facts p ON p.company = a.company AND p.job_id = a.job_id "
+                               "WHERE a.search = ? AND a.at >= ? ORDER BY a.at DESC", (search, since))
+        return [(at, bool(gone), company, Job(i, title, url, place, posted, employer=employer)) for at, gone, company, i, title, url, place, posted, employer in rows]
 
     def note_fulltime_alerts(self, company: str, jobs: list[Job], alerted: bool) -> None:
         now, old = _now(), (datetime.now(timezone.utc) - timedelta(days=KEEP_CLOSED_DAYS)).isoformat(timespec="seconds")

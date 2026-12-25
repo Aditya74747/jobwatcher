@@ -199,3 +199,25 @@ def test_a_round_puts_them_on_their_own_page_only(tmp_path, monkeypatch):
 
 def test_one_ad_per_city_is_one_line():
     assert open_page._without_town("Software Engineer - Boston") == open_page._without_town("Software Engineer - Seattle")
+
+
+# --- which jobs went to the phone ------------------------------------------------------
+
+def test_the_list_says_what_went_to_the_phone(tmp_path):
+    store, now = Store(tmp_path / "x.db"), "2099-01-01T10:00Z"
+    jobs = [Job("1", "Werkstudent Data", "https://x.example/1", "Berlin"), Job("2", "Werkstudent KI", "https://x.example/2", "Berlin"),
+            Job("3", "Werkstudent Software", "https://x.example/3", "Berlin")]
+    store.record("Acme", jobs)
+    log = [{"status": "alerted", "watcher": "student", "company": "Acme", "url": "https://x.example/1", "seen": now},
+           {"status": "repost", "watcher": "student", "company": "Acme", "url": "https://x.example/3", "seen": now},
+           {"status": "alerted", "watcher": "student", "company": "Acme", "url": "https://x.example/gone", "seen": now}]
+    assert store.alerts_from_log(log) == 1 and store.alerts_from_log(log) == 0        # only once
+    store.note_alerts("Acme", jobs[1:2], "student")
+    alerts = store.alerts("student", 60)
+    assert [j.id for _, _, _, j in alerts] == ["1", "2"] and store.alerts("fulltime", 60) == []
+    from jobwatcher.config import Filters
+    data = json.loads(open_page.data([("", "Acme", jobs[0]), ("", "Acme", jobs[2])], Filters(), alerts=alerts))
+    by = {j["title"]: j for j in data["jobs"]}
+    assert by["Werkstudent Data"]["alerted"] == now and "alerted" not in by["Werkstudent Software"]
+    assert [j["title"] for j in data["alerts_gone"]] == ["Werkstudent KI"]          # alerted, but not open any more
+    store.close()

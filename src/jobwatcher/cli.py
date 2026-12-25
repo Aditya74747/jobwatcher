@@ -668,14 +668,18 @@ def cmd_market(args: argparse.Namespace) -> int:
 
 
 STUDENT_PAGES = 4    # one file holds about 2,200 jobs and was full on 2026-12-25
+ALERT_DAYS = 60      # phone alerts of that many days stand in open-jobs.json
 FULLTIME_PAGES = 8   # files of about 2,200 jobs; 14,000 jobs passed the full-time filters on 2026-12-25
 
 
 def cmd_open(args: argparse.Namespace) -> int:
     """Write the page of all open jobs that pass the filters, also those of a missed alert."""
+    from . import market
     from .open_page import data, pages
     cfg = load(config_path(args.config))
     store = Store(Path(args.db) if args.db else cfg.database)
+    if cfg.market_log and cfg.market_log.exists():
+        store.alerts_from_log(market.read(cfg.market_log))
     try:
         for search, filters in (("student", cfg.filters), ("fulltime", cfg.fulltime.filters if cfg.fulltime else None)):
             if not filters:
@@ -694,7 +698,7 @@ def cmd_open(args: argparse.Namespace) -> int:
                     print(text)
             if args.json:
                 out = Path(args.json).with_stem(Path(args.json).stem + ("" if search == "student" else "-fulltime"))
-                out.write_text(data(rows, filters, search, best=best), encoding="utf-8")
+                out.write_text(data(rows, filters, search, best=best, alerts=store.alerts(search, ALERT_DAYS)), encoding="utf-8")
                 print(f"Wrote {out}")
     finally:
         store.close()

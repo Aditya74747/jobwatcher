@@ -93,28 +93,39 @@ def _link(job: Job) -> str:
     return _TRACKING.sub("", job.url).rstrip("?&").replace(" ", "%20").replace(")", "%29").replace("|", "%7C")
 
 
+def _id(company: str, job: Job) -> str:
+    return hashlib.sha1(f"{company}|{job.id}".encode()).hexdigest()[:12]
+
+
 def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "student", now: datetime | None = None,
-         best: Filters | None = None) -> str:
+         best: Filters | None = None, alerts: Collection[tuple[str, bool, str, Job]] = ()) -> str:
     """The same jobs for a program (the Apply Assistant's job page), without a limit on their number. Per job: ids (every
     copy, so a mark set on one stays when another becomes the link), title, employer, place, url, day (posted, "" if
     unknown), seen (first seen here, "" if it was there before), kind, field, remote, board (found on a job board),
-    openings; full-time jobs also say whether they are worth an alert (best)."""
+    openings; full-time jobs also say whether they are worth an alert (best). A job that went to the phone says when
+    (alerted). `alerts` (Store.alerts) that are no open job any more stand in a list of their own, "alerts_gone"."""
     out = []
+    sent = {(company, j.id): at for at, _, company, j in alerts}
     for found in sorted(_openings(_fitting(rows, filters)), key=lambda f: _newest_first(_line(f))):
         day, employer, job, copies = _line(found)
         seen = [s for s, _, _ in found]
-        row = {"ids": [hashlib.sha1(f"{c}|{j.id}".encode()).hexdigest()[:12] for _, c, j in found],
+        row = {"ids": [_id(c, j) for _, c, j in found],
                "title": _text(job.title), "employer": _text(employer), "place": _text(job.location), "url": _link(job),
                "day": f"{day:%Y-%m-%d}" if day.year > 1 else "", "seen": "" if "" in seen else min(seen),
                "kind": kind_of(Job(job.id, job.title, job.url, fulltime=search != "student")),
                "field": [name for _, name in _find(FIELDS, fold(job.title))],
                "remote": any(says_remote(_REMOTE, fold(x)) for x in (job.title, job.location)), "board": bool(found[0][2].employer), "openings": copies}
+        if at := max((sent.pop((c, j.id), "") for _, c, j in found), default=""):
+            row["alerted"] = at
         if best:
             row["best"] = best.matches(replace(job, location=job.location or job.title))
         if filters.remote_only:      # may someone living in Germany have it? True, False, or None: it doesn't say
             row["from_germany"] = _from_germany(filters, found)
         out.append(row)
-    head = {"search": search, "written": f"{now or datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ}", "count": len(out)}
+    gone = [{"ids": [_id(company, job)], "title": _text(job.title), "employer": _text(job.employer or base_name(company)), "place": _text(job.location),
+             "url": _link(job), "alerted": at, "gone": closed, "kind": kind_of(job), "field": [name for _, name in _find(FIELDS, fold(job.title))]}
+            for at, closed, company, job in alerts if (company, job.id) in sent]
+    head = {"search": search, "written": f"{now or datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ}", "count": len(out), "alerts_gone": gone}
     # One job per line, so git stores only the lines that changed.
     return json.dumps(head)[:-1] + ', "jobs": [\n' + ",\n".join(json.dumps(r, ensure_ascii=False) for r in out) + "\n]}\n"
 

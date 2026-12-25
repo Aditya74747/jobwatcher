@@ -832,6 +832,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             (result.fulltime if fulltime else result.alerted)[shown] = matching
             for j in matching:
                 log.info("%s  %s | %s | %s | %s", "NEW FULL-TIME" if fulltime else "NEW", shown, j.title, j.location or "-", j.url)
+            store.note_alerts(company.name, matching, "fulltime" if fulltime else "student")
             store.keep_unsent(shown, send_all(fulltime_notifiers if fulltime else notifiers, shown, matching))
             if fulltime:
                 store.note_fulltime_alerts(company.name, matching, alerted=True)
