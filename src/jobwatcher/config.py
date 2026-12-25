@@ -51,10 +51,18 @@ _FOLD = str.maketrans({"ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "œ": "oe",
                        "đ": "d", "Đ": "d", "ı": "i", "þ": "th", "ð": "d"})
 
 
-_HOME = r"(?:remote|home ?office|teletravail|teletrabajo|telelavoro|thuiswerk|mobiles? arbeit\w*)"
+_OWN_HOME = r"(?:home[- ]?office|teletravail|teletrabajo|telelavoro|thuiswerk|telearbeit)"
+_HOME = rf"(?:remote|{_OWN_HOME}|mobiles? arbeit\w*)"
 _NOT_REMOTE = re.compile(rf"\b(?:no|not|non|nicht|kein\w*|ohne|without|pas de|sans|sin|senza|geen|niet)(?: \w+){{0,2}} {_HOME}"
                          rf"|{_HOME}(?: work(?:ing)?)?\s*[:-]?\s*(?:is |ist )?(?:leider |currently |derzeit )?(?:not?\b|isn['’]?t\b|nicht|nein|non\b)[\w ]*|\bremote[- ](?:sensing|control\w*)")
-_NO_LEVEL = re.compile(r"\blead[- ]gen(?:eration)?\b|\bsenior living\b|\bhead ?office\b")   # not a senior role
+# "Homeoffice möglich", "mobiles Arbeiten", "50 % remote": some days from home, how many is an open question. Not
+# remote work, unless the words around it say all of it ("100 % Homeoffice", "télétravail complet possible").
+_SOME_DAYS = re.compile(rf"\b{_OWN_HOME}(?:[- ]\w+){{0,2}}[- ](?:moglich\w*|optional\w*|option\w*|nach absprache|possible|available|posible|possibile)\b"
+                        rf"|\b(?:option\w*|moglichkeit\w*|zeitweise\w*|teilweise\w*|anteilig\w*|tage?|days?|jours?|mit|inkl\w*)\.? (?:\w+ )?{_OWN_HOME}\b"
+                        rf"|\bmobiles? arbeiten\b|\b[1-9]\d? ?(?:%|prozent) (?:von )?{_HOME}\b")
+_ALL_DAYS = re.compile(r"\b100 ?(?:%|prozent)|\b(?:fully|full(?![- ]time)|vollstandig\w*|komplett\w*|ausschliesslich|complet\w*)\b")
+# Not a senior role; "(Senior) Data Analyst" is open to both.
+_NO_LEVEL = re.compile(r"\blead[- ]gen(?:eration)?\b|\bsenior living\b|\bhead ?office\b|\((?:senior|sr\.?|lead)\)")
 _JUNIOR = re.compile(r"\b(?:junior\w*|jr|entry[- ]level|einsteiger\w*|berufseinsteiger\w*|absolvent\w*|graduate\w*|trainee\w*)\b")
 _HYBRID = re.compile(r"\b(?:hybrid\w*|hibrido|ibrido|teilweise|teils|partially|partly|partiel\w*|parcial\w*)\b")
 
@@ -73,6 +81,23 @@ def fold(text: str) -> str:
     """
     text = unicodedata.normalize("NFKD", text.translate(_FOLD))
     return "".join(ch for ch in text if not unicodedata.combining(ch)).casefold()
+
+
+def _some_days(text: str) -> list[re.Match[str]]:
+    return [m for m in _SOME_DAYS.finditer(text) if not _ALL_DAYS.search(text[max(0, m.start() - 15):m.end()])]
+
+
+def home_office_open(text: str) -> bool:
+    """True if folded text offers some work from home ("Homeoffice möglich") without saying that all of it is."""
+    return bool(_some_days(_NOT_REMOTE.sub(" ", text)))
+
+
+def says_remote(words: re.Pattern[str], text: str) -> bool:
+    """True if folded text names remote work with one of `words`, neither denied ("kein Homeoffice") nor only possible."""
+    text = _NOT_REMOTE.sub(" ", text)
+    for m in reversed(_some_days(text)):
+        text = f"{text[:m.start()]} {text[m.end():]}"
+    return bool(words.search(text))
 
 
 US_STATES = frozenset("AL AK AZ AR CA CO CT FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH "
@@ -163,7 +188,7 @@ def _is_generic(title: str, student_words: re.Pattern[str] | None) -> bool:
     # Working hours say nothing about the field: "Studentische Beschäftigung mit 40 Monatsstunden".
     rest = re.sub(r"\b(mit|bis zu|ca|pro|je)?\s*\d+\s*(monats|wochen)?(stunden|std|h)\b\.?(\s*(pro|im|/)\s*(monat|woche))?"
                   r"|\b(teilzeit|vollzeit|befristet|unbefristet)\b"
-                  r"|\b(beschaftigung|assistant|assistenz|mitarbeit\w*|kraft|stelle|stellen|position|job)\b", " ", rest)
+                  r"|\b(beschaftigung|research(er)?|assistant|assistenz|mitarbeit\w*|kraft|stelle|stellen|position|job)\b", " ", rest)
     if student_words:
         rest = student_words.sub(" ", rest)
     return len(re.sub(r"[^a-z]", "", rest)) < 4
@@ -259,6 +284,12 @@ class Filters:
             return ""
         return text[inside.start():inside.end()] if len(text) == len(folded) else inside.group(0)
 
+    def places_in(self, text: str) -> list[str]:
+        """Every wanted place named in a short text."""
+        folded = fold(text)
+        return [text[m.start():m.end()] if len(text) == len(folded) else m.group(0)
+                for m in self._locations.finditer(folded)] if self._locations else []
+
     def needs_description(self, job: Job) -> bool:
         """True for a job that fails only because its title names no field ("Werkstudent (m/w/d)",
         "Internship"): its description may show it is a data or software job."""
@@ -269,7 +300,8 @@ class Filters:
             return False
         if (self._exclude and self._exclude.search(title)) or (self._avoid and self._avoid.search(title)):
             return False
-        return _is_generic(title, self._include) and not self.in_field(job) and self.location_ok(job.location)
+        return _is_generic(title, self._include) and not self.in_field(job) and self.location_ok(job.location) \
+            and self.abroad_ok(job)   # no description makes an on-site job in Milan fit
 
     def student_candidate(self, job: Job) -> bool:
         """A student job by its title words alone (the field is not checked). For titles taken from a
@@ -301,33 +333,41 @@ class Filters:
         place, title = place_text(job.location), fold(job.title)
         if not self._abroad.search(place) or (self._home and self._home.search(place)):
             return True
-        # Some days on site abroad are not remote, "kein Homeoffice" isn't either, and "Remote Sensing"
-        # is a subject.
+        # Some days on site abroad are not remote, "kein Homeoffice" and "Homeoffice möglich" aren't either,
+        # and "Remote Sensing" is a subject.
         if _HYBRID.search(place) or _HYBRID.search(title):
             return False
-        return bool(self._remote and any(self._remote.search(_NOT_REMOTE.sub(" ", x)) for x in (place, title)))
+        return bool(self._remote and any(says_remote(self._remote, x) for x in (place, title)))
 
     def matches(self, job: Job, ignore_level: bool = False) -> bool:
         return not self.why_not(job, ignore_level)
 
     def why_not(self, job: Job, ignore_level: bool = False) -> str:
         """Which filter drops this job, in words; "" if it passes them all."""
+        return self._drop(job, ignore_level)[1]
+
+    def dropped_by(self, job: Job) -> str:
+        """The name of the filter that drops this job (include, exclude, level, avoid, field, outside,
+        abroad); "" if it passes them all."""
+        return self._drop(job)[0]
+
+    def _drop(self, job: Job, ignore_level: bool = False) -> tuple[str, str]:
         title = fold(job.title)
         if self._include and not self._include.search(title):
-            return "its title has no student word (filters.include)"
+            return "include", "its title has no student word (filters.include)"
         if self._exclude and (word := self._exclude.search(title)):
-            return f'its title has the unwanted word "{word[0]}" (filters.exclude)'
+            return "exclude", f'its title has the unwanted word "{word[0]}" (filters.exclude)'
         if not ignore_level and self._senior(title):
-            return "its title names a senior level (filters.level)"
+            return "level", "its title names a senior level (filters.level)"
         if self._avoid and (word := self._avoid.search(title)) and not self.in_field(job, strong_only=True):
-            return f'"{word[0]}" in its title is an unwanted field, and no strong tech word outweighs it (filters.avoid, filters.field)'
+            return "avoid", f'"{word[0]}" in its title is an unwanted field, and no strong tech word outweighs it (filters.avoid, filters.field)'
         if self.only_field and not self.in_field(job):
-            return "its title names no software, AI, data or tech word (filters.field, filters.broad)"
+            return "field", "its title names no software, AI, data or tech word (filters.field, filters.broad)"
         if not self.location_ok(job.location):
-            return f'its place "{job.location}" is outside Europe (filters.outside)'
+            return "outside", f'its place "{job.location}" is outside Europe (filters.outside)'
         if not self.abroad_ok(job):
-            return f'its place "{job.location}" is not in Germany, and the job isn\'t remote (filters.abroad)'
-        return ""
+            return "abroad", f'its place "{job.location}" is not in Germany, and the job isn\'t remote (filters.abroad)'
+        return "", ""
 
 
 @dataclass

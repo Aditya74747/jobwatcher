@@ -8,7 +8,7 @@ from jobwatcher.config import load
 from jobwatcher.models import Job
 from jobwatcher.notify import Notifier
 from jobwatcher.sources import rss_jobs
-from jobwatcher.store import Store, same_opening
+from jobwatcher.store import Store, same_opening, workday_link
 from jobwatcher.watcher import check_once
 
 AGENCY = "Jobbörse Arbeitsagentur"
@@ -48,6 +48,52 @@ def test_other_jobs_still_alert(store):
     job = Job("b", "Working Student - Business Analyst", "u", "Düsseldorf", employer="Picnic")
     assert store.listed_by_employer("Arbeitnow", job, wanted=lambda saved: "Netherlands" not in saved.location) is None
     assert store.listed_by_employer("Arbeitnow", job) == "Teampicnic"
+
+
+def _workday(site, place, slug, title, town, host="db.wd3.myworkdayjobs.com"):
+    return Job(f"/job/{place}/{slug}", title, f"https://{host}/{site}/job/{place}/{slug}", town)
+
+
+def test_a_workday_job_on_two_sites_of_one_employer_alerts_once(store):
+    # Real: Deutsche Bank and Postbank share a host; the same job is R0456000-2 on one site, R0456000-1 on the other.
+    first = _workday("DBWebsite", "Bonn-Kundenallee", "Werkstudent-Data-Analytics--m-w-d-_R0456000-2", "Werkstudent Data Analytics (m/w/d)", "Bonn, Germany")
+    store.record("Deutsche Bank", [first])
+    copy = _workday("PBWebsite", "Bonn-Kundenallee", "Werkstudent-Data-Analytics--m-w-d-_R0456000-1", "Werkstudent Data Analytics (m/w/d)", "Bonn, Germany")
+    assert store.seen_elsewhere("Postbank", copy) is None                       # the ids differ
+    assert store.same_requisition("Postbank", copy, {copy.id}) == "Deutsche Bank"
+    # The first copy is only in Madrid, where nothing is alerted: the job in Bonn is news.
+    assert store.same_requisition("Postbank", copy, set(), wanted=lambda saved: "Germany" not in saved.location) is None
+    # Another job under the same number, another number, another employer's host.
+    for other in (_workday("PBWebsite", "Bonn", "Werkstudent-Marketing_R0456000-1", "Werkstudent Marketing", "Bonn"),
+                  _workday("PBWebsite", "Bonn", "Werkstudent-Data-Analytics--m-w-d-_R0456001", "Werkstudent Data Analytics (m/w/d)", "Bonn"),
+                  _workday("PBWebsite", "Bonn", "Werkstudent-Data-Analytics--m-w-d-_R0456000-1", "Werkstudent Data Analytics (m/w/d)", "Bonn", "x.wd3.myworkdayjobs.com")):
+        assert store.same_requisition("Postbank", other, set()) is None, other.url
+    # A saved title read from the link has lost its umlauts; the links are the same.
+    store.record("Deutsche Bank", [_workday("DBWebsite", "Kln", "Werkstudent-Knstliche-Intelligenz_R0456777", "Werkstudent Knstliche Intelligenz", "Kln")])
+    assert store.same_requisition("Postbank", _workday("PBWebsite", "Kln", "Werkstudent-Knstliche-Intelligenz_R0456777-1",
+                                                       "Werkstudent Künstliche Intelligenz", "Köln"), set()) == "Deutsche Bank"
+
+
+def test_a_workday_job_whose_link_changes_its_place_alerts_once(store):
+    # Real: Aareon's JR101726 moved from /job/Mnchen/ to /job/Dortmund/ after five days.
+    host = "aareon.wd103.myworkdayjobs.com"
+    slug = "Werkstudent-Data--m-w-d-_JR101726"
+    store.record("Aareon", [_workday("Careers", "Mnchen", slug, "Werkstudent Data (m/w/d)", "München; Dortmund", host)])
+    moved = _workday("Careers", "Dortmund", slug, "Werkstudent Data (m/w/d)", "Dortmund; München", host)
+    assert store.same_requisition("Aareon", moved, {moved.id}) == "Aareon"
+    assert store.same_requisition("Aareon", moved, {moved.id, f"/job/Mnchen/{slug}"}) is None    # both new in this round: one must alert
+    # Posted again on the same site ("-1") is a matter for the repost rules.
+    again = _workday("Careers", "Mnchen", slug + "-1", "Werkstudent Data (m/w/d)", "München", host)
+    assert store.same_requisition("Aareon", again, {again.id}) is None
+
+
+def test_the_number_in_a_workday_link():
+    base = "https://acme.wd3.myworkdayjobs.com/en-US/Jobs/job/Berlin/"
+    assert workday_link(base + "Data-Analyst_JR_2024_00123")[1:] == ("jr_2024_00123", "data-analyst")     # after the first "_"
+    assert workday_link(base + "Data-Analyst_-1")[1] == "" and workday_link(base + "Data-Analyst")[1] == ""    # ista has jobs without a number
+    assert workday_link("https://jobs.example.com/job/Data_R0456000") == ("", "", "")
+    shared = "https://wd3.myworkdaysite.com/en-US/recruiting/{}/Careers/job/Berlin/Data-Analyst_R12345"
+    assert workday_link(shared.format("acme"))[0] != workday_link(shared.format("other"))[0]              # many employers on one host
 
 
 def test_a_saved_title_may_carry_the_place_but_nothing_else():

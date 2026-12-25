@@ -18,7 +18,7 @@ import re
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-from .config import fold
+from .config import fold, home_office_open, says_remote
 from .models import Job
 
 # (emoji, label, words), checked in order; a title can name two kinds ("Praktikum / Werkstudent").
@@ -43,7 +43,7 @@ FIELDS = [
     ("💻", "Software", r"software\w*|develop\w*|entwickl\w*|programm\w*|backend|frontend|full ?stack|devops"
                       r"|cloud|web|app|apps|it|informatik|coding|python|java"),
 ]
-_REMOTE = re.compile(r"(?<!\w)(remote|hybrid|home ?office|mobiles arbeiten|teletravail|telelavoro)(?!\w)")
+_REMOTE = re.compile(r"(?<!\w)(remote|hybrid|home[- ]?office|mobiles arbeiten|teletravail|telelavoro)(?!\w)")
 _MANDATORY = re.compile(r"pflichtpraktik\w*|mandatory internship|curricular|stage obligatoire")
 _START = re.compile(
     r"(?:summer|winter|spring|fall|autumn|sommer|fruhjahr|herbst|ws|ss)\s*(?:semester\s*)?(?:20)?\d\d(?:/\d\d)?(?!\d)"
@@ -151,8 +151,11 @@ def describe(company: str, job: Job, openings: int = 1, now: datetime | None = N
     where = []
     if job.location:
         where.append(f"📍 {short_places(job.location)}")
-    if _REMOTE.search(text + " " + fold(job.location)):
+    spots = (text, fold(job.location))
+    if any(says_remote(_REMOTE, x) for x in spots):
         where.append("🏠 remote/hybrid")
+    elif any(home_office_open(x) for x in spots):
+        where.append("🏠 home office possible, ask how many days")
     age = _when(job.posted, now)
     if age:
         where.append(f"🕒 {age}")

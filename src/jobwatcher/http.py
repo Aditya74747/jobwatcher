@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import http.client
 import json
+import re
 import ssl
 import threading
 import time
@@ -48,6 +49,40 @@ def _context_for(host: str) -> ssl.SSLContext | None:
     return _wide_ctx
 
 
+# Refusals that arrive as a normal answer (HTTP 200): a bot check, a "sorry" page, "too many requests" as
+# JSON. Read as a page they would look like a board without jobs. Whole titles, sentences and names that
+# only such a page has: job ads and healthy pages also mention captchas, Cloudflare or DataDome.
+_REFUSAL_TITLE = re.compile(
+    rb"<title[^>]*>\s*(just a moment\b|attention required! \| cloudflare|access denied\s*<|pardon our interruption|access to this page has been denied|"
+    rb"ddos-guard\s*<|robot check\s*<|are you a (?:robot|human)|verify(?:ing)? (?:that )?you are (?:a )?human|bot verification\s*<|"
+    rb"request rejected\s*<|you have been blocked|zugriff verweigert\s*<|too many requests|429 too many)", re.IGNORECASE)
+_REFUSAL_TEXT = re.compile(
+    rb"enable javascript and cookies to continue|checking your browser before accessing|incapsula incident id|_cf_chl_opt|"
+    rb"geo\.captcha-delivery\.com/(?:captcha|interstitial)|id=.px-captcha|window\.gokuprops|sucuri_cloudproxy_js|validate\.perfdrive\.com|"
+    rb"the requested url was rejected\. please consult with your administrator|detected unusual traffic from your", re.IGNORECASE)
+_REFUSAL_JSON = re.compile(rb'\\?"(?:code|error|status|errorCode)\\?"\s*:\s*\\?"(TOO_MANY_REQUESTS|RATE_LIMITED|RATE_LIMIT_EXCEEDED)\\?"', re.IGNORECASE)
+_REFUSAL_ADDRESS = re.compile(r"(?:^|[/.])(?:sorry|captcha|access-?denied|blocked|bot-?check|challenge)(?:[/.]|$)", re.IGNORECASE)
+_CHECK_PAGE_BYTES = 60_000   # a check page is small; a long page is a real one that only loads such a script
+
+
+def refusal_in(data: bytes, url: str = "", final: str = "", headers: Any = None) -> str:
+    """What refuses us in an answer with status 200, in words; "" for an ordinary answer."""
+    if headers and (headers.get("cf-mitigated") == "challenge" or headers.get("x-amzn-waf-action")):
+        return "a bot check"
+    parts = urllib.parse.urlparse(final)
+    if final and _REFUSAL_ADDRESS.search(parts.netloc + parts.path) and not _REFUSAL_ADDRESS.search(url):
+        return f"a refusal page ({parts.netloc}{parts.path})"
+    if found := _REFUSAL_JSON.search(data):
+        return f"{found[1].decode()}"
+    start = data[:5000].lower()
+    if b"<html" in start or b"<!doctype html" in start or b"<script" in start:
+        if found := _REFUSAL_TITLE.search(data[:20_000]):
+            return f'a refusal page ("{found[1].decode("utf-8", "replace").strip(" <")}")'
+        if len(data) <= _CHECK_PAGE_BYTES and _REFUSAL_TEXT.search(data):
+            return "a bot check"
+    return ""
+
+
 _round_deadline: list[float | None] = [None]   # time.monotonic() after which no request is sent
 
 
@@ -71,6 +106,15 @@ class FetchError(Exception):
 
 class RoundOver(FetchError):
     """The round's time is up: this check stops and the company goes first next round."""
+
+
+_answered = threading.local()   # the last answer in this thread: (address asked for, address it came from)
+
+
+def final_url(url: str) -> str:
+    """Where the last request for `url` in this thread ended after redirects; `url` itself if unknown."""
+    asked, final = getattr(_answered, "urls", ("", ""))
+    return final if asked == url else url
 
 
 _only_note = threading.local()   # set by requests_of(): addresses are noted, nothing is sent
@@ -113,7 +157,7 @@ def request(
         host = urllib.parse.urlparse(url).netloc
         lane = _lane(host)[0]
         with _stats_lock:
-            paused = _paused_until.get(lane, 0.0) > time.monotonic()
+            paused = max(_paused_until.get(lane, 0.0), _paused_until.get(host, 0.0)) > time.monotonic()
         if paused:
             raise FetchError(f"{lane} asked for a pause earlier in this run; not contacting it ({url})")
         _wait_turn(host)
@@ -134,6 +178,14 @@ def request(
             if left:   # read(n) says nothing when the site breaks off; half a list would look like fewer jobs
                 raise http.client.IncompleteRead(data[:0], left)
             _timeouts.pop(lane, None)
+            final = resp.geturl() if hasattr(resp, "geturl") else url
+            if why := refusal_in(data, url, final, getattr(resp, "headers", None)):
+                # Like HTTP 429: no second try, and no way around it. At an employer's own address in a
+                # platform's lane (SuccessFactors) the check is the employer's, so only that address rests.
+                _count(host, refused=200)
+                _pause_lane(host, 3600, host_only=host in _own_addresses)
+                raise FetchError(f"Refused with {why} instead of {url}: not contacting {host if host in _own_addresses else lane} again in this run")
+            _answered.urls = (url, final)
             return data
         except urllib.error.HTTPError as e:
             _timeouts.pop(lane, None)
@@ -229,10 +281,14 @@ SHARED_LANES = {
 }
 
 
+_own_addresses: set[str] = set()   # hosts put into a shared lane by share_lane
+
+
 def share_lane(host: str, lane: str, gap: float) -> None:
     """Put a host in a shared lane that only the config can know (an employer's own address on a
     platform's servers)."""
     SHARED_LANES[host] = (lane, gap)
+    _own_addresses.add(host)
 
 
 def lane_of(host: str) -> tuple[str, float]:
@@ -269,7 +325,7 @@ _refusals: dict[str, dict[int, int]] = {}
 
 
 def stats() -> tuple[dict[str, int], dict[str, dict[int, int]]]:
-    """Requests sent per lane (site) so far, and refusals (HTTP 403/429) per lane."""
+    """Requests sent per lane (site) so far, and refusals (HTTP 403/429; 200: a refusal page) per lane."""
     with _stats_lock:
         return dict(_requests), {k: dict(v) for k, v in _refusals.items()}
 
@@ -320,9 +376,16 @@ def _retry_after(e: urllib.error.HTTPError) -> float | None:
         return None
 
 
-def _pause_lane(host: str, seconds: float) -> None:
+def _pause_lane(host: str, seconds: float, host_only: bool = False) -> None:
     with _stats_lock:
-        _paused_until[_lane(host)[0]] = time.monotonic() + seconds
+        _paused_until[host if host_only else _lane(host)[0]] = time.monotonic() + seconds
+
+
+def is_paused(url: str) -> bool:
+    """True if this address's site asked for a pause in this run: a request would not be sent."""
+    host = urllib.parse.urlparse(url).netloc
+    with _stats_lock:
+        return max(_paused_until.get(_lane(host)[0], 0.0), _paused_until.get(host, 0.0)) > time.monotonic()
 
 
 def paused_sites() -> list[str]:

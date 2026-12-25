@@ -36,7 +36,6 @@ Masterarbeit / thesis) in tech, data and AI, so the alerts stay few and useful.
 | Employer or site | Why jobwatcher can't read it | Where to set up the alert |
 |---|---|---|
 | DFKI (German Research Center for AI) | Job list needs a login | https://jobs.dfki.de (log in, then "Job-Alarm") |
-| Google | robots.txt forbids its job search | https://www.google.com/about/careers/applications/jobs/results (search, then "Get job alerts") |
 | Amazon | robots.txt disallows the whole site | https://www.amazon.jobs (search, then "Create job alert") |
 | Meta | Forbids automated collection | https://www.metacareers.com/jobs (job alerts) |
 | Microsoft | Refuses automated visits | https://jobs.careers.microsoft.com (job alerts) |

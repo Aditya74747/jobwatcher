@@ -89,7 +89,10 @@ def test_no_homeoffice_is_not_remote_and_funding_is_no_salary():
     def line(text):
         return market.entry("student", "Acme", "html", Job("1", "Werkstudent Data", "", "Berlin", category=text), "new")
     assert line("Kein Homeoffice möglich.")["remote"] == ""
-    assert line("Homeoffice möglich.")["remote"] == "remote"
+    assert line("Homeoffice möglich.")["remote"] == "home office possible"      # how many days?
+    assert line("Mobiles Arbeiten und flexible Zeiten.")["remote"] == "home office possible"
+    assert line("100 % Homeoffice möglich.")["remote"] == "remote"
+    assert line("Hybrid, Homeoffice möglich.")["remote"] == "hybrid"
     assert line("We raised EUR 120.000.000 in funding")["salary"] == ""
     assert line("EUR 55.000 bis 65.000 im Jahr")["salary"] == "eur 55.000 bis 65.000"
     assert line("Du bekommst 1.200 € pro Monat")["salary"] == "1.200 € pro monat"

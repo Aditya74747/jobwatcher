@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Callable
+from urllib.parse import urlsplit
 
 from .config import base_name, fold
 from .models import Job
@@ -74,7 +75,7 @@ CREATE TABLE IF NOT EXISTS open_jobs (
     job_id       TEXT NOT NULL,
     search       TEXT NOT NULL,    -- student or full-time
     employer     TEXT NOT NULL,    -- named by a job board
-    wanted       INTEGER NOT NULL, -- 0: its own page showed that it doesn't fit
+    wanted       INTEGER NOT NULL, -- 0: its own page showed that it doesn't fit; below 0: its page must still be read (-2: tried once)
     last_listed  TEXT NOT NULL,
     closed       TEXT NOT NULL,    -- when it was found gone; '' while it is open
     PRIMARY KEY (company, search, job_id)
@@ -85,6 +86,10 @@ CREATE TABLE IF NOT EXISTS fulltime_alerts (
     at       TEXT NOT NULL,
     alerted  INTEGER NOT NULL,     -- 0: over the limit, so it is only on the page of open jobs
     PRIMARY KEY (company, job_id)
+);
+CREATE TABLE IF NOT EXISTS last_round (
+    id  INTEGER PRIMARY KEY CHECK (id = 1),   -- one row: when the last round started
+    at  REAL NOT NULL
 );
 CREATE TABLE IF NOT EXISTS backoff (
     name      TEXT PRIMARY KEY,
@@ -121,6 +126,23 @@ def same_job_key(text: str) -> str:
                         (r"abschlussarbeit|masterarbeit|bachelorarbeit|(master |bachelor )?thesis", "thesis")):
         text = re.sub(rf"\b({words})\b", same, text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def workday_link(url: str) -> tuple[str, str, str]:
+    """(site, requisition number, title in the link) of a Workday job: ".../Data-Analyst_JR_2024_00123-1" is
+    JR_2024_00123-1, all after the first "_". Empty for other links, and for a number too short to name one job."""
+    parts = urlsplit(url)
+    words, _, number = parts.path.rstrip("/").rsplit("/", 1)[-1].lower().partition("_")
+    if not parts.netloc.endswith((".myworkdayjobs.com", ".myworkdaysite.com")) or len(re.findall(r"\d", _without_copy(number))) < 3:
+        return "", "", ""
+    # Many employers share myworkdaysite.com: there the path names the employer (/en-US/recruiting/<employer>/...).
+    employer = re.search(r"/recruiting/([^/]+)/", parts.path) if parts.netloc.endswith(".myworkdaysite.com") else None
+    return parts.netloc + (f"/{employer[1].lower()}" if employer else ""), number, words
+
+
+def _without_copy(number: str) -> str:
+    """Workday numbers the copies of a job on other sites: R0456000-1 and R0456000-2 are R0456000."""
+    return re.sub(r"-\d{1,2}$", "", number)
 
 
 def same_employer(a: str, b: str) -> bool:
@@ -240,6 +262,7 @@ class Store:
                 tries = (row[0] if row else 0) + 1
                 if tries >= most:
                     self.db.execute("DELETE FROM unread WHERE company = ? AND job_id = ?", (company, job_id))
+                    self.db.execute("UPDATE open_jobs SET wanted = 0 WHERE company = ? AND job_id = ? AND wanted < 0", (company, job_id))
                     continue
                 self.db.execute("INSERT OR REPLACE INTO unread (company, job_id, tries) VALUES (?, ?, ?)", (company, job_id, tries))
                 self.db.execute("DELETE FROM jobs WHERE company = ? AND job_id = ?", (company, job_id))
@@ -265,6 +288,33 @@ class Store:
         ):
             # A company's normal and full-time searches find the same jobs; neither one's copy counts.
             if same_job_key(t) == title and base_name(other) != base_name(company):
+                return other
+        return None
+
+    def same_requisition(self, company: str, job: Job, skip_ids: set[str], days: int = 60,
+                         wanted: Callable[[Job], bool] | None = None, before: str = "9999") -> str | None:
+        """The company that already listed this Workday job, if any: on another career site of the same employer
+        (Deutsche Bank and Postbank share jobs as R0456000-1 and -2), or on its own under another place, because the
+        link names only the first one. Its number and title must be the same; numbers alone are shared by several
+        jobs. `wanted` as in listed_by_employer: a copy in Madrid doesn't hold back the one in Berlin."""
+        site, number, words = workday_link(job.url)
+        if not site:
+            return None
+        since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
+        title = same_job_key(job.title)
+        for other, i, t, url, place in self.db.execute(
+            "SELECT company, job_id, title, url, location FROM jobs WHERE url LIKE ? AND first_seen >= ? AND first_seen < ?",
+            (f"https://{urlsplit(job.url).netloc}/%{_without_copy(number)}%", since, before)):
+            own = base_name(other) == base_name(company)
+            if own and (other != company or i == job.id or i in skip_ids):
+                continue
+            # On its own site "-1" is a job posted again, which the repost rules judge.
+            same = (lambda n: n) if own else _without_copy
+            there, found, their_words = workday_link(url)
+            if there != site or same(found) != same(number):
+                continue
+            # A saved title may still be the link's, without its umlauts; then the links are compared.
+            if (same_job_key(t) == title or their_words == words) and (not wanted or wanted(Job("", t, "", place))):
                 return other
         return None
 
@@ -382,10 +432,13 @@ class Store:
             self.db.execute("INSERT OR REPLACE INTO listed (name, jobs, before, since, sample) VALUES (?, ?, ?, ?, ?)",
                             (name, len(jobs), before, since, sample))
 
-    def note_open(self, company: str, search: str, listed: set[str], fitting: list[Job], capped: bool = False) -> None:
+    def note_open(self, company: str, search: str, listed: set[str], fitting: list[Job], capped: bool = False,
+                  unclear: list[Job] | None = None, exact: bool = True) -> None:
         """Remember which fitting jobs a board lists now. One that is gone is closed; a capped source shows only
         its newest jobs, so there a job closes OPEN_CAPPED_DAYS after it was last listed. Closed jobs are kept
-        KEEP_CLOSED_DAYS: only the day a job was last listed tells a new opening from a repost."""
+        KEEP_CLOSED_DAYS: only the day a job was last listed tells a new opening from a repost.
+        `unclear` jobs fit only if their own page says so (see pages_to_read). `exact`: the list names the places
+        rightly, so a job that fits only now (its reader gives all places since) gets them saved."""
         now, today = _now(), datetime.now(timezone.utc)
         old = (today - timedelta(days=OPEN_CAPPED_DAYS)).isoformat(timespec="seconds")
         known = dict(self.db.execute("SELECT job_id, last_listed FROM open_jobs WHERE company = ? AND search = ?", (company, search)))
@@ -396,6 +449,11 @@ class Store:
                                 [(now, company, search, i) for i, last in known.items() if i not in listed and (not capped or last < old)])
             self.db.executemany("INSERT OR IGNORE INTO open_jobs VALUES (?, ?, ?, ?, 1, ?, '')",
                                 [(company, j.id, search, j.employer, now) for j in fitting if j.id not in known])
+            if exact:
+                self.db.executemany("UPDATE jobs SET location = ? WHERE company = ? AND job_id = ? AND location != ?",
+                                    [(j.location, company, j.id, j.location) for j in fitting if j.id not in known and j.location])
+            self.db.executemany("INSERT OR IGNORE INTO open_jobs VALUES (?, ?, ?, ?, -1, ?, '')",
+                                [(company, j.id, search, j.employer, now) for j in unclear or [] if j.id not in known])
             self.db.execute("DELETE FROM open_jobs WHERE company = ? AND closed != '' AND closed < ?",
                             (company, (today - timedelta(days=KEEP_CLOSED_DAYS)).isoformat(timespec="seconds")))
 
@@ -406,6 +464,22 @@ class Store:
             self.db.executemany("INSERT INTO open_jobs VALUES (?, ?, ?, ?, ?, ?, '') ON CONFLICT DO UPDATE SET wanted = excluded.wanted",
                                 [(company, i, search, employer, 1, now) for i, employer in passed.items()]
                                 + [(company, i, search, "", 0, now) for i in failed])
+
+    def pages_to_read(self, limit: int) -> list[tuple[str, str, Job]]:
+        """(company, search, job) of open jobs whose title names no field and whose page nobody has read:
+        those of a company's first check, which are saved without being judged. Least tried first."""
+        since = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(timespec="seconds")
+        rows = self.db.execute("SELECT o.company, o.search, j.job_id, j.title, j.url, j.location, j.posted FROM open_jobs o "
+                               "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id "
+                               "WHERE o.wanted < 0 AND o.closed = '' AND o.last_listed >= ? ORDER BY o.wanted DESC, o.last_listed DESC LIMIT ?",
+                               (since, limit))
+        return [(company, search, Job(i, title, url, place, posted)) for company, search, i, title, url, place, posted in rows]
+
+    def page_unread(self, company: str, search: str, job_id: str, most: int) -> None:
+        """The page could not be read: tried again in a later round, `most` times in all."""
+        with self.db:
+            self.db.execute("UPDATE open_jobs SET wanted = CASE WHEN wanted <= ? THEN 0 ELSE wanted - 1 END "
+                            "WHERE company = ? AND search = ? AND job_id = ?", (-most, company, search, job_id))
 
     def open_jobs(self, search: str = "student") -> list[tuple[str, str, Job]]:
         """(first_seen or "" if it was there before, company, job) of every open job that fits. One not listed for STALE_DAYS isn't shown:
@@ -434,6 +508,10 @@ class Store:
         """(company, job id) of the full-time jobs that the day's limit kept from alerting."""
         return set(self.db.execute("SELECT company, job_id FROM fulltime_alerts WHERE alerted = 0"))
 
+    def share_with_place(self, company: str) -> float:
+        """Which part of a company's saved jobs names a place."""
+        return self.db.execute("SELECT coalesce(avg(trim(location) != ''), 0) FROM jobs WHERE company = ?", (company,)).fetchone()[0]
+
     def saved_places(self, company: str) -> dict[str, tuple[str, str]]:
         """Saved (title, place) by job id: for links that name them roughly, the job's own page has been read."""
         return {i: (t, p) for i, t, p in self.db.execute("SELECT job_id, title, location FROM jobs WHERE company = ?", (company,))}
@@ -446,6 +524,13 @@ class Store:
     @staticmethod
     def _shrunk_since() -> str:
         return (datetime.now(timezone.utc) - timedelta(days=SHRUNK_DAYS)).isoformat(timespec="seconds")
+
+    def start_round(self, now: float) -> float | None:
+        """Remember that a round starts now. Returns the minutes since the one before (None: the first)."""
+        row = self.db.execute("SELECT at FROM last_round").fetchone()
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO last_round (id, at) VALUES (1, ?)", (now,))
+        return (now - row[0]) / 60 if row else None
 
     def last_checked(self) -> dict[str, float]:
         return dict(self.db.execute("SELECT name, at FROM checked"))

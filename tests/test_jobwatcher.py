@@ -190,13 +190,23 @@ def test_pagewatch_alerts_only_new_topic_blocks(tmp_path, monkeypatch):
 def test_germany_only_keeps_remote_jobs_elsewhere_in_europe():
     f = Filters(include=["intern*", "werkstudent*"], locations=["berlin", "germany", "paris", "france", "wien", "europe"],
                 outside=["usa"], home=["berlin", "germany", "am rhein"], abroad=["paris", "france", "wien", "linz", "europe"],
-                remote=["remote", "home office", "teletravail"])
+                remote=["remote", "home office", "homeoffice", "mobiles arbeiten", "teletravail"])
     def ok(title, place):
         return f.matches(Job("x", title, "u", place))
     assert ok("Werkstudent Data", "Berlin, Germany") and ok("Werkstudent Data", "Weiterstadt")   # unknown town: kept
     assert not ok("Intern Data", "Paris, France")                       # on site elsewhere in Europe: dropped
     assert ok("Intern Data (Remote)", "Paris, France") and ok("Intern Data", "Remote - Europe")
     assert ok("Intern Data", "Lyon, France, Télétravail")              # remote in another language
+    # Some days at home are an open question, not remote work: such a job in Vienna is on site.
+    for title, place in (("Werkstudent Data (Homeoffice möglich)", "Wien"), ("Werkstudent Data", "Wien; mobiles Arbeiten möglich"),
+                         ("Werkstudent Data mit Option auf Home-Office", "Wien"), ("Werkstudent Data - 50 % Home Office", "Wien"),
+                         ("Werkstudent Data, 2 Tage Homeoffice", "Wien"), ("Werkstudent Data (kein Home-Office)", "Wien")):
+        assert not ok(title, place), title
+        assert ok(title, "Berlin"), title                              # in Germany it changes nothing
+    for title, place in (("Werkstudent Data (100 % Homeoffice möglich)", "Wien"), ("Intern Data (télétravail complet possible)", "Paris"),
+                         ("Werkstudent Data", "Wien, Home-Office"), ("Werkstudent Data (remote möglich)", "Wien"),
+                         ("Werkstudent Data (full-time, home office)", "Wien")):
+        assert ok(title, place), title
     assert ok("Werkstudent Data", "Berlin; Wien") and ok("Werkstudent Data", "Linz am Rhein")
     assert ok("Intern Data", "")                                       # no place: kept, as before
     assert Filters(include=["intern"], locations=["paris"], abroad=[]).matches(Job("x", "Intern", "u", "Paris"))

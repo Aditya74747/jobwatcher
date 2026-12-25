@@ -40,14 +40,19 @@ broad = [
   "technical consultant*", "technology consultant*", "member of technical staff", "test engineer*",
   "agent engineer*", "prompt engineer*", "robot learning", "reinforcement learning", "foundation model*", "world model*",
   "quantitative analyst*", "quantitative research*", "release engineer*", "release manager*", "low code", "no code",
-  "anwendungsbetreu*", "applikationsbetreu*", "application manager*",
+  "anwendungsbetreu*", "applikationsbetreu*", "application manager*", "robotics engineer*",
+  "administrator*",   # here and not in `field`: an "HR Administrator" stays out
 ]
 exclude_more = ["minijob*", "aushilfe*", "nebenjob*", "ferienjob*", "trainee intern*", "berufsausbildung*",
-  "sase", "zero trust"]   # IT security under other names
+  "sase", "zero trust",   # IT security under other names
+  # degree programmes, not jobs ("Bachelor of Science Wirtschaftsinformatik 2027")
+  "bachelor", "bachelor of*", "bachelorstudium*", "vollzeitstudium*", "praxisstudium*", "studiumplus", "degree program*",
+  "cnc programmier*", "nc programmier*", "cam programmier*", "cnc techniker*"]   # machine tools, not software
 exclude_less = ["phd student*", "phd position*", "phd candidate*", "doktorand*", "promotionsstelle*"]   # paid jobs
+avoid_more = ["flight test*"]   # trials with aircraft; "Software Flight Test Engineer" still counts
 field_more = [
   "data analyst*", "business analyst*", "it analyst*", "systems analyst*", "bi analyst*", "quant analyst*",
-  "administrator*", "systemadministrator*", "sysadmin*", "netzwerkadministrator*", "network engineer*",
+  "system administrator*", "systemadministrator*", "sysadmin*", "netzwerkadministrat*", "netzwerkspezialist*", "network engineer*",
   "site reliability", "sre", "platform engineer*", "infrastructure engineer*", "fachinformatiker*",
   "it consultant*", "it berater*", "consultant it", "solutions engineer*", "qa engineer*", "softwaretest*", "product owner", "scrum master", "ios", "android", "mobile developer*",
   "game developer*", "golang", "rust", "kotlin", "node", "react", "angular", "vue", "php", ".net", "dotnet",

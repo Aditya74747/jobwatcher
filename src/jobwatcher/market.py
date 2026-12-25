@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable
 
-from .config import _NOT_REMOTE, MANY_EMPLOYERS, fold
+from .config import MANY_EMPLOYERS, fold, home_office_open, says_remote
 from .models import Job
 from .store import name_key, same_job_key
 
@@ -119,7 +119,7 @@ _GERMAN_REQUIRED = re.compile(
     r"|(fluent|business[- ]fluent|very good|excellent|native)[^.]{0,25}german|german[^.]{0,20}(c1|c2|b2|fluent|required|mandatory|is a must)")
 _GERMAN_PLUS = re.compile(r"german[^.]{0,30}(plus|advantage|nice to have|beneficial|a bonus)|deutschkenntnisse[^.]{0,30}(von vorteil|wunschenswert|ein plus)")
 _ENGLISH = re.compile(r"(fluent|very good|good|excellent|business)[^.]{0,20}english|englisch\w*")
-_REMOTE = re.compile(r"(?<!\w)(remote|home ?office|mobiles? arbeit\w*|work from home|teletravail|anywhere)(?!\w)")
+_REMOTE = re.compile(r"(?<!\w)(remote|home[- ]?office|mobiles? arbeit\w*|work from home|teletravail|anywhere)(?!\w)")
 _HYBRID = re.compile(r"(?<!\w)(hybrid\w*)(?!\w)")
 # Pay per hour or month in either order; a longer number ("EUR 120.000.000 in funding") is no salary.
 _SALARY = re.compile(r"(?:€|eur)\s?\d[\d.,]*\s?(?:/|pro|per|an?)\s?(?:h|std|stunde|hour|monat|month)\b"
@@ -171,9 +171,9 @@ def entry(watcher: str, company: str, source: str, job: Job, status: str, kind: 
     text = f"{job.title} {desc}"
     folded = fold(text)
     german = "required" if _GERMAN_REQUIRED.search(folded) else "plus" if _GERMAN_PLUS.search(folded) else ""
-    where = [_NOT_REMOTE.sub(" ", fold(x)) for x in (f"{job.title} {job.location}", desc)]   # "kein Homeoffice"
-    remote = "remote" if _REMOTE.search(where[0]) or _REMOTE.search(where[1][:600]) \
-        else "hybrid" if _HYBRID.search(folded) else ""
+    where = (fold(f"{job.title} {job.location}"), fold(desc)[:600])
+    remote = "remote" if any(says_remote(_REMOTE, x) for x in where) else "hybrid" if _HYBRID.search(folded) \
+        else "home office possible" if any(home_office_open(x) for x in where) else ""
     salary = _SALARY.search(folded)
     return {
         "seen": now.strftime("%Y-%m-%dT%H:%MZ"), "watcher": watcher, "status": status,

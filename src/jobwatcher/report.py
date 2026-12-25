@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
@@ -161,6 +162,43 @@ def _host(url: str) -> str:
 
 
 SHRUNKEN_SHOWN = 30
+INCOMPLETE_SHOWN = 30
+WENT_SHOWN = 25
+# The names of the filters (Filters.dropped_by) in words; the other counts say it themselves.
+WENT = {"include": "no student word", "exclude": "unwanted word", "level": "senior", "avoid": "unwanted field",
+        "field": "no tech word", "outside": "outside Europe", "abroad": "abroad, not remote"}
+
+
+def _said(counts: Counter) -> str:
+    return ", ".join(f"{n} {WENT.get(what, what)}" for what, n in counts.most_common())
+
+
+def went_lines(result) -> list[str]:
+    """How many new jobs each source had and where each of them went, so that no filter loses any unseen."""
+    went = getattr(result, "went", None) or {}
+    lines = []
+    for fulltime in (False, True):
+        total = sum((counts for (_, full), counts in went.items() if full == fulltime), Counter())
+        if total:
+            lines.append(f"- {'Full-time' if fulltime else 'Student'} search, where the {total.total()} new jobs went: {_said(total)}")
+    for company, jobs in sorted((getattr(result, "lost", None) or {}).items()):
+        lines.append(f"- **Lost without a reason (a bug): {len(jobs)} new job(s) of {company}, e.g. [{jobs[0].title.replace('|', '/')}]({jobs[0].url})**")
+    return lines
+
+
+def went_table(result) -> list[str]:
+    went = sorted((getattr(result, "went", None) or {}).items(), key=lambda kv: (-kv[1].total(), kv[0]))
+    if not went:
+        return []
+    lines = ["", "<details><summary>New jobs by source, and where they went</summary>", "",
+             "| Company | Saved before | New | Where the new ones went |", "|---|---:|---:|---|"]
+    for (company, fulltime), counts in went[:WENT_SHOWN]:
+        name = company + (" (full-time)" if fulltime and not company.endswith("[full-time]") else "")
+        lines.append(f"| {name} | {result.known[company]} | {counts.total()} | "
+                     f"{_said(counts)} |")
+    if len(went) > WENT_SHOWN:
+        lines.append(f"\n... and {len(went) - WENT_SHOWN} more sources")
+    return lines + ["", "</details>"]
 
 
 def run_summary(result, companies: int, interval_note: str = "") -> str:
@@ -184,6 +222,13 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         lines.append(f"- **{result.fulltime_note}**")
     if getattr(result, "unsent", 0):
         lines.append(f"- **{result.unsent} alert(s) could not be sent; the next round sends them again**")
+    incomplete = getattr(result, "incomplete", None) or {}
+    complete = getattr(result, "complete", 0)
+    if complete or incomplete:
+        lines.append(f"- Lists read this round: {complete} complete, {len(incomplete)} incomplete, {len(result.failed)} failed")
+    if getattr(result, "pause_minutes", 0):
+        lines.append(f"- **No round for {result.pause_minutes / 60:.1f} hours before this one** (they should start every 15 minutes)")
+    lines += went_lines(result)
     if interval_note:
         lines.append(f"- {interval_note}")
     groups = getattr(result, "groups", None)
@@ -229,6 +274,11 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         for company, err in sorted(result.failed.items()):
             times = f" **({in_a_row[company]} times in a row)**" if in_a_row.get(company, 0) >= 3 else ""
             lines.append(f"| {company} | {err.replace('|', '/')}{times} |")
+    if incomplete:
+        lines += ["", "### Incomplete or odd lists (some of their jobs may be missing or misread)", "", "| Company | Why |", "|---|---|"]
+        lines += [f"| {company} | {'; '.join(why).replace('|', '/')[:300]} |" for company, why in sorted(incomplete.items())[:INCOMPLETE_SHOWN]]
+        if len(incomplete) > INCOMPLETE_SHOWN:
+            lines.append(f"\n... and {len(incomplete) - INCOMPLETE_SHOWN} more")
     shrunken = getattr(result, "shrunken", None) or []
     if shrunken:
         lines += ["", "### Boards that suddenly lost half their jobs or more (moved, or read wrongly?)", "",
@@ -246,6 +296,7 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         lines += ["", f"Waiting for the next round (each site gets at most 9 minutes per round, and no new check starts after 10½ minutes): {len(result.deferred)} companies"]
     if getattr(result, "not_due", None):
         lines += ["", f"Checked less often (heavy sites), not due this round: {len(result.not_due)} companies"]
+    lines += went_table(result)
     requests, refusals = http_stats()
     if requests:
         busiest = sorted(requests.items(), key=lambda kv: -kv[1])[:8]
@@ -253,10 +304,10 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
                   "", "Busiest sites: " + ", ".join(f"{site} {n}" for site, n in busiest)]
         if refusals:
             lines.append("**Refused (site said slow down / no):** " + ", ".join(
-                f"{site} " + "/".join(f"{n}x HTTP {code}" for code, n in codes.items())
+                f"{site} " + "/".join(f"{n}x HTTP {code}" + (" with a bot check or refusal page" if code == 200 else "") for code, n in codes.items())
                 for site, codes in sorted(refusals.items())))
         else:
-            lines.append("No site refused a request (no HTTP 403 or 429).")
+            lines.append("No site refused a request (no HTTP 403 or 429, no bot check).")
         if paused_sites():
             lines.append("**Left alone for the rest of this run (asked for a long pause):** "
                          + ", ".join(paused_sites()))

@@ -52,6 +52,14 @@ class CheckResult:
     duplicates: dict[str, list[tuple[Job, str]]] = field(default_factory=dict)  # (job, company that listed it first)
     shrunken: list[tuple[str, int, int, str, str]] = field(default_factory=list)  # boards that lost half their jobs (Store.shrunken)
     unsent: int = 0                                        # alerts still to be sent (tried again next round)
+    # Three results per source: failed (above), incomplete (why some of its jobs may be missing), complete.
+    incomplete: dict[str, list[str]] = field(default_factory=dict)
+    complete: int = 0
+    # Where each source's new jobs went, by (company, full-time search?): listed = known + the counts here.
+    went: dict[tuple[str, bool], Counter] = field(default_factory=dict)
+    known: Counter = field(default_factory=Counter)        # jobs a source lists that were saved before
+    lost: dict[str, list[Job]] = field(default_factory=dict)   # new jobs that a rule dropped without saying so: a bug
+    pause_minutes: float = 0                               # since the last round, if it is unusually long
 
 
 class Backoff:
@@ -147,6 +155,10 @@ DESCRIPTION_PAGES_PER_RUN = 30
 # A new job that can only be judged by its own page is judged again on the next checks when that page
 # could not be read (timeout, 5xx, a pause, the limit above); it used to be saved as seen and lost.
 PAGE_TRIES = 5
+# Jobs of a company's first check are saved without being judged, so a generic title among them would
+# never reach the page of open jobs. Their pages are read after the round's checks, this many a round.
+FIRST_CHECK_PAGES_PER_RUN = 10
+FIRST_CHECK_PAGES_SECONDS = 60
 
 
 def _unreadable(error: Exception, job: Job, unread: set[str] | None) -> None:
@@ -168,8 +180,12 @@ def _with_description(job: Job, unread: set[str] | None = None) -> Job:
 # Sources whose list gives only a rough title and place (Workday's sitemap: words from the link).
 # A new job that passes the filters gets its own page opened once for the exact title, place and
 # date; the filters then run again on those.
-PAGE_DETAIL_TYPES = {"workday", "successfactors"}
+PAGE_DETAIL_TYPES = {"workday", "successfactors"}   # and companies with `page_details = true` (BWI)
 PAGEWATCH_MAX_NEW = 10   # more new text blocks on one watched page at once means the page was redesigned
+
+
+def _rough_titles(company: Company) -> bool:
+    return company.type in PAGE_DETAIL_TYPES or company.options.get("page_details") is True
 
 
 def _with_page_details(job: Job, unread: set[str] | None = None) -> Job:
@@ -273,13 +289,47 @@ def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> b
 def note_open(store: Store, company: Company, jobs: list[Job]) -> None:
     """Remember which of a company's jobs are open and fit, for the page of open jobs (`jobwatcher open`)."""
     listed = {j.id for j in jobs}
-    if company.type in PAGE_DETAIL_TYPES:   # the link's title and place are rough: take those of the job's page
+    if _rough_titles(company):   # the link's title and place are rough: take those of the job's page
         saved = store.saved_places(company.name)
         jobs = [replace(j, title=saved.get(j.id, (j.title,))[0], location=saved.get(j.id, ("", ""))[1] or j.location or j.title) for j in jobs]
     capped = company.type in CAPPED_TYPES or company.type in MANY_EMPLOYERS or bool(company.options.get("many_employers"))
     for fulltime, filters in company.judges():
-        fitting = [j for j in jobs if filters.matches(j)]
-        store.note_open(company.name, "fulltime" if fulltime else "student", listed, fitting, capped)
+        fitting, unclear = [], []
+        for j in jobs:
+            drop = filters.dropped_by(j)
+            if not drop:
+                fitting.append(j)
+            elif drop == "field" and j.url and company.type != "workday" and filters.needs_description(j):
+                unclear.append(j)
+        store.note_open(company.name, "fulltime" if fulltime else "student", listed, fitting, capped, unclear,
+                        exact=not _rough_titles(company))
+
+
+def read_first_check_pages(store: Store, companies: list[Company], deadline: float | None) -> int:
+    """Judge generic titles ("Werkstudent (m/w/d)") that were open before a company's first check by their
+    own pages, for the page of open jobs. Never an alert. Runs after the round's checks, so it never waits
+    in a site's queue, and only in time the round has left. Returns how many pages were asked for."""
+    by_name = {c.name: c for c in companies}
+    stop = time.monotonic() + FIRST_CHECK_PAGES_SECONDS
+    asked = 0
+    for name, search, job in store.pages_to_read(FIRST_CHECK_PAGES_PER_RUN):
+        filters = next((f for full, f in by_name[name].judges() if full == (search == "fulltime")), None) if name in by_name else None
+        if filters is None:
+            continue
+        if time.monotonic() > (stop if deadline is None else min(stop, deadline)):
+            break
+        fits = filters.matches(job)      # the word lists may have changed since
+        if not fits and filters.needs_description(job):
+            if http.is_paused(job.url):
+                continue
+            asked += 1
+            unread: set[str] = set()
+            fits = filters.matches(_with_description(job, unread))
+            if unread:
+                store.page_unread(name, search, job.id, PAGE_TRIES)
+                continue
+        store.judged(name, search, {job.id: ""} if fits else {}, set() if fits else {job.id})
+    return asked
 
 
 # A job taken down and put up again under a new id is a repost. If the first copy went up this
@@ -399,6 +449,33 @@ def company_groups(companies: list[Company], store: Store, retire: bool = True) 
     return groups if retire else {n: "quiet" if g == "retired" else g for n, g in groups.items()}
 
 
+MISSED_ROUNDS = 3   # a pause longer than this many rounds (45 minutes) is named in the report
+
+
+MANY_JOBS = 5   # a shorter list says nothing about the reader
+
+
+def list_gaps(store: Store, company: Company, jobs: list[Job], new: list[Job], first_run: bool) -> list[str]:
+    """Why this list may not hold all the jobs the site has, or not be read rightly; empty for a good one."""
+    gaps = list(getattr(jobs, "gaps", ()))
+    untitled, nowhere = sum(not j.title.strip() for j in jobs), sum(not j.location.strip() for j in jobs)
+    if len(jobs) >= MANY_JOBS and untitled * 2 > len(jobs):
+        gaps.append(f"{untitled} of {len(jobs)} jobs have no title")
+    if len(jobs) >= MANY_JOBS and nowhere * 2 > len(jobs) and not _rough_titles(company) and company.type != "pagewatch":
+        # Some sites never name a place in their lists: worth a word once, on the first check. Later only
+        # when the saved jobs do have places, so the site has changed.
+        if first_run:
+            gaps.append(f"{nowhere} of {len(jobs)} jobs name no place (told only once)")
+        elif store.share_with_place(company.name) > 0.5:
+            gaps.append(f"{nowhere} of {len(jobs)} jobs name no place, unlike before")
+    new_ids = {j.id for j in new}
+    for what, ids in [] if first_run else getattr(jobs, "newest", ()):
+        # Normally the newest jobs reach down to one we know. If not, there may be new ones below them.
+        if ids and ids <= new_ids:
+            gaps.append(f"all {len(ids)} newest jobs{f' of {what}' if what else ''} were new to us: there may be more")
+    return gaps
+
+
 UNSENT_DAYS = 3   # an alert that could not be sent for this long is given up
 
 
@@ -426,6 +503,9 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
                fulltime_notifiers: list[Notifier] | None = None) -> CheckResult:
     """`notifiers` get the student jobs, `fulltime_notifiers` the full-time ones (fulltime.toml)."""
     result = CheckResult(fulltime_note=cfg.fulltime_problem)
+    since_last = store.start_round(time.time())
+    if since_last and since_last > MISSED_ROUNDS * cfg.interval_minutes:
+        result.pause_minutes = since_last
     http.set_min_gap(cfg.request_gap_seconds)
     send_unsent(store, notifiers, fulltime_notifiers or [])
     searches = cfg.fulltime.searches if cfg.fulltime else []
@@ -505,12 +585,13 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             raise _TooLate()
         return fetch_jobs(c)
 
-    def best_only(company: Company, jobs: list[Job], search: FullTime) -> list[Job]:
+    def best_only(company: Company, jobs: list[Job], search: FullTime, went: dict[str, str]) -> list[Job]:
         """The full-time jobs to alert: the best fitting ones ([alert] in fulltime.toml), within the day's
         limit. The others are on the page of open jobs already (note_open) and go into the market log."""
         best = [j for j in jobs if search.alert.matches(j)]
         for j in [j for j in jobs if j not in best]:
             result.page_only += 1
+            went[j.id] = "page only"
             note(company, j, "not alerted: only on the page of open jobs")
         if not search.max_per_day:
             return best
@@ -519,6 +600,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         best, over = best[:left], best[left:]
         store.note_fulltime_alerts(company.name, over, alerted=False)
         for j in over:
+            went[j.id] = "over the day's limit"
             note(company, j, "not alerted: over the day's limit")
             log.info("OVER THE DAY'S LIMIT (not alerted)  %s | %s", company.name, j.title)
         if over:
@@ -530,30 +612,41 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         the jobs whose page could not be read, and of those that passed the filters all the same."""
         listed = new
         unread: set[str] = set()
-        if company.type in PAGE_DETAIL_TYPES:
+        went: dict[str, str] = {}                 # job id -> where it went; every new job must be in it at the end
+        latest = {j.id: j for j in listed}        # with what its own page said
+        if _rough_titles(company):
             # The link gives only a rough title and place, so every new job that may match is judged
             # by its own page, not only those that pass the filters already.
             new = [_with_page_details(j, unread) for j in listed if filters.student_candidate(j)]
             for j in new:
                 store.refine(company.name, j)
-        matching = [j for j in new if filters.matches(j) and not is_old_posting(company, j)]
+            latest.update((j.id, j) for j in new)
+        matching = [j for j in new if filters.matches(j)]
+        # An old job that moved into view is not alerted, but it is open: it stays on the page of open jobs.
+        old = [j for j in matching if is_old_posting(company, j)]
+        matching = [j for j in matching if j not in old]
+        went.update((j.id, "old date") for j in old)
+        described_ids = set()
         for j in new:
             if j.url and filters.needs_description(j) and not is_old_posting(company, j):
                 if pages_left[0] <= 0:
                     unread.add(j.id)
                     continue
                 pages_left[0] -= 1
+                described_ids.add(j.id)
                 described = _with_description(j, unread)
                 if filters.matches(described):
                     log.info("Field found in the description: %s | %s", company.name, j.title)
                     matching.append(described)
-        matching = [j for j in (_with_page_location(j) for j in matching)
-                    if filters.location_ok(j.location) and filters.abroad_ok(j)]
+        matching = [_with_page_location(j) for j in matching]
+        latest.update((j.id, j) for j in matching)
+        matching = [j for j in matching if filters.location_ok(j.location) and filters.abroad_ok(j)]
         new_ids = {j.id for j in listed}
         passed = {j.id for j in matching}
+        went.update((i, "page not read yet") for i in unread - passed)
         if company.type != "pagewatch":
-            store.judged(company.name, "fulltime" if fulltime else "student", {j.id: j.employer for j in matching},
-                         {j.id for j in listed if filters.matches(j)} - passed - unread)
+            store.judged(company.name, "fulltime" if fulltime else "student", {j.id: j.employer for j in matching + old},
+                         ({j.id for j in listed if filters.matches(j)} | described_ids) - passed - unread - {j.id for j in old})
         fresh = []
         for j in matching:
             many = company.type in MANY_EMPLOYERS or company.options.get("many_employers")
@@ -562,27 +655,32 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 # Owner's choice: a job dated at night or on a weekend is likely not a real new
                 # opening. Job boards' and social posts' times aren't the employer's, so they're exempt.
                 result.off_hours.setdefault(company.name, []).append((j, when))
+                went[j.id] = "night or weekend"
                 note(company, j, "held: dated at night or on a weekend")
                 log.info("OFF HOURS (dated %s, not alerted)  %s | %s", when, company.name, j.title)
                 continue
-            first = store.seen_elsewhere(company.name, j)
+            first = store.seen_elsewhere(company.name, j) or store.same_requisition(
+                company.name, j, new_ids, wanted=lambda saved: filters.location_ok(saved.location) and filters.abroad_ok(saved))
             if not first and (company.type in MANY_EMPLOYERS or company.options.get("many_employers")):
                 first = store.listed_by_employer(company.name, j, wanted=lambda saved: filters.location_ok(saved.location) and filters.abroad_ok(saved))
             first = first or store.alerted_by_board(company.name, j, "fulltime" if fulltime else "student")
             if first:
                 result.duplicates.setdefault(company.name, []).append((j, first))
+                went[j.id] = "on another site"
                 note(company, j, "held: same job on another watched site")
                 log.info("SAME JOB (already listed by %s, not alerted)  %s | %s", first, company.name, j.title)
                 continue
             age = repost_age_days(store, company, j, new_ids)
             if age is not None and age < DUPLICATE_DAYS:
                 result.duplicates.setdefault(company.name, []).append((j, f"{company.name} ({age} d earlier)"))
+                went[j.id] = "posted twice"
                 note(company, j, "held: posted twice")
                 log.info("SAME JOB (same company listed it %d days ago, not alerted)  %s | %s",
                          age, company.name, j.title)
                 continue
             if age is not None and age >= REPOST_MAX_DAYS:
                 result.reposts.setdefault(company.name, []).append((j, age))
+                went[j.id] = "repost"
                 note(company, j, "held: repost")
                 log.info("REPOST (first up %d days ago, not alerted)  %s | %s", age, company.name, j.title)
             elif age is not None:
@@ -596,11 +694,13 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             # graduate and trainee titles are alerted, the rest are on the page of open jobs and in the market log.
             for j in [j for j in matching if not is_junior(j.title)]:
                 note(company, j, "not alerted: job board, junior titles only")
+                went[j.id] = "page only"
             result.page_only += sum(not is_junior(j.title) for j in matching)
             matching = [j for j in matching if is_junior(j.title)]
         if fulltime and cfg.fulltime:
-            matching = best_only(company, matching, cfg.fulltime)
+            matching = best_only(company, matching, cfg.fulltime, went)
         for j in matching:
+            went[j.id] = "alerted"
             note(company, j, "alerted", describe=True)
             if company.type in MANY_EMPLOYERS or company.options.get("many_employers"):
                 store.board_alerted(company.name, j, "fulltime" if fulltime else "student")
@@ -610,6 +710,15 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 if (not filters.matches(j) and filters.matches(j, ignore_level=True)
                         and not is_old_posting(company, j)):
                     note(company, j, "not alerted: senior or lead role")
+        for j in listed:
+            if j.id not in went:
+                drop = filters.dropped_by(latest[j.id])
+                went[j.id] = drop or "lost"
+                if not drop:
+                    result.lost.setdefault(company.name, []).append(j)
+                    log.error("LOST: no rule says why this new job was dropped  %s | %s", company.name, j.title)
+        if went:
+            result.went.setdefault((company.name, fulltime), Counter()).update(went.values())
         skipped = len(listed) - len(matching)
         shown = base_name(company.name)
         if matching:
@@ -663,6 +772,13 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             seen_before = store.is_baselined(company.name)
             first_run = not store.is_baselined(company.name, fingerprint)
             new = store.record(company.name, jobs)
+            result.known[company.name] = len(jobs) - len(new)
+            gaps = list_gaps(store, company, jobs, new, first_run)
+            if gaps:
+                result.incomplete[company.name] = gaps
+                log.info("%s: incomplete (%s)", company.name, "; ".join(gaps))
+            else:
+                result.complete += 1
             if company.type not in MANY_EMPLOYERS and not company.options.get("many_employers"):
                 store.note_listed(company.name, jobs, reset=first_run)   # job boards list only the last days' jobs
 
@@ -676,6 +792,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                     what = "settings changed" if seen_before else "first check"
                     log.info("%s: %s, %d jobs saved without alerts. Alerts start from the next new one.",
                              company.name, what, len(jobs))
+                    if new:
+                        result.went[(company.name, not company.student)] = Counter({what: len(new)})
                     continue
 
             if company.type == "pagewatch":
@@ -687,7 +805,10 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                     if count > PAGEWATCH_MAX_NEW:
                         log.info("%s: %d new blocks on %s at once (page changed?), saved without alerts",
                                  company.name, count, url)
-                new = [j for j in new if per_page[j.url] <= PAGEWATCH_MAX_NEW]
+                changed = [j for j in new if per_page[j.url] > PAGEWATCH_MAX_NEW]
+                new = [j for j in new if j not in changed]
+                if changed:
+                    result.went[(company.name, False)] = Counter({"page changed": len(changed)})
             unread, passed = set(), set()
             for fulltime, filters in company.judges():
                 missing, ok = judge(company, [replace(j, fulltime=True) for j in new] if fulltime else new, filters, fulltime)
@@ -699,6 +820,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 log.info("%s: the page of %d new job(s) could not be read; judged again next time", company.name, again)
             if not new:
                 log.debug("%s: no new jobs (%d listed)", company.name, len(jobs))
+    read_first_check_pages(store, cfg.companies + (cfg.fulltime.searches if cfg.fulltime else []), deadline)
     watched = {c.name for c in cfg.companies}
     result.shrunken = [row for row in store.shrunken() if base_name(row[0]) in watched]
     return result

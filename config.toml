@@ -54,7 +54,7 @@ include = [
   # German (Germany, Austria, Switzerland)
   "werkstud*", "studentisch*", "studierend*", "*student*",
   "*praktikum*", "praktika", "praktikant*", "pflichtpraktikant*", "praxissemester*", "ferialjob*", "ferialpraxis*",
-  "abschlussarbeit*", "masterarbeit*", "bachelorarbeit*", "diplomarbeit*", "studienarbeit*", "semesterarbeit*",
+  "abschlussarbeit*", "masterarbeit*", "bachelorarbeit*", "diplomarbeit*", "studienarbeit*", "semesterarbeit*", "projektarbeit*",
   "masterand*", "bachelorand*", "diplomand*", "hiwi", "studienbegleit*", "*hilfskraft", "*hilfskrafte",
   "master arbeit*", "bachelor arbeit*", "master thesis", "bachelor thesis",
   # English
@@ -69,7 +69,9 @@ include = [
   "practicas", "practica", "becari*", "estudiante*", "estagio*", "estagiari*", "estudante*",
   "trabajo fin de master", "trabajo fin de grado", "tfm", "tfg", "dissertacao", "dissertação",
   # Dutch / Flemish
-  "stagiair*", "afstudeer*", "*stage",
+  # not "*stage": it also matched "30 Urlaubstage" in German titles of full-time jobs
+  "stagiair*", "afstudeer*", "meewerkstage*", "bachelorstage*", "masterstage*", "onderzoeksstage*", "marketingstage*",
+  "graduaatstage*", "snuffelstage*",
   # Polish, Czech, Slovak
   "staz*", "stazyst*", "stazist*", "praktyk*",
   "praca magisterska", "praca dyplomowa", "praca inzynierska", "diplomova prace", "diplomovou praci",
@@ -83,7 +85,8 @@ include = [
 ]
 exclude = [
   # school-level and apprenticeship programmes, not for university students
-  "schuler*", "duales studium", "dual*", "ausbildung*", "auszubildend*", "azubi*", "lehrling*", "apprentice*",
+  "schuler*", "duales studium", "dual*", "dhbw*", "dh studium", "vertiefter praxis", "praxisintegrier*", "kombistudium*",
+  "ausbildung*", "lehrausbildung*", "auszubildend*", "azubi*", "lehrling*", "apprentice*",
   # English phrases where "stage" or "student" is not about a student job
   "early stage*", "late stage*", "growth stage*", "seed stage*", "clinical stage*", "multi stage*",
   "stage manager*", "stage gate*", "student recruit*", "student success*",
@@ -126,7 +129,10 @@ field = [
   "analytics", "*analytics", "analyst*", "business intelligence", "bi", "power bi", "tableau",
   "sql", "python", "java*", "typescript", "cloud*", "devops", "mlops",
   "sap", "erp", "digitalisierung*", "rpa", "ux", "ui",
-  "statistik*", "algorithm*", "automation engineer*",
+  "statistik*", "statistic*", "biostatisti*", "*algorithm*", "automation engineer*",
+  # clear software, AI and data titles that no word matched (test with 300 real titles, 2026-12-25)
+  "computer science*", "firmware*", "informatics", "bioinformatic*", "cheminformatic*", "informationstechnologie*",
+  "low code", "no code", "power app", "app entwickl*", "app develop*", "foundation model*", "gpu*", "formal methods",
   # the same in other European languages ("ia" is AI in French, Spanish, Italian, Portuguese)
   "ia", "intelligence artificielle", "intelligenza artificiale", "inteligencia artificial",
   "sztuczna inteligencja", "sztucznej inteligencji", "sztuczna inteligencje", "kunstmatige intelligentie", "apprentissage automatique",
@@ -141,13 +147,13 @@ field = [
   "salesforce", "servicenow", "power platform", "power apps", "powerapps", "vba", "matlab",
   "c++", "c#", "linux", "kubernetes", "api", "apis", "saas", "digital twin", "process mining",
   "dashboard*", "user experience", "chatbot*", "agentic", "prompt engineering", "test automation",
-  "testautomatis*", "data-driven", "datengetrieben*", "virtual reality", "augmented reality",
+  "testautomatis*", "testautomation*", "data-driven", "datengetrieben*", "virtual reality", "augmented reality",
   # German AI words with their grammatical endings ("mit Künstlicher Intelligenz", "maschinellen Lernens")
   "kunstliche intelligenz", "kunstlicher intelligenz", "kunstlichen intelligenz", "maschinelles lernen", "maschinellen lernens", "maschinelle lernen", "maschinellem lernen", "*sprachmodell*", "large language model*", "neuronale netz*", "neuronalen netz*", "neuronaler netz*",
   "bildverarbeitung*", "multi agent*", "ki agent*", "applied scien*",
   # data inside German compound words. Listed one by one, not "*daten": that would also match
   # Kandidaten (recruiting) and Soldaten, and "daten*" would match Datenschutz (legal).
-  "datenbank*", "datenmodell*", "datenmanagement*", "datenverwaltung*", "datenpflege*", "datenbedarf*",
+  "*datenbank*", "datenmodell*", "datenmanagement*", "datenverwaltung*", "datenpflege*", "datenbedarf*",
   "datenplattform*", "datenstrategie*", "datenarchitektur*", "datenintegration*", "datenverarbeitung*",
   "datenmigration*", "datenerfassung*", "datenaufbereitung*", "datenvisualisierung*", "datenmodellierung*",
   "datenpipeline*", "datenstrom*", "datensatz*", "datensatze*",
@@ -157,6 +163,7 @@ field = [
   "rohdaten*", "metadaten*", "echtzeitdaten*", "energiedaten*", "auftragsdaten*", "materialdaten*",
   "logistikdaten*", "verkehrsdaten*", "umweltdaten*", "klimadaten*", "satellitendaten*", "geschaftsdaten*",
   "wirkungsgraddaten*", "qualifikationsdaten*", "patientendaten*", "gesundheitsdaten*", "massendaten*",
+  "netzdaten*", "prufdaten*", "flugversuchsdaten*", "standortdaten*",
 ]
 # Broader tech words: they make a job count for `only_field` (a digital marketing or simulation job
 # has technology in it), but unlike `field` words they don't rescue a job in an `avoid` field, so
@@ -172,6 +179,9 @@ broad = [
   "robot*", "robotik", "simulation*", "modellierung*", "modelling", "modeling", "optimization",
   "operations research", "automation", "automatisierung", "reporting", "kpi*", "intelligence",
   "quant", "quantitative", "mathemati*", "computational", "quantum*", "hpc", "embedded*",
+  "quantencomput*", "edge computing", "app", "apps", "website*", "webshop*", "webseite*", "digitalstrateg*", "digitalprojekt*",
+  "digitalmarketing*", "automatisation", "automatisering", "prozessautomatisierung*", "automatisierungstool*",
+  "*simulation*", "*roboter*", "slam", "pointcloud*", "point cloud*", "xr", "unreal", "programming", "scrum", "product owner*", "service desk",
   "information systems", "informationssystem*", "systems engineering", "webdesign*", "web design*",
   "interaction design", "game*", "gaming", "qa", "innovation management", "innovationsmanagement",
 ]
@@ -685,6 +695,9 @@ name = "MTU Aero Engines"
 type = "html"
 url = "https://www.mtu.de/careers/online-job-market/"
 link_pattern = "/(stellenanzeige|job-posting)/"
+# The card glues place and department to the title ("... MTU Aero Engines AG München Entwicklung und Technologie");
+# only the department IT says something about the job.
+title_end = " (?:New )?MTU (?:Aero|Maintenance)(?!.*\\bIT\\b)"
 
 [[company]]
 name = "Egym"
@@ -1891,8 +1904,14 @@ site = "filevine"
 
 [[company]]
 name = "Vattenfall"
-type = "smartrecruiters"
-company = "Vattenfall"
+# All 370 jobs of its own site in one request (SmartRecruiters gave the newest 300 in 3). The address names title and
+# place ("werkstudent-in-im-it-bereich-in-berlin-jid-48405"); the exact ones come from the job's page.
+type = "html"
+url = "https://careers.vattenfall.com/vacanciessitemap.xml"
+link_pattern = "/job/(?P<title>[^/]+)-jid-\\d+$"
+page_details = true
+careers_url = "https://careers.vattenfall.com/global/jobs"
+check_every_minutes = 60
 
 [[company]]
 name = "Penta"
@@ -2020,8 +2039,14 @@ url = "https://jobs.uniper.energy"
 
 [[company]]
 name = "ServiceNow"
-type = "smartrecruiters"
-company = "ServiceNow"
+# Its SmartRecruiters board lists 1 job since it moved; its own site has all (127 in the EU, Norway and Switzerland on 2026-12-25).
+# robots.txt allows everything. {search} is the page's number; it gives 50 jobs a page at most.
+type = "html"
+url = "https://careers.servicenow.com/jobs/?orderby=0&pagesize=50&page={search}&radius=100&country=Germany&country=Austria&country=Switzerland&country=France&country=Belgium&country=Netherlands&country=Denmark&country=Sweden&country=Norway&country=Poland&country=Ireland&country=Italy&country=Spain&country=Slovenia"
+search = ["1", "2", "3", "4"]
+link_pattern = "/jobs/jbr\\d+/"
+place_class = "job-location-item"
+check_every_minutes = 60
 
 [[company]]
 name = "Omio"
@@ -27623,3 +27648,52 @@ type = "personio"
 account = "sunhat"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "BWI"
+type = "html"
+url = "https://www.bwi.de/karriere/stellenangebote"
+# The page carries every open job as a list of links (JSON-LD, 294 on 2026-12-25); titles come from the links,
+# the exact title, places and date from the job's own page.
+link_pattern = "/karriere/stellenangebote/job/(?P<title>[a-z0-9-]+?)(?:-[mwd]-[mwd]-[mwd])?-\\d{4,6}$"
+page_details = true
+check_every_minutes = 60
+
+[[company]]
+name = "Aldi Nord"
+type = "embedded"
+url = "https://www.aldi-nord.de/api/job/hr/query"
+# All fields of work but shops (10421) and warehouses (10424), newest first. `page` counts from the start:
+# page 60 is the first 600 jobs in one answer.
+payload = '{"careerLevelIds":[],"jobTypeParams":{"jobTypeIds":[]},"jobCategoryIds":["10419","10420","10422","10423","10425","10620","10621","12362","18921"],"title":"","location":{"searchPhrase":""},"page":60,"locale":"de-DE"}'
+json_key = "results"
+id_key = "postingId"
+link = "https://www.aldi-nord.de/karriere/detail/{slugTitle}-{postingId}.html"
+careers_url = "https://www.aldi-nord.de/karriere/jobs.html"
+check_every_minutes = 60
+
+[[company]]
+name = "ETH Zürich"
+type = "html"
+url = "https://jobs.ethz.ch/?language=en"
+link_pattern = "/job/view/JOPG_ethz_\\w+$"
+title_class = "job-ad__item__title"
+location = "Switzerland"
+check_every_minutes = 120
+
+[[company]]
+name = "Google"
+type = "xmljobs"
+# Google's own file with every open job (Google, DeepMind, YouTube): 2,558 jobs in 16 MB.
+# robots.txt forbids only the result pages with "page="; the terms ask to obey robots.txt (both read 2026-12-25).
+url = "https://www.google.com/about/careers/applications/jobs/feed.xml"
+link = "https://www.google.com/about/careers/applications/jobs/results/{jobid}"
+fields = { id = "jobid", posted = "published", location = "locations/location", category = "categories/category", remote = "isRemote" }
+careers_url = "https://www.google.com/about/careers/applications/jobs/results/?location=Germany"
+check_every_minutes = 360
+
+[[company]]
+name = "Hexagon"
+# Hexagon AB (metrology, geodata software); "Hexagon Agility" is another company. 156 jobs in its sitemap on 2026-12-25.
+type = "successfactors"
+url = "https://careers.hexagon.com"

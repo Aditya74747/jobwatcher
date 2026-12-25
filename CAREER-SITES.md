@@ -19,7 +19,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Boehringer Ingelheim | https://jobs.boehringer-ingelheim.com/ | | Its feed lists mostly US jobs; search "Working Student" in the browser |
 | Fresenius (Kabi, FMC, Helios) | https://karriere.fresenius.de/ | opens | Also https://jobs.freseniusmedicalcare.com/ |
 | Sartorius | https://www.sartorius.com/en/company/careers | | |
-| Vattenfall | https://careers.vattenfall.com/de/de/ | | Page shows the newest ~10 jobs |
 | Ørsted | https://orsted.com/en/careers/vacancies-list | | German student jobs exist (Norden-Norddeich) |
 | Airbus | https://www.airbus.com/en/careers | opens | Hamburg, Bremen, Munich/Taufkirchen, Toulouse |
 | Deutsche Bahn | https://db.jobs/ | opens | |
@@ -43,7 +42,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Company | Careers page | Checked | Notes |
 |---|---|---|---|
 | Amazon | https://www.amazon.jobs/en/locations/germany | opens | Also "Student programs" filter |
-| Google | https://www.google.com/about/careers/applications/jobs/results/?location=Germany | opens | Add `&employment_type=INTERN` |
 | Microsoft | https://jobs.careers.microsoft.com/global/en/search?lc=Germany | opens | Filter "Internship" |
 | IBM | https://www.ibm.com/careers/search | opens | Filter country Germany, "Internship" |
 

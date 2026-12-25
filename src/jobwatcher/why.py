@@ -120,6 +120,10 @@ def _dropped(store: Store, c: Company, job: Job, filters: Filters, fulltime: boo
     other = store.seen_elsewhere(c.name, job)
     if other and (_date(first_seen.get(other, "")) or seen) <= seen:
         return f"{other} had listed the same job before, and one job alerts once"
+    other = store.same_requisition(c.name, job, set(), wanted=lambda saved: filters.location_ok(saved.location) and filters.abroad_ok(saved),
+                                   before=seen.isoformat(timespec="seconds"))
+    if other:
+        return f"{other} had listed the same Workday requisition before, and one job alerts once"
     board = store.alerted_by_board(c.name, job, "fulltime" if fulltime else "student")
     if board:
         return f"{board} had listed the same job before and alerted it"

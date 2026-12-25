@@ -18,7 +18,7 @@ The site's robots.txt (a file in which a site says what programs may read) or it
 
 | Company | Careers page | What forbids it | Other ways in |
 |---|---|---|---|
-| Google | https://www.google.com/about/careers/applications/jobs/results/?location=Germany&employment_type=INTERN | robots.txt disallows the job search and job pages | Email alerts on the careers site |
+| H&M's own site | https://career.hm.com | Answers 403, robots.txt too (2026-12-25) | H&M's SmartRecruiters board is watched |
 | Meta | https://www.metacareers.com/jobs | robots.txt: no automated collection without written permission | Email alerts |
 | Amazon | https://www.amazon.jobs/en/locations/germany | robots.txt disallows the whole site | Email alerts ("Job alerts" on amazon.jobs) |
 | Spotify | https://www.lifeatspotify.com/jobs | robots.txt disallows its job API | Email alerts |
@@ -142,7 +142,6 @@ From the Trendence 2026 ranking of employers for computer science students, list
 |---|---|---|
 | Audi | https://www.audi.com | karriere.audi.de answers with an expired certificate chain |
 | Electronic Arts | https://www.ea.com | jobs.ea.com loads by script; no Workday site found |
-| Aldi Nord | https://www.aldi-nord.de | No job board on a supported platform found from its homepage |
 | IKEA | https://www.ikea.com | Radancy site; robots.txt disallows `/search-jobs/` |
 | Lufthansa Systems | https://www.lhsystems.com | Lufthansa Group career portal (loads by script); group jobs partly watched as Lufthansa |
 | Lufthansa Industry Solutions | https://www.lufthansa-industry-solutions.com | Lufthansa Group career portal (loads by script); group jobs partly watched as Lufthansa |

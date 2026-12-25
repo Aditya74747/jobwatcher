@@ -11,6 +11,8 @@ import hashlib
 import html as html_lib
 import json
 import re
+import threading
+from collections.abc import Collection, Iterable
 from dataclasses import replace
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -18,22 +20,62 @@ from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 from xml.etree import ElementTree
 
 from .config import US_STATES, Company, ConfigError, fold
-from .http import FetchError, get_json, get_text, post_json, request
+from .http import FetchError, final_url, get_json, get_text, post_json, request
 from .models import Job
 
 MAX_PAGES = 50  # safety cap on pagination
 
 
-def fetch_jobs(company: Company) -> list[Job]:
+class JobList(list):
+    """The jobs of one check, and what the reader noticed about the list. `gaps`: why it is not complete.
+    `newest`: (what, job ids) of lists that show only their newest jobs though the site has more: if all of
+    them are new to us, there may be new ones below them too. `left_out`: entries without id, title or link."""
+
+    def __init__(self, jobs: Iterable[Job] = ()) -> None:
+        super().__init__(jobs)
+        self.gaps: list[str] = []
+        self.newest: list[tuple[str, set[str]]] = []
+        self.left_out = 0
+
+
+_noted = threading.local()   # the JobList of the check that runs in this thread
+
+
+def _note() -> JobList:
+    """Where a reader notes what it noticed (nowhere, when it is called outside fetch_jobs)."""
+    found = getattr(_noted, "list", None)
+    return JobList() if found is None else found
+
+
+def _gap(reason: str) -> None:
+    _note().gaps.append(reason)
+
+
+def _newest(ids: Collection[str], what: str = "") -> None:
+    _note().newest.append((what, set(ids)))
+
+
+def _left_out() -> None:
+    _note().left_out += 1
+
+
+def fetch_jobs(company: Company) -> JobList:
     reader = READERS[company.type]
-    jobs = reader(company)
+    found = _noted.list = JobList()
+    try:
+        jobs = reader(company)
+    finally:
+        _noted.list = None
     # De-duplicate by id, keeping the first.
     unique: dict[str, Job] = {}
     for job in jobs:
         if "&" in job.title and ";" in job.title:   # "Reporting &amp; Data" (859 saved titles, 2026-12-25)
             job = replace(job, title=html_lib.unescape(job.title))
         unique.setdefault(job.id, job)
-    return list(unique.values())
+    found.extend(unique.values())
+    if found.left_out * 10 > len(found) + found.left_out:
+        found.gaps.append(f"{found.left_out} entries without id, title or link left out")
+    return found
 
 
 # Readers give every place of a job: the filter must see a German one that comes fourth (2026-12-24).
@@ -155,7 +197,7 @@ def smartrecruiters(c: Company) -> list[Job]:
     jobs: list[Job] = []
     for country, term in [(co.lower(), t) for co in _as_list(c.options.get("country"))
                           for t in _search_terms(c)]:
-        offset, limit = 0, 100
+        offset, limit, start = 0, 100, len(jobs)
         for _ in range(max_pages):
             params = {"limit": limit, "offset": offset}
             if term:
@@ -180,6 +222,8 @@ def smartrecruiters(c: Company) -> list[Job]:
             offset += limit
             if not page or offset >= int(data.get("totalFound", 0)):
                 break
+        else:
+            _newest([j.id for j in jobs[start:]], term)
     return jobs
 
 
@@ -210,6 +254,7 @@ def personio(c: Company) -> list[Job]:
     for pos in root.iter("position"):
         job_id = text(pos, "id")
         if not job_id:
+            _left_out()
             continue
         offices = [text(pos, "office")] + [
             (o.text or "").strip() for o in pos.findall("additionalOffices/office") if o.text
@@ -236,6 +281,8 @@ def personio_page(base: str) -> list[Job]:
         if title:
             jobs.append(Job(id=job_id, title=_plain(title[1]), url=f"{base}/job/{job_id}",
                             location=_plain(place[1]) if place else ""))
+        else:
+            _left_out()
     if not jobs and "/job/" in page:
         raise FetchError(f"No job cards on {base} (the page changed)")
     return jobs
@@ -280,8 +327,9 @@ def workable(c: Company) -> list[Job]:
     for _ in range(MAX_PAGES):
         data = post_json(url, payload)
         for j in _rows(data, "results", "Workable"):
-            loc = j.get("location") or {}
-            location = _join(loc.get("city"), loc.get("region"), loc.get("country"))
+            places = [_join(p.get("city"), p.get("region"), p.get("country"))
+                      for p in [j.get("location") or {}, *(j.get("locations") or [])] if isinstance(p, dict)]
+            location = "; ".join(dict.fromkeys(p for p in places if p))
             if j.get("remote") and "remote" not in location.lower():
                 location = _join(location, "Remote")
             jobs.append(Job(
@@ -295,6 +343,8 @@ def workable(c: Company) -> list[Job]:
         if not token:
             break
         payload = {**payload, "token": token}
+    else:
+        _gap(f"page limit reached: {len(jobs)} jobs read, the site has more")
     return jobs
 
 
@@ -323,6 +373,9 @@ def workday_endpoint(careers_url: str) -> tuple[str, str, str]:
 def _slug_words(slug: str) -> str:
     """'Working-Student--Data-Science--m-f-d-' -> 'Working Student Data Science m f d'."""
     return re.sub(r"\s+", " ", unquote(slug).replace("-", " ")).strip()
+
+
+WORKDAY_SITEMAP_JOBS = 100   # a sitemap lists the newest 100
 
 
 def workday(c: Company) -> list[Job]:
@@ -364,6 +417,8 @@ def workday(c: Company) -> list[Job]:
         if re.fullmatch(r"(?i)(\d+ )?(multiple )?locations?|xmlname.*", place):
             place = ""   # unknown here; the job's page names it
         jobs.append(Job(id=path, title=title, url=loc, location=place))
+    if len(jobs) >= WORKDAY_SITEMAP_JOBS:
+        _newest([j.id for j in jobs])
     return jobs
 
 
@@ -400,7 +455,10 @@ def successfactors(c: Company) -> list[Job]:
     path = str(c.options.get("path") or "/")
     texts = [get_text(f"{base}/sitemap.xml")]
     if "<sitemapindex" in texts[0]:
-        texts = [get_text(html_lib.unescape(u)) for u in re.findall(r"<loc>\s*([^<\s]+)", texts[0])[:5]]
+        parts = re.findall(r"<loc>\s*([^<\s]+)", texts[0])
+        if len(parts) > 5:
+            _gap(f"only 5 of {len(parts)} sitemaps read")
+        texts = [get_text(html_lib.unescape(u)) for u in parts[:5]]
     if not any("<urlset" in t for t in texts):
         raise FetchError(f"No sitemap at {base}/sitemap.xml")
     jobs: dict[str, Job] = {}
@@ -423,16 +481,20 @@ def _sf_posting(url: str, page: str) -> dict:
     if not m or not title or not title[1].strip():
         return {}
     title = html_lib.unescape(title[1]).strip()
-    data = dict(re.findall(r'<meta itemprop="(streetAddress|addressLocality|addressRegion|addressCountry|datePosted)" content="([^"]*)"',
-                           page))
-    place = _join(data.get("addressLocality"), data.get("addressRegion"), data.get("addressCountry")) \
-        or data.get("streetAddress") or ""
-    if place:
+    data: dict[str, str] = {}
+    places = []
+    for block in page.split('itemprop="jobLocation"'):   # one block per place
+        found = dict(re.findall(r'<meta itemprop="(streetAddress|addressLocality|addressRegion|addressCountry|datePosted)" content="([^"]*)"',
+                                block))
+        data |= found
+        place = _join(found.get("addressLocality"), found.get("addressRegion"), found.get("addressCountry")) \
+            or found.get("streetAddress") or ""
         parts = [p for p in re.split(r"\s*,\s*", html_lib.unescape(place)) if p and not re.fullmatch(r"[\d -]+", p)]
         if parts:   # "Koblenz, RP, DE" -> "Koblenz, RP, Germany"
             parts[-1] = _COUNTRY_CODES.get(parts[-1], parts[-1])
-        place = ", ".join(parts)
-    else:
+            places.append(", ".join(parts))
+    place = "; ".join(dict.fromkeys(places))
+    if not place:
         words, country = _sf_tail(_sf_words(m[1]))
         def key(w: str) -> str:
             return re.sub(r"\W", "", w).lower()
@@ -448,19 +510,74 @@ def _sf_posting(url: str, page: str) -> dict:
     return {"title": title, "location": place, "posted": posted}
 
 
-def page_posting(url: str) -> dict:
-    """The schema.org JobPosting on a job's own page: {"title", "location", "posted"} (empty if none)."""
+# Addresses of pages that aren't a job, also when they still carry its number ("/login?next=/job/123").
+_NO_JOB_ADDRESS = re.compile(r"/(?:log-?in|sign-?in|anmeld\w*|error\w*|404|not-?found|expired|job-?search|search(?:-results)?|suche|jobs|careers?|karriere)"
+                             r"(?:\.\w+)?/?$", re.IGNORECASE)
+_CLOSED = re.compile(r"(?:job|position|posting|vacancy|role|stelle|stellenanzeige|stellenangebot|ausschreibung)\b[^.!?<>]{0,60}"
+                     r"(?:no longer (?:available|active|open|exists)|has (?:been filled|expired|closed)|nicht (?:mehr|länger) (?:verfügbar|aktiv|online|ausgeschrieben)"
+                     r"|(?:bereits|schon) besetzt|abgelaufen)|no longer accepting applications", re.IGNORECASE)
+
+
+def _job_key(url: str) -> str:
+    """What names the job in its address: the longest part with a digit, else the last word group."""
+    parts = urlparse(url)
+    for text in (parts.path, parts.query):
+        numbers = [w for w in re.findall(r"[a-z0-9]{4,}", unquote(text).lower()) if re.search(r"\d", w)]
+        if numbers:
+            return max(numbers, key=len)
+    return next((p for p in reversed(unquote(parts.path).lower().split("/")) if p), "")
+
+
+def leads_elsewhere(url: str, final: str) -> bool:
+    """True if a job's address led to another document: a list, the start page, a login, an error page. The
+    address of the same job elsewhere (another language, the hiring platform) still has its number or name."""
+    if final == url:
+        return False
+    old, new = urlparse(url), urlparse(final)
+    if _NO_JOB_ADDRESS.search(unquote(new.path)) and not _NO_JOB_ADDRESS.search(unquote(old.path)) and not new.query:
+        return True
+    if re.search(r"/(?:log-?in|sign-?in|anmeld\w*|error\w*)(?:[/.]|$)", new.path, re.IGNORECASE) and old.path != new.path:
+        return True
+    return _job_key(url) not in unquote(final).lower()
+
+
+def _job_page(url: str) -> tuple[str, dict]:
+    """A job's own page, and the one schema.org JobPosting on it ({} if it has none). ("", {}) if the address
+    leads elsewhere or the page is about several jobs: their place or description would be another job's."""
     page = get_text(url, headers=_HTML)
+    postings = []
     for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
         try:
-            data = json.loads(block.strip(), strict=False)
+            data = json.loads(block.strip(), strict=False)   # pages often break lines inside texts
         except ValueError:
             continue
         for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
             if _is_posting(item):
-                return {"title": html_lib.unescape(str(item.get("title") or "")).strip(),
-                        "location": posting_location(item),
-                        "posted": str(item.get("datePosted") or "")}
+                postings.append(item)
+    final = final_url(url)
+    # Another site may well show the same job (the hiring platform behind a careers page): there its data decides.
+    if leads_elsewhere(url, final) and (not postings or urlparse(final).netloc == urlparse(url).netloc):
+        return "", {}
+    titles = lambda items: {fold(str(p.get("title") or "")).strip() for p in items}   # noqa: E731
+    if len(titles(postings)) > 1:   # similar jobs, or a list: only the one that names this job's number
+        key = _job_key(url)
+        postings = [p for p in postings if key and key in str([p.get(k) for k in ("url", "@id", "identifier", "mainEntityOfPage")]).lower()]
+        if len(titles(postings)) != 1:
+            return "", {}
+    if not postings:
+        return page, {}
+    # One title several times: one posting per place.
+    places = [pl for p in postings for pl in (p.get("jobLocation") if isinstance(p.get("jobLocation"), list) else [p.get("jobLocation")]) if pl]
+    return page, {**postings[0], "jobLocation": places}
+
+
+def page_posting(url: str) -> dict:
+    """The schema.org JobPosting on a job's own page: {"title", "location", "posted"} (empty if none)."""
+    page, item = _job_page(url)
+    if item:
+        return {"title": html_lib.unescape(str(item.get("title") or "")).strip(),
+                "location": posting_location(item),
+                "posted": str(item.get("datePosted") or "")}
     return _sf_posting(url, page)
 
 
@@ -474,7 +591,7 @@ def eightfold(c: Company) -> list[Job]:
     jobs: list[Job] = []
     # Eightfold searches one place at a time ("Europe" finds nothing), so location may be a list of countries.
     for location, term in [(loc, t) for loc in _as_list(c.options.get("location")) for t in _search_terms(c)]:
-        start = 0
+        start, before = 0, len(jobs)
         for _ in range(max_pages):
             params = {"domain": domain, "query": term, "start": start, "sort_by": "timestamp"}
             if location:
@@ -495,6 +612,8 @@ def eightfold(c: Company) -> list[Job]:
             start += len(page)
             if not page or start >= int(data.get("count") or 0):
                 break
+        else:
+            _newest([j.id for j in jobs[before:]], " in ".join(x for x in (term, location) if x))
     return jobs
 
 
@@ -522,17 +641,22 @@ def phenom(c: Company) -> list[Job]:
             for j in found:
                 job_id = str(j.get("jobId") or j.get("reqId") or "")
                 if not job_id:
+                    _left_out()
                     continue
                 jobs.append(Job(
                     id=job_id,
                     title=(j.get("title") or "").strip(),
                     url=f"{site}/job/{quote(job_id)}",
-                    location=j.get("location") or _join(j.get("city"), j.get("country")),
+                    # `location` is only the first place: Cisco's internship in Eschborn is also in Berlin and Munich.
+                    location="; ".join(dict.fromkeys(str(p) for p in j.get("multi_location") or [] if p))
+                    or j.get("location") or _join(j.get("city"), j.get("country")),
                     posted=j.get("postedDate") or j.get("dateCreated") or "",
                 ))
             offset += len(found)
             if not found or offset >= total:
                 break
+        else:
+            _gap(f"page limit reached: {offset} of {total} hits read{f' for {term!r}' if term else ''}")
     return jobs
 
 
@@ -656,10 +780,14 @@ def rss(c: Company) -> list[Job]:
                 raise
             errors.append(e)
             continue
+        if len(found) >= 10:   # a feed doesn't say whether the site has more
+            _newest([j.id for j in found], "a feed")
         for job in found:
             jobs.setdefault(job.id, job)
     if errors and not jobs:
         raise errors[0]
+    if errors:
+        _gap(f"{len(errors)} of {len(urls)} feeds failed: {errors[0]}")
     # Only boards of many employers (`many_employers = true`) name the employer in alerts.
     many = bool(c.options.get("many_employers"))
     return _placed(c, [j if many else replace(j, employer="") for j in jobs.values()])
@@ -708,7 +836,9 @@ def _place(value: object) -> str:
 def embedded(c: Company) -> list[Job]:
     """A page that carries its job list as JSON. {search} in the URL is replaced by each search
     term; `page_param` (e.g. "page") is added to step through result pages until one is empty.
-    With `payload` (JSON text, {search} replaced too) the request is a POST, for job search APIs."""
+    With `payload` (JSON text, {search} replaced too) the request is a POST, for job search APIs. `id_key` names
+    the field with the job's id, and `link` builds its address from the fields ("https://x/{slug}-{id}.html"), for
+    lists that give none."""
     template = c.require("url")
     if c.options.get("json_type") == "Joboffer":
         # Plone lists its public vacancies as direct children. Other "items" lists
@@ -723,34 +853,41 @@ def embedded(c: Company) -> list[Job]:
     page_param = c.options.get("page_param")
     max_pages = int(c.options.get("max_pages") or 10)
     payload = str(c.options.get("payload") or "")
+    id_keys = (str(c.options["id_key"]),) if c.options.get("id_key") else _ID_KEYS
+    link_form = str(c.options.get("link") or "")
     terms = [t for t in _search_terms(c) if t] if "{search}" in template + payload else [""]
     jobs: list[Job] = []
     answered = False
     for term in terms:
         url = template.replace("{search}", quote(term))
         seen_first: set[str] = set()
+        start = len(jobs)
         for page in range(1, (max_pages if page_param else 1) + 1):
             page_url = url if page == 1 else f"{url}{'&' if '?' in url else '?'}{page_param}={page}"
             body = json.loads(payload.replace("{search}", json.dumps(term)[1:-1])) if payload else None
             text = request(page_url, payload=body).decode("utf-8", "replace") if body else get_text(page_url)
             items = embedded_jobs(text, key)
             answered = answered or bool(items) or _lists_nothing(text, key)
-            ids = {str(_first(j, _ID_KEYS)) for j in items}
+            ids = {str(_first(j, id_keys)) for j in items}
             if not items or ids <= seen_first:   # empty, or the site repeats its last page
                 break
             seen_first = ids
             for j in items:
-                link = str(_first(j, _URL_KEYS))
-                job_id = str(_first(j, _ID_KEYS) or link)
+                link = re.sub(r"\{(\w+)\}", lambda m, j=j: quote(str(j.get(m[1]) or "")), link_form) or str(_first(j, _URL_KEYS))
+                job_id = str(_first(j, id_keys) or link)
                 if not job_id:
+                    _left_out()
                     continue
                 jobs.append(Job(
                     id=job_id,
                     title=str(_first(j, _TITLE_KEYS)).strip(),
                     url=urljoin(page_url, link) if link else page_url,
                     location=_place(_first(j, _LOCATION_KEYS)),
-                    posted=str(j.get("displayDate") or j.get("postedDate") or j.get("datePosted") or ""),
+                    posted=str(j.get("displayDate") or j.get("postedDate") or j.get("datePosted") or j.get("onlineFrom") or ""),
                 ))
+        else:
+            if page_param:
+                _newest([j.id for j in jobs[start:]], term)
     if not answered:
         raise FetchError(f"No list {key!r} on {template} (the page changed)")
     return jobs
@@ -776,6 +913,7 @@ def agency_page(params: dict) -> tuple[list[dict], int]:
 def agency_job(j: dict, term: str) -> Job | None:
     ref = str(j.get("referenznummer") or j.get("refnr") or "")
     if not ref:
+        _left_out()
         return None
     places = []
     for loc in j.get("stellenlokationen") or [j.get("arbeitsort") or {}]:
@@ -815,6 +953,8 @@ def arbeitsagentur(c: Company) -> list[Job]:
             jobs += [job for job in (agency_job(j, term) for j in items) if job]
             if len(items) < 100 or page * 100 >= total:
                 break
+        else:
+            _gap(f"page limit reached: {max_pages * 100} of {total} jobs read for {term or 'a whole category'!r}")
     return jobs
 
 
@@ -837,6 +977,7 @@ def join(c: Company) -> list[Job]:
         seen |= ids
         for j in items:
             if not j.get("id") or not j.get("title"):
+                _left_out()
                 continue
             city = j.get("city") or {}
             location = _join(city.get("cityName"), city.get("countryName")) if isinstance(city, dict) else str(city)
@@ -848,6 +989,8 @@ def join(c: Company) -> list[Job]:
                 url=f"{base}/{j.get('idParam') or j['id']}",
                 location=location,
             ))
+    else:
+        _gap(f"page limit reached: {len(jobs)} jobs read")
     return jobs
 
 
@@ -863,6 +1006,7 @@ def softgarden_list(page: str, base: str) -> list[Job]:
     for job_id, row in _SOFTGARDEN_ROW.findall(page):
         title = re.search(rf'href="[^"]*/job/{job_id}/[^"]*"[^>]*>(.*?)</a>', row, re.S)
         if not title:
+            _left_out()
             continue
         places = [html_lib.unescape(p).strip(" ,\n\t\r") for p in re.findall(r'class="location-view-item">([^<]*)', row)]
         jobs.append(Job(
@@ -882,6 +1026,7 @@ def softgarden_feed(data: dict) -> list[Job]:
         link = str(j.get("url") or j.get("@id") or "").split("#")[0]
         number = re.search(r"/jobs?/(\d+)", link)
         if not link or not j.get("title"):
+            _left_out()
             continue
         jobs.append(Job(
             id=number.group(1) if number else link,
@@ -924,6 +1069,7 @@ def dvinci(c: Company) -> list[Job]:
         # A board can switch its job pages off: then only the form's address is given ("…/jobs/12/apply").
         link = str(j.get("jobPublicationURL") or re.sub(r"/apply/?$", "", str(j.get("applicationFormURL") or "")))
         if not j.get("id") or not link:
+            _left_out()
             continue
         jobs.append(Job(
             id=str(j["id"]),
@@ -959,6 +1105,8 @@ def onlyfy(c: Company) -> list[Job]:
                  for j in items if j.get("jobAdUrl")]
         if len(items) < 10:
             break
+    else:
+        _newest(seen)
     return jobs
 
 
@@ -986,6 +1134,7 @@ def beesite(c: Company) -> list[Job]:
         for item in items:
             j = item.get("MatchedObjectDescriptor") or {}
             if not j.get("PositionURI"):
+                _left_out()
                 continue
             places = [_join(p.get("CityName"), p.get("CountryName")) for p in j.get("PositionLocation") or []]
             jobs.append(Job(
@@ -997,6 +1146,8 @@ def beesite(c: Company) -> list[Job]:
             ))
         if len(items) < size or (page + 1) * size >= int(result.get("SearchResultCountAll") or 0):
             break
+    else:
+        _newest([j.id for j in jobs])
     return jobs
 
 
@@ -1012,6 +1163,7 @@ def arbeitnow(c: Company) -> list[Job]:
         for j in _rows(data, "data", "Arbeitnow"):
             slug = str(j.get("slug") or j.get("url") or "")
             if not slug:
+                _left_out()
                 continue
             location = str(j.get("location") or "")
             if j.get("remote") and "remote" not in location.lower():
@@ -1028,6 +1180,8 @@ def arbeitnow(c: Company) -> list[Job]:
             ))
         if not (data.get("links") or {}).get("next"):
             break
+    else:
+        _newest([j.id for j in jobs])
     return jobs
 
 
@@ -1061,8 +1215,10 @@ def posting_location(item: dict) -> str:
     places = item.get("jobLocation") or []
     found = []
     for pl in places if isinstance(places, list) else [places]:
-        addr = pl.get("address") if isinstance(pl, dict) else None
-        if isinstance(addr, dict):
+        address = pl.get("address") if isinstance(pl, dict) else None
+        for addr in address if isinstance(address, list) else [address]:
+            if not isinstance(addr, dict):
+                continue
             country = addr.get("addressCountry")
             country = country.get("name") if isinstance(country, dict) else country
             country = _COUNTRY_CODES.get(str(country), country)
@@ -1072,21 +1228,15 @@ def posting_location(item: dict) -> str:
 
 def page_location(url: str) -> str:
     """Where a job is, read from its own page: schema.org JobPosting data, else a "Location:" label."""
-    page = get_text(url, headers=_HTML)
-    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
-        try:
-            data = json.loads(block.strip(), strict=False)   # pages often break lines inside texts
-        except ValueError:
-            continue
-        for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
-            if not _is_posting(item):
-                continue
-            found = posting_location(item)
-            if found:
-                return found
+    page, item = _job_page(url)
+    found = posting_location(item)
+    if found:
+        return found
     # Visible text only: scripts and styles often contain words like "location".
     visible = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
     visible = html_lib.unescape(re.sub(r"<[^>]+>", "  ", visible))
+    if not item and _CLOSED.search(visible):   # what else it says is about other jobs
+        return ""
     for m in _LOCATION_LABEL.finditer(visible):
         value = re.sub(r"\s+", " ", m.group(1)).strip(" -,:")
         if re.search(r"[=;{}()]|https?:", value) or not re.match(r"\w", value):   # code, a link or a sentence's end
@@ -1105,20 +1255,9 @@ def page_description(url: str) -> str:
     """The job's own description, read from its page: schema.org JobPosting data, else the page's
     summary (meta description). Menus and footers are not read: they name fields on every page.
     Sentences about data protection are dropped ("we process your personal data")."""
-    page = get_text(url, headers=_HTML)
-    text = ""
-    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
-        try:
-            data = json.loads(block.strip(), strict=False)   # pages often break lines inside texts
-        except ValueError:
-            continue
-        for item in data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []:
-            if _is_posting(item):
-                text = " ".join(str(item.get(k) or "") for k in ("description", "qualifications", "responsibilities",
-                                                                   "skills", "occupationalCategory", "industry"))
-                break
-        if text:
-            break
+    page, item = _job_page(url)
+    text = " ".join(str(item.get(k) or "") for k in ("description", "qualifications", "responsibilities",
+                                                     "skills", "occupationalCategory", "industry")).strip()
     if not text:
         m = re.search(r'<meta[^>]+(?:name|property)="(?:og:)?description"[^>]+content="([^"]*)"', page, re.I)
         text = m.group(1) if m else ""
@@ -1136,9 +1275,10 @@ DEFAULT_LINK_PATTERN = (
 
 class _LinkCollector(HTMLParser):
     """The links of a page with their text. With `title_class`, only the text of the elements inside the link
-    whose class matches it: cards that glue department, title and place together ("ServiceTeamleiter")."""
+    whose class matches it: cards that glue department, title and place together ("ServiceTeamleiter"). With
+    `place_class`, `places` holds the texts of such elements in or after each link, by the link's number."""
 
-    def __init__(self, title_class: str = "") -> None:
+    def __init__(self, title_class: str = "", place_class: str = "") -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[tuple[str, str]] = []
         self._href: str | None = None
@@ -1146,8 +1286,14 @@ class _LinkCollector(HTMLParser):
         self._class = re.compile(title_class) if title_class else None
         self._named: list[str] = []
         self._inside: tuple[str, int] | None = None   # the tag being read, and how many of its kind are open
+        self._place_class = re.compile(place_class) if place_class else None
+        self._place_tag = ""
+        self.places: dict[int, list[str]] = {}
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self._place_class and self._place_class.search(dict(attrs).get("class") or ""):
+            self._place_tag = tag
+            self.places.setdefault(len(self.links) - (self._href is None), []).append("")
         if tag == "a":
             self._href = dict(attrs).get("href")
             self._text, self._named, self._inside = [], [], None
@@ -1160,12 +1306,16 @@ class _LinkCollector(HTMLParser):
                 self._named.append(" ")
 
     def handle_data(self, data: str) -> None:
+        if self._place_tag:
+            self.places[max(self.places)][-1] += data
         if self._href is not None:
             self._text.append(data)
             if self._inside:
                 self._named.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == self._place_tag:
+            self._place_tag = ""
         if self._inside and tag == self._inside[0]:
             self._inside = (tag, self._inside[1] - 1) if self._inside[1] > 1 else None
         if tag == "a" and self._href is not None:
@@ -1178,16 +1328,33 @@ _LINK_LOCATION = re.compile(r"\s+(?:Location|Standort|Ort|Lieu)\s*:\s*(.+?)(?:\s
                             re.IGNORECASE)
 
 
-def html_links(page_url: str, html: str, pattern: str | None, title_class: str = "") -> list[Job]:
+def _item_list(page: str) -> list[str]:
+    """The addresses of a schema.org ItemList in a page (BWI: every open job, while the page shows links to 15)."""
+    found: list[str] = []
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            data = json.loads(block.strip(), strict=False)
+        except ValueError:
+            continue
+        for item in data if isinstance(data, list) else [data]:
+            entity = (item.get("mainEntity") if isinstance(item.get("mainEntity"), dict) else item) if isinstance(item, dict) else {}
+            if entity.get("@type") == "ItemList" and isinstance(entity.get("itemListElement"), list):
+                found += [str(e["url"]) for e in entity["itemListElement"] if isinstance(e, dict) and e.get("url")]
+    return found
+
+
+def html_links(page_url: str, html: str, pattern: str | None, title_class: str = "", place_class: str = "") -> list[Job]:
     regex = re.compile(pattern or DEFAULT_LINK_PATTERN, re.IGNORECASE)
-    collector = _LinkCollector(title_class)
+    collector = _LinkCollector(title_class, place_class)
     if re.match(r"\s*(<\?xml[^>]*>\s*)?<urlset", html.lstrip("\ufeff")):   # a sitemap: addresses without text
         collector.links = [(html_lib.unescape(u.strip()), "") for u in re.findall(r"<loc>(.*?)</loc>", html, re.S)]
+    elif "title" in regex.groupindex and (listed := _item_list(html)):
+        collector.links = [(u, "") for u in listed]
     else:
         collector.feed(html)
     base = page_url.split("#")[0].rstrip("/")
     jobs: dict[str, Job] = {}
-    for href, text in collector.links:
+    for number, (href, text) in enumerate(collector.links):
         if not href or href.startswith(("mailto:", "tel:", "javascript:")):
             continue
         absolute = urljoin(page_url, href).split("#")[0]
@@ -1196,10 +1363,10 @@ def html_links(page_url: str, html: str, pattern: str | None, title_class: str =
         found = regex.search(absolute)
         if not found:
             continue
-        # In a sitemap the address names the job; the pattern says where: ".../job/[^/]+/(?P<title>[^/]+)/\\d+".
+        # In a sitemap or an item list the address names the job; the pattern says where: ".../job/[^/]+/(?P<title>[^/]+)/\\d+".
         named = found["title"] if "title" in regex.groupindex else ""
         title = text or unquote(named).replace("-", " ") or absolute.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
-        location = ""
+        location = "; ".join(dict.fromkeys(p for x in collector.places.get(number, []) if (p := " ".join(x.split()))))
         m = _LINK_LOCATION.search(title)
         if m:   # "Intern X Location: Ghent, Belgium Category: R&D" -> title + location
             location = m.group(1).strip()
@@ -1207,6 +1374,16 @@ def html_links(page_url: str, html: str, pattern: str | None, title_class: str =
         if absolute not in jobs or (text and not jobs[absolute].title):
             jobs[absolute] = Job(id=absolute, title=title[:200], url=absolute, location=location)
     return list(jobs.values())
+
+
+_LOGIN_TITLE = re.compile(r"<title[^>]*>[^<]*\b(?:log ?in|sign ?in|anmelden|anmeldung|einloggen)\b", re.IGNORECASE)
+
+
+def _no_result_page(page: str) -> str:
+    """Why a search page without job links is no answer to the search; "" if it may just have found nothing."""
+    if _LOGIN_TITLE.search(page):
+        return "it asks for a login"
+    return "" if re.search(r"<a\s|<loc>|<urlset", page, re.IGNORECASE) else "it has no links at all"
 
 
 def html(c: Company) -> list[Job]:
@@ -1224,26 +1401,38 @@ def html(c: Company) -> list[Job]:
     else:
         urls = [template]
     jobs: list[Job] = []
+    no_answer: list[str] = []
     # A list in pages (Avature: always 6 jobs a page): `page_param` is the site's offset parameter.
     param, size = c.options.get("page_param"), int(c.options.get("page_size") or 6)
     for url in urls:
         seen: set[str] = set()
         for page in range(int(c.options.get("max_pages") or 10) if param else 1):
             address = f"{url}{'&' if '?' in url else '?'}{param}={page * size}" if page else url
-            found = html_links(address, get_text(address), pattern, str(c.options.get("title_class") or ""))
+            text = get_text(address)
+            found = html_links(address, text, pattern, str(c.options.get("title_class") or ""),
+                               str(c.options.get("place_class") or ""))
+            if not found and (why := _no_result_page(text)):
+                no_answer.append(f"{address}: {why}")
             jobs += [j for j in found if j.id not in seen]
             if len(found) < size or seen.issuperset(j.id for j in found):   # the last page, or the same again
                 break
             seen.update(j.id for j in found)
+        else:
+            if param:
+                _gap(f"page limit reached: {len(seen)} jobs read from {url}")
     # Some sites wrap a whole job card in its link: `title_end` cuts the title where the card's other
     # text starts (CHECK24: "<title> Teilen <unit> <city> Was Du mitbringst ..."). `location` names the
     # place of every job, for sites whose jobs are all in one country. `title_class` reads the title from the
-    # elements of the card with that class (Grimme).
+    # elements of the card with that class (Grimme), `place_class` its places (ServiceNow).
     end = c.options.get("title_end")
     place = str(c.options.get("location") or "")
     if end or place:
         jobs = [replace(j, title=re.split(str(end), j.title, maxsplit=1)[0].strip() if end else j.title,
                         location=j.location or place) for j in jobs]
+    if no_answer and jobs:
+        _gap(f"{len(no_answer)} of its pages had no search results, e.g. {no_answer[0]}")
+    elif len(no_answer) >= len(urls) and "{search}" in template:
+        raise FetchError(f"No search results on {no_answer[0]}")
     if not jobs and "{search}" not in template:
         raise FetchError(
             f"No job links found on {template}. The page may load its jobs with JavaScript: "
@@ -1290,6 +1479,8 @@ def eures(c: Company) -> list[Job]:
         data = post_json(EURES_API, payload)
         if not isinstance(data, dict) or "jvs" not in data:
             raise FetchError("EURES answered without a job list (has the search moved?)")
+        if len(data["jvs"] or []) >= payload["resultsPerPage"]:
+            _newest([str(j.get("id") or "") for j in data["jvs"]], term)
         for j in data.get("jvs") or []:
             jid, created = str(j.get("id") or ""), j.get("creationDate")
             try:
@@ -1366,6 +1557,7 @@ def jibe(c: Company) -> list[Job]:
         for d in items:
             slug = str(d.get("slug") or d.get("req_id") or "")
             if not slug:
+                _left_out()
                 continue
             place = str(d.get("full_location") or "") or ", ".join(
                 str(d[k]) for k in ("city", "state", "country") if d.get(k))
@@ -1373,6 +1565,8 @@ def jibe(c: Company) -> list[Job]:
                             location=place, posted=str(d.get("posted_date") or "")))
         if len(items) < 10 or page * 10 >= int(data.get("totalCount") or 0):
             break
+    else:
+        _newest([j.id for j in jobs])
     return jobs
 
 
@@ -1407,11 +1601,14 @@ def deutschebahn(c: Company) -> list[Job]:
         page = get_text(DB_SEARCH.format(term=quote(term)), headers=_HTML)
         count = re.search(r'data-count="([\d.]+)"', page)
         cards = re.split(r'<a\s+href="(?=/de-de/Suche/)', page)[1:]
+        ids: list[str] = []
         for card in cards:
             link, jid = re.match(r'([^"]+)"', card), re.search(r'data-job-id="(\d+)"', card)
             title = re.search(r'm-search-hit__title-text"\s*>(.*?)</span>', card, re.S)
             if not (link and jid and title):
+                _left_out()
                 continue
+            ids.append(jid[1])
             place = re.search(r'aria-label="Arbeitsort"></i>(.*?)</li>', card, re.S)
             jobs.setdefault(jid[1], Job(id=jid[1], title=clean(title[1]), url="https://db.jobs" + html_lib.unescape(link[1]),
                                         location=clean(place[1]) if place else ""))
@@ -1419,6 +1616,8 @@ def deutschebahn(c: Company) -> list[Job]:
         # answer, only a count of 0 means no jobs.
         if not count or (count[1] != "0" and not cards):
             raise FetchError(f"No Deutsche Bahn job cards for {term!r}")
+        if int(count[1].replace(".", "")) > len(cards):
+            _newest(ids, term)
     return list(jobs.values())
 
 
@@ -1445,6 +1644,8 @@ def oracle(c: Company) -> list[Job]:
                         url=f"{board}/job/{quote(job_id, safe='')}",
                         location="; ".join(dict.fromkeys(p for p in places if p)),
                         posted=row.get("PostedDate") or "", category=row.get("ShortDescriptionStr") or ""))
+    if len(items[0]["requisitionList"]) >= 100:
+        _newest([j.id for j in jobs])
     return jobs
 
 
@@ -1484,7 +1685,8 @@ def _placed(c: Company, jobs: list[Job]) -> list[Job]:
             continue   # "finally submitted my #thesis" is a post about a thesis, not an offer
         place = c.filters.place_in(text)
         if place:
-            out.append(replace(j, location=place))
+            # The first line can name more ("Acme | Paris or Berlin"): a German one must not be missed.
+            out.append(replace(j, location="; ".join(dict.fromkeys([place, *c.filters.places_in(j.title)]))))
     return out
 
 
@@ -1564,17 +1766,26 @@ def pagewatch(c: Company) -> list[Job]:
 def xmljobs(c: Company) -> list[Job]:
     """A plain XML job export: <jobs><job><title/><url/><location/>... (Helmholtz's feed for
     hochschul-job.de: all Helmholtz centres in one file, `<institute>` the employer, `<position>`
-    the kind of job, e.g. "Diplom & Master" for theses). Element names can be set with `fields`."""
-    names = {"item": "job", "title": "title", "url": "url", "location": "location",
+    the kind of job, e.g. "Diplom & Master" for theses). Element names can be set with `fields`; an element with
+    parts is read part by part (Google's <location><city/><country/>). `link` ("https://x/{jobid}") replaces the
+    address, and the field `id` names the job's number."""
+    names = {"item": "job", "title": "title", "url": "url", "location": "location", "id": "", "posted": "", "remote": "",
              "employer": "institute", "category": "position", **dict(c.options.get("fields") or {})}
+    link_form = str(c.options.get("link") or "")
     root = ElementTree.fromstring(request(c.require("url")))
     jobs: dict[str, Job] = {}
     for item in root.iter(names["item"]):
         def text(key: str, item: ElementTree.Element = item) -> str:
-            return html_lib.unescape((item.findtext(names[key]) or "").strip())
-        url, title = text("url"), text("title")
+            found = item.iterfind(names[key]) if names[key] else ()
+            values = [", ".join(p for x in (list(e) or [e]) if (p := (x.text or "").strip())) for e in found]
+            return html_lib.unescape("; ".join(dict.fromkeys(v for v in values if v)))
+        title = text("title")
+        url = re.sub(r"\{(\w+)\}", lambda m, item=item: quote((item.findtext(m[1]) or "").strip()), link_form) or text("url")
+        place = text("location")
+        if text("remote").lower() in ("yes", "true", "remote"):
+            place = f"Remote - {place}" if place else "Remote"
         if url and title:
-            jobs.setdefault(url, Job(id=url, title=title, url=url, location=text("location"),
+            jobs.setdefault(url, Job(id=text("id") or url, title=title, url=url, location=place, posted=text("posted"),
                                      category=text("category"), employer=text("employer")))
     if not jobs:
         raise FetchError(f"No <{names['item']}> entries in {c.options.get('url')}")
