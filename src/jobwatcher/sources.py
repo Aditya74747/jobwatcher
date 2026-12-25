@@ -1251,6 +1251,8 @@ def _location_on(page: str, item: dict | None) -> str:
         value = re.sub(r"\s+", " ", m.group(1)).strip(" -,:")
         if re.search(r"[=;{}()]|https?:", value) or not re.match(r"\w", value):   # code, a link or a sentence's end
             continue
+        if value.islower() and "remote" not in value:   # "type" (ANDRITZ): a place has a capital letter
+            continue
         if _FORM_WORDS.fullmatch(fold(value)):
             continue
         return value

@@ -28641,3 +28641,134 @@ type = "personio"
 account = "schauinsland-reisen-gmbh"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "Deutsches Zentrum für Astrophysik (DZA)"
+type = "rss"
+url = "https://deutscheszentrumfurastrophysik-1748952499.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "Business Women Events"
+type = "recruitee"
+account = "bwe"
+check_every_minutes = "240"
+
+[[company]]
+name = "Stocherkahn (SHS)"
+type = "personio"
+account = "stocherkahn"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Tholl GmbH"
+type = "personio"
+account = "tholl-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Breuer Rail GmbH"
+type = "personio"
+account = "breuer-nachrichtentechnik-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Buhck Gruppe"
+type = "personio"
+account = "buhckgruppe"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "DEAG Deutsche Entertainment"
+type = "personio"
+account = "deag-deutsche-entertainment-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Consileon Business Consultancy GmbH"
+type = "personio"
+account = "cbcka"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Governikus"
+type = "personio"
+account = "governikus"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "SERVIEW GmbH"
+type = "personio"
+account = "serview-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Slenderiser GmbH"
+type = "personio"
+account = "slenderiser-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "SYNQONY GmbH"
+type = "personio"
+account = "synqony-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "XDi - Experience Design Institut GmbH"
+type = "personio"
+account = "xdi-experience-design-institut-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Acconsis GmbH Steuerberatungsgesellschaft"
+type = "personio"
+account = "acconsis-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Business by Nature GmbH"
+type = "personio"
+account = "business-by-nature-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "coeo Inkasso GmbH"
+type = "personio"
+account = "coeo-group-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Entelios AG"
+type = "personio"
+account = "entelios"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "FLEX Capital Management GmbH"
+type = "personio"
+account = "flex-capital-management-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "IBS Schreiber GmbH"
+type = "personio"
+account = "ibs-schreiber-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
