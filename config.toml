@@ -5714,6 +5714,7 @@ account = "nobilis"
 
 [[company]]
 name = "FOCUS Bikes"
+enabled = false   # its page is no job list any more; the owner: ignore it (2026-12-25)
 type = "softgarden"
 url = "https://focus-bikes.softgarden.io"
 
