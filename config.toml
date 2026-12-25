@@ -29143,7 +29143,7 @@ domain = "jobs.personio.com"
 check_every_minutes = "240"
 
 [[company]]
-name = "COM-IN Telekommunikations"
+name = "Com In"
 type = "personio"
 account = "comin"
 domain = "jobs.personio.com"
