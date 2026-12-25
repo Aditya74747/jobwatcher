@@ -124,6 +124,9 @@ _CODE_START = re.compile(r"([A-Z]{2,3})(\s*-\s*|\s+)(?=[A-Z]\w*[^\W\dA-Z])")   #
 
 
 @lru_cache(maxsize=50000)
+_UK_POSTCODE = re.compile(r"\b[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}\b")   # "Winnersh, Berkshire, RG41 5TP"
+
+
 def place_text(location: str) -> str:
     """A job's place, folded, with the countries its codes stand for added: "Buffalo NY" is in the USA,
     "Auckland, NZ" in New Zealand. Only capital codes at the start or end of a place count, and an unknown
@@ -138,6 +141,8 @@ def place_text(location: str) -> str:
             found.append(_COUNTRIES.get(end[1], ""))
         if start:   # a state needs its dash: "TX - Frisco"
             found.append(_COUNTRIES.get(start[1]) or ("-" in start[2] and _STATES.get(start[1])) or "")
+    if _UK_POSTCODE.search(location):
+        found.append("united kingdom")
     # "Geiselhöring, In Schicht" is not in Indiana.
     text = re.sub(r",\s*[Ii]n\s+(?=\w)", " ", location)
     return fold("; ".join([text, *dict.fromkeys(f for f in found if f)]))

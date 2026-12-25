@@ -23,7 +23,7 @@ def passes(filters, *places):
 
 def test_country_codes_and_us_states_are_read(cfg):
     assert passes(cfg.filters, "Auckland, NZ", "Auckland", "Beograd, , Serbia", "Belgrade, RS, Remote", "Bien Hoa, VN", "Buffalo NY",
-                  "Kitchener ON", "Tewkesbury GBR", "Green Bay WI", "WI-Sun Prairie", "CHN Hebei Shijiazhuang", "Puchong, 10, MY",
+                  "Kitchener ON", "Tewkesbury GBR", "Winnersh, Berkshire, RG41 5TP", "Green Bay WI", "WI-Sun Prairie", "CHN Hebei Shijiazhuang", "Puchong, 10, MY",
                   "Nova Lima, BRA", "Fairfax, Iowa, 52228", "IE", "NL Boxmeer JP", "ES-Hub", "Wilmington, DE", "Shah Alam, Selangor, Maleisië") == []
 
 
