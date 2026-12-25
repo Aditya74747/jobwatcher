@@ -1485,10 +1485,11 @@ def _item_list(page: str) -> list[str]:
     return found
 
 
-def html_links(page_url: str, html: str, pattern: str | None, title_class: str = "", place_class: str = "") -> list[Job]:
+def html_links(page_url: str, html: str, pattern: str | None, title_class: str = "", place_class: str = "",
+               place_before: bool = False) -> list[Job]:
     regex = re.compile(pattern or DEFAULT_LINK_PATTERN, re.IGNORECASE)
     collector = _LinkCollector(title_class, place_class)
-    if re.match(r"\s*(<\?xml[^>]*>\s*)?<urlset", html.lstrip("\ufeff")):   # a sitemap: addresses without text
+    if re.match(r"\s*(<\?xml[^>]*>\s*)*<urlset", html.lstrip("\ufeff")):   # a sitemap: addresses without text
         collector.links = [(html_lib.unescape(u.strip()), "") for u in re.findall(r"<loc>(.*?)</loc>", html, re.S)]
     elif "title" in regex.groupindex and (listed := _item_list(html)):
         collector.links = [(u, "") for u in listed]
@@ -1507,8 +1508,8 @@ def html_links(page_url: str, html: str, pattern: str | None, title_class: str =
             continue
         # In a sitemap or an item list the address names the job; the pattern says where: ".../job/[^/]+/(?P<title>[^/]+)/\\d+".
         named = found["title"] if "title" in regex.groupindex else ""
-        title = text or unquote(named).replace("-", " ") or absolute.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
-        location = "; ".join(dict.fromkeys(p for x in collector.places.get(number, []) if (p := " ".join(x.split()))))
+        title = text.strip("\ufeff ") or unquote(named).replace("-", " ") or absolute.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
+        location = "; ".join(dict.fromkeys(p for x in collector.places.get(number - place_before, []) if (p := " ".join(x.split()))))
         m = _LINK_LOCATION.search(title)
         if m:   # "Intern X Location: Ghent, Belgium Category: R&D" -> title + location
             location = m.group(1).strip()
@@ -1552,7 +1553,7 @@ def html(c: Company) -> list[Job]:
             address = f"{url}{'&' if '?' in url else '?'}{param}={page * size}" if page else url
             text = get_text(address)
             found = html_links(address, text, pattern, str(c.options.get("title_class") or ""),
-                               str(c.options.get("place_class") or ""))
+                               str(c.options.get("place_class") or ""), c.options.get("place_before") is True)
             if not found and (why := _no_result_page(text)):
                 no_answer.append(f"{address}: {why}")
             jobs += [j for j in found if j.id not in seen]
@@ -1565,7 +1566,7 @@ def html(c: Company) -> list[Job]:
     # Some sites wrap a whole job card in its link: `title_end` cuts the title where the card's other
     # text starts (CHECK24: "<title> Teilen <unit> <city> Was Du mitbringst ..."). `location` names the
     # place of every job, for sites whose jobs are all in one country. `title_class` reads the title from the
-    # elements of the card with that class (Grimme), `place_class` its places (ServiceNow).
+    # elements of the card with that class (Grimme), `place_class` its places (ServiceNow); `place_before = true`: they stand before each link (Saab).
     end = c.options.get("title_end")
     place = str(c.options.get("location") or "")
     if end or place:

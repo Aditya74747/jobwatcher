@@ -245,3 +245,14 @@ The feed listed German openings. Each sample job pointed to a different host. Th
 - **Board empty when checked:** AI for Hamburg, Lülf+ Premergency, bitaggregat, Glorya, dieBauingenieure, coma, Himbeer Media, JawBuddy, Langlauf Security Automation (JOIN); Digital Beat (Recruitee); Earlybird (Ashby).
 - **Other:** SW Digital Tax (Recruitee board gone, 404); ATLAS (Ashby, no jobs in Europe).
 - **Booking.com** (watched until now, still in `config.toml`): its job site `jobs.booking.com` no longer exists (48 failed checks in a row); the new one, `careers.booking.com`, answers 403, so check it by hand.
+
+### Employers named in job-alert mails, 25 December 2026
+
+92 employers in alert mails weren't watched. 18 were added. Not added:
+
+- **Refuse automated visits (403):** Freudenberg and EagleBurgmann, Swiss Life.
+- **rexx job system** (its robots.txt disallows scripted clients, see AGENTS.md; their own addresses answer "allowed", so the owner could decide otherwise): TeamBank, iteratec, SVA, Böllhoff, Reclay, Hosokawa Alpine, INNEO, AKDB, ADAC.
+- **Jobs load by script, address not found:** SWM (Stadtwerke München), ELO, HUK-COBURG, TÜV Rheinland, Provinzial, Kromberg & Schubert, ODDO BHF, Paul Horn.
+- **Only PDFs or no list:** Kräuter Mix, SEG Automotive, ITQ, TII, Railslove, Berlin Heart. Edgeless Systems: its Personio board is empty.
+- **Homepage not reached or no careers link:** Alphatrail, Asset Ocean, T.A.S. force, ORmatiC, Valoon, Bioscientia, Münchener Verein, Mitsubishi Chemical, VSR, Reply. Kautex uses Taleo, which we don't read.
+- **MEAG:** its jobs are read with ERGO's, from careers.munichre.com's sitemap.

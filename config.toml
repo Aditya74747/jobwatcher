@@ -54,7 +54,7 @@ include = [
   # German (Germany, Austria, Switzerland)
   "werkstud*", "studentisch*", "studierend*", "*student*",
   "*praktikum*", "praktika", "praktikant*", "pflichtpraktikant*", "praxissemester*", "ferialjob*", "ferialpraxis*",
-  "abschlussarbeit*", "masterarbeit*", "bachelorarbeit*", "diplomarbeit*", "studienarbeit*", "semesterarbeit*", "projektarbeit*",
+  "abschlussarbeit*", "hochschularbeit*", "masterarbeit*", "bachelorarbeit*", "diplomarbeit*", "studienarbeit*", "semesterarbeit*", "projektarbeit*",
   "masterand*", "bachelorand*", "diplomand*", "hiwi", "studienbegleit*", "*hilfskraft", "*hilfskrafte",
   "master arbeit*", "bachelor arbeit*", "master thesis", "bachelor thesis",
   # English
@@ -169,6 +169,7 @@ field = [
 # has technology in it), but unlike `field` words they don't rescue a job in an `avoid` field, so
 # "Production Technology Assembly" or "HR Controlling & Reporting" stay out.
 broad = [
+  "systemadministrat*",
   # the same work under newer names (24 December 2026: missed in Berlin and Munich)
   "forward deployed", "solution engineer*", "solutions engineer*", "solution architect*", "solutions architect*",
   "site reliability", "system integration", "systemintegration", "systemintegrator*",
@@ -291,6 +292,9 @@ abroad = [
   "gdansk", "poznan", "lodz", "katowice", "prague", "praha", "brno", "ostrava", "bratislava", "kosice",
   "budapest", "debrecen", "bucharest", "bucuresti", "cluj*", "iasi", "timisoara", "sofia", "plovdiv", "thessaloniki",
   "zagreb", "ljubljana", "tallinn", "tartu", "riga", "vilnius", "kaunas", "valletta", "nicosia", "limassol",
+  # Saab's towns in Sweden and Denmark, listed without a country
+  "arboga", "gamleby", "halmstad", "huskvarna", "jarfalla", "karlskoga", "karlskrona", "karlstad", "landskrona", "lidkoping",
+  "linkoping", "lulea", "musko", "nykoping", "ostersund", "solna", "sonderborg", "vaxjo",
 ]
 remote = [
   "remote", "fully remote", "100% remote", "remote first", "remote-first", "work from home",
@@ -303,6 +307,7 @@ remote = [
 # (for example a small German town such as "Weiterstadt") is KEPT: better one stray alert than a
 # missed job. ", de" here is Delaware: German "City, BY, DE" forms are matched as Germany above first.
 outside = [
+  "adelaide", "andover", "bedfordshire", "bogota", "fareham", "rockingham",
   "usa", "u.s.", "us", "united states", "america", "canada", "mexico", "brazil", "brasil", "argentina",
   "chile", "colombia", "peru", "india", "china", "japan", "korea", "singapore", "malaysia", "thailand",
   "vietnam", "indonesia", "philippines", "australia", "new zealand", "south africa", "egypt", "nigeria",
@@ -1104,8 +1109,10 @@ board = "mozilla"
 [[company]]
 name = "ERGO"
 type = "html"
-url = "https://careers.munichre.com/en/search-jobs/{search}"
-link_pattern = "/job/[^/]+/[^/]+/\\d+/\\d+"
+url = "https://careers.munichre.com/sitemap.xml"   # ERGO's offices and IT (3382), MEAG (3197), sales managers (3192)
+link_pattern = "/en/job/[^/]+/(?P<title>[^/]+)/(?:3382|3197|3192)/\\d+"
+page_details = true
+check_every_minutes = 60
 
 [[company]]
 name = "Cloudflare"
@@ -32164,3 +32171,137 @@ url = "https://jobs.wuppermann.com"
 name = "Zollner Elektronik AG"
 type = "bite"
 url = "https://karriere.zollner.de"
+
+[[company]]
+name = "DSV-Gruppe"
+type = "workday"
+url = "https://dsvgruppe.wd103.myworkdayjobs.com/DSV"
+
+[[company]]
+name = "Linklaters"
+type = "workday"
+url = "https://linklaters.wd3.myworkdayjobs.com/Linklaters"
+
+[[company]]
+name = "Mentz"
+type = "personio"
+account = "mentz-gmbh"
+
+[[company]]
+name = "SMS group"
+type = "dvinci"
+url = "https://sms-group.dvinci-hr.com"
+
+[[company]]
+name = "Finanz Informatik"
+type = "html"
+url = "https://www.f-i.de/nglayouts/ajax/block/4958cbaf-2cfc-41af-bed3-b2163b21236a/en/default?nglContext%5Bibexa_location_id%5D=1748&_hash=Xj1Nwiwu2QvzqFe4CSGPFVqgadGQhUeqe6UorDfCgx8&page={search}"
+search = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]
+link_pattern = "/karriere/offene-stellen/[a-z-]+/[^/?#\"]+"
+place_class = "attribute-places"
+check_every_minutes = 120
+
+[[company]]
+name = "CAS Software"
+type = "html"
+url = "https://www.cas-mitgestalter.de/jobs/"
+link_pattern = "/jobs/[a-z0-9-]+/?$"
+location = "Karlsruhe, Germany"
+check_every_minutes = 60
+
+[[company]]
+name = "INFOMOTION"
+type = "html"
+url = "https://www.infomotion.de/karriere/jobportal"
+link_pattern = "^https://www\\.infomotion\\.de/karriere/jobportal/details/[^/?#\"&]+$"
+check_every_minutes = 60
+
+[[company]]
+name = "Web Computing"
+type = "html"
+url = "https://www.web-computing.de/karriere"
+link_pattern = "/stellen/[a-z0-9-]+"
+title_class = "heading-style-h6"
+location = "Münster, Germany"
+check_every_minutes = 60
+
+[[company]]
+name = "Saab"
+type = "html"
+url = "https://www.saab.com/career/students"
+link_pattern = "/career/job-opportunities/[^/?#\"]+"
+title_class = "vacancies__item-position"
+place_class = "vacancies__item-regular"
+check_every_minutes = 60
+
+[[company]]
+name = "BG prevent"
+type = "html"
+url = "https://www.bg-prevent.de/karriere/stellenangebote"
+link_pattern = "/karriere/jobs/[a-z0-9-]+"
+title_class = "job-card__title"
+page_details = true
+check_every_minutes = 60
+
+[[company]]
+name = "anlyx"
+type = "html"
+url = "https://anlyx.de/karriere/"
+link_pattern = "/job/[a-z0-9-]+"
+title_class = "jobs-list__post-title"
+location = "Nürnberg, Germany"
+check_every_minutes = 60
+
+[[company]]
+name = "AP Sensing"
+type = "html"
+url = "https://www.apsensing.com/en/company/career"
+link_pattern = "/en/company/career/[a-z0-9-]+"
+title_end = "\\s*Read more"
+location = "Böblingen, Germany"
+check_every_minutes = 60
+
+[[company]]
+name = "itdesign"
+type = "html"
+url = "https://karriere.itdesign.de/job-sitemap.xml"
+link_pattern = "/jobs/(?P<title>[a-z0-9-]+)/"
+page_details = true
+check_every_minutes = 60
+
+[[company]]
+name = "EDEKA IT"
+type = "html"
+url = "https://it.edeka/vacancies-sitemap.xml"
+link_pattern = "/vacancies/(?P<title>[^/]+)/"
+check_every_minutes = 60
+
+[[company]]
+name = "d.velop"
+type = "html"
+url = "https://karriere.d-velop.de/stellenanzeigen/"
+link_pattern = "/career/[^/?#\"]+"
+location = "Gescher, Germany"   # its job pages carry the data of another job
+check_every_minutes = 60
+
+[[company]]
+name = "Hilti"
+type = "html"
+url = "https://careers.hilti.group/sitemap.xml"
+link_pattern = "/de-de/jobs/\\d+-[a-z]+/(?P<title>[^/]+)/"
+page_details = true
+check_every_minutes = 360
+
+[[company]]
+name = "Senacor"
+type = "html"
+url = "https://jobs.senacor.com/sitemap"
+link_pattern = "/stellenangebote/(?P<title>[^/]+?)(?:-freie-Standortwahl)?(?:-SENACOR)?-+\\d+$"
+check_every_minutes = 60
+
+[[company]]
+name = "FIEGE"
+type = "html"
+url = "https://karriere.fiege.com/search"
+link_pattern = "/offer-redirect/\\?offerApiId=[^&\"]+"
+check_every_minutes = 60

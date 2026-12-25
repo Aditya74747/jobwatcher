@@ -64,3 +64,16 @@ def test_a_sitemap_can_be_a_companys_job_list(monkeypatch):
     c = Company(name="X", type="html", options={"url": "https://jobs.example/sitemap.xml", "link_pattern": r"/en/job/[^/]+/(?P<title>[^/]+)/3105/\d+"}, filters=Filters())
     jobs = sources.fetch_jobs(c)
     assert [(j.title, j.url[-6:]) for j in jobs] == [("working student ai m w d", "105/46"), ("praktikum für r d", "=1&b=2")]
+
+
+def test_a_sitemap_with_a_stylesheet_line_and_places_before_the_link(monkeypatch):
+    from jobwatcher import sources
+    pages = {"https://jobs.example/sitemap.xml": '<?xml version="1.0"?><?xml-stylesheet type="text/css" href="//x/y.css"?>\n<urlset xmlns="x"><url><loc>https://jobs.example/jobs/werkstudent-data/</loc></url></urlset>',
+             "https://saab.example/jobs": '<a href="/about">About</a><div class="item"><div class="location">Bremen</div><a href="/job/a">Werkstudent IT<span>\ufeff</span></a></div>'
+                                          '<div class="item"><div class="location">Halmstad</div><a href="/job/b">Ingenj\u00f6r</a></div>'}
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: pages[url])
+
+    def read(url, **options):
+        return [(j.title, j.location) for j in sources.fetch_jobs(Company(name="X", type="html", options={"url": url, **options}, filters=Filters()))]
+    assert read("https://jobs.example/sitemap.xml", link_pattern=r"/jobs/(?P<title>[a-z0-9-]+)/") == [("werkstudent data", "")]
+    assert read("https://saab.example/jobs", link_pattern="/job/", place_class="^location$", place_before=True) == [("Werkstudent IT", "Bremen"), ("Ingenj\u00f6r", "Halmstad")]

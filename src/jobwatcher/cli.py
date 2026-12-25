@@ -182,6 +182,10 @@ def cmd_add_many(args: argparse.Namespace) -> int:
         for key, value in extras.items():
             if ";" in value:   # "search=Werkstudent;Praktikum" -> a list
                 extras[key] = [v.strip() for v in value.split(";") if v.strip()]
+            elif value in ("true", "false"):   # as text, `page_details = "true"` would switch nothing on
+                extras[key] = value == "true"
+            elif key == "check_every_minutes" and value.isdigit():
+                extras[key] = int(value)
         try:
             if forced:
                 kind, options = forced, {_SETTING_FOR_TYPE[forced]: target}

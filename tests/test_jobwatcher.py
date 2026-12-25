@@ -628,7 +628,7 @@ def test_add_many(tmp_path, monkeypatch, capsys):
     listing.write_text("# comment\nAcme | https://boards.greenhouse.io/acme\n"
                        "Beta | https://jobs.lever.co/beta\nGamma | gamma | personio\n"
                        "Delta | https://jobs.lever.co/delta\nbroken line\n"
-                       "Eps | https://e.com/jobs | html | link_pattern=/(job|stelle)/\n"
+                       "Eps | https://e.com/jobs | html | link_pattern=/(job|stelle)/ | page_details=true | check_every_minutes=60\n"
                        "Zeta | https://z.com/jobs | html | link_pattern=(unclosed\n", encoding="utf-8")
     def fake_fetch(c):
         if c.name == "Delta":
@@ -645,6 +645,7 @@ def test_add_many(tmp_path, monkeypatch, capsys):
     names = [c.name for c in load(cfg).companies]
     assert names == ["Acme", "Beta", "Gamma", "Eps"]   # Acme was already there, not added twice
     assert load(cfg).companies[3].options["link_pattern"] == "/(job|stelle)/"
+    assert load(cfg).companies[3].options["page_details"] is True and load(cfg).companies[3].options["check_every_minutes"] == 60
     assert load(cfg).companies[2].options == {"account": "gamma"}
     report_text = report.read_text(encoding="utf-8")
     assert "Delta | lever: HTTP 404" in report_text and "Zeta |" in report_text
