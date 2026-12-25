@@ -14,16 +14,14 @@ enabled = false
 search_terms = ["Software", "Developer", "Entwickler", "Data", "Cloud", "SAP", "KI", "AI"]
 search_terms_by_type = { eightfold = ["Software", "Data", "Developer"] }
 check_every_minutes = 60   # how often those second searches run (at least)
-# Sources that list student jobs only. The ones marked "own page" have full-time jobs elsewhere on
-# their site: they need an [override] with that address, or with the codes for professional levels.
+# Sources that list student jobs only. A company whose full-time jobs stand elsewhere on its site gets an
+# [override] with that address instead (CHECK24, Brose...), or with the codes for professional levels.
 student_only = [
   "University chair thesis topics (CS, data, AI)", "Stellenticket (university job portals)",
   "European tech internships (GitHub list)",
   "Mastodon research hashtags (fediscience.org)", "Universität Duisburg-Essen",
   "Salesforce (Futureforce internships)", "Lazard Student Careers",
   "Samsung Research America Internship", "ACLU - Internships",
-  # own page needed:
-  "CHECK24", "Siemens Energy", "Brose", "Fresenius",
 ]
 
 [filters]
@@ -137,3 +135,34 @@ max_pages = 2
 [override."Union Investment"]
 codes = []
 max_pages = 2
+
+# Read from a student page in config.toml; these addresses list all jobs.
+# CHECK24: 50 jobs a page. Without career_levels the links carry no "?...".
+[override."CHECK24"]
+url = "https://jobs.check24.de/de/jobs/?page={search}"
+search = ["1", "2", "3", "4", "5", "6"]
+link_pattern = "/de/jobs/[^/?]+/[^/?]+$"
+
+# Siemens Energy: its job list, only Germany (29454=964485), 20 a page, not sorted by date: all pages.
+[override."Siemens Energy"]
+url = "https://jobs.omterra.com/en_US/jobs/Jobs/?29454=964485&listFilterMode=1&folderRecordsPerPage=20"
+search = []
+page_param = "folderOffset"
+page_size = 20
+max_pages = 30
+check_every_minutes = 120
+
+# Brose: its job list loads by script, but its sitemap names every job; only the German-language ones.
+[override."Brose"]
+url = "https://www.brose.com/de-en/sitemap_de.xml"
+link_pattern = "^https://www\\.brose\\.com/de-de/karriere/job-(?P<title>.+?)-+[0-9]+\\.html$"
+
+# Fresenius: the search is JSON written as hex; here only the field "IT, Telekommunikation & Internet" (33 of
+# 2,694 jobs, most of them in hospitals), 20 a page, three pages.
+[override."Fresenius"]
+search = ["7b226c616e6775616765223a2264652d4445222c226c696d6974223a32302c226f6666736574223a302c227465726d5f696473223a5b2239393362343234612d663064302d353230332d393661622d363837313231643331313536225d2c22696e636c7564655f7465726d5f636f756e7473223a747275657d", "7b226c616e6775616765223a2264652d4445222c226c696d6974223a32302c226f6666736574223a32302c227465726d5f696473223a5b2239393362343234612d663064302d353230332d393661622d363837313231643331313536225d2c22696e636c7564655f7465726d5f636f756e7473223a747275657d", "7b226c616e6775616765223a2264652d4445222c226c696d6974223a32302c226f6666736574223a34302c227465726d5f696473223a5b2239393362343234612d663064302d353230332d393661622d363837313231643331313536225d2c22696e636c7564655f7465726d5f636f756e7473223a747275657d"]
+
+# IVU: its list is split by career level; config.toml reads "studenten". Each page shows only the first 15
+# jobs in alphabetical order (36 for "berufserfahrene" on 2026-12-25), so part of them is missed.
+[override."IVU Traffic Technologies"]
+search = ["berufserfahrene", "absolventen"]

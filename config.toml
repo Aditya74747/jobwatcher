@@ -25198,3 +25198,831 @@ check_every_minutes = "60"
 name = "Emidat"
 type = "ashby"
 board = "emidat"
+
+[[company]]
+name = "QYOBO"
+type = "personio"
+account = "qyobo"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "summ"
+type = "join"
+company = "summ-ai"
+check_every_minutes = "60"
+
+[[company]]
+name = "Vestlane"
+type = "join"
+company = "vestlane"
+check_every_minutes = "60"
+
+[[company]]
+name = "Yuri"
+type = "personio"
+account = "yuri"
+check_every_minutes = "60"
+
+[[company]]
+name = "Physikit"
+type = "smartrecruiters"
+company = "Physikit"
+check_every_minutes = "60"
+
+[[company]]
+name = "Alexander Bürkle"
+type = "softgarden"
+url = "https://alexander-buerkle.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Qdrant"
+type = "ashby"
+board = "qdrant.tech"
+
+[[company]]
+name = "Accountable"
+type = "join"
+company = "accountable"
+check_every_minutes = "60"
+
+[[company]]
+name = "Stadtwerke Marburg"
+type = "softgarden"
+url = "https://stadtwerke-marburg.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Landesbank Saar"
+type = "softgarden"
+url = "https://saarlb.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Stadtwerke Rostock"
+type = "softgarden"
+url = "https://swrag.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Atira"
+type = "ashby"
+board = "atira"
+
+[[company]]
+name = "Baobab"
+type = "recruitee"
+account = "baobabinsurancegmbh"
+check_every_minutes = "60"
+
+[[company]]
+name = "Azowo"
+type = "personio"
+account = "azowo-gmbh"
+check_every_minutes = "60"
+
+[[company]]
+name = "Mindfuel"
+type = "personio"
+account = "mindfuel"
+check_every_minutes = "60"
+
+[[company]]
+name = "re:cap"
+type = "ashby"
+board = "re-cap"
+
+[[company]]
+name = "REMATIQ"
+type = "ashby"
+board = "rematiq-gmbh"
+
+[[company]]
+name = "IGB Leibniz-Institut für Gewässerökologie"
+type = "softgarden"
+url = "https://karriere-igb.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "UnternehmerTUM"
+type = "personio"
+account = "unternehmertum"
+check_every_minutes = "60"
+
+[[company]]
+name = "Travian Games"
+type = "personio"
+account = "traviangames"
+check_every_minutes = "60"
+
+[[company]]
+name = "KW automotive"
+type = "personio"
+account = "kwautomotive"
+check_every_minutes = "60"
+
+[[company]]
+name = "Messer Group"
+type = "rss"
+url = "https://jobs.messer-careers.com/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "everstox"
+type = "rss"
+url = "https://jobs.career-everstox.com/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "govradar"
+type = "rss"
+url = "https://karriere.govradar.net/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "Candis"
+type = "rss"
+url = "https://jobs.candis.io/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "Stadtwerke Jena Gruppe"
+type = "dvinci"
+url = "https://stadtwerke-jena-gruppe.dvinci.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Standard Chartered"
+type = "successfactors"
+url = "https://jobs.standardchartered.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "ENGIE"
+type = "successfactors"
+url = "https://jobs.engie.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ABEL Mobilfunk GmbH & Co. KG"
+type = "softgarden"
+url = "https://abel-gruppe.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "WVV Würzburg"
+type = "softgarden"
+url = "https://ausbildung-wvv.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "confovis"
+type = "softgarden"
+url = "https://confovis1.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Driventic GmbH"
+type = "softgarden"
+url = "https://driventic.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "GOB Software & Systeme GmbH & Co. KG"
+type = "softgarden"
+url = "https://gobjobs.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "GRUMA Nutzfahrzeuge GmbH"
+type = "softgarden"
+url = "https://gruma.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "HiSolutions"
+type = "softgarden"
+url = "https://hisolutions1.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "KNIPEX-Werk C. Gustav Putsch KG"
+type = "softgarden"
+url = "https://karriereknipex.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Merz Therapeutics"
+type = "softgarden"
+url = "https://merz.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "MEYER WERFT GmbH"
+type = "softgarden"
+url = "https://meyerwerft.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "pro juventa gemeinnützige Jugendhilfegesellschaft mbH"
+type = "softgarden"
+url = "https://pro-juve.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "SpiraTec AG"
+type = "softgarden"
+url = "https://spiratec.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Trigonum GmbH"
+type = "softgarden"
+url = "https://trigonum.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Tagesspiegel"
+type = "softgarden"
+url = "https://verlagdertagesspiegelgmbh.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Vogelsang GmbH & Co. KG"
+type = "softgarden"
+url = "https://vogelsang.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Wieland Electric GmbH"
+type = "softgarden"
+url = "https://wieland-electric.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Robotron Datenbank-Software"
+type = "html"
+url = "https://karriere.robotron.de/stellenangebote"
+link_pattern = "/stellenangebote/stellenangebot/[^/]+$"
+check_every_minutes = "60"
+
+[[company]]
+name = "xSuite Group GmbH"
+type = "softgarden"
+url = "https://xsuite.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "ANH Hausbesitz"
+type = "softgarden"
+url = "https://anh-hausbesitz.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "MODUS Consult"
+type = "html"
+url = "https://www.modusconsult.de/modus-karriere/jobs"
+link_pattern = "/modus-karriere/job-detail/[^/]+$"
+check_every_minutes = "60"
+
+[[company]]
+name = "Gühring"
+type = "html"
+url = "https://jobs.guehring.de/Jobs/1?lang=ger"
+link_pattern = "/Vacancies/\\d+/Description/"
+location = "Germany"
+check_every_minutes = "60"
+
+[[company]]
+name = "Envanio Germany GmbH"
+type = "softgarden"
+url = "https://cts-durr.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "ASMPT SMT Solutions"
+type = "html"
+url = "https://talents.smt.asmpt.com/Jobs/All?lang=ger"
+link_pattern = "/Vacancies/\\d+/Description/"
+check_every_minutes = "60"
+
+[[company]]
+name = "BITO"
+type = "softgarden"
+url = "https://bito.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "TKMS"
+type = "html"
+url = "https://jobs.tkmsgroup.com/de"
+link_pattern = "/de/job/.+/\\d+$"
+check_every_minutes = "60"
+
+[[company]]
+name = "BJ Automotive"
+type = "softgarden"
+url = "https://bjautomotive.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Hanseatic Bank"
+type = "html"
+url = "https://www.hanseaticbank.de/karriere/jobboerse"
+link_pattern = "/karriere/jobs/\\d+/"
+check_every_minutes = "60"
+
+[[company]]
+name = "L&T Lengermann & Trieschmann GmbH & Co. KG"
+type = "softgarden"
+url = "https://l-tjobs.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "LichtBlick"
+type = "html"
+url = "https://www.lichtblick.de/karriere/jobs/"
+link_pattern = "/karriere/jobs/[^/]+/$"
+title_end = "(?<=\\(gn\\))"
+location = "Germany"
+check_every_minutes = "60"
+
+[[company]]
+name = "AGILITA AG"
+type = "softgarden"
+url = "https://agilitaschweiz.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Payback (Loyalty Partner)"
+type = "html"
+url = "https://jobs.payback.group/de_DE/careers/SearchJobs/?jobRecordsPerPage=10"
+link_pattern = "/JobDetail/"
+page_param = "jobOffset"
+page_size = "10"
+check_every_minutes = "60"
+
+[[company]]
+name = "MAIT GmbH"
+type = "softgarden"
+url = "https://austria-mait.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Grimme"
+type = "html"
+url = "https://group.grimme.com/de/career/jobs"
+link_pattern = "/career/jobs/\\d+"
+title_end = "•"
+check_every_minutes = "60"
+
+[[company]]
+name = "Bergzeit GmbH"
+type = "softgarden"
+url = "https://bergzeit.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Spinner Werkzeugmaschinenfabrik"
+type = "html"
+url = "https://www.spinner.eu.com/karriere"
+link_pattern = "/karriere/[^/]+_\\d+$"
+title_end = " Konstruktion und Entwicklung$"
+check_every_minutes = "60"
+
+[[company]]
+name = "INLEAP Photonics"
+type = "html"
+url = "https://inleap-photonics.com/career/"
+link_pattern = "/job/[^/]+/$"
+check_every_minutes = "60"
+
+[[company]]
+name = "Commerz Direktservice GmbH"
+type = "softgarden"
+url = "https://commerzdirektservice.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Advanova"
+type = "html"
+url = "https://www.advanova.de/karriere/"
+link_pattern = "/karriere/[^/]+/$"
+check_every_minutes = "60"
+
+[[company]]
+name = "CONVIDIUS Business Solution GmbH"
+type = "softgarden"
+url = "https://convidius.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "DeepScenario"
+type = "html"
+url = "https://www.deepscenario.com/careers"
+link_pattern = "/careers/[^/]+$"
+title_end = " \\.jobs__"
+location = "Germany"
+check_every_minutes = "60"
+
+[[company]]
+name = "epcan GmbH"
+type = "softgarden"
+url = "https://epcan.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Kontext Security"
+type = "html"
+url = "https://kontext.security/careers"
+link_pattern = "/careers/(?!unsolicited)[^/]+$"
+check_every_minutes = "60"
+
+[[company]]
+name = "tabula"
+type = "html"
+url = "https://tabula.de/jobs"
+link_pattern = "/jobs/[^/]+$"
+title_end = "(Berlin|Remote) ·"
+check_every_minutes = "60"
+
+[[company]]
+name = "Steuerboard"
+type = "html"
+url = "https://steuerboard.com/careers"
+link_pattern = "/careers/[^/]+$"
+title_end = " Düsseldorf"
+check_every_minutes = "60"
+
+[[company]]
+name = "Funkwerk AG"
+type = "softgarden"
+url = "https://funkwerk1.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "sovity"
+type = "html"
+url = "https://www.sovity.de/about-us/career"
+link_pattern = "/jobs/[^/]+$"
+title_end = "(?<=\\([mfw]/[mfwd]/[mfwdx]\\))"
+check_every_minutes = "60"
+
+[[company]]
+name = "Heuft Systemtechnik GmbH"
+type = "softgarden"
+url = "https://heuft.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Yatta Solutions"
+type = "html"
+url = "https://yatta.de/careers"
+link_pattern = "/careers/[^/]+$"
+check_every_minutes = "60"
+
+[[company]]
+name = "enercast"
+type = "html"
+url = "https://www.enercast.de/careers/"
+link_pattern = "/careers/[^/]+/$"
+location = "Kassel"
+check_every_minutes = "60"
+
+[[company]]
+name = "Julie GmbH"
+type = "softgarden"
+url = "https://julie.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Visometry"
+type = "html"
+url = "https://visometry.com/about/jobs/"
+link_pattern = "visometry\\.com/(werkstudent|studentische|praktik|abschluss|softwareent|senior|junior)[^/]*/$"
+location = "Darmstadt"
+check_every_minutes = "60"
+
+[[company]]
+name = "Richard Köstner Gruppe"
+type = "softgarden"
+url = "https://karrierekoestner.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "makandra"
+type = "html"
+url = "https://makandra.de/de/karriere-5"
+link_pattern = "/de/(werkstudent|trainee-|praktik|ausbildung|[^/]*mwd)[^/]*-\\d+$"
+location = "Augsburg"
+check_every_minutes = "60"
+
+[[company]]
+name = "KOS GmbH & Co.KG"
+type = "softgarden"
+url = "https://krieger-digital.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "anabrid"
+type = "html"
+url = "https://anabrid.com/career"
+link_pattern = "/career/[^/]+$"
+location = "Germany"
+check_every_minutes = "60"
+
+[[company]]
+name = "Linamar GmbH"
+type = "softgarden"
+url = "https://linamar.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "cleverwatt"
+type = "html"
+url = "https://www.cleverwatt.energy/karriere"
+link_pattern = "/karriere/[^/]+$"
+location = "Germany"
+check_every_minutes = "60"
+
+[[company]]
+name = "Emil Löffelhardt GmbH & Co. KG"
+type = "softgarden"
+url = "https://loeffelhardt.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Claid"
+type = "html"
+url = "https://www.claid.legal/careers"
+link_pattern = "/karriere/[^/]+$"
+title_end = "(?<=\\(m/w/d\\))"
+check_every_minutes = "60"
+
+[[company]]
+name = "MB Automation GmbH & Co. KG"
+type = "softgarden"
+url = "https://muehlbauer.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "nvb Nordhorner Versorgungsbetriebe GmbH"
+type = "softgarden"
+url = "https://nvbjobs.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "AMBOSS"
+type = "html"
+url = "https://careers.amboss.com/jobs/"
+link_pattern = "/jobs/job-[0-9a-f-]{36}"
+check_every_minutes = "60"
+
+[[company]]
+name = "SIEVERS-SNC Computer & Software GmbH & Co. KG"
+type = "softgarden"
+url = "https://sievers-group.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Coredinate"
+type = "html"
+url = "https://coredinate.de/kontakt/karriere"
+link_pattern = "/kontakt/karriere/[^/]+$"
+title_end = " Remote /"
+location = "Germany"
+check_every_minutes = "60"
+
+[[company]]
+name = "SINGULUS TECHNOLOGIES AG Niederlassung Puchheim"
+type = "softgarden"
+url = "https://singulus.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Thüga SmartService GmbH"
+type = "softgarden"
+url = "https://smartservice.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "IVU Traffic Technologies"
+type = "html"
+url = "https://www.ivu.com/de/bewerben/stellenangebote/{search}"
+search = "studenten"
+link_pattern = "/bewerben/stellenangebote/(?!studenten$|absolventen$|berufserfahrene$|fuehrungskraefte$)[^/]+$"
+title_end = " IVU Traffic Technologies| IVU\\.solutions GmbH"
+location = "Germany"
+check_every_minutes = "60"
+careers_url = "https://www.ivu.com/de/bewerben"
+
+[[company]]
+name = "Stürmer Maschinen GmbH"
+type = "softgarden"
+url = "https://stuermer-gruppe.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Th. Geyer GmbH & Co. KG"
+type = "softgarden"
+url = "https://thgeyer.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "VRG GmbH"
+type = "softgarden"
+url = "https://vrgjobs.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Elpro GmbH"
+type = "softgarden"
+url = "https://ausbildung-elpro.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Borbet"
+type = "softgarden"
+url = "https://borbet.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "ESFORIN SE"
+type = "softgarden"
+url = "https://esforin.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Hoenle Adhesives GmbH"
+type = "softgarden"
+url = "https://hoenle.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "ICTS Germany"
+type = "softgarden"
+url = "https://icts-germany.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "CT Netze"
+type = "softgarden"
+url = "https://ct-netze.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Demando"
+type = "softgarden"
+url = "https://demando.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Distribution Nord"
+type = "softgarden"
+url = "https://distribution-nord.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "NOVIGADO GmbH"
+type = "softgarden"
+url = "https://novigado.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Universitätsklinikum des Saarlandes"
+type = "softgarden"
+url = "https://uksjobs.career.softgarden.de/"
+check_every_minutes = "60"
+
+[[company]]
+name = "BMS Consulting GmbH"
+type = "onlyfy"
+url = "https://bms-consulting.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Datatrain GmbH"
+type = "onlyfy"
+url = "https://datatrain.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Disy Informationssysteme"
+type = "onlyfy"
+url = "https://disy.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "AIXTRON SE"
+type = "softgarden"
+url = "https://aixtron.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "eXXcellent solutions"
+type = "softgarden"
+url = "https://exxcellent.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Manfred Scherf Holzfachhandel GmbH & Co. KG"
+type = "softgarden"
+url = "https://holzland.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "freenet Group"
+type = "onlyfy"
+url = "https://freenet-group.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "DR. KADE Pharmazeutische Fabrik GmbH"
+type = "softgarden"
+url = "https://kade.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "MELAG Medizintechnik GmbH & Co. KG"
+type = "softgarden"
+url = "https://melag.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "IAG Industrie Automatisierungs GmbH"
+type = "onlyfy"
+url = "https://iag.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Peter Schmidt Group GmbH"
+type = "softgarden"
+url = "https://peter-schmidt-group.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "PFALZKOM GmbH"
+type = "softgarden"
+url = "https://pfalzkom.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "b.telligent Gruppe"
+type = "softgarden"
+url = "https://btelligent.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Eucon GmbH"
+type = "softgarden"
+url = "https://eucon.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Iveco Magirus"
+type = "onlyfy"
+url = "https://iveco-magirus.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Unternehmensverbund WM Agrar"
+type = "softgarden"
+url = "https://wmagrar.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Neue ZWL Zahnradwerke Leipzig"
+type = "onlyfy"
+url = "https://nzwl.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Bonpago GmbH"
+type = "softgarden"
+url = "https://bonpago.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Telerob Gesellschaft für Fernhantierungstechnik mbH"
+type = "onlyfy"
+url = "https://telerob-gesellschaft-fuer-fernhantierungstechnik-mbh.onlyfy.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Löwenstein Medical Technology GmbH + Co. KG"
+type = "softgarden"
+url = "https://loewensteinmedical.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "NFQ Germany"
+type = "softgarden"
+url = "https://nfqjobs.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "ABRAMS"
+type = "onlyfy"
+url = "https://abrams.onlyfy.jobs"
+check_every_minutes = "60"

@@ -62,6 +62,12 @@ def _board_answers_without_jobs(company: Company) -> bool:
     return True   # the feed/site answered with a valid, empty result (errors raise before this)
 
 
+def no_start_page(company: Company) -> bool:
+    """Some softgarden boards (AIXTRON) have a job feed and job pages, but answer 404 at their start page:
+    the employer shows the jobs on its own site. A job link that opens is proof enough there."""
+    return company.type == "softgarden" and _host(str(company.options.get("url", ""))).endswith(".career.softgarden.de")
+
+
 def verify_company(company: Company, germany: Filters, open_link: bool = True,
                    require_germany: bool = True) -> Verified:
     v = Verified(company.name)
@@ -104,7 +110,7 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
             return v
         # The careers page people open from COMPANIES.md must work too.
         page = careers_link(company)
-        if page and page not in tried and page != v.link:
+        if page and page not in tried and page != v.link and not no_start_page(company):
             page_ok, page_note = check_link(page)
             if not page_ok:
                 v.problem = f"careers page does not open: {page_note} ({page})"
@@ -143,7 +149,7 @@ def quick_verify(company: Company, saved: list, problems: dict[str, str],
     page = careers_link(company)
     # A job link that opened on the careers page's own site (e.g. a Greenhouse board) shows the
     # board works: skip the second request, which matters on sites many companies share.
-    if page and page != v.link and not (v.link_note == "opens" and _host(page) == _host(v.link)):
+    if page and page != v.link and not (v.link_note == "opens" and (_host(page) == _host(v.link) or no_start_page(company))):
         page_ok, page_note = check_link(page)
         if not page_ok:
             v.problem = f"careers page does not open: {page_note} ({page})"

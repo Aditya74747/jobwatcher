@@ -1,6 +1,7 @@
 """The full-time search (fulltime.toml): one project, each site read once, two sets of filters and alerts."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -113,8 +114,17 @@ def test_searches(cfg):
     assert searches["Zalando"].options["search"] == ["Software", "Developer", "Entwickler", "Data", "Cloud", "SAP", "KI", "AI"]
     assert by_name["Henkel"].fulltime and "Henkel" not in searches     # its `search` holds page numbers
     assert searches["Mercedes-Benz"].options["codes"] == [] and by_name["Mercedes-Benz"].options["codes"] == ["19", "25"]
-    for name in ("CHECK24", "Brose", "University chair thesis topics (CS, data, AI)"):
+    for name in ("University chair thesis topics (CS, data, AI)", "Stellenticket (university job portals)"):
         assert by_name[name].fulltime is None and name not in searches
+    # Read from a student page in config.toml: the full-time search has its own address, the student one stays.
+    for name, student, fulltime in (("CHECK24", "career_levels=studentin", "?page={search}"),
+                                    ("Siemens Energy", "SearchJobsStudents", "/jobs/Jobs/"),
+                                    ("Brose", "jobs-studenten", "sitemap_de.xml")):
+        assert student in by_name[name].options["url"] and fulltime in searches[name].options["url"]
+        assert by_name[name].fulltime is None and student not in searches[name].options["url"]
+    assert "{search}" not in searches["Siemens Energy"].options["url"]
+    offsets = [json.loads(bytes.fromhex(s))["offset"] for s in searches["Fresenius"].options["search"]]
+    assert offsets == [0, 20, 40] and searches["Fresenius"].options["search"] != by_name["Fresenius"].options["search"]
     judged = sum(bool(c.fulltime) for c in cfg.companies)
     assert judged > 4000 and 50 < len(searches) < 250
     # Everything else about a search is the company's: only what is fetched for it changes.

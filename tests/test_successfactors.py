@@ -129,3 +129,17 @@ def test_a_place_that_stands_only_in_the_title_counts(monkeypatch):
     assert report.verify_company(company, filters, open_link=False).in_germany == 1
     jobs.pop()
     assert not report.verify_company(company, filters, open_link=False).ok
+
+
+def test_a_softgarden_board_without_a_start_page_is_not_refused(monkeypatch):
+    from jobwatcher import report
+    from jobwatcher.config import Company, Filters
+    from jobwatcher.models import Job
+    filters = Filters(locations=["germany"])
+    dead = "https://x.career.softgarden.de"
+    company = Company(name="X", type="softgarden", options={"url": dead}, filters=filters)
+    monkeypatch.setattr(report, "fetch_jobs", lambda c: [Job("1", "Werkstudent IT", "https://x.softgarden.io/job/1", "Germany")])
+    monkeypatch.setattr(report, "check_link", lambda url: (url != dead, "opens" if url != dead else "HTTP 404"))
+    assert report.verify_company(company, filters).ok
+    monkeypatch.setattr(report, "check_link", lambda url: (False, "HTTP 404"))
+    assert "job links do not open" in report.verify_company(company, filters).problem
