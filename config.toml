@@ -27623,3 +27623,225 @@ type = "personio"
 account = "sunhat"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "Forschungsverbund Berlin e.V."
+type = "softgarden"
+url = "https://forschungsverbund.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Fraunhofer-Institut für Integrierte Schaltungen IIS"
+type = "softgarden"
+url = "https://iisfraunhofer.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Holzland GmbH"
+type = "softgarden"
+url = "https://holzland.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Humanistischer Verband Berlin-Brandenburg"
+type = "softgarden"
+url = "https://hvd-bb.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "FERI AG"
+type = "softgarden"
+url = "https://feri.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "KARL MAYER"
+type = "softgarden"
+url = "https://karlmayer.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "GAG Immobilien AG"
+type = "softgarden"
+url = "https://gag-karriere.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Gerolsteiner Brunnen GmbH & Co. KG"
+type = "softgarden"
+url = "https://gerolsteiner.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Grey Rook GmbH"
+type = "softgarden"
+url = "https://greyrook.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Köstner"
+type = "softgarden"
+url = "https://koestner-servicezentrum.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Hypoport SE"
+type = "softgarden"
+url = "https://hypoport.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Interroll Holding GmbH"
+type = "softgarden"
+url = "https://interroll.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Labor Froreich"
+type = "softgarden"
+url = "https://labor-froreich.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Nord-Ostsee Automobile"
+type = "recruitee"
+account = "nordostseeautomobile"
+check_every_minutes = "60"
+
+[[company]]
+name = "Wawibox der caprimed GmbH"
+type = "personio"
+account = "caprimedgmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Playa Games"
+type = "rss"
+url = "https://playagames.teamtailor.com/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "Sandbox Interactive"
+type = "rss"
+url = "https://sandboxinteractive.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "acoris AG"
+type = "personio"
+account = "acoris"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "AHEAD Automotive GmbH"
+type = "personio"
+account = "ahead"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "codeblick GmbH"
+type = "personio"
+account = "codeblick"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "construktiv GmbH"
+type = "personio"
+account = "construktiv-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Thomas Sabo GmbH & Co. KG"
+type = "personio"
+account = "thomassabo"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Tonitrus GmbH"
+type = "personio"
+account = "tonitrus"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Tri.Merge GmbH"
+type = "personio"
+account = "tri-merge"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Turbine Kreuzberg GmbH"
+type = "personio"
+account = "turbine-kreuzberg"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "VINTEGO GmbH"
+type = "personio"
+account = "vintego"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Var Industries GmbH"
+type = "personio"
+account = "varindustries"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "WCA Walldorf Consulting GmbH"
+type = "personio"
+account = "timetoact-group"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Woodmark Group GmbH"
+type = "personio"
+account = "woodmark-consulting-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ambihome GmbH"
+type = "personio"
+account = "ambihome-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "amiconsult GmbH"
+type = "personio"
+account = "amiconsult"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "attempto GmbH & Co. KG"
+type = "personio"
+account = "attempto"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "azeti GmbH"
+type = "personio"
+account = "azeti"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "cronn GmbH"
+type = "personio"
+account = "cronn"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
