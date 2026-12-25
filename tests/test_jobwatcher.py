@@ -803,6 +803,17 @@ def test_html_job_cards_are_cut_to_their_title(monkeypatch):
     assert [(j.title, j.location) for j in jobs] == [("Werkstudent (m/w/d) Data Steuer", "Germany")]
 
 
+def test_html_title_from_the_part_of_the_card_with_that_class(monkeypatch):
+    page = ('<a href="/jobs/1"><div><p class="over">Entwicklung</p><p class="text-body1">AI <b>Transformation</b><br> '
+            'Specialist</p><div class="text-body1"><div>Praktikum</div> Damme</div><span>Direkteinstieg</span></div></a>'
+            '<a href="/jobs/2"><p>Werkstudent Data</p></a>')
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    jobs = sources.fetch_jobs(company("html", url="https://x.example/jobs", link_pattern=r"/jobs/\d+", title_class="text-body1"))
+    assert [j.title for j in jobs] == ["AI Transformation Specialist Praktikum Damme", "Werkstudent Data"]
+    jobs = sources.fetch_jobs(company("html", url="https://x.example/jobs", link_pattern=r"/jobs/\d+"))
+    assert jobs[0].title.startswith("EntwicklungAI Transformation")
+
+
 def test_phenom(monkeypatch):
     def page(jobs, total):
         import json as _j

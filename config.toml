@@ -25489,10 +25489,11 @@ check_every_minutes = "60"
 [[company]]
 name = "Gühring"
 type = "html"
-url = "https://jobs.guehring.de/Jobs/1?lang=ger"
+url = "https://jobs.guehring.de/Jobs/1?lang=ger&tc66856=p{search}"   # 10 a page
+search = ["1", "2", "3", "4", "5", "6"]
 link_pattern = "/Vacancies/\\d+/Description/"
 location = "Germany"
-check_every_minutes = "60"
+check_every_minutes = 60
 
 [[company]]
 name = "Envanio Germany GmbH"
@@ -25503,9 +25504,10 @@ check_every_minutes = "60"
 [[company]]
 name = "ASMPT SMT Solutions"
 type = "html"
-url = "https://talents.smt.asmpt.com/Jobs/All?lang=ger"
+url = "https://talents.smt.asmpt.com/Jobs/All?lang=ger&tc1152481=p{search}"   # 10 a page
+search = ["1", "2", "3", "4", "5"]
 link_pattern = "/Vacancies/\\d+/Description/"
-check_every_minutes = "60"
+check_every_minutes = 60
 
 [[company]]
 name = "BITO"
@@ -25516,9 +25518,9 @@ check_every_minutes = "60"
 [[company]]
 name = "TKMS"
 type = "html"
-url = "https://jobs.tkmsgroup.com/de"
+url = "https://jobs.tkmsgroup.com/de"   # the newest 20 of 328, newest first; its other pages come by script
 link_pattern = "/de/job/.+/\\d+$"
-check_every_minutes = "60"
+check_every_minutes = 30
 
 [[company]]
 name = "BJ Automotive"
@@ -25572,10 +25574,11 @@ check_every_minutes = "240"
 [[company]]
 name = "Grimme"
 type = "html"
-url = "https://group.grimme.com/de/career/jobs"
+url = "https://group.grimme.com/de/career/jobs?page={search}"   # 10 a page
+search = ["1", "2", "3", "4", "5", "6"]
 link_pattern = "/career/jobs/\\d+"
-title_end = "•"
-check_every_minutes = "60"
+title_class = "text-body1"
+check_every_minutes = 120
 
 [[company]]
 name = "Bergzeit GmbH"
@@ -25622,9 +25625,9 @@ name = "DeepScenario"
 type = "html"
 url = "https://www.deepscenario.com/careers"
 link_pattern = "/careers/[^/]+$"
-title_end = " \\.jobs__"
+title_class = "jobs__item__(name|status)"
 location = "Germany"
-check_every_minutes = "60"
+check_every_minutes = 60
 
 [[company]]
 name = "epcan GmbH"
@@ -25743,8 +25746,9 @@ name = "cleverwatt"
 type = "html"
 url = "https://www.cleverwatt.energy/karriere"
 link_pattern = "/karriere/[^/]+$"
+title_class = "cw-h3"
 location = "Germany"
-check_every_minutes = "60"
+check_every_minutes = 60
 
 [[company]]
 name = "Emil Löffelhardt GmbH & Co. KG"
@@ -26026,3 +26030,181 @@ name = "ABRAMS"
 type = "onlyfy"
 url = "https://abrams.onlyfy.jobs"
 check_every_minutes = "60"
+
+[[company]]
+name = "ab-data GmbH & Co.KG"
+type = "onlyfy"
+url = "https://abdata.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "ARRK Engineering"
+type = "onlyfy"
+url = "https://arrkeurope.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Betriebskrankenkasse firmus"
+type = "onlyfy"
+url = "https://betriebskrankenkasse-firmus.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Escape Consult GmbH & Co KG"
+type = "onlyfy"
+url = "https://escape-consult.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Gabriel-Chemie Gesellschaft m.b.H."
+type = "onlyfy"
+url = "https://gabriel-chemie.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "HandlingTech Automations-Systeme GmbH"
+type = "onlyfy"
+url = "https://handlingtech.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Hankook Tire Europe GmbH"
+type = "onlyfy"
+url = "https://hankooktire.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "HSD Händschke Software & Datentechnik GmbH"
+type = "onlyfy"
+url = "https://hsd-haendschke-software-gmbh.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Hüttenhölscher Maschinenbau GmbH & Co. KG"
+type = "onlyfy"
+url = "https://huettenhoelscher.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Junge Fahrzeugbau GmbH"
+type = "onlyfy"
+url = "https://junge-fahrzeugbau-gmbh.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Künz GmbH"
+type = "onlyfy"
+url = "https://kuenz-gmbh.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "MEYLE AG"
+type = "onlyfy"
+url = "https://meyle-ag.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Müller – Die lila Logistik Service GmbH"
+type = "onlyfy"
+url = "https://lila-logistik.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "ORAYLIS GmbH"
+type = "onlyfy"
+url = "https://oraylis-gmbh.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Plus.line AG"
+type = "onlyfy"
+url = "https://plusline.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Sit Steuerungstechnik GmbH"
+type = "onlyfy"
+url = "https://sit-de.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Datenwerk"
+type = "onlyfy"
+url = "https://datenwerk.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "TruBridge GmbH"
+type = "onlyfy"
+url = "https://trubridge.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Umaris GmbH & Co. KG"
+type = "onlyfy"
+url = "https://umaris-gmbh-co-kg.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Ventum Consulting"
+type = "onlyfy"
+url = "https://ventum-consulting.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Viridium Gruppe"
+type = "onlyfy"
+url = "https://viridium-gruppe.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "ZETA GmbH"
+type = "onlyfy"
+url = "https://zeta.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "itb GmbH"
+type = "onlyfy"
+url = "https://itb-gmbh.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Anexia"
+type = "onlyfy"
+url = "https://anexia.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Controlware"
+type = "onlyfy"
+url = "https://controlware.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "EUMETSAT"
+type = "onlyfy"
+url = "https://eumetsat.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Faigle"
+type = "onlyfy"
+url = "https://faigle.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "Bergfreunde"
+type = "onlyfy"
+url = "https://bergfreunde.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "TDK Electronics (Epcos)"
+type = "html"
+url = "https://www.tdk-electronics.tdk.com/en/2302162/careers/job-offers?dosearch=1&location=1438&page={search}"   # Germany, 12 a page
+search = ["0", "1", "2", "3"]
+link_pattern = "/(job-offers|stellenangebote)/detail/"
+title_class = "teaser-title"
+location = "Germany"
+check_every_minutes = 60

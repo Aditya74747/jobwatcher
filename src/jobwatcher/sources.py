@@ -1135,24 +1135,42 @@ DEFAULT_LINK_PATTERN = (
 
 
 class _LinkCollector(HTMLParser):
-    def __init__(self) -> None:
+    """The links of a page with their text. With `title_class`, only the text of the elements inside the link
+    whose class matches it: cards that glue department, title and place together ("ServiceTeamleiter")."""
+
+    def __init__(self, title_class: str = "") -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[tuple[str, str]] = []
         self._href: str | None = None
         self._text: list[str] = []
+        self._class = re.compile(title_class) if title_class else None
+        self._named: list[str] = []
+        self._inside: tuple[str, int] | None = None   # the tag being read, and how many of its kind are open
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "a":
             self._href = dict(attrs).get("href")
-            self._text = []
+            self._text, self._named, self._inside = [], [], None
+        elif self._class and self._href is not None:
+            if self._inside:
+                if tag == self._inside[0]:
+                    self._inside = (tag, self._inside[1] + 1)
+            elif self._class.search(dict(attrs).get("class") or ""):
+                self._inside = (tag, 1)
+                self._named.append(" ")
 
     def handle_data(self, data: str) -> None:
         if self._href is not None:
             self._text.append(data)
+            if self._inside:
+                self._named.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if self._inside and tag == self._inside[0]:
+            self._inside = (tag, self._inside[1] - 1) if self._inside[1] > 1 else None
         if tag == "a" and self._href is not None:
-            self.links.append((self._href, " ".join("".join(self._text).split())))
+            # A link without that class keeps its whole text: an untidy title is better than none.
+            self.links.append((self._href, " ".join("".join(self._named).split()) or " ".join("".join(self._text).split())))
             self._href = None
 
 
@@ -1160,9 +1178,9 @@ _LINK_LOCATION = re.compile(r"\s+(?:Location|Standort|Ort|Lieu)\s*:\s*(.+?)(?:\s
                             re.IGNORECASE)
 
 
-def html_links(page_url: str, html: str, pattern: str | None) -> list[Job]:
+def html_links(page_url: str, html: str, pattern: str | None, title_class: str = "") -> list[Job]:
     regex = re.compile(pattern or DEFAULT_LINK_PATTERN, re.IGNORECASE)
-    collector = _LinkCollector()
+    collector = _LinkCollector(title_class)
     if re.match(r"\s*(<\?xml[^>]*>\s*)?<urlset", html.lstrip("\ufeff")):   # a sitemap: addresses without text
         collector.links = [(html_lib.unescape(u.strip()), "") for u in re.findall(r"<loc>(.*?)</loc>", html, re.S)]
     else:
@@ -1212,14 +1230,15 @@ def html(c: Company) -> list[Job]:
         seen: set[str] = set()
         for page in range(int(c.options.get("max_pages") or 10) if param else 1):
             address = f"{url}{'&' if '?' in url else '?'}{param}={page * size}" if page else url
-            found = html_links(address, get_text(address), pattern)
+            found = html_links(address, get_text(address), pattern, str(c.options.get("title_class") or ""))
             jobs += [j for j in found if j.id not in seen]
             if len(found) < size or seen.issuperset(j.id for j in found):   # the last page, or the same again
                 break
             seen.update(j.id for j in found)
     # Some sites wrap a whole job card in its link: `title_end` cuts the title where the card's other
     # text starts (CHECK24: "<title> Teilen <unit> <city> Was Du mitbringst ..."). `location` names the
-    # place of every job, for sites whose jobs are all in one country.
+    # place of every job, for sites whose jobs are all in one country. `title_class` reads the title from the
+    # elements of the card with that class (Grimme).
     end = c.options.get("title_end")
     place = str(c.options.get("location") or "")
     if end or place:
