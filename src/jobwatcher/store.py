@@ -278,10 +278,10 @@ class Store:
 
     def refine(self, company: str, job: Job) -> None:
         """Replace a title and place taken from a link by the exact ones of the job's own page, so
-        reposts and other sites' copies of the job are recognised by them."""
+        reposts and other sites' copies of the job are recognised by them. A date the page doesn't name stays."""
         with self.db:
-            self.db.execute("UPDATE jobs SET title = ?, location = ? WHERE company = ? AND job_id = ?",
-                            (job.title, job.location, company, job.id))
+            self.db.execute("UPDATE jobs SET title = ?, location = ?, posted = CASE WHEN ? = '' THEN posted ELSE ? END "
+                            "WHERE company = ? AND job_id = ?", (job.title, job.location, job.posted, job.posted, company, job.id))
 
     def seen_elsewhere(self, company: str, job: Job) -> str | None:
         """Another watched company that already listed this very job (same id and title), if any.
@@ -473,14 +473,15 @@ class Store:
                                 [(company, i, search, employer, 1, now) for i, employer in passed.items()]
                                 + [(company, i, search, "", 0, now) for i in failed])
 
-    def pages_to_read(self, limit: int) -> list[tuple[str, str, Job]]:
+    def pages_to_read(self, limit: int, untitled: bool = False) -> list[tuple[str, str, Job]]:
         """(company, search, job) of open jobs whose title names no field and whose page nobody has read:
-        those of a company's first check, which are saved without being judged. Least tried first."""
+        those of a company's first check, which are saved without being judged. Least tried first.
+        `untitled`: instead those whose list gave no title at all (BITE)."""
         since = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(timespec="seconds")
         rows = self.db.execute("SELECT o.company, o.search, j.job_id, j.title, j.url, j.location, j.posted FROM open_jobs o "
                                "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id "
-                               "WHERE o.wanted < 0 AND o.closed = '' AND o.last_listed >= ? ORDER BY o.wanted DESC, o.last_listed DESC LIMIT ?",
-                               (since, limit))
+                               "WHERE o.wanted < 0 AND o.closed = '' AND o.last_listed >= ? AND (trim(j.title) = '') = ? ORDER BY o.wanted DESC, o.last_listed DESC LIMIT ?",
+                               (since, untitled, limit))
         return [(company, search, Job(i, title, url, place, posted)) for company, search, i, title, url, place, posted in rows]
 
     def facts_to_read(self, limit: int) -> list[tuple[str, Job]]:

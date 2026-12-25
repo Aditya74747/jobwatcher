@@ -29,7 +29,7 @@ _PLATFORM_HOSTS = {"www", "app", "api", "certificate", "matomo", "static", "stat
                    "support", "career", "scripts", "images", "tracking", "docs", "status", "media", "login"}
 
 _PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
-    ("oracle", "url", re.compile(r"(https://[a-z0-9.-]+\.oraclecloud\.com/hcmUI/CandidateExperience/"
+    ("oracle", "url", re.compile(r"(https://[a-z0-9.-]+\.oraclecloud(?:[1-9]\d?)?\.com/hcmUI/CandidateExperience/"
                                 r"[a-zA-Z-]+/sites/CX(?:_\d+)?)(?![\w-])")),
     ("greenhouse", "board", re.compile(r"greenhouse\.io/embed/job_board(?:/js)?\?(?:[^\"'\s<>]*&(?:amp;)?)?for=([A-Za-z0-9_-]+)")),
     ("greenhouse", "board", re.compile(r"boards-api\.greenhouse\.io/v1/boards/([A-Za-z0-9_-]+)")),
@@ -47,9 +47,15 @@ _PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
     ("dvinci", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.dvinci-(?:hr|easy)\.com)")),
     ("onlyfy", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.onlyfy\.jobs)")),
     ("rss", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.teamtailor\.com)")),
+    ("hibob", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.careers\.hibob\.com)")),
+    ("cornerstone", "url", re.compile(r"(https://[a-z0-9-]+\.csod\.com/ux/ats/careersite/\d+)\b")),
     ("deel", "url", re.compile(r"jobs\.deel\.com/(?:job-boards/)?([a-z0-9][a-z0-9-]*)")),
     ("workday", "url", re.compile(r"https?://[A-Za-z0-9-]+\.wd\d+\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?[A-Za-z0-9_-]+")),
 ]
+
+
+# A job page of BITE stands at the employer's own address; nothing else has this form.
+_BITE = re.compile(r"(https://[a-z0-9.-]+)/jobposting/[0-9a-f]{40}\b")
 
 
 def _scan(text: str) -> list[Detected]:
@@ -74,7 +80,7 @@ def _scan(text: str) -> list[Detected]:
                 if value in ("job-boards", "_next", "api"):
                     continue
                 value = f"https://jobs.deel.com/{value}"
-            elif kind in ("softgarden", "dvinci", "onlyfy", "rss"):   # the setting is the site's address
+            elif kind in ("softgarden", "dvinci", "onlyfy", "rss", "hibob"):   # the setting is the site's address
                 if value.split(".")[0] in _PLATFORM_HOSTS:
                     continue
                 value = f"https://{value}" + ("/jobs.rss" if kind == "rss" else "")
@@ -89,6 +95,8 @@ def from_url(url: str) -> Detected | None:
     query = parse_qs(urlparse(url).query)
     if "greenhouse.io" in url and "for" in query:
         return Detected("greenhouse", "board", query["for"][0])
+    if m := _BITE.match(url):
+        return Detected("bite", "url", m[1])
     hits = _scan(url)
     return hits[0] if hits else None
 
@@ -116,12 +124,14 @@ def _detect_platform_page(url: str, page: str) -> Detected | None:
     # Branded Oracle URLs can use a name instead of the site number required by the API.
     board = re.match(r"/hcmUI/CandidateExperience/[a-zA-Z-]+/sites/[\w-]+", parsed.path)
     site = re.search(r'data-sitenumber="(CX(?:_\d+)?)"', page)
-    if board and site and (parsed.hostname or "").endswith(".oraclecloud.com"):
+    if board and site and re.search(r"\.oraclecloud(?:[1-9]\d?)?\.com$", parsed.hostname or ""):
         return Detected("oracle", "url", origin + board.group() + "/jobs", (("site_number", site[1]),))
     if re.search(r"pcw-(?:font)?cdn\.softgarden\.de", page):   # a career site built with softgarden
         return Detected("softgarden", "url", origin)
     if "rmkcdn.successfactors.com" in page or re.search(r"\bj2w\.\w", page):   # SAP SuccessFactors
         return Detected("successfactors", "url", origin)
+    if m := _BITE.search(page):
+        return Detected("bite", "url", m[1])
     if "jibecdn.com" in page:   # an iCIMS Jibe career site; its job list is /<client>/jobs
         m = re.search(r'href="(?:https?://[^/"]+)?/([a-z0-9-]+)/jobs"', page)
         path = parsed.path.rstrip("/")

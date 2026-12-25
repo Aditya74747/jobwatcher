@@ -252,6 +252,8 @@ SHARED_LANES = {
     ".teamtailor.com": ("teamtailor", None),
     ".app.beesite.de": ("beesite", None),
     # Sites whose robots.txt asks for a longer gap (crawl-delay).
+    ".careers.hibob.com": ("hibob", None),
+    ".csod.com": ("cornerstone", 10.0),
     "new.diehl.com": ("new.diehl.com", 10.0),
     "jobs.bsh-group.de": ("jobs.bsh-group.de", 10.0),
     "jobs.booking.com": ("jobs.booking.com", 5.0),

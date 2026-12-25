@@ -66,7 +66,6 @@ These sites allow programs, but their job lists are built in the browser. They m
 | Deutsche Telekom IT Solutions Hungary | https://www.deutschetelekomitsolutions.hu/en/open-positions/ | Dynamic search. Look for Gyakornok (intern). The group feed may cover some results. |
 | Magyar Telekom | https://www.telekom.hu/karrier | The internship page loads positions separately. |
 | Würth | https://www.wuerth.de/web/de/awkg/karriere/stellenangebote/stellenangebote.php | |
-| OHB | https://www.ohb.de/karriere/studierende | The student information page did not expose a usable vacancy list. |
 | Jenoptik | https://www.jenoptik.com/career | References SuccessFactors. No verified vacancy feed yet. |
 | Eberspächer | https://www.eberspaecher.com/en/career | |
 | Cancom | https://www.cancom.com/karriere | |
@@ -116,7 +115,7 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | [fortiss München](https://www.fortiss.org/karriere/stellenangebote) | The Masterarbeit label is outside the job link. Reading only linked titles would miss the student status. |
 | [DFKI](https://jobs.dfki.de/ausschreibungen.html) | The page has a script-driven list and offers its own Job-Alarm. |
 | TU Dresden | Readable, but only a few student posts with generic titles |
-| Bonn, Saarland, Bochum (RUB), Göttingen, Paderborn, TU Hamburg, Würzburg, KIT | They list jobs by script or send students to Stellenwerk, which refuses automated visits |
+| Bonn, Saarland, Göttingen, Paderborn, Würzburg, KIT | They list jobs by script or send students to Stellenwerk, which refuses automated visits |
 | HWR Berlin, UdK Berlin, TH Brandenburg, HTWK Leipzig, EAH Jena, Dresden-concept | Their Stellenticket feeds kept answering 429 |
 | HU Berlin | Its feed isn't valid XML |
 | TUM legacy portal | The old portal required a login. The public [TUM Jobportal](https://jobs.tum.de/stellen) is now covered through its German RSS feed. |
@@ -132,7 +131,7 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | service.bund.de (BSI, BND and other federal employers) | https://www.service.bund.de | robots.txt disallows its job pages |
 | academics.de (ZEIT, science jobs) | https://www.academics.de | Commercial job board, left alone like StepStone |
 | University job pages using Stellenwerk (TU Darmstadt, Uni Hamburg, Duisburg-Essen) | https://www.stellenwerk.de | Stellenwerk answers 403 |
-| Other university job pages (TU Dresden, Freiburg, Heidelberg, Münster, Passau, Bayreuth, RPTU, Siegen…) | their own sites | No feed on their job pages; several load jobs by script |
+| Other university job pages (TU Dresden, Freiburg, Heidelberg, Bayreuth, Siegen…) | their own sites | No feed on their job pages; several load jobs by script |
 
 ## 6. Top employers and scale-ups from web lists, not watched yet (2026-12-17)
 
@@ -179,11 +178,8 @@ From the Trendence 2026 ranking of employers for computer science students, list
 | Framer | https://www.framer.com | No job board on a supported platform found from its homepage |
 | Razor Group | https://www.razor-group.com | No job board on a supported platform found from its homepage |
 | DFINITY | https://dfinity.org | No job board on a supported platform found from its homepage |
-| Volocopter | https://www.volocopter.com | HiBob careers site; its job API needs a login (401) |
-| Deliverect | https://www.deliverect.com | HiBob careers site; its job API needs a login (401) |
 | Nothing | https://nothing.tech | No job board on a supported platform found from its homepage |
 | Mews | https://www.mews.com | No job board on a supported platform found from its homepage |
-| Choco | https://choco.com | HiBob careers site; its job API needs a login (401) |
 | Einride | https://www.einride.tech | Jobylon job system (no reader yet) |
 | Sygnum | https://www.sygnum.com | No job board on a supported platform found from its homepage |
 | HMD | https://www.hmd.com | No job board on a supported platform found from its homepage |

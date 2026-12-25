@@ -187,6 +187,11 @@ def _with_description(job: Job, unread: set[str] | None = None) -> Job:
 # A new job that passes the filters gets its own page opened once for the exact title, place and
 # date; the filters then run again on those.
 PAGE_DETAIL_TYPES = {"workday", "successfactors"}   # and companies with `page_details = true` (BWI)
+# Sources whose list names no title at all (BITE: only numbers). Every new job's page is opened once, before any
+# filter; those of a company's first check a few a round, for the page of open jobs.
+UNTITLED_TYPES = {"bite"}
+TITLE_PAGES_PER_RUN = 40
+FIRST_CHECK_TITLES_PER_RUN = 15
 PAGEWATCH_MAX_NEW = 10   # more new text blocks on one watched page at once means the page was redesigned
 
 
@@ -202,6 +207,25 @@ def _with_page_details(job: Job, unread: set[str] | None = None) -> Job:
         return job
     return replace(job, title=found.get("title") or job.title, location=found.get("location") or job.location,
                    posted=found.get("posted") or job.posted)
+
+
+def read_titles(store: Store, company: Company, new: list[Job], pages_left: list[int]) -> tuple[list[Job], set[str]]:
+    """The new jobs of a list without titles, as their own pages name them, and the ids of those whose page
+    could not be read this time (they are tried again)."""
+    named: list[Job] = []
+    unread: set[str] = set()
+    for job in new:
+        if pages_left[0] <= 0:
+            unread.add(job.id)
+            continue
+        pages_left[0] -= 1
+        found = _with_page_details(job, unread)
+        if job.id in unread:
+            continue
+        if found.title.strip():
+            store.refine(company.name, found)
+        named.append(found)    # without a title (the job is gone): the filters drop it
+    return named, unread
 
 
 def _with_page_location(job: Job) -> Job:
@@ -220,7 +244,7 @@ def _with_page_location(job: Job) -> Job:
 # These sources show only the newest jobs (20 per word in a SuccessFactors feed, 300 on SmartRecruiters).
 # When a job closes, an older one moves up into view: never seen by us, but not new.
 CAPPED_TYPES = {"rss", "smartrecruiters", "eightfold", "onlyfy", "beesite", "embedded", "jibe", "oracle", "bsh", "deutschebahn",
-                "workday"}
+                "workday", "cornerstone"}
 OLD_JOB_DAYS = 21
 
 
@@ -286,21 +310,31 @@ def off_hours(job: Job) -> str:
 
 def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> bool:
     """True if a capped source itself dates this job weeks back. Unknown dates count as new."""
-    if company.type not in CAPPED_TYPES:
+    if company.type not in CAPPED_TYPES and company.type != "join":
         return False
+    # JOIN gives the day an ad was written. Some employers there switch years-old ads off and on again (27 of one
+    # company's in a week): as old as a repost that isn't alerted, but younger drafts may still be new.
+    days = REPOST_MAX_DAYS if company.type == "join" else OLD_JOB_DAYS
     posted = _date(job.posted)
-    return posted is not None and (now or datetime.now(timezone.utc)) - posted > timedelta(days=OLD_JOB_DAYS)
+    return posted is not None and (now or datetime.now(timezone.utc)) - posted > timedelta(days=days)
 
 
-def note_open(store: Store, company: Company, jobs: list[Job]) -> None:
+def note_open(store: Store, company: Company, jobs: list[Job], first_run: bool = False) -> None:
     """Remember which of a company's jobs are open and fit, for the page of open jobs (`jobwatcher open`)."""
     listed = {j.id for j in jobs}
-    if _rough_titles(company):   # the link's title and place are rough: take those of the job's page
+    untitled: list[Job] = []
+    if company.type in UNTITLED_TYPES:
+        saved = store.saved_places(company.name)
+        jobs = [replace(j, title=saved.get(j.id, ("",))[0], location=saved.get(j.id, ("", ""))[1]) for j in jobs]
+        # Later new ones are judged at once; those of the first check wait for read_first_check_pages.
+        untitled = [j for j in jobs if not j.title.strip()] if first_run else []
+        jobs = [j for j in jobs if j.title.strip()]
+    elif _rough_titles(company):   # the link's title and place are rough: take those of the job's page
         saved = store.saved_places(company.name)
         jobs = [replace(j, title=saved.get(j.id, (j.title,))[0], location=saved.get(j.id, ("", ""))[1] or j.location or j.title) for j in jobs]
     capped = company.type in CAPPED_TYPES or company.type in MANY_EMPLOYERS or bool(company.options.get("many_employers"))
     for fulltime, filters in company.judges():
-        fitting, unclear = [], []
+        fitting, unclear = [], list(untitled)
         for j in jobs:
             drop = filters.dropped_by(j)
             if not drop:
@@ -308,7 +342,7 @@ def note_open(store: Store, company: Company, jobs: list[Job]) -> None:
             elif drop == "field" and j.url and company.type != "workday" and filters.needs_description(j):
                 unclear.append(j)
         store.note_open(company.name, "fulltime" if fulltime else "student", listed, fitting, capped, unclear,
-                        exact=not _rough_titles(company))
+                        exact=not _rough_titles(company) and company.type not in UNTITLED_TYPES)
 
 
 def read_first_check_pages(store: Store, companies: list[Company], deadline: float | None) -> int:
@@ -318,23 +352,41 @@ def read_first_check_pages(store: Store, companies: list[Company], deadline: flo
     by_name = {c.name: c for c in companies}
     stop = time.monotonic() + FIRST_CHECK_PAGES_SECONDS
     asked = 0
-    for name, search, job in store.pages_to_read(FIRST_CHECK_PAGES_PER_RUN):
+    titled: dict[str, Job] = {}    # a page read for one search is not read again for the other
+    for name, search, job in store.pages_to_read(FIRST_CHECK_PAGES_PER_RUN) + store.pages_to_read(FIRST_CHECK_TITLES_PER_RUN, untitled=True):
         filters = next((f for full, f in by_name[name].judges() if full == (search == "fulltime")), None) if name in by_name else None
         if filters is None:
             continue
         if time.monotonic() > (stop if deadline is None else min(stop, deadline)):
             break
+        untitled = not job.title.strip()
+        if untitled and job.id in titled:
+            job = titled[job.id]
+        elif untitled:
+            if http.is_paused(job.url):
+                continue
+            asked += 1
+            unread = set()
+            job = _with_page_details(job, unread)
+            if unread:
+                store.page_unread(name, search, job.id, PAGE_TRIES)
+                continue
+            titled[job.id] = job
+            if job.title.strip():
+                store.refine(name, job)
         fits = filters.matches(job)      # the word lists may have changed since
         if not fits and filters.needs_description(job):
             if http.is_paused(job.url):
                 continue
             asked += 1
-            unread: set[str] = set()
+            unread = set()
             fits = filters.matches(_with_description(job, unread))
             if unread:
                 store.page_unread(name, search, job.id, PAGE_TRIES)
                 continue
         store.judged(name, search, {job.id: ""} if fits else {}, set() if fits else {job.id})
+        if fits and untitled:   # its list can't show that it has jobs for us, so it would soon count as quiet
+            store.mark_useful(name)
     return asked
 
 
@@ -406,7 +458,7 @@ def check_cost(company: Company) -> int:
     if t == "smartrecruiters":
         return 2
     if t == "join":
-        return 3
+        return 1 if o.get("company_id") else 2
     terms = max(1, len([x for x in _search_terms(company) if x]))
     if t == "eightfold":
         return terms * 2
@@ -414,6 +466,8 @@ def check_cost(company: Company) -> int:
         return 1   # its sitemap; a new matching job's page is opened separately
     if t == "phenom":
         return terms
+    if t == "cornerstone":
+        return 4
     if t == "arbeitsagentur":
         return (terms + len(o.get("offer_types") or [])) * 2
     feeds = 1 + len([u for u in (o.get("more_urls") or []) if u])
@@ -488,6 +542,8 @@ def list_gaps(store: Store, company: Company, jobs: list[Job], new: list[Job], f
     """Why this list may not hold all the jobs the site has, or not be read rightly; empty for a good one."""
     gaps = list(getattr(jobs, "gaps", ()))
     untitled, nowhere = sum(not j.title.strip() for j in jobs), sum(not j.location.strip() for j in jobs)
+    if company.type in UNTITLED_TYPES:
+        return gaps
     if len(jobs) >= MANY_JOBS and untitled * 2 > len(jobs):
         gaps.append(f"{untitled} of {len(jobs)} jobs have no title")
     if len(jobs) >= MANY_JOBS and nowhere * 2 > len(jobs) and not _rough_titles(company) and company.type != "pagewatch":
@@ -597,6 +653,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                    companies: list[Company], groups: dict[str, str], last_seen: dict[str, float],
                    deadline: float | None, result: CheckResult, mlog: market.MarketLog) -> CheckResult:
     pages_left = [DESCRIPTION_PAGES_PER_RUN]
+    title_pages_left = [TITLE_PAGES_PER_RUN]
     market_pages = [market.PAGES_PER_RUN]
 
     def note(company: Company, job: Job, status: str, describe: bool = False) -> None:
@@ -812,7 +869,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 store.note_listed(company.name, jobs, reset=first_run)   # job boards list only the last days' jobs
 
             if company.type != "pagewatch":
-                note_open(store, company, jobs)
+                note_open(store, company, jobs, first_run)
 
             if first_run:
                 store.mark_baselined(company.name, fingerprint)
@@ -839,6 +896,12 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 if changed:
                     result.went[(company.name, False)] = Counter({"page changed": len(changed)})
             unread, passed = set(), set()
+            if company.type in UNTITLED_TYPES and new:
+                new, unread = read_titles(store, company, new, title_pages_left)
+                if unread:
+                    result.went[(company.name, not company.student)] = Counter({"page not read yet": len(unread)})
+                if any(company.wants(j) for j in new):
+                    store.mark_useful(company.name)
             for fulltime, filters in company.judges():
                 missing, ok = judge(company, [replace(j, fulltime=True) for j in new] if fulltime else new, filters, fulltime)
                 unread |= missing
@@ -853,7 +916,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
     late = time.monotonic() + LATE_PAGES_SECONDS
     http.set_round_deadline(None if deadline is None else late + 15)
     read = read_first_check_pages(store, everyone, late)
-    result.late_pages = (read, read_missing_facts(store, everyone, late, FACT_PAGES_PER_RUN - read))
+    result.late_pages = (read, read_missing_facts(store, everyone, late, max(5, FACT_PAGES_PER_RUN - read)))
     watched = {c.name for c in cfg.companies}
     result.shrunken = [row for row in store.shrunken() if base_name(row[0]) in watched]
     return result

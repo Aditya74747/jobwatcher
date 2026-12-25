@@ -28,7 +28,7 @@ FULLTIME_SUFFIX = " [full-time]"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
-                "successfactors", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch")
+                "successfactors", "bite", "hibob", "cornerstone", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).
@@ -394,7 +394,7 @@ class Company:
         """Short id of what is fetched for this company. When it changes (other board, search words,
         countries), the next check records the jobs it now sees without alerting, like a first check."""
         what = {"type": self.type,
-                "options": {k: v for k, v in self.options.items() if k not in ("check_every_minutes", "careers_url", "keep")}}
+                "options": {k: v for k, v in self.options.items() if k not in ("check_every_minutes", "careers_url", "keep", "company_id")}}
         if self.type == "workday":  # read from its sitemap since 2026-12-16: the first such check saves silently
             what["reader"] = "sitemap"
         return hashlib.sha256(json.dumps(what, sort_keys=True, default=str).encode()).hexdigest()[:16]
@@ -601,6 +601,7 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
 # Employers' own addresses on SAP's servers (jobs2web.com): one lane for all, or a round where every site
 # is due knocks on the same few servers dozens of times at once (2026-12-24: 46 sites got no connection).
 SUCCESSFACTORS_GAP = 4.0
+BITE_GAP = 2.0
 
 
 def share_successfactors_lane(companies: list[Company]) -> None:
@@ -609,6 +610,8 @@ def share_successfactors_lane(companies: list[Company]) -> None:
         host = urlsplit(url).netloc
         if host and (c.type == "successfactors" or "/services/rss/" in url or host == "jobs.esa.int"):
             http.share_lane(host, "successfactors", SUCCESSFACTORS_GAP)
+        elif host and c.type == "bite":   # employers' own addresses, all on BITE's servers
+            http.share_lane(host, "bite", BITE_GAP)
 
 
 def load(path: Path) -> Config:

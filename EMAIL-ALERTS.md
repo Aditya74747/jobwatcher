@@ -44,7 +44,6 @@ Masterarbeit / thesis) in tech, data and AI, so the alerts stay few and useful.
 | service.bund.de (BSI, BND and other federal employers) | robots.txt forbids its job pages | https://www.service.bund.de/stellenangebote (search, then save as email alert) |
 | Interamt (public sector) | No feed | https://www.interamt.de (Suchprofil with email) |
 | Stellenwerk (university student job boards) | Refuses automated visits | https://www.stellenwerk.de (Jobmail) |
-| HiBob career sites (Volocopter, Deliverect, Choco) | Job API needs a login | Each company's careers page |
 
 Job boards such as LinkedIn, StepStone, XING and academics.de forbid automated reading, but their own
 email job alerts are fine to use and forward the same way.

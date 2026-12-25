@@ -31,7 +31,7 @@ max_parallel = 24
 # stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
 # Workday refuses GitHub's shared servers ("too many requests") almost every time, so it is
 # only tried every 4 hours: one request per attempt, and alerts still come if it gets through.
-check_every_minutes = { workday = 120, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30, successfactors = 30 }
+check_every_minutes = { workday = 120, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30, successfactors = 30, bite = 120, hibob = 60, cornerstone = 120 }
 
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the
@@ -30182,3 +30182,1538 @@ type = "personio"
 account = "erhardt-itservices"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "A+W Software GmbH"
+type = "bite"
+url = "https://jobs.a-w.com"
+
+[[company]]
+name = "Adelphi"
+type = "bite"
+url = "https://careers.adelphi.de"
+
+[[company]]
+name = "alfatraining Bildungszentrum GmbH"
+type = "bite"
+url = "https://jobs.alfatraining.de"
+
+[[company]]
+name = "Allcop Farbbild-service Gmbh & Co. Kg"
+type = "bite"
+url = "https://karriere.allcop.com"
+
+[[company]]
+name = "Arntz Optibelt Gruppe"
+type = "bite"
+url = "https://karriere.optibelt.com"
+
+[[company]]
+name = "ARZ Haan AG"
+type = "bite"
+url = "https://karriere.arz.de"
+
+[[company]]
+name = "ASC Technologies AG"
+type = "bite"
+url = "https://jobs.asc.de"
+
+[[company]]
+name = "Bauhaus-Universität Weimar"
+type = "bite"
+url = "https://karriere.uni-weimar.de"
+
+[[company]]
+name = "Berufsgenossenschaft Energie Textil Elektro Medienerzeugnisse"
+type = "bite"
+url = "https://jobs.bgetem.de"
+
+[[company]]
+name = "Berufsgenossenschaft Handel und Warenlogistik"
+type = "bite"
+url = "https://karriereportal.bghw.de"
+
+[[company]]
+name = "Berufsgenossenschaft Verkehrswirtschaft Post-Logistik Telekommunikation"
+type = "bite"
+url = "https://bewerbung.bg-verkehr.de"
+
+[[company]]
+name = "besecke GmbH & Co. KG"
+type = "bite"
+url = "https://karriere.besecke.de"
+
+[[company]]
+name = "BLOCK Transformatoren-Elektronik GmbH"
+type = "bite"
+url = "https://jobs.block.eu"
+
+[[company]]
+name = "Brandenburgische Technische Universität Cottbus-Senftenberg"
+type = "bite"
+url = "https://stellenangebote.b-tu.de"
+
+[[company]]
+name = "Brodos AG"
+type = "bite"
+url = "https://jobs.brodos.com"
+
+[[company]]
+name = "BWmedien GmbH"
+type = "bite"
+url = "https://karriere.bwmedien.biz"
+
+[[company]]
+name = "Börsenmedien AG"
+type = "bite"
+url = "https://karriere.boersenmedien.com"
+
+[[company]]
+name = "Christian-Albrechts-Universität zu Kiel"
+type = "bite"
+url = "https://jobs.uni-kiel.de"
+
+[[company]]
+name = "CTA GmbH"
+type = "bite"
+url = "https://karriere.cta-gmbh.de"
+
+[[company]]
+name = "Cteam Consulting & Anlagenbau GmbH"
+type = "bite"
+url = "https://karriere.cteam.de"
+
+[[company]]
+name = "Deutsches Zentrum für Hochschul- und Wissenschaftsforschung GmbH"
+type = "bite"
+url = "https://karriere.dzhw.eu"
+
+[[company]]
+name = "DIgSILENT GmbH"
+type = "bite"
+url = "https://jobs.digsilent.de"
+
+[[company]]
+name = "ebp-consulting GmbH"
+type = "bite"
+url = "https://karriere.ebp-consulting.com"
+
+[[company]]
+name = "Ehrhardt + Partner Group (EPG)"
+type = "bite"
+url = "https://jobs-ads.epg.com"
+
+[[company]]
+name = "Emons"
+type = "bite"
+url = "https://jobs.emons-karriere.de"
+
+[[company]]
+name = "Energieversorgung Leverkusen GmbH & Co. KG"
+type = "bite"
+url = "https://karriere.evl-gmbh.de"
+
+[[company]]
+name = "ESE Engineering und Software-Entwicklung GmbH"
+type = "bite"
+url = "https://jobs.ese.de"
+
+[[company]]
+name = "Europa-Universität Flensburg"
+type = "bite"
+url = "https://jobs.uni-flensburg.de"
+
+[[company]]
+name = "Fachhochschule Dortmund"
+type = "bite"
+url = "https://stellen.fh-dortmund.de"
+
+[[company]]
+name = "Felix Schoeller GmbH & Co. KG Osnabrück"
+type = "bite"
+url = "https://jobs.felix-schoeller.com"
+
+[[company]]
+name = "FH Aachen"
+type = "bite"
+url = "https://stellen.fh-aachen.de"
+
+[[company]]
+name = "Filmakademie Baden-Württemberg GmbH"
+type = "bite"
+url = "https://jobs.animationsinstitut.de"
+
+[[company]]
+name = "Filmuniversität Babelsberg KONRAD WOLF"
+type = "bite"
+url = "https://karriere.filmuniversitaet.de"
+
+[[company]]
+name = "Friedrich-Schiller-Universität Jena"
+type = "bite"
+url = "https://jobs.uni-jena.de"
+
+[[company]]
+name = "Friedrich-Schiller-Universität Jena - Graduierten-Akademie"
+type = "bite"
+url = "https://apply2.uni-jena.de"
+
+[[company]]
+name = "Germany Trade and Invest - Gesellschaft für Außenwirtschaft und Standortmarketing mbH"
+type = "bite"
+url = "https://karriere.gtai.de"
+
+[[company]]
+name = "GKM Gesellschaft für Therapieforschung mbH"
+type = "bite"
+url = "https://karriere.gkm-therapieforschung.de"
+
+[[company]]
+name = "Volocopter"
+type = "hibob"
+url = "https://volocopter.careers.hibob.com"
+
+[[company]]
+name = "Gottfried Wilhelm Leibniz Bibliothek"
+type = "bite"
+url = "https://jobs.gwlb.de"
+
+[[company]]
+name = "Choco"
+type = "hibob"
+url = "https://choco.careers.hibob.com"
+
+[[company]]
+name = "GuS glass + safety GmbH & Co. KG"
+type = "bite"
+url = "https://career.gus-germany.com"
+
+[[company]]
+name = "Deliverect"
+type = "hibob"
+url = "https://deliverect.careers.hibob.com"
+
+[[company]]
+name = "H. Hugendubel GmbH & Co. KG"
+type = "bite"
+url = "https://karriere.hugendubel.de"
+
+[[company]]
+name = "Productsup"
+type = "hibob"
+url = "https://productsup.careers.hibob.com"
+
+[[company]]
+name = "Hamburg Media School"
+type = "bite"
+url = "https://jobs.hamburgmediaschool.com"
+
+[[company]]
+name = "Hanse- und Universitätsstadt Rostock"
+type = "bite"
+url = "https://karriere.rostock.de"
+
+[[company]]
+name = "HEGGEMANN AG"
+type = "bite"
+url = "https://jobs.heggemann.com"
+
+[[company]]
+name = "Helaba Invest Kapitalanlagegesellschaft mbH"
+type = "bite"
+url = "https://karriere.helaba-invest.de"
+
+[[company]]
+name = "Hermann Bantleon GmbH"
+type = "bite"
+url = "https://jobs.bantleon.de"
+
+[[company]]
+name = "hochschule 21 gemeinnützige GmbH"
+type = "bite"
+url = "https://stellenportal.hs21.de"
+
+[[company]]
+name = "Hochschule Aalen"
+type = "bite"
+url = "https://stellen.hs-aalen.de"
+
+[[company]]
+name = "Hochschule Bremen City University of Applied Sciences"
+type = "bite"
+url = "https://career.hs-bremen.de"
+
+[[company]]
+name = "Hochschule Bremerhaven"
+type = "bite"
+url = "https://stellen.hs-bremerhaven.de"
+
+[[company]]
+name = "Hochschule Darmstadt"
+type = "bite"
+url = "https://karriere.h-da.de"
+
+[[company]]
+name = "Hochschule Flensburg"
+type = "bite"
+url = "https://jobs.hs-flensburg.de"
+
+[[company]]
+name = "Hochschule für angewandte Wissenschaften Coburg"
+type = "bite"
+url = "https://stellenangebote.hs-coburg.de"
+
+[[company]]
+name = "Hochschule für angewandte Wissenschaften Hof"
+type = "bite"
+url = "https://karriere.hof-university.de"
+
+[[company]]
+name = "Hochschule für Gestaltung Offenbach am Main"
+type = "bite"
+url = "https://bewerbung.hfg-offenbach.de"
+
+[[company]]
+name = "OHB"
+type = "cornerstone"
+url = "https://career-ohb.csod.com/ux/ats/careersite/4"
+
+[[company]]
+name = "Hochschule für Grafik und Buchkunst Leipzig"
+type = "bite"
+url = "https://stellen.hgb-leipzig.de"
+
+[[company]]
+name = "Hochschule für Technik Stuttgart"
+type = "bite"
+url = "https://stellen.hft-stuttgart.de"
+
+[[company]]
+name = "Hochschule für Technik, Wirtschaft und Kultur (HTWK) Leipzig"
+type = "bite"
+url = "https://jobs.htwk-leipzig.de"
+
+[[company]]
+name = "Hochschule für Wirtschaft und Recht Berlin"
+type = "bite"
+url = "https://karriere.hwr-berlin.de"
+
+[[company]]
+name = "Hochschule Kaiserslautern"
+type = "bite"
+url = "https://stellen.hs-kl.de"
+
+[[company]]
+name = "Hochschule Karlsruhe"
+type = "bite"
+url = "https://stellenangebote.extern-hs-karlsruhe.de"
+
+[[company]]
+name = "Hochschule Kempten"
+type = "bite"
+url = "https://stellen.hs-kempten.de"
+
+[[company]]
+name = "Hochschule Magdeburg-Stendal"
+type = "bite"
+url = "https://karriere.h2.de"
+
+[[company]]
+name = "Hochschule Neu-Ulm"
+type = "bite"
+url = "https://karriere.hnu.de"
+
+[[company]]
+name = "Hochschule Neubrandenburg"
+type = "bite"
+url = "https://karriere.hs-nb.de"
+
+[[company]]
+name = "Hochschule Pforzheim"
+type = "bite"
+url = "https://stellen.hs-pforzheim.de"
+
+[[company]]
+name = "Linde"
+type = "cornerstone"
+url = "https://linde.csod.com/ux/ats/careersite/20"
+
+[[company]]
+name = "Hochschule Ravensburg-Weingarten"
+type = "bite"
+url = "https://stellen.rwu.de"
+
+[[company]]
+name = "Hochschule Reutlingen"
+type = "bite"
+url = "https://stellen.reutlingen-university.de"
+
+[[company]]
+name = "Hochschule Rhein-Waal"
+type = "bite"
+url = "https://karriere.hochschule-rhein-waal.de"
+
+[[company]]
+name = "Hochschule Ruhr West"
+type = "bite"
+url = "https://stellenangebote.hs-ruhrwest.de"
+
+[[company]]
+name = "Hochschule Trier University of Applied Sciences"
+type = "bite"
+url = "https://jobs.hochschule-trier.de"
+
+[[company]]
+name = "Hochschule Worms"
+type = "bite"
+url = "https://karriere.hs-worms.de"
+
+[[company]]
+name = "Hoya Lens Deutschland GmbH"
+type = "bite"
+url = "https://jobs.hoya.de"
+
+[[company]]
+name = "netgo group"
+type = "cornerstone"
+url = "https://netgo.csod.com/ux/ats/careersite/1"
+
+[[company]]
+name = "IKK - Die Innovationskasse"
+type = "bite"
+url = "https://jobs.die-ik.de"
+
+[[company]]
+name = "kleinanzeigen.de"
+type = "hibob"
+url = "https://kleinanzeigendegmbh.careers.hibob.com"
+
+[[company]]
+name = "mobile.de"
+type = "hibob"
+url = "https://mobilede.careers.hibob.com"
+
+[[company]]
+name = "Ververica"
+type = "hibob"
+url = "https://ververicagmbh.careers.hibob.com"
+
+[[company]]
+name = "IMMS Institut für Mikroelektronik- und Mechatronik-Systeme gemeinnützige GmbH (IMMS GmbH)"
+type = "bite"
+url = "https://jobs.imms.de"
+
+[[company]]
+name = "Industrie- und Handelskammer Regensburg für Oberpfalz/Kelheim"
+type = "bite"
+url = "https://karriere.regensburg.ihk.de"
+
+[[company]]
+name = "Murtfeldt"
+type = "hibob"
+url = "https://murtfeldtgmbhcokg.careers.hibob.com"
+
+[[company]]
+name = "Informaticon AG"
+type = "bite"
+url = "https://jobs.informaticon.com"
+
+[[company]]
+name = "infoteam Software AG"
+type = "bite"
+url = "https://job.infoteam.de"
+
+[[company]]
+name = "inpotron Schaltnetzteile GmbH"
+type = "bite"
+url = "https://karriere.inpotron.com"
+
+[[company]]
+name = "IGEL Technology"
+type = "hibob"
+url = "https://igeltechnology.careers.hibob.com"
+
+[[company]]
+name = "INSYS TEST SOLUTIONS GmbH"
+type = "bite"
+url = "https://jobs.insys-tec.de"
+
+[[company]]
+name = "Simon-Kucher"
+type = "cornerstone"
+url = "https://simon-kucher.csod.com/ux/ats/careersite/6"
+
+[[company]]
+name = "IPG Photonics GmbH & Co. KG"
+type = "bite"
+url = "https://jobs.ipgphotonics.com"
+
+[[company]]
+name = "Concat"
+type = "hibob"
+url = "https://concat.careers.hibob.com"
+
+[[company]]
+name = "SUNZINET"
+type = "hibob"
+url = "https://sunzinet.careers.hibob.com"
+
+[[company]]
+name = "IST METZ GmbH & Co. KG"
+type = "bite"
+url = "https://karriere.ist-uv.com"
+
+[[company]]
+name = "IT Baden-Württemberg (BITBW)"
+type = "bite"
+url = "https://jobs.bitbw.de"
+
+[[company]]
+name = "WOLFFKRAN"
+type = "hibob"
+url = "https://wolffkran.careers.hibob.com"
+
+[[company]]
+name = "ITEBO"
+type = "bite"
+url = "https://karriere.itebo.de"
+
+[[company]]
+name = "ITK Rheinland"
+type = "bite"
+url = "https://jobs.itk-rheinland.de"
+
+[[company]]
+name = "Synpulse"
+type = "hibob"
+url = "https://synpulse.careers.hibob.com"
+
+[[company]]
+name = "Jade Hochschule WOE"
+type = "bite"
+url = "https://karriere.jade-hs.de"
+
+[[company]]
+name = "Quivo"
+type = "hibob"
+url = "https://quivo.careers.hibob.com"
+
+[[company]]
+name = "Julius Kühn-Institut (JKI) Bundesforschungsinstitut für Kulturpflanzen"
+type = "bite"
+url = "https://karriere.julius-kuehn.de"
+
+[[company]]
+name = "Deutsche Beteiligungs AG"
+type = "hibob"
+url = "https://dbag.careers.hibob.com"
+
+[[company]]
+name = "Gen Re"
+type = "cornerstone"
+url = "https://genre.csod.com/ux/ats/careersite/1"
+
+[[company]]
+name = "JW Froehlich Maschinenfabrik GmbH"
+type = "bite"
+url = "https://karriere.jwf.com"
+
+[[company]]
+name = "KAAW Kommunale ADV-Anwendergemeinschaft West"
+type = "bite"
+url = "https://karriere.kaaw.de"
+
+[[company]]
+name = "arbio"
+type = "hibob"
+url = "https://arbio.careers.hibob.com"
+
+[[company]]
+name = "Karl Dungs GmbH & Co. KG"
+type = "bite"
+url = "https://jobs.dungs.com"
+
+[[company]]
+name = "Katholische Hochschule Freiburg gGmbH"
+type = "bite"
+url = "https://stellenangebote.kh-freiburg.de"
+
+[[company]]
+name = "Infinigate"
+type = "hibob"
+url = "https://infinigate.careers.hibob.com"
+
+[[company]]
+name = "Katholische Hochschule Nordrhein-Westfalen"
+type = "bite"
+url = "https://karriere.katho-nrw.de"
+
+[[company]]
+name = "Kiteworks"
+type = "hibob"
+url = "https://kiteworks.careers.hibob.com"
+
+[[company]]
+name = "Katholische Universität Eichstätt-Ingolstadt"
+type = "bite"
+url = "https://stellen.ku.de"
+
+[[company]]
+name = "kdvz Rhein-Erft-Rur"
+type = "bite"
+url = "https://karriere.kdvz.nrw"
+
+[[company]]
+name = "INNOCEAN"
+type = "hibob"
+url = "https://innocean.careers.hibob.com"
+
+[[company]]
+name = "DFL Deutsche Fußball Liga"
+type = "hibob"
+url = "https://dfl-group.careers.hibob.com"
+
+[[company]]
+name = "Kommunale Informationsdienste Magdeburg GmbH"
+type = "bite"
+url = "https://jobs.kid-magdeburg.de"
+
+[[company]]
+name = "Kommunale Unfallversicherung Bayern (KUVB)"
+type = "bite"
+url = "https://karriere.kuvb.de"
+
+[[company]]
+name = "Swapfiets"
+type = "hibob"
+url = "https://swapfiets.careers.hibob.com"
+
+[[company]]
+name = "deugro group"
+type = "cornerstone"
+url = "https://deugro-group.csod.com/ux/ats/careersite/1"
+
+[[company]]
+name = "Kommunales Rechenzentrum Niederrhein (KRZN)"
+type = "bite"
+url = "https://karriere.krzn.de"
+
+[[company]]
+name = "Kutzschbach Electronic GmbH & Co. KG"
+type = "bite"
+url = "https://karriere.kutzschbach.de"
+
+[[company]]
+name = "Kässbohrer Geländefahrzeug AG"
+type = "bite"
+url = "https://karriere.kaessbohrerag.com"
+
+[[company]]
+name = "Kölner Studierendenwerk Anstalt des öffentlichen Rechts"
+type = "bite"
+url = "https://jobs.kstw.de"
+
+[[company]]
+name = "Landeshauptstadt Saarbrücken"
+type = "bite"
+url = "https://stellenangebote.saarbruecken.de"
+
+[[company]]
+name = "Leibniz-Institut für Europäische Geschichte"
+type = "bite"
+url = "https://bewerbung.ieg-mainz.de"
+
+[[company]]
+name = "Leibniz-Institut für Plasmaforschung und Technologie e.V. (INP)"
+type = "bite"
+url = "https://jobs.inp-greifswald.de"
+
+[[company]]
+name = "Leibniz-Institut für Wirtschaftsforschung Halle (IWH)"
+type = "bite"
+url = "https://jobs.iwh-halle.de"
+
+[[company]]
+name = "Leibniz-Zentrum für Agrarlandschaftsforschung (ZALF) e. V."
+type = "bite"
+url = "https://jobs.zalf.de"
+
+[[company]]
+name = "MAFU Automation GmbH"
+type = "bite"
+url = "https://jobs.mafu.de"
+
+[[company]]
+name = "Maschinenfabrik ALFING Kessler GmbH"
+type = "bite"
+url = "https://karriere.mafa-alfing.de"
+
+[[company]]
+name = "Max Planck Institute for Intelligent Systems"
+type = "bite"
+url = "https://jobs.is.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut f.Marine Mikrobiologie Bremen"
+type = "bite"
+url = "https://career.mpi-bremen.de"
+
+[[company]]
+name = "Max-Planck-Institut für die Physik des Lichts"
+type = "bite"
+url = "https://jobs.mpl.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Dynamik komplexer technischer Systeme"
+type = "bite"
+url = "https://jobs.mpi-magdeburg.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Festkörperforschung"
+type = "bite"
+url = "https://jobs.fkf.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Gesellschaftsforschung"
+type = "bite"
+url = "https://career.mpifg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Immunbiologie und Epigenetik"
+type = "bite"
+url = "https://jobs.ie-freiburg.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Infektionsbiologie"
+type = "bite"
+url = "https://jobs.mpiib-berlin.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Kolloid- und Grenzflächenforschung"
+type = "bite"
+url = "https://jobs.mpikg.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für molekulare Genetik"
+type = "bite"
+url = "https://jobs.molgen.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Politik- und Sozialwissenschaft"
+type = "bite"
+url = "https://karriere.mmg.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Psychiatrie"
+type = "bite"
+url = "https://jobs.psych.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Rechtsgeschichte und Rechtstheorie"
+type = "bite"
+url = "https://jobs.lhlt.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Sonnensystemforschung"
+type = "bite"
+url = "https://karriere.mps.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für terrestrische Mikrobiologie"
+type = "bite"
+url = "https://career.mpi-marburg.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Verhaltensökonomik"
+type = "bite"
+url = "https://career.coll.mpg.de"
+
+[[company]]
+name = "MESSE ESSEN GmbH"
+type = "bite"
+url = "https://karriere.messe-essen.de"
+
+[[company]]
+name = "MEWA Textil-Service SE & Co. Deutschland OHG"
+type = "bite"
+url = "https://career.mewa.jobs"
+
+[[company]]
+name = "MTS Medical AG"
+type = "bite"
+url = "https://career.mts-medical.com"
+
+[[company]]
+name = "Museum für Naturkunde Berlin"
+type = "bite"
+url = "https://jobs.museumfuernaturkunde.berlin"
+
+[[company]]
+name = "NATUS GmbH & Co. KG"
+type = "bite"
+url = "https://karriere.natus.de"
+
+[[company]]
+name = "Entirely"
+type = "hibob"
+url = "https://entirelyag.careers.hibob.com"
+
+[[company]]
+name = "Snowplow"
+type = "hibob"
+url = "https://snowplow.careers.hibob.com"
+
+[[company]]
+name = "ORBIT Gesellschaft für Applikations- und Informationssysteme mbH"
+type = "bite"
+url = "https://karriere.orbit.de"
+
+[[company]]
+name = "Projective Group"
+type = "hibob"
+url = "https://projectivegroup.careers.hibob.com"
+
+[[company]]
+name = "Pan Dacom Direkt GmbH"
+type = "bite"
+url = "https://karriere.pandacomdirekt.de"
+
+[[company]]
+name = "Pan Dacom Gruppe"
+type = "bite"
+url = "https://karriere.pandacom.de"
+
+[[company]]
+name = "PASS IT-Consulting Dipl.-Inf. G. Rienecker GmbH & Co. KG"
+type = "bite"
+url = "https://jobs.pass-karriere.com"
+
+[[company]]
+name = "Paulmann Licht GmbH"
+type = "bite"
+url = "https://jobs.paulmann.com"
+
+[[company]]
+name = "proaxia consulting group ag"
+type = "bite"
+url = "https://jobs.proaxia-consulting.com"
+
+[[company]]
+name = "PTS Prüftechnik GmbH"
+type = "bite"
+url = "https://karriere.pts-prueftechnik.de"
+
+[[company]]
+name = "ebm-papst"
+type = "cornerstone"
+url = "https://ebmpapst.csod.com/ux/ats/careersite/4"
+
+[[company]]
+name = "Pädagogische Hochschule Ludwigsburg"
+type = "bite"
+url = "https://stellen.ph-ludwigsburg.de"
+
+[[company]]
+name = "QUADRION Engineering GmbH"
+type = "bite"
+url = "https://jobs.quadrion-eng.com"
+
+[[company]]
+name = "ratiopharm ulm - BBU ´01 GmbH"
+type = "bite"
+url = "https://jobs.ratiopharmulm.com"
+
+[[company]]
+name = "RBS wave GmbH"
+type = "bite"
+url = "https://karriere.rbs-wave.de"
+
+[[company]]
+name = "regio iT gesellschaft für informationstechnologie mbh"
+type = "bite"
+url = "https://karriere.regioit.de"
+
+[[company]]
+name = "DKV Mobility"
+type = "cornerstone"
+url = "https://dkv-mobility.csod.com/ux/ats/careersite/10"
+
+[[company]]
+name = "Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau"
+type = "bite"
+url = "https://jobs.rptu.de"
+
+[[company]]
+name = "robatherm"
+type = "bite"
+url = "https://jobs.robatherm.com"
+
+[[company]]
+name = "RUD Ketten Rieger & Dietz GmbH u. Co. KG"
+type = "bite"
+url = "https://karriere.rud.com"
+
+[[company]]
+name = "Ruhr-Universität Bochum"
+type = "bite"
+url = "https://jobs.ruhr-uni-bochum.de"
+
+[[company]]
+name = "RZV GmbH"
+type = "bite"
+url = "https://karriere.rzv.de"
+
+[[company]]
+name = "Schleupen SE"
+type = "bite"
+url = "https://jobs.schleupen.de"
+
+[[company]]
+name = "Schnaithmann Maschinenbau GmbH"
+type = "bite"
+url = "https://karriere.schnaithmann.de"
+
+[[company]]
+name = "SCHWENK Baustoffgruppe Deutschland"
+type = "bite"
+url = "https://karriere.schwenk.de"
+
+[[company]]
+name = "BE-terna"
+type = "cornerstone"
+url = "https://be-terna.csod.com/ux/ats/careersite/4"
+
+[[company]]
+name = "SIKORA GmbH"
+type = "bite"
+url = "https://career.sikora.net"
+
+[[company]]
+name = "Soloplan GmbH"
+type = "bite"
+url = "https://career.soloplan.com"
+
+[[company]]
+name = "Staatliche Hochschule für Gestaltung Karlsruhe"
+type = "bite"
+url = "https://jobs.hfg-karlsruhe.de"
+
+[[company]]
+name = "Stadt Augsburg"
+type = "bite"
+url = "https://stellenangebote.augsburg.de"
+
+[[company]]
+name = "Stadt Bottrop"
+type = "bite"
+url = "https://stellenangebote.bottrop.de"
+
+[[company]]
+name = "Stadt Braunschweig"
+type = "bite"
+url = "https://stellenangebote.braunschweig.de"
+
+[[company]]
+name = "Stadt Gütersloh"
+type = "bite"
+url = "https://jobs.guetersloh.de"
+
+[[company]]
+name = "Eckes-Granini"
+type = "cornerstone"
+url = "https://eckesgranini.csod.com/ux/ats/careersite/1"
+
+[[company]]
+name = "Stadt Hagen"
+type = "bite"
+url = "https://karriere.hagen.de"
+
+[[company]]
+name = "Stadt Hamm"
+type = "bite"
+url = "https://karriere.hamm.de"
+
+[[company]]
+name = "Stadt Krefeld"
+type = "bite"
+url = "https://karriere.krefeld.de"
+
+[[company]]
+name = "Stadt Neu-Ulm"
+type = "bite"
+url = "https://jobs.neu-ulm.de"
+
+[[company]]
+name = "Stadt Oberhausen"
+type = "bite"
+url = "https://karriere.oberhausen.de"
+
+[[company]]
+name = "Stadt Trier"
+type = "bite"
+url = "https://karriere.trier.de"
+
+[[company]]
+name = "Stadt Velbert"
+type = "bite"
+url = "https://karriere.velbert.de"
+
+[[company]]
+name = "Fissler"
+type = "cornerstone"
+url = "https://fissler.csod.com/ux/ats/careersite/4"
+
+[[company]]
+name = "Stadtverwaltung Jena"
+type = "bite"
+url = "https://jobs.jena.de"
+
+[[company]]
+name = "steute Technologies GmbH & Co. KG"
+type = "bite"
+url = "https://jobs.steute.com"
+
+[[company]]
+name = "Stiftung Tierärztliche Hochschule Hannover"
+type = "bite"
+url = "https://karriere.tiho-hannover.de"
+
+[[company]]
+name = "Stiftung Universität Hildesheim"
+type = "bite"
+url = "https://bewerbung.uni-hildesheim.de"
+
+[[company]]
+name = "STOCKMEIER Holding SE"
+type = "bite"
+url = "https://career.stockmeier.com"
+
+[[company]]
+name = "StädteRegion Aachen"
+type = "bite"
+url = "https://karriere.staedteregion-aachen.de"
+
+[[company]]
+name = "Technische Hochschule Aschaffenburg"
+type = "bite"
+url = "https://stellen.th-ab.de"
+
+[[company]]
+name = "Technische Hochschule Georg Agricola"
+type = "bite"
+url = "https://karriere.thga.de"
+
+[[company]]
+name = "Technische Hochschule Ingolstadt"
+type = "bite"
+url = "https://karriere.thi.de"
+
+[[company]]
+name = "Technische Hochschule Lübeck"
+type = "bite"
+url = "https://karriere.th-luebeck.de"
+
+[[company]]
+name = "Technische Hochschule Mannheim"
+type = "bite"
+url = "https://karriere.hs-mannheim.de"
+
+[[company]]
+name = "Technische Hochschule Mittelhessen"
+type = "bite"
+url = "https://karriere.thm.de"
+
+[[company]]
+name = "Technische Hochschule Würzburg-Schweinfurt"
+type = "bite"
+url = "https://stellen.thws.de"
+
+[[company]]
+name = "Technische Universität Braunschweig"
+type = "bite"
+url = "https://vacancies.tu-braunschweig.de"
+
+[[company]]
+name = "Haver & Boecker"
+type = "cornerstone"
+url = "https://haverboecker.csod.com/ux/ats/careersite/1"
+
+[[company]]
+name = "Technische Universität Chemnitz"
+type = "bite"
+url = "https://jobs.tu-chemnitz.de"
+
+[[company]]
+name = "Technische Universität Clausthal"
+type = "bite"
+url = "https://karriere-ausbildung.tu-clausthal.de"
+
+[[company]]
+name = "Technische Universität Hamburg"
+type = "bite"
+url = "https://stellenportal.tuhh.de"
+
+[[company]]
+name = "Technische Universität Ilmenau"
+type = "bite"
+url = "https://jobundkarriere.tu-ilmenau.de"
+
+[[company]]
+name = "Technische Universität Nürnberg"
+type = "bite"
+url = "https://jobs.utn.de"
+
+[[company]]
+name = "TH Wildau"
+type = "bite"
+url = "https://stellenangebote.th-wildau.de"
+
+[[company]]
+name = "UFA GmbH"
+type = "bite"
+url = "https://karriere.ufa.de"
+
+[[company]]
+name = "Universität Erfurt"
+type = "bite"
+url = "https://jobs.uni-erfurt.de"
+
+[[company]]
+name = "Universität Greifswald"
+type = "bite"
+url = "https://stellen.angebote.uni-greifswald.de"
+
+[[company]]
+name = "Universität Hamburg"
+type = "bite"
+url = "https://stellen.uni-hamburg.de"
+
+[[company]]
+name = "Universität Hohenheim"
+type = "bite"
+url = "https://jobs.uni-hohenheim.de"
+
+[[company]]
+name = "Universität Kassel"
+type = "bite"
+url = "https://stellen.uni-kassel.de"
+
+[[company]]
+name = "Universität Konstanz"
+type = "bite"
+url = "https://stellen.uni-konstanz.de"
+
+[[company]]
+name = "Universität Münster"
+type = "bite"
+url = "https://stellen.uni-muenster.de"
+
+[[company]]
+name = "Universität Osnabrück"
+type = "bite"
+url = "https://karriere.uni-osnabrueck.de"
+
+[[company]]
+name = "Universität Passau"
+type = "bite"
+url = "https://bewerbung.uni-passau.de"
+
+[[company]]
+name = "Universität Rostock"
+type = "bite"
+url = "https://jobs.uni-rostock.de"
+
+[[company]]
+name = "Universität zu Lübeck"
+type = "bite"
+url = "https://stellenangebote.uni-luebeck.de"
+
+[[company]]
+name = "Universitätsstadt Gießen"
+type = "bite"
+url = "https://karriere.giessen.de"
+
+[[company]]
+name = "VEDES AG"
+type = "bite"
+url = "https://karriere.vedes.com"
+
+[[company]]
+name = "vertical cloud solution GmbH"
+type = "bite"
+url = "https://career.gastromatic.de"
+
+[[company]]
+name = "VINCORION Advanced Systems GmbH"
+type = "bite"
+url = "https://career.vincorion.com"
+
+[[company]]
+name = "Weise Engineering GmbH"
+type = "bite"
+url = "https://karriere.weise-engineering.de"
+
+[[company]]
+name = "weißensee kunsthochschule berlin"
+type = "bite"
+url = "https://stellenangebote.kh-berlin.de"
+
+[[company]]
+name = "Wenger Engineering GmbH"
+type = "bite"
+url = "https://karriere.wenger-engineering.com"
+
+[[company]]
+name = "Wickert Maschinenbau GmbH"
+type = "bite"
+url = "https://karriere.wickert-presstech.de"
+
+[[company]]
+name = "ZELTWANGER Holding GmbH"
+type = "bite"
+url = "https://job.zeltwanger.de"
+
+[[company]]
+name = "ZEW – Leibniz-Zentrum für Europäische Wirtschaftsforschung GmbH Mannheim"
+type = "bite"
+url = "https://jobs.zew.de"
+
+[[company]]
+name = "Alliance Healthcare Deutschland GmbH"
+type = "bite"
+url = "https://karriere.alliance-healthcare-gehe.de"
+
+[[company]]
+name = "AVS Römer GmbH & Co. KG"
+type = "bite"
+url = "https://karriere.avs-roemer.de"
+
+[[company]]
+name = "Berufsgenossenschaft Nahrungsmittel und Gastgewerbe (BGN)"
+type = "bite"
+url = "https://karriere.bgn.de"
+
+[[company]]
+name = "Beurer GmbH"
+type = "bite"
+url = "https://karriere.beurer.com"
+
+[[company]]
+name = "BUCS IT GmbH"
+type = "bite"
+url = "https://jobs.bucs-it.de"
+
+[[company]]
+name = "C. & E. Fein GmbH"
+type = "bite"
+url = "https://karriere.fein.com"
+
+[[company]]
+name = "COC AG"
+type = "bite"
+url = "https://karriere.coc-ag.de"
+
+[[company]]
+name = "Deutsche Gesetzliche Unfallversicherung e.V."
+type = "bite"
+url = "https://karriere.dguv.de"
+
+[[company]]
+name = "Deutsche Nationalbibliothek"
+type = "bite"
+url = "https://stellen.dnb.de"
+
+[[company]]
+name = "digital ZEIT GmbH"
+type = "bite"
+url = "https://karriere.digital-zeit.de"
+
+[[company]]
+name = "Dyckerhoff GmbH"
+type = "bite"
+url = "https://jobs.dyckerhoff.de"
+
+[[company]]
+name = "E-T-A Elektrotechnische Apparate GmbH"
+type = "bite"
+url = "https://jobs.e-t-a.de"
+
+[[company]]
+name = "ekom21"
+type = "bite"
+url = "https://stellen.ekom21.de"
+
+[[company]]
+name = "Engagement Global gGmbH"
+type = "bite"
+url = "https://karriere.engagement-global.de"
+
+[[company]]
+name = "F.S. Fehrer Automotive GmbH"
+type = "bite"
+url = "https://karriere.fehrer.com"
+
+[[company]]
+name = "Fachhochschule Südwestfalen"
+type = "bite"
+url = "https://stellen.fh-swf.de"
+
+[[company]]
+name = "FH Münster"
+type = "bite"
+url = "https://karriere.fh-muenster.de"
+
+[[company]]
+name = "Fritz-Haber-Institut der Max-Planck-Gesellschaft"
+type = "bite"
+url = "https://jobs.fhi.mpg.de"
+
+[[company]]
+name = "Gebr. SCHMID GmbH"
+type = "bite"
+url = "https://karriere.schmid-group.com"
+
+[[company]]
+name = "GKV-Spitzenverband"
+type = "bite"
+url = "https://karriere.dvka.de"
+
+[[company]]
+name = "Hamburg Wasser"
+type = "bite"
+url = "https://karriere.hamburgwasser.de"
+
+[[company]]
+name = "HDP Gesellschaft für ganzheitl Datenverarbeitung"
+type = "bite"
+url = "https://jobs.hdpgmbh.de"
+
+[[company]]
+name = "Helmholtz Zentrum München"
+type = "bite"
+url = "https://jobs.helmholtz-muenchen.de"
+
+[[company]]
+name = "Helmholz GmbH & Co. KG"
+type = "bite"
+url = "https://jobs.helmholz.de"
+
+[[company]]
+name = "Hochschule Albstadt-Sigmaringen"
+type = "bite"
+url = "https://jobs.hs-albsig.de"
+
+[[company]]
+name = "Hochschule Bochum"
+type = "bite"
+url = "https://karriere.hochschule-bochum.de"
+
+[[company]]
+name = "Hochschule der Medien"
+type = "bite"
+url = "https://karriere.hdm-stuttgart.de"
+
+[[company]]
+name = "Hochschule für angewandte Wissenschaften Ansbach"
+type = "bite"
+url = "https://jobs.hs-ansbach.de"
+
+[[company]]
+name = "Hochschule für Angewandte Wissenschaften Hamburg (HAW Hamburg)"
+type = "bite"
+url = "https://stellenportal.haw-hamburg.de"
+
+[[company]]
+name = "Hochschule für angewandte Wissenschaften Landshut"
+type = "bite"
+url = "https://karriere.haw-landshut.de"
+
+[[company]]
+name = "Hochschule für angewandte Wissenschaften München"
+type = "bite"
+url = "https://stellen.hm.edu"
+
+[[company]]
+name = "Hochschule Ludwigsburg"
+type = "bite"
+url = "https://stellen.hs-ludwigsburg.de"
+
+[[company]]
+name = "Hochschule Ludwigshafen"
+type = "bite"
+url = "https://stellenportal.hs-lu.de"
+
+[[company]]
+name = "Hochschule RheinMain"
+type = "bite"
+url = "https://stellenangebote.hs-rm.de"
+
+[[company]]
+name = "HPP Architekten GmbH"
+type = "bite"
+url = "https://jobs.hpp.com"
+
+[[company]]
+name = "IfTA GmbH"
+type = "bite"
+url = "https://career.ifta.com"
+
+[[company]]
+name = "ISRINGHAUSEN GmbH & Co. KG"
+type = "bite"
+url = "https://career.isri.de"
+
+[[company]]
+name = "JT Energy Systems GmbH"
+type = "bite"
+url = "https://jobs.jt-energy.com"
+
+[[company]]
+name = "Key-Work Consulting GmbH"
+type = "bite"
+url = "https://jobs.key-work.de"
+
+[[company]]
+name = "Kunsthochschule für Medien Köln"
+type = "bite"
+url = "https://jobs.khm.de"
+
+[[company]]
+name = "Landeshauptstadt Schwerin"
+type = "bite"
+url = "https://karriere.schwerin.de"
+
+[[company]]
+name = "Leibniz-Institut für Alternsforschung - Fritz-Lipmann-Institut e.V. (FLI)"
+type = "bite"
+url = "https://jobs.leibniz-fli.de"
+
+[[company]]
+name = "Leibniz-Institut für Virologie"
+type = "bite"
+url = "https://jobs.leibniz-liv.de"
+
+[[company]]
+name = "Max-Planck-Institut für Hirnforschung"
+type = "bite"
+url = "https://jobs.brain.mpg.de"
+
+[[company]]
+name = "Max-Planck-Institut für Pflanzenzüchtungsforschung"
+type = "bite"
+url = "https://jobs.mpipz.mpg.de"
+
+[[company]]
+name = "Noerpel SE"
+type = "bite"
+url = "https://karriere.noerpel.de"
+
+[[company]]
+name = "OECHSLER AG"
+type = "bite"
+url = "https://career.oechsler.com"
+
+[[company]]
+name = "Ostbayerische Technische Hochschule Regensburg"
+type = "bite"
+url = "https://karriere.oth-regensburg.de"
+
+[[company]]
+name = "Ostfalia Hochschule für angewandte Wissenschaften Hochschule Braunschweig/Wolfenbüttel"
+type = "bite"
+url = "https://jobsundkarriere.ostfalia.de"
+
+[[company]]
+name = "Otto-Friedrich-Universität Bamberg"
+type = "bite"
+url = "https://stellenangebote.uni-bamberg.de"
+
+[[company]]
+name = "Pädagogische Hochschule Karlsruhe"
+type = "bite"
+url = "https://stellenangebote.ph-karlsruhe.de"
+
+[[company]]
+name = "Pädagogisches Landesinstitut Rheinland-Pfalz"
+type = "bite"
+url = "https://karriere.pl.bildung-rp.de"
+
+[[company]]
+name = "Rehm Thermal Systems GmbH"
+type = "bite"
+url = "https://karriere.rehm-group.com"
+
+[[company]]
+name = "RHEINZINK GmbH & Co. KG"
+type = "bite"
+url = "https://karriere.rheinzink.de"
+
+[[company]]
+name = "Simon Hegele Gesellschaft für Logistik und Service mbH"
+type = "bite"
+url = "https://jobs.hegele.de"
+
+[[company]]
+name = "Stadt Duisburg"
+type = "bite"
+url = "https://karriere.duisburg.de"
+
+[[company]]
+name = "Stadt Osnabrück"
+type = "bite"
+url = "https://karriere.bei-der-stadt.de"
+
+[[company]]
+name = "Stadt Sindelfingen"
+type = "bite"
+url = "https://karriere.sindelfingen.de"
+
+[[company]]
+name = "Stadt Zwickau"
+type = "bite"
+url = "https://karriere.zwickau.de"
+
+[[company]]
+name = "Stadtwerke Konstanz GmbH"
+type = "bite"
+url = "https://karriere.stadtwerke-konstanz.de"
+
+[[company]]
+name = "STEMMER IMAGING AG"
+type = "bite"
+url = "https://career.stemmer-imaging.biz"
+
+[[company]]
+name = "Universität Marburg"
+type = "bite"
+url = "https://stellenangebote.uni-marburg.de"
+
+[[company]]
+name = "Universität Regensburg"
+type = "bite"
+url = "https://karriere.uni-regensburg.de"
+
+[[company]]
+name = "Universität Ulm"
+type = "bite"
+url = "https://stellenangebote.uni-ulm.de"
+
+[[company]]
+name = "Verband der Automobilindustrie e. V. (VDA)"
+type = "bite"
+url = "https://jobs.vda.de"
+
+[[company]]
+name = "Westfälische Hochschule"
+type = "bite"
+url = "https://karriere.w-hs.de"
+
+[[company]]
+name = "Wuppermann AG"
+type = "bite"
+url = "https://jobs.wuppermann.com"
+
+[[company]]
+name = "Zollner Elektronik AG"
+type = "bite"
+url = "https://karriere.zollner.de"

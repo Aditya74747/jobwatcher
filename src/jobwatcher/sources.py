@@ -12,6 +12,7 @@ import html as html_lib
 import json
 import re
 import threading
+import zlib
 from collections.abc import Collection, Iterable
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -167,6 +168,74 @@ def ashby(c: Company) -> list[Job]:
             posted=j.get("publishedAt") or "",
         ))
     return jobs
+
+
+# --- HiBob (Volocopter, Choco, Deliverect) --------------------------------
+
+def hibob(c: Company) -> list[Job]:
+    """A careers site on HiBob: every open job in one request, with date, places and text. The list wants the
+    board's name in a header, the same that stands in the address (without it: 401). No login, no key."""
+    base = c.require("url").rstrip("/")
+    data = get_json(f"{base}/api/job-ad", headers={"companyidentifier": (urlparse(base).hostname or "").split(".")[0]})
+    jobs = []
+    for j in _rows(data, "jobAdDetails", "HiBob"):
+        site, land = str(j.get("site") or "").strip(), str(j.get("country") or "").strip()
+        towns = {}
+        for p in j.get("postingLocations") or []:
+            if isinstance(p, dict):   # an office's name says little ("Volocopter Technologies GmbH"), its town does
+                towns[str(p.get("name") or "").strip()] = _join(p.get("city") or p.get("name"), p.get("country"))
+        places = [towns.pop(site, "") or _join(site, land if land.lower() not in site.lower() else ""), *towns.values()]
+        remote = str(j.get("workspaceTypeId") or "") == "remote"
+        text = _plain(" ".join(str(j.get(k) or "") for k in ("description", "responsibilities", "requirements")))
+        jobs.append(Job(
+            id=str(j["id"]),
+            title=str(j.get("title") or "").strip(),
+            url=f"{base}/jobs/{j['id']}",
+            location="; ".join(dict.fromkeys(x for x in [*places, "Remote" if remote and "remote" not in site.lower() else ""] if x)),
+            posted=str(j.get("publishedAt") or ""),
+            category=_PRIVACY.sub(" ", text)[:3000],
+        ))
+    return jobs
+
+
+# --- Cornerstone OnDemand (OHB, Linde, netgo, Simon-Kucher) ----------------
+
+CORNERSTONE_PAGES = 3   # of 100 jobs, newest first
+
+
+def cornerstone(c: Company) -> list[Job]:
+    """A career site on Cornerstone, `url = "https://NAME.csod.com/ux/ats/careersite/4"`: its start page carries
+    the visitor's pass that every reader of the page gets (no login), its search then lists the newest jobs first."""
+    base = c.require("url").rstrip("/")
+    parts = urlparse(base)
+    corp, site = (parts.hostname or "").split(".")[0], int(base.rsplit("/", 1)[1])
+    page = get_text(f"{base}/home?c={corp}", headers=_HTML)
+    token = re.search(r'"token"\s*:\s*"([\w.-]+)"', page)
+    if not token:
+        raise FetchError(f"No visitor's pass on {base}/home?c={corp}")
+    jobs: dict[str, Job] = {}
+    for number in range(1, int(c.options.get("max_pages") or CORNERSTONE_PAGES) + 1):
+        data = post_json(f"{parts.scheme}://{parts.netloc}/services/x/career-site/v1/search", {
+            "careerSiteId": site, "careerSitePageId": site, "pageNumber": number, "pageSize": 100, "cultureId": 1,
+            "cultureName": "en-US", "searchText": "", "states": [], "countryCodes": [], "cities": [], "placeID": "",
+            "radius": None, "postingsWithinDays": None, "customFieldCheckboxKeys": [], "customFieldDropdowns": [],
+            "customFieldRadios": []}, headers={"Authorization": f"Bearer {token[1]}"})
+        rows = _rows(data.get("data") or {}, "requisitions", "Cornerstone")
+        for j in rows:
+            day = re.fullmatch(r"(\d+)/(\d+)/(\d{4})", str(j.get("postingEffectiveDate") or ""))   # 12/23/2026
+            jobs[str(j["requisitionId"])] = Job(
+                id=str(j["requisitionId"]),
+                title=_plain(str(j.get("displayJobTitle") or "")),
+                url=f"{base}/home/requisition/{j['requisitionId']}?c={corp}",
+                location="; ".join(dict.fromkeys(p for p in (
+                    _join(x.get("city"), _COUNTRY_CODES.get(str(x.get("country")), x.get("country"))) for x in j.get("locations") or []) if p)),
+                posted=f"{day[3]}-{int(day[1]):02}-{int(day[2]):02}" if day else "",
+            )
+        if len(rows) < 100 or number * 100 >= int((data.get("data") or {}).get("totalCount") or 0):
+            break
+    else:
+        _newest(list(jobs))
+    return list(jobs.values())
 
 
 # --- SmartRecruiters ------------------------------------------------------
@@ -470,6 +539,28 @@ def successfactors(c: Company) -> list[Job]:
         words, country = _sf_tail(_sf_words(m[1]))
         # Where the place ends and the title begins isn't marked, so the title keeps the place here.
         jobs.setdefault(m[2], Job(id=m[2], title=" ".join(words), url=url, location=country))
+    return list(jobs.values())
+
+
+_BITE_JOB = re.compile(r"/jobposting/([0-9a-f]{40})/?$")
+
+
+def bite(c: Company) -> list[Job]:
+    """An employer's own address on the job system BITE (universities, research institutes, cities, companies in
+    Germany), read from the sitemap its robots.txt names: every open job in one request, but only as a number.
+    Title, place and date stand on the job's own page, which the watcher opens once (watcher.UNTITLED_TYPES)."""
+    base = c.require("url").rstrip("/")
+    data = request(f"{base}/sitemap.xml.gz")
+    if data[:2] == b"\x1f\x8b":   # sent packed by some servers, unpacked by others
+        data = zlib.decompressobj(31).decompress(data, 25_000_000)
+    text = data.decode("utf-8", errors="replace")
+    if "<urlset" not in text:
+        raise FetchError(f"No sitemap at {base}/sitemap.xml.gz")
+    jobs = {}
+    for loc in re.findall(r"<loc>\s*([^<\s]+)", text):
+        url = html_lib.unescape(loc)
+        if m := _BITE_JOB.search(urlparse(url).path):
+            jobs[m[1]] = Job(id=m[1], title="", url=url)
     return list(jobs.values())
 
 
@@ -960,14 +1051,59 @@ def arbeitsagentur(c: Company) -> list[Job]:
 
 # --- JOIN (join.com): common at German start-ups and small companies ----------------------
 
+_JOIN_API = "https://join.com/candidate-api/graphql"
+_JOIN_QUERY = ("query PublicJobsList($input: PublicJobsQueryInput!) { publicJobs(input: $input) { items { id idParam title createdAt "
+               "workplaceType remoteType city { cityName countryName } country { name } } pageInfo { pageCount } } }")
+
+
+def _join_job(base: str, j: dict) -> Job:
+    city = j.get("city") or {}
+    location = _join(city.get("cityName"), city.get("countryName")) if isinstance(city, dict) else str(city)
+    if not location and isinstance(j.get("country"), dict):
+        location = str(j["country"].get("name") or "")
+    if "remote" in str(j.get("workplaceType") or j.get("remoteType") or "").lower():
+        location = _join(location, "Remote")
+    # Only the day: the hour is when the ad was written, not when it went online, so it says nothing about night postings.
+    return Job(id=str(j["id"]), title=str(j["title"]).strip(), url=f"{base}/{j.get('idParam') or j['id']}", location=location,
+               posted=str(j.get("createdAt") or "")[:10])
+
+
 def join(c: Company) -> list[Job]:
-    """A company's JOIN board, https://join.com/companies/NAME: the page embeds its job list."""
+    """A company's JOIN board, https://join.com/companies/NAME, read from the list its page asks for when a visitor
+    turns the pages: 100 jobs a request, with dates (the page itself holds 5). That list wants the company's number,
+    `company_id`; without it the page is read first. An empty list is checked on the page, which says if the board is gone."""
     slug = c.require("company")
     base = f"https://join.com/companies/{quote(slug)}"
+    number, first = c.options.get("company_id"), None
+    if not number:
+        first = get_text(base)
+        m = re.search(r'"company(?:Id)?"\s*:\s*(?:\{[^{}]*?"id"\s*:\s*)?(\d+)', first)
+        number = m and m[1]
+    jobs: list[Job] = []
+    for page in range(1, 11) if number else ():
+        data = post_json(_JOIN_API, {"operationName": "PublicJobsList", "query": _JOIN_QUERY, "variables": {
+            "input": {"companyId": int(number), "paginationPage": {"page": page, "pageSize": 100}, "filters": {}}}})
+        found = (data.get("data") or {}).get("publicJobs") or {}
+        items = _rows(found, "items", "JOIN")
+        for j in items:
+            if j.get("id") and j.get("title"):
+                jobs.append(_join_job(base, j))
+            else:
+                _left_out()
+        if len(items) < 100 or page >= int((found.get("pageInfo") or {}).get("pageCount") or 0):
+            break
+    else:
+        if number:
+            _gap(f"page limit reached: {len(jobs)} jobs read")
+    return jobs or _join_pages(base, first)
+
+
+def _join_pages(base: str, first: str | None) -> list[Job]:
+    """The jobs in the board's own pages, 5 each."""
     jobs: list[Job] = []
     seen: set[str] = set()
     for page in range(1, 11):
-        text = get_text(base if page == 1 else f"{base}?page={page}")
+        text = first if page == 1 and first else get_text(base if page == 1 else f"{base}?page={page}")
         items = embedded_jobs(text, "items")
         if not items and not _lists_nothing(text, "items"):
             raise FetchError(f"No job list on {base} (page {page})")
@@ -979,16 +1115,7 @@ def join(c: Company) -> list[Job]:
             if not j.get("id") or not j.get("title"):
                 _left_out()
                 continue
-            city = j.get("city") or {}
-            location = _join(city.get("cityName"), city.get("countryName")) if isinstance(city, dict) else str(city)
-            if "remote" in str(j.get("workplaceType") or j.get("remoteType") or "").lower():
-                location = _join(location, "Remote")
-            jobs.append(Job(
-                id=str(j["id"]),
-                title=str(j["title"]).strip(),
-                url=f"{base}/{j.get('idParam') or j['id']}",
-                location=location,
-            ))
+            jobs.append(_join_job(base, j))
     else:
         _gap(f"page limit reached: {len(jobs)} jobs read")
     return jobs
@@ -1221,7 +1348,7 @@ def posting_location(item: dict) -> str:
                 continue
             country = addr.get("addressCountry")
             country = country.get("name") if isinstance(country, dict) else country
-            country = _COUNTRY_CODES.get(str(country), country)
+            country = _COUNTRY_CODES.get(str(country).strip().upper(), country)   # BITE writes "de"
             found.append(_join(addr.get("addressLocality"), addr.get("addressRegion"), country))
     return "; ".join(dict.fromkeys(f for f in found if f))
 
@@ -1847,6 +1974,9 @@ READERS = {
     "bsh": bsh,
     "deutschebahn": deutschebahn,
     "successfactors": successfactors,
+    "bite": bite,
+    "hibob": hibob,
+    "cornerstone": cornerstone,
     "oracle": oracle,
     "dynatrace": dynatrace,
     "greenhouse": greenhouse,

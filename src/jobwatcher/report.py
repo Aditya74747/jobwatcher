@@ -54,6 +54,8 @@ _SEARCHED_PLATFORMS = ("smartrecruiters", "rss", "phenom", "eightfold", "workday
 
 
 def _board_answers_without_jobs(company: Company) -> bool:
+    if company.type == "bite":   # no sitemap is an error; an empty one is a board without jobs today
+        return True
     if company.type not in _SEARCHED_PLATFORMS or not company.options.get("search"):
         return False
     if company.type == "smartrecruiters":   # an unknown company id also answers, with 0 postings
@@ -65,8 +67,8 @@ def _board_answers_without_jobs(company: Company) -> bool:
 
 def no_start_page(company: Company) -> bool:
     """Some softgarden boards (AIXTRON) have a job feed and job pages, but answer 404 at their start page:
-    the employer shows the jobs on its own site. A job link that opens is proof enough there."""
-    return company.type == "softgarden" and _host(str(company.options.get("url", ""))).endswith(".career.softgarden.de")
+    the employer shows the jobs on its own site. A job link that opens is proof enough there. So do some BITE addresses."""
+    return company.type == "bite" or company.type == "softgarden" and _host(str(company.options.get("url", ""))).endswith(".career.softgarden.de")
 
 
 def verify_company(company: Company, germany: Filters, open_link: bool = True,
@@ -353,6 +355,8 @@ def careers_link(company: Company) -> str:
         return "https://" + re.sub(r"^https?://", "", url).split("/")[0]
     if t == "softgarden" and ".softgarden.io" in url:
         return f"{url.rstrip('/')}/de/vacancies"
+    if t == "cornerstone":
+        return f"{url.rstrip('/')}/home?c={_host(url).split('.')[0]}"
     if t == "successfactors":
         return url.rstrip("/") + str(o.get("path") or "/") + "search/?q=Werkstudent"
     if t == "rss" and "/services/rss/" in url:   # the feed's own search page
