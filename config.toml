@@ -30030,3 +30030,45 @@ type = "personio"
 account = "ptg"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "talentspring (Suhm Ventures)"
+type = "personio"
+account = "suhm-ventures"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "tegosgroup"
+type = "personio"
+account = "tegosgroup"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "telc gGmbH"
+type = "personio"
+account = "telc-ggmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "TSA-TELEPORT"
+type = "personio"
+account = "teleport"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "TIKI"
+type = "personio"
+account = "tiki"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "weltenbauer."
+type = "personio"
+account = "weltenbauer-software-entwicklung-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
