@@ -29227,13 +29227,6 @@ domain = "jobs.personio.com"
 check_every_minutes = "60"
 
 [[company]]
-name = "HDNET"
-type = "personio"
-account = "hdnet"
-domain = "jobs.personio.com"
-check_every_minutes = "60"
-
-[[company]]
 name = "Equada"
 type = "personio"
 account = "equada"
@@ -29860,5 +29853,68 @@ check_every_minutes = "240"
 name = "desk.ly"
 type = "personio"
 account = "desk-ly"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "hdgroup"
+type = "personio"
+account = "hd-group"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "digetiers."
+type = "personio"
+account = "digetiers-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "diva-e"
+type = "personio"
+account = "diva-e"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "e-nema"
+type = "personio"
+account = "e-nema-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ellamind"
+type = "personio"
+account = "ellamind"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "EOL Gruppe"
+type = "personio"
+account = "eol"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "familie redlich"
+type = "personio"
+account = "familie-redlich"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "FAVORIT.network"
+type = "personio"
+account = "favorit"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "HASOMED"
+type = "personio"
+account = "hasomed"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
