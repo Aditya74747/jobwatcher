@@ -29309,3 +29309,115 @@ type = "personio"
 account = "hateaid"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "JAAI Group (JUST ADD AI)"
+type = "personio"
+account = "justaddai"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Juvigo"
+type = "personio"
+account = "juvigo-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "K7 Music"
+type = "personio"
+account = "k7-music-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Herbrand Gruppe"
+type = "personio"
+account = "herbrand-gruppe"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Herrmann Ultraschall"
+type = "personio"
+account = "herrmann-ultraschalltechnik-gmbh-co-k"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Hilscher"
+type = "personio"
+account = "hilscher"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "HMF"
+type = "personio"
+account = "hmf"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "HomeServe"
+type = "personio"
+account = "homeserve"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ILC GmbH"
+type = "personio"
+account = "ilc-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "INVENSITY"
+type = "personio"
+account = "invensity-group"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ITONICS"
+type = "personio"
+account = "itonics-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Implico"
+type = "personio"
+account = "implico-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "KRÜSS Scientific"
+type = "personio"
+account = "kruss"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Kabs"
+type = "personio"
+account = "kabs-service-logistik-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "KITRO"
+type = "personio"
+account = "kitro-ch"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "L-mobile"
+type = "personio"
+account = "l-mobile"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
