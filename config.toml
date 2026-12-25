@@ -29211,3 +29211,101 @@ type = "personio"
 account = "emnetworksgmbh"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "FarmAct"
+type = "personio"
+account = "farmact"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Feiyr"
+type = "personio"
+account = "feiyr"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "HDNET"
+type = "personio"
+account = "hdnet"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Equada"
+type = "personio"
+account = "equada"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Evorait"
+type = "personio"
+account = "evorait"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "FORTIS IT-Services"
+type = "personio"
+account = "fortis-it-services-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Fieldfisher"
+type = "personio"
+account = "fieldfisher"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Flossbach von Storch SE"
+type = "personio"
+account = "flossbach-von-storch-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "GBC Group"
+type = "personio"
+account = "gbc-gruppe"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Genow"
+type = "personio"
+account = "genow"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "GlassDollar"
+type = "personio"
+account = "glassdollar"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "GUS ERP"
+type = "personio"
+account = "gus"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Harren Group"
+type = "personio"
+account = "harren-group"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "HateAid gGmbH"
+type = "personio"
+account = "hateaid"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
