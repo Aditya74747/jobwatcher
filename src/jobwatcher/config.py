@@ -306,18 +306,26 @@ class Filters:
         return bool(self._remote and any(self._remote.search(_NOT_REMOTE.sub(" ", x)) for x in (place, title)))
 
     def matches(self, job: Job, ignore_level: bool = False) -> bool:
+        return not self.why_not(job, ignore_level)
+
+    def why_not(self, job: Job, ignore_level: bool = False) -> str:
+        """Which filter drops this job, in words; "" if it passes them all."""
         title = fold(job.title)
         if self._include and not self._include.search(title):
-            return False
-        if self._exclude and self._exclude.search(title):
-            return False
+            return "its title has no student word (filters.include)"
+        if self._exclude and (word := self._exclude.search(title)):
+            return f'its title has the unwanted word "{word[0]}" (filters.exclude)'
         if not ignore_level and self._senior(title):
-            return False
-        if self._avoid and self._avoid.search(title) and not self.in_field(job, strong_only=True):
-            return False
+            return "its title names a senior level (filters.level)"
+        if self._avoid and (word := self._avoid.search(title)) and not self.in_field(job, strong_only=True):
+            return f'"{word[0]}" in its title is an unwanted field, and no strong tech word outweighs it (filters.avoid, filters.field)'
         if self.only_field and not self.in_field(job):
-            return False
-        return self.location_ok(job.location) and self.abroad_ok(job)
+            return "its title names no software, AI, data or tech word (filters.field, filters.broad)"
+        if not self.location_ok(job.location):
+            return f'its place "{job.location}" is outside Europe (filters.outside)'
+        if not self.abroad_ok(job):
+            return f'its place "{job.location}" is not in Germany, and the job isn\'t remote (filters.abroad)'
+        return ""
 
 
 @dataclass

@@ -629,6 +629,28 @@ def cmd_market(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_why(args: argparse.Namespace) -> int:
+    """Say why a job found by hand was not alerted."""
+    from . import market
+    from .why import explain
+    cfg = load(config_path(args.config))
+    if args.db:
+        cfg.database = Path(args.db)
+    if not cfg.database.exists():
+        print(f"No database at {cfg.database}. The live one is on the state branch:\n"
+              "  git fetch origin state\n  git show origin/state:jobwatcher.db.gz | gunzip > state.db\n"
+              f'  uv run jobwatcher why "{args.link}" --db state.db')
+        return 1
+    folder = Path(args.log) if args.log else cfg.market_log
+    store = Store(cfg.database)
+    try:
+        print("\n".join(explain(cfg, store, args.link, not args.offline,
+                                market.read(folder) if folder and folder.exists() else [])))
+    finally:
+        store.close()
+    return 0
+
+
 def cmd_test_notify(args: argparse.Namespace) -> int:
     cfg = load(config_path(args.config))
     notifiers = notify.build(cfg.notify)
@@ -745,6 +767,13 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--folder", help="the log folder (default: settings.market_log)")
     s.add_argument("--out", help="write Markdown here instead of printing it")
     s.set_defaults(func=cmd_market)
+
+    s = sub.add_parser("why", help="say why a job you found yourself was not alerted")
+    s.add_argument("link", help="the job's link")
+    s.add_argument("--db", help="database to look in (default: the configured one; use the state branch's)")
+    s.add_argument("--log", help="folder of the job-market log, which knows what was decided (default: settings.market_log)")
+    s.add_argument("--offline", action="store_true", help="don't open the job's page")
+    s.set_defaults(func=cmd_why)
 
     s = sub.add_parser("test-notify", help="send a test alert to every enabled channel")
     s.set_defaults(func=cmd_test_notify)

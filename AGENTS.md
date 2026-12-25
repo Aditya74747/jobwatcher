@@ -30,7 +30,7 @@ Two goals rank above everything else:
 
 | File | What it does |
 |---|---|
-| `cli.py` | All commands: `init add add-many remove detect discover verify companies-md check watch list export status test-notify` |
+| `cli.py` | All commands: `init add add-many remove detect discover verify companies-md check watch list export status why market test-notify` |
 | `config.py` | Loads `config.toml` and `fulltime.toml` (`add_fulltime`); `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
 | `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, softgarden, dvinci, onlyfy, beesite, jibe, deel, oracle, dynatrace, bsh, html |
 | `detect.py` | Works out the platform from a careers URL or page |
@@ -39,6 +39,7 @@ Two goals rank above everything else:
 | `watcher.py` | `check_once` (parallel fetch, save, alert), `Backoff` (persisted per company), `watch` loop |
 | `store.py` | SQLite: `jobs`, `companies` (with settings fingerprint), `backoff` |
 | `http.py` | All network access: rate-limit lanes, retries, Retry-After, pause on long 429, request stats |
+| `why.py` | `jobwatcher why LINK --db state.db --log FOLDER`: why a job found by hand got no alert (not watched, resting, which filter, repost/copy/night rule, silent first check, newer than the last check). Uses `Filters.why_not`, which `matches` uses too, and the market log when given; opens only the job's own page, never LinkedIn and the like. The database: `git show origin/state:jobwatcher.db.gz \| gunzip > state.db` |
 | `alert_text.py` | What each alert says, made to be read in two seconds by someone applying in a sprint: title `<kind emoji> <kind> · <employer>` (🎓 Thesis, 🔬 HiWi, 🧪 Internship, 💼 Werkstudent, 📌 other), then the job title, field (🤖 AI · 📊 Data · 💻 Software), 📍 place · 🏠 remote · 🕒 age, 🗓 start · ⏳ duration, 👥 openings, ⚠️ mandatory internship, ↻ recent repost. No "New job" wording (owner's choice) |
 | `market.py` | The job-market log: one JSON line per new matching job (also held-back ones), with technologies, role family, level, country, remote, German asked for, salary and up to 1,200 characters of description; `jobwatcher market` writes the summary MARKET.md |
 | `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
