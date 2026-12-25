@@ -22,4 +22,4 @@ config.write.lock
 market/
 MARKET.md
 OPEN.md
-OPEN-FULLTIME.md
+OPEN-FULLTIME*.md

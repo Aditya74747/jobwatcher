@@ -662,22 +662,29 @@ def cmd_market(args: argparse.Namespace) -> int:
     return 0
 
 
+FULLTIME_PAGES = 8   # files of about 2,200 jobs; 14,000 jobs passed the full-time filters on 2026-12-25
+
+
 def cmd_open(args: argparse.Namespace) -> int:
     """Write the page of all open jobs that pass the filters, also those of a missed alert."""
-    from .open_page import page
+    from .open_page import pages
     cfg = load(config_path(args.config))
     store = Store(Path(args.db) if args.db else cfg.database)
     try:
         for search, filters in (("student", cfg.filters), ("fulltime", cfg.fulltime.filters if cfg.fulltime else None)):
             if not filters:
                 continue
-            text = page(store.open_jobs(search), filters, search)
-            if args.out:
-                out = Path(args.out) if search == "student" else Path(args.out).with_stem(Path(args.out).stem + "-FULLTIME")
-                out.write_text(text, encoding="utf-8")
-                print(f"Wrote {out}")
-            else:
-                print(text)
+            best = cfg.fulltime.alert if search == "fulltime" else None
+            texts = pages(store.open_jobs(search), filters, search, best=best, over_limit=store.over_limit(),
+                          most=1 if search == "student" else FULLTIME_PAGES)
+            for n, text in enumerate(texts, start=1):
+                if args.out:
+                    name = Path(args.out).stem + ("" if search == "student" else "-FULLTIME") + (f"-{n}" if n > 1 else "")
+                    out = Path(args.out).with_stem(name)
+                    out.write_text(text, encoding="utf-8")
+                    print(f"Wrote {out}")
+                else:
+                    print(text)
     finally:
         store.close()
     return 0

@@ -8,6 +8,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from urllib.parse import unquote, urlsplit
 
+from .alert_text import is_junior
 from .config import FULLTIME_SUFFIX, Company, Config, Filters, base_name
 from .detect import from_url
 from .models import Job
@@ -207,6 +208,11 @@ def _explain_saved(cfg: Config, store: Store, c: Company, job: Job, seen: dateti
         out.append(f"The settings of {c.name} changed later ({_time(first_check)}); what held then isn't known.")
     for fulltime, filters in c.judges():
         why = _dropped(store, c, job, filters, fulltime, seen, cfg.skip_off_hours, open_page)
+        if not why and fulltime and cfg.fulltime:
+            if (c.name, job.id) in store.over_limit():
+                why = "the day's limit of alerts was reached (alert.max_per_day in fulltime.toml); it is on the page of open jobs"
+            elif not cfg.fulltime.alert.matches(job) or (c.fulltime_junior_only and not is_junior(job.title)):
+                why = "it isn't one of the best fitting jobs ([alert] and junior_only in fulltime.toml); it is on the page of open jobs"
         name = "Full-time" if fulltime else "Student"
         if why:
             out.append(f"{name} search: no alert, because {why}.")

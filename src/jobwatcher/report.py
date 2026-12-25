@@ -176,6 +176,10 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
     fulltime = getattr(result, "fulltime", None) or {}
     if fulltime:
         lines.append(f"- New full-time jobs (own alert channel): **{sum(len(v) for v in fulltime.values())}**")
+    over = getattr(result, "over_limit", None) or {}
+    if getattr(result, "page_only", 0) or over:
+        lines.append(f"- Other new full-time jobs, not alerted: {getattr(result, 'page_only', 0)} on the page of open jobs (OPEN-FULLTIME.md)"
+                     + (f", and **{sum(len(v) for v in over.values())} good ones over the day's limit**, first on that page" if over else ""))
     if getattr(result, "fulltime_note", ""):
         lines.append(f"- **{result.fulltime_note}**")
     if getattr(result, "unsent", 0):
@@ -198,6 +202,9 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
                 title = j.title.replace("|", "/")
                 loc = f" ({j.location.replace('|', '/')})" if j.location else ""
                 lines.append(f"| {company} | [{title}]({j.url}){loc} |")
+    if over:
+        lines += ["", "### Full-time jobs over the day's limit, not alerted (first on OPEN-FULLTIME.md)", "", "| Company | Job |", "|---|---|"]
+        lines += [f"| {company} | [{j.title.replace('|', '/')}]({j.url}) |" for company, jobs in sorted(over.items()) for j in jobs]
     if getattr(result, "reposts", None):
         lines += ["", "### Reposted jobs, not alerted (first copy up 30+ days ago, likely ghost jobs)", "",
                   "| Company | Job | First up |", "|---|---|---|"]

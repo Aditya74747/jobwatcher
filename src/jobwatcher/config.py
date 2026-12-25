@@ -372,6 +372,9 @@ class FullTime:
 
     notify: dict[str, dict[str, Any]]
     searches: list[Company]
+    filters: Filters                          # which jobs count at all: they go onto the page of open jobs
+    alert: Filters = field(default_factory=Filters)   # which of those are also alerted ([alert]); empty: all
+    max_per_day: int = 0                      # alerts a day at most; 0: no limit
 
 
 @dataclass
@@ -446,9 +449,10 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
 _LISTS = ("include", "exclude", "locations", "outside", "avoid", "field", "broad", "home", "abroad", "remote", "level")
 
 
-def _fulltime_filters(table: dict[str, Any], student: Filters) -> Filters:
+def _fulltime_filters(table: dict[str, Any], student: Filters, places: list[str]) -> Filters:
     """The student filters with the full-time changes: a list replaces the student one, `NAME_more`
-    adds to it and `NAME_less` takes words out, so a word added for one search helps the other."""
+    adds to it and `NAME_less` takes words out, so a word added for one search helps the other.
+    `places` are those of the countries that count as home besides Germany."""
     lists = {}
     for key in _LISTS:
         words = _str_list(table[key], f"fulltime filters.{key}") if key in table else list(getattr(student, key))
@@ -456,9 +460,34 @@ def _fulltime_filters(table: dict[str, Any], student: Filters) -> Filters:
         lists[key] = [w for w in words if w not in less] + _str_list(table.get(f"{key}_more"), f"fulltime filters.{key}_more")
     if table.get("exclude_student_jobs", True):
         lists["exclude"] += student.include
-    home = {fold(w) for w in lists["home"]}      # a country can't be home and abroad
-    lists["abroad"] = [w for w in lists["abroad"] if fold(w) not in home]
+    if lists["locations"]:      # empty: every place is wanted
+        known = set(lists["locations"])
+        lists["locations"] += [w for w in places if w not in known]
+    lists["home"], lists["abroad"] = _at_home(lists["home"], lists["abroad"], places)
     return Filters(**lists, only_field=bool(table.get("only_field", student.only_field)))
+
+
+def _at_home(home: list[str], abroad: list[str], places: list[str]) -> tuple[list[str], list[str]]:
+    """`places` move from abroad to home: a country can't be both."""
+    home = home + places
+    folded = {fold(w) for w in home}
+    return home, [w for w in abroad if fold(w) not in folded]
+
+
+def _alert_rules(table: dict[str, Any], jobs: Filters, student: Filters, countries: dict[str, list[str]]) -> Filters:
+    """[alert] of fulltime.toml as filters: which of the jobs that pass `jobs` are worth a phone alert.
+    Abroad, not even a remote job is. A place that no list knows (a small German town) counts as Germany."""
+    rules = Filters(include=_str_list(table.get("titles"), "fulltime alert.titles"),
+                    exclude=_str_list(table.get("titles_not"), "fulltime alert.titles_not"))
+    if "countries" in table:
+        chosen = [fold(c) for c in _str_list(table["countries"], "fulltime alert.countries")]
+        unknown = [c for c in chosen if c not in countries and c != "germany"]
+        if unknown or not chosen:
+            raise ConfigError(f"alert.countries: use Germany or a name under [countries], not {', '.join(unknown) or 'an empty list'}")
+        german = student.home if "germany" in chosen else []
+        home, abroad = _at_home(german, jobs.abroad + jobs.home, [w for c in chosen for w in countries.get(c, [])])
+        rules = replace(rules, home=home, abroad=abroad)
+    return rules
 
 
 def is_searched(kind: str, options: dict[str, Any]) -> bool:
@@ -491,7 +520,11 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
         if topic and topic in (student_topic, "" if force else resolve_secret(student_topic)):
             raise ConfigError("its ntfy topic is the student topic; it needs its own")
         settings = data.get("settings", {})
-        filters = _fulltime_filters(data.get("filters", {}), cfg.filters)
+        countries = {fold(name): _str_list(places, f"fulltime countries.{name}")
+                     for name, places in (data.get("countries") or {}).items()}
+        filters = _fulltime_filters(data.get("filters", {}), cfg.filters, [w for places in countries.values() for w in places])
+        rules = data.get("alert") or {}
+        alert = _alert_rules(rules, filters, cfg.filters, countries)
         terms = _str_list(settings.get("search_terms"), "fulltime settings.search_terms")
         by_type = settings.get("search_terms_by_type") or {}
         every = float(settings.get("check_every_minutes") or 60)
@@ -516,8 +549,8 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
                 every, float(c.options.get("check_every_minutes") or 0), cfg.check_every.get(c.type, 0))
             searches.append(Company(c.name + FULLTIME_SUFFIX, c.type, options, c.filters, c.enabled,
                                     fulltime=judged, student=False, fulltime_junior_only=junior))
-        cfg.fulltime = FullTime(channels, searches)
-    except (ConfigError, tomllib.TOMLDecodeError) as e:
+        cfg.fulltime = FullTime(channels, searches, filters, alert, max(0, int(rules.get("max_per_day") or 0)))
+    except (ConfigError, ValueError, TypeError, AttributeError) as e:   # a broken file, or a value of the wrong kind
         # Never let the full-time search stop the student one.
         for c in cfg.companies:
             c.fulltime = None

@@ -6,6 +6,7 @@ import html
 import re
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
+from typing import Collection
 
 from .alert_text import kind_of, short_places
 from .config import Filters, base_name
@@ -45,42 +46,67 @@ def merged(rows: list[tuple[str, str, Job]]) -> list[tuple[datetime, str, Job, i
         for _, found in same:
             seen, company, job = found[0]
             places = dict.fromkeys(p.strip() for _, _, j in found for p in j.location.split(";") if p.strip())
-            shown = Job(job.id, job.title, job.url, "; ".join(places), job.posted, employer=job.employer)
+            shown = Job(job.id, job.title, job.url, "; ".join(places), job.posted, employer=job.employer,
+                        note=next((j.note for _, _, j in found if j.note), ""))
             out.append((max((_day(j, s) for s, _, j in found), key=lambda d: d.timestamp() if d.year > 1 else 0), job.employer or base_name(company), shown, len(found)))
     return sorted(out, key=lambda x: (-x[0].timestamp() if x[0].year > 1 else 0, x[1].lower(), x[2].title))
 
 
+PARTS = [("New in the last 24 hours", 1), ("Last 7 days", 7), ("Last 30 days", 30), ("Older, or age unknown", None)]
+
+
 def page(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "student", now: datetime | None = None) -> str:
+    return pages(rows, filters, search, now)[0]
+
+
+def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "student", now: datetime | None = None,
+          best: Filters | None = None, over_limit: Collection[tuple[str, str]] = (), most: int = 1) -> list[str]:
+    """The page, and its continuations when it is too long for one file (at most `most` files).
+    `best`: which full-time jobs are worth an alert; they stand first in each part. `over_limit`: those
+    the day's limit kept from alerting."""
     now = now or datetime.now(timezone.utc)
     # The filters may have changed since a job was noted; without a place, the title may name one ("Mladá Boleslav Stáž").
     fits = lambda place, job: filters.location_ok(place) and filters.abroad_ok(replace(job, location=place))   # noqa: E731
     rows = [r for r in rows if fits(r[2].location or r[2].title, r[2])]
+    rows = [(seen, company, replace(j, note=" (no alert: over the day's limit)" if (company, j.id) in over_limit else "")) for seen, company, j in rows]
     jobs = merged(rows)
     what = "student" if search == "student" else "full-time"
     lines = [f"# Open {what} jobs", "",
              f"{len(jobs)} open jobs that pass the filters, newest first. Written {now:%Y-%m-%d %H:%M} UTC, after every round. "
              "A job disappears when its employer takes it down (on some job boards up to 14 days later).", ""]
-    parts = [("New in the last 24 hours", 1), ("Last 7 days", 7), ("Last 30 days", 30), ("Older, or age unknown", None)]
-    left, shown, size = jobs, 0, 0
-    for title, days in parts:
-        part = [j for j in left if days is None or now - j[0] <= timedelta(days=days)]
-        left = [j for j in left if j not in part] if days else []
-        if not part:
-            continue
-        if size > MOST_BYTES:
-            break
-        lines += [f"## {title} ({len(part)})", "", "| Date | Kind | Job | Employer | Place |", "|---|---|---|---|---|"]
-        for day, employer, job, copies in part:
-            more = f" ({copies} openings)" if copies > 1 else ""
-            date = f"{day:%d.%m.%Y}" if day.year > 1 else ""
-            job_kind = kind_of(Job(job.id, job.title, job.url, fulltime=search != "student"))
-            url = _TRACKING.sub("", job.url).rstrip("?&").replace(" ", "%20").replace(")", "%29").replace("|", "%7C")
-            lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({url}){more} | {_cell(employer)} | {_cell(short_places(job.location, 3))} |")
-            shown += 1
-            size += len(lines[-1].encode()) + 1
-            if size > MOST_BYTES:
-                break
-        lines.append("")
+    if best:
+        lines += ["Only the best fitting jobs are alerted ([alert] in fulltime.toml); they stand first in each part. The others get no alert.", ""]
+    out, left, shown, size = [], jobs, 0, 0
+    for title, days in PARTS:
+        # Newest first, so each part ends where the first older job stands.
+        end = next((i for i, j in enumerate(left) if days and now - j[0] > timedelta(days=days)), len(left))
+        part, left = left[:end], left[end:]
+        groups = [(title, part)]
+        if best:
+            good = [best.matches(replace(j[2], location=j[2].location or j[2].title)) for j in part]
+            groups = [(f"{title}: best fitting", [j for j, g in zip(part, good, strict=True) if g]), (f"{title}: others", [j for j, g in zip(part, good, strict=True) if not g])]
+        for name, group in groups:
+            head = [f"## {name} ({len(group)})", "", "| Date | Kind | Job | Employer | Place |", "|---|---|---|---|---|"]
+            if group and size <= MOST_BYTES:
+                lines += head
+            for day, employer, job, copies in group:
+                if size > MOST_BYTES:
+                    if len(out) + 1 >= most:
+                        break
+                    out.append(lines)
+                    lines, size = [f"# Open {what} jobs, page {len(out) + 1}", "", *head], 0
+                more = f" ({copies} openings)" if copies > 1 else ""
+                date = f"{day:%d.%m.%Y}" if day.year > 1 else ""
+                job_kind = kind_of(Job(job.id, job.title, job.url, fulltime=search != "student"))
+                url = _TRACKING.sub("", job.url).rstrip("?&").replace(" ", "%20").replace(")", "%29").replace("|", "%7C")
+                lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({url}){more}{job.note} | {_cell(employer)} | {_cell(short_places(job.location, 3))} |")
+                shown += 1
+                size += len(lines[-1].encode()) + 1
+            if group and size <= MOST_BYTES:
+                lines.append("")
     if len(jobs) > shown:
-        lines.append(f"... and {len(jobs) - shown} older ones.")
-    return "\n".join(lines) + "\n"
+        lines += ["", f"... and {len(jobs) - shown} older ones."]
+    out.append(lines)
+    if len(out) > 1:
+        out[0][4:4] = [f"The list goes on in {len(out) - 1} more file(s) next to this one, named -2, -3...", ""]
+    return ["\n".join(x) + "\n" for x in out]

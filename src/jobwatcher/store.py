@@ -79,6 +79,13 @@ CREATE TABLE IF NOT EXISTS open_jobs (
     closed       TEXT NOT NULL,    -- when it was found gone; '' while it is open
     PRIMARY KEY (company, search, job_id)
 );
+CREATE TABLE IF NOT EXISTS fulltime_alerts (
+    company  TEXT NOT NULL,        -- full-time jobs worth an alert, to keep to the day's limit
+    job_id   TEXT NOT NULL,
+    at       TEXT NOT NULL,
+    alerted  INTEGER NOT NULL,     -- 0: over the limit, so it is only on the page of open jobs
+    PRIMARY KEY (company, job_id)
+);
 CREATE TABLE IF NOT EXISTS backoff (
     name      TEXT PRIMARY KEY,
     failures  INTEGER NOT NULL,
@@ -411,6 +418,21 @@ class Store:
                                "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id LEFT JOIN companies c ON c.name = o.company "
                                "WHERE o.search = ? AND o.wanted = 1 AND o.closed = '' AND o.last_listed >= ?", (search, since))
         return [(seen, company, Job(i, title, url, place, posted, employer=employer)) for seen, company, i, title, url, place, posted, employer in rows]
+
+    def note_fulltime_alerts(self, company: str, jobs: list[Job], alerted: bool) -> None:
+        now, old = _now(), (datetime.now(timezone.utc) - timedelta(days=KEEP_CLOSED_DAYS)).isoformat(timespec="seconds")
+        with self.db:
+            self.db.executemany("INSERT OR REPLACE INTO fulltime_alerts VALUES (?, ?, ?, ?)",
+                                [(company, j.id, now, int(alerted)) for j in jobs])
+            self.db.execute("DELETE FROM fulltime_alerts WHERE at < ?", (old,))
+
+    def fulltime_alerts_since(self, since: datetime) -> int:
+        return self.db.execute("SELECT count(*) FROM fulltime_alerts WHERE alerted = 1 AND at >= ?",
+                               (since.astimezone(timezone.utc).isoformat(timespec="seconds"),)).fetchone()[0]
+
+    def over_limit(self) -> set[tuple[str, str]]:
+        """(company, job id) of the full-time jobs that the day's limit kept from alerting."""
+        return set(self.db.execute("SELECT company, job_id FROM fulltime_alerts WHERE alerted = 0"))
 
     def saved_places(self, company: str) -> dict[str, tuple[str, str]]:
         """Saved (title, place) by job id: for links that name them roughly, the job's own page has been read."""

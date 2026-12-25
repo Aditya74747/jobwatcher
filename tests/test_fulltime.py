@@ -241,3 +241,156 @@ def test_switched_off_or_broken_it_never_touches_the_student_search(tmp_path, mo
     assert cfg.fulltime is None and not cfg.fulltime_problem
     cfg = _files(tmp_path, monkeypatch, "enabled = tru")
     assert cfg.fulltime is None and cfg.fulltime_problem and len(cfg.companies) == 2
+
+
+# --- few alerts, the rest on the page of open jobs ([alert]) ---------------------------
+
+@pytest.mark.parametrize("title,place", [
+    ("Data Scientist (m/w/d)", "Berlin, Germany"),
+    ("Junior Softwareentwickler Java", "Hamburg"),
+    ("Machine Learning Engineer", "Zürich; München"),        # Munich is one of its places
+    ("Python Developer", "Remote"),
+    ("Referent Künstliche Intelligenz", "Weiterstadt"),      # a small town that no list knows
+    ("Forward Deployed Engineer", "Munich, Germany"),
+    ("Trainee IT (m/w/d)", ""),
+])
+def test_best_fitting_jobs_alert(cfg, title, place):
+    job = Job("x", title, "u", place)
+    assert cfg.fulltime.filters.matches(job) and cfg.fulltime.alert.matches(job)
+
+
+@pytest.mark.parametrize("title,place", [
+    ("Java Entwickler (m/w/d)", "Berlin"),                   # no data, AI or beginners' word
+    ("Data Engineer", "Wien, Austria"),
+    ("Data Engineer", "Remote, Spain"),
+    ("Data Center Engineer IT", "Frankfurt"),
+    ("AI Product Manager", "Berlin"),
+    ("Sales Consultant AI Software", "Berlin"),
+])
+def test_other_jobs_go_only_onto_the_page(cfg, title, place):
+    job = Job("x", title, "u", place)
+    assert cfg.fulltime.filters.matches(job) and not cfg.fulltime.alert.matches(job)
+
+
+@pytest.mark.parametrize("title,wanted", [
+    ("Forward Deployed Engineer (f/m/d)", True), ("Founding Engineer", True), ("Junior Solutions Architect", True),
+    ("Analytics Engineer", True), ("Prompt Engineer", True), ("Site Reliability Engineer", True), ("MLOps Engineer", True),
+    ("Applikationsbetreuer (m/w/d)", True), ("Technical Implementation Engineer", True),
+    ("Fachinformatiker Systemintegration", True),
+    ("Sales Engineer", False), ("Solution Engineer Elektrotechnik", False), ("Mechanical Test Engineer", False),
+    ("Solutions Engineer Cyber Security", False), ("Entwicklungsingenieur Fahrzeugelektrik & Systemintegration", False),
+    ("Senior Forward Deployed Engineer", False)])
+def test_newer_job_names(filters, title, wanted):
+    assert filters.matches(Job("x", title, "u", "Berlin")) is wanted
+
+
+ALERT = """
+[countries]
+Austria = ["austria", "wien"]
+[alert]
+countries = ["Germany"]
+titles = ["data", "junior*"]
+titles_not = ["manager*"]
+max_per_day = %d
+"""
+
+
+def _round(tmp_path, monkeypatch, limit=0, student=None):
+    """One company whose first check is done; run(jobs) checks it again and returns what happened."""
+    from jobwatcher.open_page import pages
+    cfg = _files(tmp_path, monkeypatch, FULLTIME.replace("include = []", 'include = []\nabroad = ["austria", "wien"]') + ALERT % limit)
+    cfg.companies, cfg.fulltime.searches, cfg.market_log = cfg.companies[:1], [], tmp_path / "market"
+    board = []
+    monkeypatch.setattr(watcher, "fetch_jobs", lambda c: list(board))
+    monkeypatch.setattr(watcher, "_with_page_location", lambda job: job)
+    monkeypatch.setattr(watcher, "_with_description", lambda job, unread=None: job)
+    store, sent, full = Store(tmp_path / "x.db"), Recorder(), student or Recorder()
+    check_once(cfg, store, [sent], force_all=True, fulltime_notifiers=[full])
+
+    def run(*jobs):
+        board.extend(jobs)
+        result = check_once(cfg, store, [sent], force_all=True, fulltime_notifiers=[full])
+        page = pages(store.open_jobs("fulltime"), cfg.fulltime.filters, "fulltime", best=cfg.fulltime.alert, over_limit=store.over_limit())[0]
+        return result, page
+    return run, sent, full, store
+
+
+JOBS = [Job("300001", "Data Engineer", "https://x.example/1", "Berlin"), Job("300002", "Software Developer", "https://x.example/2", "Berlin"),
+        Job("300003", "Data Analyst", "https://x.example/3", "Wien"), Job("300004", "Data Manager", "https://x.example/4", "Berlin"),
+        Job("300005", "Junior Software Developer", "https://x.example/5", "Berlin"), Job("300006", "Werkstudent Data", "https://x.example/6", "Berlin")]
+
+
+def test_only_the_best_alert_and_the_rest_is_on_the_page_and_in_the_log(tmp_path, monkeypatch):
+    from jobwatcher import market
+    run, student, full, _ = _round(tmp_path, monkeypatch)
+    result, page = run(*JOBS)
+    assert student.sent == [("Acme", "Werkstudent Data")]                 # as without [alert]
+    assert sorted(full.sent) == [("Acme", "Data Engineer"), ("Acme", "Junior Software Developer")]
+    assert result.page_only == 3 and not result.over_limit
+    best, others = page.split(": others")
+    assert "/1)" in best and "/5)" in best and "(2)" in best
+    assert "/2)" in others and "/3)" in others and "/4)" in others and "/6)" not in page
+    status = {x["title"]: x["status"] for x in market.read(tmp_path / "market") if x["watcher"] == "fulltime"}
+    assert status["Data Engineer"] == "alerted" and status["Software Developer"] == "not alerted: only on the page of open jobs"
+    run()
+    assert len(full.sent) == 2
+
+
+def test_jobs_over_the_days_limit_are_marked_and_counted(tmp_path, monkeypatch):
+    from jobwatcher.report import run_summary
+    run, student, full, store = _round(tmp_path, monkeypatch, limit=1)
+    result, page = run(*JOBS)
+    assert full.sent == [("Acme", "Junior Software Developer")]           # beginners' jobs first
+    assert [j.title for j in result.over_limit["Acme"]] == ["Data Engineer"] and result.page_only == 3
+    assert "[Data Engineer](https://x.example/1) (no alert: over the day's limit)" in page and page.count("over the day's limit") == 1
+    summary = run_summary(result, 1)
+    assert "3 on the page" in summary and "**1 good ones over the day's limit**" in summary and "x.example/1" in summary
+    assert store.over_limit() == {("Acme", "300001")}                    # never saved as alerted
+    assert student.sent == [("Acme", "Werkstudent Data")]                 # the limit is the full-time search's own
+    run(Job("300007", "Data Steward", "https://x.example/7", "Berlin"))
+    assert len(full.sent) == 1
+    with store.db:                                                        # the next day
+        store.db.execute("UPDATE fulltime_alerts SET at = '2026-01-01T00:00:00+00:00'")
+    run(Job("300008", "Data Architect", "https://x.example/8", "Berlin"))
+    assert full.sent[1:] == [("Acme", "Data Architect")]
+
+
+def test_an_alert_that_fails_waits_for_the_full_time_channel(tmp_path, monkeypatch):
+    class Broken(Recorder):
+        def send(self, company, jobs):
+            raise OSError("down")
+    run, student, _, store = _round(tmp_path, monkeypatch, limit=5, student=Broken())
+    run(JOBS[0])
+    assert [(company, j.title, j.fulltime) for _, company, j, _ in store.unsent()] == [("Acme", "Data Engineer", True)]
+    run()
+    assert not student.sent and store.unsent()                            # never to the student topic
+
+
+@pytest.mark.parametrize("wrong", ['countries = ["Atlantis"]', "countries = []", 'max_per_day = "many"', "titles = 5"])
+def test_a_mistake_in_alert_switches_only_the_full_time_search_off(tmp_path, monkeypatch, wrong):
+    cfg = _files(tmp_path, monkeypatch, FULLTIME + "[alert]\n" + wrong)
+    assert cfg.fulltime is None and cfg.fulltime_problem and all(c.fulltime is None and c.student for c in cfg.companies)
+
+
+def test_a_country_can_be_added(tmp_path, monkeypatch):
+    text = FULLTIME.replace("include = []", 'include = []\nabroad = ["austria", "wien", "spain"]') + ALERT % 0
+    alert = _files(tmp_path, monkeypatch, text.replace('["Germany"]', '["Germany", "Austria"]')).fulltime.alert
+    assert alert.matches(Job("x", "Data Engineer", "u", "Wien")) and not alert.matches(Job("x", "Data Engineer", "u", "Madrid, Spain"))
+
+
+def test_the_committed_file_stays_switched_off():
+    import tomllib
+    assert tomllib.loads((ROOT / FULLTIME_CONFIG).read_text(encoding="utf-8"))["enabled"] is False
+
+
+def test_the_command_writes_both_pages(tmp_path, monkeypatch):
+    from jobwatcher import cli
+    run, *_, store = _round(tmp_path, monkeypatch)
+    run(*JOBS)
+    store.close()
+    monkeypatch.setattr("jobwatcher.open_page.MOST_BYTES", 150)
+    assert cli.main(["--config", str(tmp_path / "config.toml"), "open", "--db", str(tmp_path / "x.db"), "--out", str(tmp_path / "OPEN.md")]) == 0
+    assert "Werkstudent Data" in (tmp_path / "OPEN.md").read_text(encoding="utf-8")
+    files = sorted(tmp_path.glob("OPEN-FULLTIME*.md"))
+    text = "".join(f.read_text(encoding="utf-8") for f in files)
+    assert len(files) > 1 and all(text.count(f"x.example/{n})") == 1 for n in range(1, 6)) and "more file(s)" in text

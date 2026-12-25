@@ -29,15 +29,27 @@ student_only = [
 # All student words of config.toml (`include`) are excluded (exclude_student_jobs).
 exclude_student_jobs = true
 include = []       # no required words: the title must name IT, software, data or AI (`field`)
-broad = []         # "digital", "automation"...: too many full-time jobs; only clear IT titles count
-exclude_more = ["minijob*", "aushilfe*", "nebenjob*", "ferienjob*", "trainee intern*"]
+# Newer or less clear names of software jobs. They count unless the title also names an unwanted field
+# (`avoid`: "Electrical Test Engineer"). The student words "digital", "automation"... would let in too many.
+# Left out on purpose, mostly other work: sales engineer, presales, application engineer, system(s) engineer,
+# integration engineer, support engineer, "Systemintegration" (IT jobs with it pass by their other words).
+broad = [
+  "forward deployed", "deployment engineer*", "deployment strategist*", "founding engineer*", "product engineer*",
+  "solution engineer*", "solution architect*", "solutions architect*", "customer engineer*",
+  "implementation engineer*", "implementation consultant*", "implementation specialist*",
+  "technical consultant*", "technology consultant*", "member of technical staff", "test engineer*",
+  "agent engineer*", "prompt engineer*", "robot learning", "reinforcement learning", "foundation model*", "world model*",
+  "quantitative analyst*", "quantitative research*", "release engineer*", "release manager*", "low code", "no code",
+  "anwendungsbetreu*", "applikationsbetreu*", "application manager*",
+]
+exclude_more = ["minijob*", "aushilfe*", "nebenjob*", "ferienjob*", "trainee intern*", "berufsausbildung*",
+  "sase", "zero trust"]   # IT security under other names
 exclude_less = ["phd student*", "phd position*", "phd candidate*", "doktorand*", "promotionsstelle*"]   # paid jobs
 field_more = [
   "data analyst*", "business analyst*", "it analyst*", "systems analyst*", "bi analyst*", "quant analyst*",
   "administrator*", "systemadministrator*", "sysadmin*", "netzwerkadministrator*", "network engineer*",
   "site reliability", "sre", "platform engineer*", "infrastructure engineer*", "fachinformatiker*",
-  "it consultant*", "it berater*", "consultant it", "solution engineer*", "solutions engineer*", "qa engineer*",
-  "test engineer*", "softwaretest*", "product owner", "scrum master", "ios", "android", "mobile developer*",
+  "it consultant*", "it berater*", "consultant it", "solutions engineer*", "qa engineer*", "softwaretest*", "product owner", "scrum master", "ios", "android", "mobile developer*",
   "game developer*", "golang", "rust", "kotlin", "node", "react", "angular", "vue", "php", ".net", "dotnet",
   "data scientist*", "data engineer*", "machine learning engineer*", "ingenieur logiciel", "ingenieur donnees",
   "ingenieur data", "chef de projet it", "informaticien*", "informaticienne*",
@@ -46,28 +58,56 @@ field_less = ["analyst*", "dat", "datova*", "datove*", "datovych"]
 # Not alerted, but written into the job-market log.
 level = [
   "senior*", "sr", "lead", "leads", "teamlead*", "team lead*", "tech lead*", "technical lead*",
-  "head", "head of", "principal*", "staff engineer*", "staff software*", "staff data*", "director*", "direktor*",
+  "head", "head of", "principal*", "staff engineer*", "staff software*", "staff data*",
+  "staff forward*", "staff deployment*", "staff product*", "staff customer*", "staff quantitative*", "director*", "direktor*",
   "vp", "vice president*", "chief*", "cto", "cio", "cdo", "leiter", "leiterin",
   "leitung*", "bereichsleit*", "abteilungsleit*", "teamleit*", "gruppenleit*", "expert", "experte", "expertin",
   "experts", "architect*", "architekt*", "erfahren*", "engineering manager*", "responsable*", "confirme*", "confirmee*",
 ]
-# Home: Germany (from config.toml) plus these. On-site jobs elsewhere in Europe are dropped, remote
-# ones kept. For more countries, add them here; config.toml still lists all of them under `abroad`.
-home_more = [
+# Places outside Germany that real full-time jobs named without their country (21-23 December 2026).
+abroad_more = ["andorra", "boadilla del monte", "getafe"]
+outside_more = ["americas", "accra", "cdmx", "clackamas", "lima", "omaha", "schenectady", "telford", "tianjin"]
+
+# The countries that count besides Germany (whose places are in config.toml). On-site jobs elsewhere in
+# Europe are dropped, remote ones kept. For another country, add a line with its names and towns.
+[countries]
+Austria = [
   "austria", "osterreich", "oesterreich", ", at", "aut", "vienna", "wien", "graz", "linz", "salzburg", "innsbruck",
   "klagenfurt", "villach", "st. polten", "st polten", "dornbirn", "wels", "leoben",
+]
+Switzerland = [
   "switzerland", "schweiz", "suisse", "svizzera", ", ch", "che", "zurich", "geneva", "geneve", "genf", "basel",
   "bern", "lausanne", "zug", "lugano", "winterthur", "luzern", "lucerne", "st. gallen", "st gallen", "baar", "schaffhausen",
+]
+France = [
   "france", "frankreich", ", fr", "fra", "paris", "lyon", "toulouse", "marseille", "sophia antipolis", "grenoble",
   "nantes", "bordeaux", "lille", "strasbourg", "rennes", "montpellier", "saclay", "palaiseau", "la defense",
   "issy les moulineaux", "boulogne billancourt", "levallois", "nanterre", "puteaux", "courbevoie", "ile de france",
   "rouen", "nancy", "metz", "mulhouse", "valbonne", "aix en provence",
 ]
-locations_more = [
-  "st. polten", "st polten", "dornbirn", "wels", "leoben", "luzern", "lucerne", "st. gallen", "st gallen", "baar",
-  "schaffhausen", "rennes", "montpellier", "saclay", "palaiseau", "la defense", "issy les moulineaux",
-  "boulogne billancourt", "levallois", "nanterre", "puteaux", "courbevoie", "ile de france", "rouen", "nancy",
-  "metz", "mulhouse", "valbonne", "aix en provence",
+
+# Which of the jobs that pass the filters above are sent to the phone. All others go without an alert onto
+# the page of open jobs (OPEN-FULLTIME.md on the state branch, these first) and into the market log.
+[alert]
+countries = ["Germany"]   # add "Austria", "Switzerland" or "France" to get their alerts too
+max_per_day = 40          # 0 = no limit. Jobs over it are marked on the page and counted in the run report
+# The title must have one of these words...
+titles = [
+  "data", "daten", "*data", "datenanaly*", "datenwissenschaft*", "analytics", "*analytics", "bi", "business intelligence", "power bi",
+  "ai", "ki", "artificial intelligence", "kunstliche intelligenz", "kunstlicher intelligenz", "kunstlichen intelligenz",
+  "machine learning", "maschinelles lernen", "maschinellen lernens", "ml", "mlops", "deep learning", "llm*", "genai",
+  "generative", "agentic", "nlp", "computer vision", "bildverarbeitung*", "reinforcement learning", "robot learning",
+  "python", "applied scien*", "prompt engineer*", "agent engineer*", "forward deployed",
+  # any IT job for beginners
+  "junior*", "trainee*", "graduate*", "absolvent*", "entry level", "*einsteiger*", "young professional*",
+]
+# ... and none of these.
+titles_not = [
+  "data cent*", "datacent*", "master data", "stammdaten*", "data entry", "data protection", "data privacy",
+  "manager*", "*manager", "owner", "supervisor*", "officer", "professor*", "professur*", "postdoc*", "post doc*",
+  "sales*", "vertrieb*", "account*", "marketing*", "trainer*", "tutor*", "freelance*", "contributor*", "mentor*", "transcription*",
+  "evangelist*", "co founder*", "techniker*", "technician*",
+  "iii", "iv", "v",
 ]
 
 [notify.ntfy]
@@ -80,7 +120,7 @@ priority = 4
 
 # junior_only: the job boards list hundreds of full-time IT jobs a day (the Agency 686 on 2026-12-23, 473
 # past the filters; ntfy.sh allows about 250 messages a day), so only junior, graduate and trainee
-# titles are alerted from them. The rest go into the market log.
+# titles are alerted from them. The rest go onto the page of open jobs and into the market log.
 [override."Jobbörse Arbeitsagentur"]
 junior_only = true
 params = { angebotsart = 1 }   # jobs only, no apprenticeships or internships

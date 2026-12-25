@@ -133,7 +133,7 @@ jobs:
             echo "::warning::The saved state is $(( size / 1000000 )) MB compressed; GitHub refuses files over 100 MB."
           fi
           if [ -f last-run.md ]; then cp last-run.md "$dir/README.md"; fi   # the report shows on the branch page
-          for f in HEALTH.md health-date.txt MARKET.md OPEN.md OPEN-FULLTIME.md; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
+          for f in HEALTH.md health-date.txt MARKET.md OPEN.md OPEN-FULLTIME*.md; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
           if [ -d market ]; then cp -r market "$dir/"; fi
           # One commit with no parent, replaced each run, so the branch never grows. It is built in this
           # checkout, which already holds the last saved state: the push then uploads only the files

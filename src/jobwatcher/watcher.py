@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 from . import http, market
 from .alert_text import is_junior, kind_of
-from .config import MANY_EMPLOYERS, Company, Config, Filters, base_name, fold
+from .config import MANY_EMPLOYERS, Company, Config, Filters, FullTime, base_name, fold
 from .models import Job
 from .notify import Notifier, send_all
 from .sources import fetch_jobs, page_description, page_location, page_posting
@@ -36,6 +36,8 @@ PERMANENT_SKIP_ROUNDS = 96
 class CheckResult:
     alerted: dict[str, list[Job]] = field(default_factory=dict)
     fulltime: dict[str, list[Job]] = field(default_factory=dict)   # alerted by the full-time search
+    page_only: int = 0                                             # full-time jobs that went only onto the page of open jobs
+    over_limit: dict[str, list[Job]] = field(default_factory=dict)  # worth an alert, but over the day's limit
     fulltime_note: str = ""                                        # why the full-time search is off, if it should be on
     failed: dict[str, str] = field(default_factory=dict)      # no usable answer: not checked, never "0 jobs"
     in_a_row: dict[str, int] = field(default_factory=dict)    # how many checks of a failed company failed in a row
@@ -236,6 +238,11 @@ def _german_time(when: datetime) -> datetime:
 _BATCH_STAMP = re.compile(r"\s2:0[0-2]:00 GMT$")
 
 
+def _german_midnight(now: datetime | None = None) -> datetime:
+    local = _german_time(now or datetime.now(timezone.utc))
+    return local.replace(hour=0, minute=0, second=0, microsecond=0)
+
+
 def off_hours(job: Job) -> str:
     """"Sat 23:10" when the employer's own system dates this job at night (22:00-06:00) or on a weekend
     in German time, else "". Only an exact time counts: a date alone ("2026-12-15", or midnight UTC,
@@ -271,7 +278,7 @@ def note_open(store: Store, company: Company, jobs: list[Job]) -> None:
         jobs = [replace(j, title=saved.get(j.id, (j.title,))[0], location=saved.get(j.id, ("", ""))[1] or j.location or j.title) for j in jobs]
     capped = company.type in CAPPED_TYPES or company.type in MANY_EMPLOYERS or bool(company.options.get("many_employers"))
     for fulltime, filters in company.judges():
-        fitting = [j for j in jobs if filters.matches(j) and not (fulltime and company.fulltime_junior_only and not is_junior(j.title))]
+        fitting = [j for j in jobs if filters.matches(j)]
         store.note_open(company.name, "fulltime" if fulltime else "student", listed, fitting, capped)
 
 
@@ -498,6 +505,26 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             raise _TooLate()
         return fetch_jobs(c)
 
+    def best_only(company: Company, jobs: list[Job], search: FullTime) -> list[Job]:
+        """The full-time jobs to alert: the best fitting ones ([alert] in fulltime.toml), within the day's
+        limit. The others are on the page of open jobs already (note_open) and go into the market log."""
+        best = [j for j in jobs if search.alert.matches(j)]
+        for j in [j for j in jobs if j not in best]:
+            result.page_only += 1
+            note(company, j, "not alerted: only on the page of open jobs")
+        if not search.max_per_day:
+            return best
+        best.sort(key=lambda j: not is_junior(j.title))
+        left = max(0, search.max_per_day - store.fulltime_alerts_since(_german_midnight()))
+        best, over = best[:left], best[left:]
+        store.note_fulltime_alerts(company.name, over, alerted=False)
+        for j in over:
+            note(company, j, "not alerted: over the day's limit")
+            log.info("OVER THE DAY'S LIMIT (not alerted)  %s | %s", company.name, j.title)
+        if over:
+            result.over_limit.setdefault(base_name(company.name), []).extend(over)
+        return best
+
     def judge(company: Company, new: list[Job], filters: Filters, fulltime: bool) -> tuple[set[str], set[str]]:
         """Alert the new jobs that pass one search's filters (student, or full-time). Returns the ids of
         the jobs whose page could not be read, and of those that passed the filters all the same."""
@@ -566,10 +593,13 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         matching = fresh
         if fulltime and company.fulltime_junior_only:
             # Job boards list hundreds of full-time IT jobs a day (the Agency: about 470); only junior,
-            # graduate and trainee titles are alerted, the rest go into the market log.
+            # graduate and trainee titles are alerted, the rest are on the page of open jobs and in the market log.
             for j in [j for j in matching if not is_junior(j.title)]:
                 note(company, j, "not alerted: job board, junior titles only")
+            result.page_only += sum(not is_junior(j.title) for j in matching)
             matching = [j for j in matching if is_junior(j.title)]
+        if fulltime and cfg.fulltime:
+            matching = best_only(company, matching, cfg.fulltime)
         for j in matching:
             note(company, j, "alerted", describe=True)
             if company.type in MANY_EMPLOYERS or company.options.get("many_employers"):
@@ -587,6 +617,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             for j in matching:
                 log.info("%s  %s | %s | %s | %s", "NEW FULL-TIME" if fulltime else "NEW", shown, j.title, j.location or "-", j.url)
             store.keep_unsent(shown, send_all(fulltime_notifiers if fulltime else notifiers, shown, matching))
+            if fulltime:
+                store.note_fulltime_alerts(company.name, matching, alerted=True)
         if skipped:
             log.debug("%s: %d new job(s) did not match your filters", company.name, skipped)
         return unread, passed
