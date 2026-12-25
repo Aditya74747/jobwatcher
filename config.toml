@@ -29477,3 +29477,87 @@ type = "personio"
 account = "north"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "Peaks & Pies"
+type = "personio"
+account = "peaksandpies"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Pick & Pack 24"
+type = "personio"
+account = "pick-pack-24-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "PMMG PS"
+type = "personio"
+account = "pmmg-ps"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Prinzing"
+type = "personio"
+account = "prinzing-elektrotechnik-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "REHAU New Ventures"
+type = "personio"
+account = "rehau-new-ventures"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "redalpine"
+type = "personio"
+account = "redalpine"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Ridersdeal"
+type = "personio"
+account = "ridersdeal"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Robert Kukla"
+type = "personio"
+account = "robert-kukla-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "ORGA-SOFT"
+type = "personio"
+account = "orga-soft"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Pioneer Europe R&D Center"
+type = "personio"
+account = "pioneer-europe-rd-center"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Principal33"
+type = "personio"
+account = "principal33"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Refinestudio"
+type = "personio"
+account = "refinestudio"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
