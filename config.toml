@@ -27919,3 +27919,523 @@ type = "personio"
 account = "cronn"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "Society College"
+type = "recruitee"
+account = "societycollege"
+check_every_minutes = "60"
+
+[[company]]
+name = "Holzland GmbH-Intern"
+type = "softgarden"
+url = "https://holzland1.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "habric™ GmbH"
+type = "personio"
+account = "habric"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Stillfront"
+type = "rss"
+url = "https://stillfrontgroup.teamtailor.com/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "Strautmann Hydraulik"
+type = "recruitee"
+account = "strautmannhydraulik"
+check_every_minutes = "240"
+
+[[company]]
+name = "heinekingmedia GmbH"
+type = "personio"
+account = "heinekingmedia"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Klüh Service Management GmbH (Holding)"
+type = "softgarden"
+url = "https://klueh.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Televic Rail"
+type = "recruitee"
+account = "televic"
+check_every_minutes = "240"
+
+[[company]]
+name = "NEPTUN WERFT GmbH & Co. KG"
+type = "softgarden"
+url = "https://neptunsmulders-meyerwerft.career.softgarden.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "jobvector GmbH"
+type = "personio"
+account = "jobvector"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Next Kraftwerke GmbH"
+type = "softgarden"
+url = "https://next-kraftwerke.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "laserhub-gmbh"
+type = "personio"
+account = "laserhub-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Paul Drude Institut Berlin"
+type = "softgarden"
+url = "https://paul-drude-institut.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Phoenix Design GmbH + Co. KG"
+type = "personio"
+account = "phoenix"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Paulaner Brauerei Gruppe"
+type = "softgarden"
+url = "https://paulaner.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "denkwerk GmbH"
+type = "personio"
+account = "denkwerk-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "niojobs"
+type = "softgarden"
+url = "https://niojobs.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "gicom AG"
+type = "personio"
+account = "gicom-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "JULABO GmbH"
+type = "softgarden"
+url = "https://julabo.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "iesy GmbH"
+type = "personio"
+account = "iesy-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "lm-lmt"
+type = "softgarden"
+url = "https://lm-lmt.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Köstner Stahlzentrum GmbH"
+type = "softgarden"
+url = "https://ausbildung-karrierekoestner.career.softgarden.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "kobaltblau Management Consultants GmbH"
+type = "personio"
+account = "kobaltblau"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "LIST AG"
+type = "softgarden"
+url = "https://list-gruppe.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "LiveEO GmbH"
+type = "personio"
+account = "liveeo-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "NORDFROST GmbH & Co. KG"
+type = "softgarden"
+url = "https://nordfrost.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "meteocontrol GmbH"
+type = "personio"
+account = "meteocontrol"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "OneQrew"
+type = "softgarden"
+url = "https://oneqrew.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Migrando GmbH"
+type = "personio"
+account = "migrando"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "PLAN.NET Gruppe"
+type = "softgarden"
+url = "https://plan-net.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "netactive GmbH"
+type = "personio"
+account = "netactive"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "netzkontor-nord"
+type = "softgarden"
+url = "https://netzkontor-nord.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "NFON AG"
+type = "personio"
+account = "nfon"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "PROCITEC GmbH"
+type = "softgarden"
+url = "https://procitec.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "ng-voice GmbH"
+type = "personio"
+account = "ng-voice"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ntajobs"
+type = "softgarden"
+url = "https://ntajobs.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "on-geo GmbH"
+type = "personio"
+account = "ongeo"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "orgalean GmbH"
+type = "personio"
+account = "orgalean"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "othermo GmbH"
+type = "personio"
+account = "othermo"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Cortex Reply"
+type = "recruitee"
+account = "cortexreply"
+check_every_minutes = "240"
+
+[[company]]
+name = "truckoo GmbH"
+type = "personio"
+account = "truckoo-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "regiocom SE"
+type = "softgarden"
+url = "https://karriereregiocom.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Ulla Popken"
+type = "softgarden"
+url = "https://popken.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "usability.de GmbH & Co. KG"
+type = "personio"
+account = "usability-de"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "VRM GmbH & Co. KG"
+type = "softgarden"
+url = "https://vrm-karriere.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "valantic Management Consulting GmbH"
+type = "personio"
+account = "vmc-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Windmöller & Hölscher SE & Co. KG"
+type = "softgarden"
+url = "https://wuh-lengerich.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "wohnvoll AG"
+type = "personio"
+account = "wohnvoll-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "ZEIT Verlagsgruppe"
+type = "softgarden"
+url = "https://zeit-verlagsgruppe.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "avodaq AG"
+type = "personio"
+account = "avodaq-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "RTO GmbH"
+type = "softgarden"
+url = "https://rtojobs.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Börnigen & Partners Steuberatungsgesellschaft mbH"
+type = "personio"
+account = "boernigen-partner-steuerberater-mbb"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Scheer Business Services"
+type = "softgarden"
+url = "https://scheer-group.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "E-FARM GmbH"
+type = "personio"
+account = "e-farm"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Scheer IDS Germany"
+type = "softgarden"
+url = "https://scheergmbh.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "eubanet GmbH"
+type = "personio"
+account = "eubanet-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Sinn GmbH"
+type = "softgarden"
+url = "https://sinn.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "QCG Computer GmbH"
+type = "personio"
+account = "qcg"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "slashwhy GmbH & Co. KG"
+type = "softgarden"
+url = "https://slashwhy.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "RadMedics GmbH"
+type = "personio"
+account = "radmedics"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Stadt Hanau"
+type = "softgarden"
+url = "https://hanau.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Stadtwerke Augsburg Holding GmbH"
+type = "softgarden"
+url = "https://sw-augsburg.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "SAC GmbH"
+type = "personio"
+account = "sac"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Valora Food Service Deutschland GmbH"
+type = "softgarden"
+url = "https://valora.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "taod Consulting GmbH"
+type = "personio"
+account = "taod"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "VE HOLDING"
+type = "softgarden"
+url = "https://vinci-energies.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "valantic DXA GmbH"
+type = "personio"
+account = "dgtls"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "sanimed"
+type = "softgarden"
+url = "https://sanimed.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "workidentity GmbH"
+type = "personio"
+account = "workidentity"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "WBS GRUPPE"
+type = "softgarden"
+url = "https://wbs-gruppe.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "A.B.S. Global Factoring AG"
+type = "personio"
+account = "a-b-s-global-factoring-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "winkler Unternehmensgruppe"
+type = "softgarden"
+url = "https://winkler.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "B&K Steuerberatungsgesellschaft mbH"
+type = "personio"
+account = "buk"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Ypsomed Produktion GmbH"
+type = "softgarden"
+url = "https://ypsomed12.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "crossbase mediasolution GmbH"
+type = "personio"
+account = "crossbase"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "dc AG"
+type = "personio"
+account = "dc-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "DCON GmbH"
+type = "personio"
+account = "dcon"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Deutsche Hausverwaltung Plus GmbH"
+type = "personio"
+account = "deutsche-hausverwaltung-plus-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "EBF GmbH"
+type = "personio"
+account = "ebf-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "elexon GmbH"
+type = "personio"
+account = "elexon-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
