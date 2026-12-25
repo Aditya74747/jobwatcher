@@ -123,6 +123,7 @@ def name_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text)
 
 
+@lru_cache(maxsize=50000)
 def same_job_key(text: str) -> str:
     """Title or place reduced for comparing postings: accents, case, punctuation and a
     "Copy of" prefix (left by some job systems when a job is posted again) don't count."""
@@ -166,11 +167,17 @@ def same_employer(a: str, b: str) -> bool:
     return len(a) >= 3 and len(b) >= 3 and (a in b or b in a)
 
 
+@lru_cache(maxsize=50000)
+def _without_umlauts(title: str) -> str:
+    """Workday's links lose these letters: "Digitale Vermgensverwaltung" is "Digitale Vermögensverwaltung" (ING, 2026-12-25)."""
+    return same_job_key(re.sub(r"[^\x00-\x7f]", lambda m: "" if m[0].isalpha() else m[0], html.unescape(title)))
+
+
 def same_opening(saved: str, saved_place: str, job: Job) -> bool:
     """True if a saved title is this job's, also when the saved one carries the place, as some feeds
     write it: "Werkstudent Reporting (Heidenheim, BW (DE))" is "Werkstudent Reporting" in Heidenheim."""
     a, b = same_job_key(html.unescape(saved)), same_job_key(html.unescape(job.title))
-    if a == b:
+    if a == b or _without_umlauts(saved) == _without_umlauts(job.title) != "":
         return True
     if len(b.split()) < 3 or f" {b} " not in f" {a} ":
         return False

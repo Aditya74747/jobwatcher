@@ -13,7 +13,7 @@ from typing import Collection
 from .alert_text import FIELDS, _REMOTE, _find, _university, kind_of, short_places
 from .config import Filters, base_name, countries_of, fold, says_remote
 from .models import Job
-from .store import name_key, same_employer, same_job_key
+from .store import name_key, same_employer, same_job_key, same_opening
 
 MOST_BYTES = 470_000   # GitHub shows Markdown files up to 512 KB
 _TRACKING = re.compile(r"(?<=[?&])(utm_\w+|feedId)=[^&#]*&?")
@@ -57,7 +57,30 @@ def _openings(rows: list[tuple[str, str, Job]]) -> list[list[tuple[str, str, Job
                 break
         else:
             same.append((who, [(seen, company, job)]))
-    return [found for same in groups.values() for _, found in same]
+    return _joined([x for same in groups.values() for x in same])
+
+
+def _joined(openings: list[tuple[str, list]]) -> list[list[tuple[str, str, Job]]]:
+    """Also one opening: a title that carries the town ("Werkstudent Reporting (Heidenheim, BW (DE))") or has lost its
+    umlauts, next to the plain one on a job board or a second site of the employer (Voith, ING, Bertelsmann, 2026-12-25)."""
+    by_name: dict[str, list[list]] = {}
+    for who, found in openings:
+        by_name.setdefault(who, []).append(found)
+    names = sorted(by_name, key=len)
+    for i, who in enumerate(names):
+        near = [by_name[who]] + [by_name[other] for other in names[i + 1:] if same_employer(who, other)]
+        for mine in by_name[who]:
+            for others in near:
+                for other in others:
+                    if mine and other and other is not mine and _same(mine[0][2], other[0][2]):
+                        # The employer's own site stays first, so its link is the one shown.
+                        both = sorted(mine + other, key=lambda r: bool(r[2].employer))
+                        mine[:], other[:] = both, []
+    return [found for _, found in openings if found]
+
+
+def _same(a: Job, b: Job) -> bool:
+    return same_opening(a.title, a.location, b) or same_opening(b.title, b.location, a)
 
 
 def _line(found: list[tuple[str, str, Job]]) -> tuple[datetime, str, Job, int]:

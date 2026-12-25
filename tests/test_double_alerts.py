@@ -183,3 +183,24 @@ board = "muster"
     assert [j.id for j, _ in run().duplicates["Board"]] == ["b-0002"]
     assert phone.got == [("Board", "Werkstudent Data Analytics (m/w/d)"), ("Muster", "Working Student Data Analytics"), ("Muster", "Working Student Software")]
     store.close()
+
+
+def test_open_list_shows_one_opening_once():
+    """The town in the title, or umlauts lost in Workday's links (Voith, ING, Bertelsmann, 2026-12-25)."""
+    from jobwatcher import open_page
+
+    def row(company, title, place="", board=""):
+        return "", company, Job(id=company + title, title=title, url=f"https://example.com/{len(title)}", location=place, employer=board)
+
+    def shown(*rows):
+        return [[c for _, c, _ in found] for found in open_page._openings(list(rows))]
+
+    assert shown(row("Agency", "Werkstudent (m|w|d) Reporting & Data", "Heidenheim an der Brenz, Germany", "Voith SE & Co. KG"),
+                 row("Voith", "Werkstudent (m|w|d) Reporting & Data (Heidenheim, BW (DE))")) == [["Voith", "Agency"]]
+    assert shown(row("ING", "Praktikant Digitale Vermgensverwaltung w m d", "Frankfurt"),
+                 row("Agency", "Praktikant Digitale Vermögensverwaltung (m/w/d)", "Frankfurt am Main", "ING Deutschland")) == [["ING", "Agency"]]
+    assert shown(row("Bertelsmann", "Gütersloh Werkstudent Prozessoptimierung mit KI (mwx)"),
+                 row("Bertelsmann (international)", "Werkstudent Prozessoptimierung mit KI (m/w/x)", "Gütersloh, Germany")) == [["Bertelsmann", "Bertelsmann (international)"]]
+    # Another job, or another employer, stays a line of its own.
+    assert len(shown(row("Voith", "Werkstudent Reporting"), row("Voith", "Werkstudent Reporting Controlling"))) == 2
+    assert len(shown(row("Voith", "Werkstudent Reporting & Data (Heidenheim)"), row("Agency", "Werkstudent Reporting & Data", "Heidenheim", "Zeiss"))) == 2
