@@ -29750,3 +29750,115 @@ type = "personio"
 account = "widas"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "All4Golf"
+type = "personio"
+account = "a4g"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Aroundhome"
+type = "personio"
+account = "aroundhome"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Avidly"
+type = "personio"
+account = "avidly"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "August-Wilhelm Scheer Institut"
+type = "personio"
+account = "awsi"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "BHU"
+type = "personio"
+account = "bhu"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "WSCAD"
+type = "personio"
+account = "wscad"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "XU Group"
+type = "personio"
+account = "xu-group"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Zentrale Stelle Verpackungsregister"
+type = "personio"
+account = "zentrale-stelle-verpackungsregister"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Zettl Group"
+type = "personio"
+account = "zettl-group"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ADN Advanced Digital Network Distribution"
+type = "personio"
+account = "adn"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "apo.com Group"
+type = "personio"
+account = "apo"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "b4dynamics"
+type = "personio"
+account = "b4dynamics"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Bikeleasing Gruppe"
+type = "personio"
+account = "bikeleasing"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "businessangels.de"
+type = "personio"
+account = "businessangels"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "CPS (coding. powerful. systems.)"
+type = "personio"
+account = "cps"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "desk.ly"
+type = "personio"
+account = "desk-ly"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
