@@ -321,7 +321,21 @@ outside = [
   "redmond", "pittsburgh", "detroit", "philadelphia", "raleigh", "salt lake city", "minneapolis", "nashville",
   "irvine", "costa mesa", "long beach", "plano", "ann arbor", "auburn hills", "farmington hills", "tuscaloosa",
   "=remote us", "=remote - us", "us remote", "remote us", "remote (us)", "north america", "latam", "apac",
-  ", al", ", ak", ", az", ", ar", ", ca", ", co", ", ct", ", fl", ", ga", ", hi", ", id", ", il", ", in", ", ia", ", ks", ", ky", ", la", ", me", ", md", ", ma", ", mi", ", mn", ", ms", ", mo", ", mt", ", ne", ", nv", ", nh", ", nj", ", nm", ", ny", ", nc", ", nd", ", oh", ", ok", ", or", ", pa", ", ri", ", sc", ", sd", ", tn", ", tx", ", ut", ", vt", ", va", ", wa", ", wv", ", wi", ", wy", ", dc", ", de", ", on", ", bc", ", ab", ", qc", ", nsw", ", vic", ", qld",
+  ", al", ", ak", ", az", ", ar", ", ca", ", co", ", ct", ", fl", ", ga", ", hi", ", id", ", il", ", in", ", ia", ", ks", ", ky", ", la", ", me", ", md", ", ma", ", mi", ", mn", ", ms", ", mo", ", mt", ", ne", ", nv", ", nh", ", nj", ", nm", ", ny", ", nc", ", nd", ", oh", ", ok", ", or", ", pa", ", ri", ", sc", ", sd", ", tn", ", tx", ", ut", ", vt", ", va", ", wa", ", wv", ", wi", ", wy", ", dc", ", on", ", bc", ", ab", ", qc", ", nsw", ", vic", ", qld",
+  # Delaware by its towns: ", DE" alone is Germany ("Remote, DE | Ahrensburg" was dropped, 2026-12-25).
+  "delaware", "wilmington", "rehoboth", "selbyville", "lewes", "seaford", "dover",
+  # Countries outside the EU/EEA and their cities that real alerts and saved jobs named (2026-12-25). Codes
+  # ("Auckland, NZ", "Buffalo NY") are read by config.place_text, which adds these country names.
+  "serbia", "serbien", "belgrade", "beograd", "belgrad", "albania", "albanien", "tirana", "bosnia*", "bosnien*", "sarajevo",
+  "north macedonia", "nordmazedonien", "skopje", "montenegro", "kosovo", "moldova", "moldawien", "chisinau",
+  "kyiv", "kiev", "kiew", "lviv", "armenia", "armenien", "azerbaijan", "aserbaidschan", "kazakhstan", "kasachstan", "uzbekistan",
+  "tunisia", "tunesien", "tunisie", "algeria", "algerien", "algerie", "casablanca", "maroc", "abu dhabi", "riyadh", "jeddah",
+  "kuwait", "bahrain", "oman", "jordan", "jordanien", "lebanon", "maleisie", "bangkok", "hanoi", "ho chi minh", "taipei",
+  "nepal", "cambodia", "laos", "mongolia", "auckland", "brisbane", "cape town", "johannesburg", "ghana", "ethiopia",
+  "uganda", "tanzania", "rwanda", "senegal", "mauritius", "abidjan", "costa rica", "panama", "ecuador", "uruguay",
+  "montevideo", "paraguay", "bolivia", "venezuela", "guatemala", "honduras", "el salvador", "dominican republic",
+  "puerto rico", "bogota", "buenos aires", "nyc", "bay area", "calgary", "ottawa", "quebec", "ontario", "(gb)", "gbr", "leeds",
+  "belfast", "georgia", "kansas", "iowa", "oklahoma", "louisiana", "mississippi", "arkansas", "idaho", "nebraska",
 ]
 
 [notify.desktop]

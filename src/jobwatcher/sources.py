@@ -17,7 +17,7 @@ from html.parser import HTMLParser
 from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 from xml.etree import ElementTree
 
-from .config import Company, ConfigError, fold
+from .config import US_STATES, Company, ConfigError, fold
 from .http import FetchError, get_json, get_text, post_json, request
 from .models import Job
 
@@ -353,8 +353,6 @@ def workday(c: Company) -> list[Job]:
 # --- SuccessFactors career sites (SAP): the sitemap ---------------------------
 
 _SF_JOB = re.compile(r"/job/([^/]+)/(\d+)/?$")
-_US_STATES = set("AL AK AZ AR CA CO CT FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH "
-                 "OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split())
 
 
 def _sf_words(slug: str) -> list[str]:
@@ -370,7 +368,7 @@ def _sf_tail(words: list[str]) -> tuple[list[str], str]:
     state = rest[-1] if len(rest) > 2 else ""
     if state in _GERMAN_STATES:
         return rest[:-1], "Germany"
-    if state in _US_STATES and len(words[-1]) == 5 and rest is not words:
+    if state in US_STATES and len(words[-1]) == 5 and rest is not words:
         return rest[:-1], "USA"
     return rest, ""
 
@@ -1010,6 +1008,12 @@ _LOCATION_LABEL = re.compile(
     re.IGNORECASE)
 
 
+# Words of a search form next to such a label are no place: "Nach Standort suchen" (Fraunhofer) and
+# "Search by Location  Clear" (Nordex, a job in Spain) were alerted as places (2026-12-24).
+_FORM_WORDS = re.compile(r"(?:\W|\b(?:suchen?|search|find(?:en)?|clear|reset|zurucksetzen|select|auswahlen|wahlen|andern|change|filter\w*|"
+                         r"show|anzeigen|more|mehr|less|weniger|options?|optionen|all|alle|jobs?|by|nach|locations?|standorte?)\b)+")
+
+
 # Job pages are read as HTML: some sites (Workday) answer an "Accept: application/json" request
 # for a page with a small redirect stub instead.
 _HTML = {"Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"}
@@ -1054,7 +1058,9 @@ def page_location(url: str) -> str:
     visible = html_lib.unescape(re.sub(r"<[^>]+>", "  ", visible))
     for m in _LOCATION_LABEL.finditer(visible):
         value = re.sub(r"\s+", " ", m.group(1)).strip(" -,:")
-        if re.search(r"[=;{}()]|https?:", value):   # code or a link, not a place
+        if re.search(r"[=;{}()]|https?:", value) or not re.match(r"\w", value):   # code, a link or a sentence's end
+            continue
+        if _FORM_WORDS.fullmatch(fold(value)):
             continue
         return value
     return ""

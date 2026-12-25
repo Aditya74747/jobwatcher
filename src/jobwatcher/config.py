@@ -73,6 +73,49 @@ def fold(text: str) -> str:
     return "".join(ch for ch in text if not unicodedata.combining(ch)).casefold()
 
 
+US_STATES = frozenset("AL AK AZ AR CA CO CT FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH "
+                      "OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split())   # DE is left out: Germany
+_STATES = {**dict.fromkeys(US_STATES, "USA"), **dict.fromkeys(("ON", "QC", "BC"), "Canada")}
+# Country codes in places ("Auckland, NZ", "NL Boxmeer", "Leeds GBR") and the names the word lists know.
+# Left out: codes that mean something else in Germany (BW, BY, HE, TH... are states, SG is St. Gallen,
+# IT a department, SE, AG and KG legal forms, AT and CH as in "D-A-CH").
+_COUNTRIES = {code: name for name, codes in {
+    "Argentina": "ARG", "Australia": "AU AUS NSW VIC QLD", "Brazil": "BR BRA", "Canada": "CAN MB", "Chile": "CHL",
+    "China": "CN CHN", "Colombia": "COL", "Costa Rica": "CRI", "Ecuador": "EC ECU", "Egypt": "EG EGY", "Guatemala": "GTM",
+    "Hong Kong": "HK HKG", "India": "IND", "Indonesia": "IDN", "Israel": "ISR", "Japan": "JP JPN", "Jordan": "JOR",
+    "Kosovo": "XK XKX", "Kuwait": "KWT", "Malaysia": "MY MYS", "Mexico": "MX MEX", "New Zealand": "NZ NZL",
+    "Pakistan": "PK PAK", "Peru": "PE", "Philippines": "PH PHL", "Qatar": "QAT", "Saudi Arabia": "KSA SAU",
+    "Serbia": "RS SRB", "Singapore": "SGP", "South Africa": "ZA ZAF", "Korea": "KR KOR", "Taiwan": "TW TWN",
+    "Thailand": "THA", "Turkey": "TR TUR", "Ukraine": "UA UKR", "United Arab Emirates": "AE ARE",
+    "United Kingdom": "GB GBR UK", "Uruguay": "URY", "USA": "USA NYC", "Vietnam": "VN VNM",
+    "Denmark": "DK DNK", "France": "FR FRA", "Hungary": "HU HUN", "Ireland": "IE IRL", "Netherlands": "NL NLD",
+    "Poland": "PL POL", "Portugal": "PT PRT", "Spain": "ES ESP",
+}.items() for code in codes.split()}
+_PLACE_END = re.compile(r"(?:[\s,]+(?:remote|hybrid|[\d-]*\d))+$", re.IGNORECASE)   # ", Remote", " 60123"
+_CODE_END = re.compile(r"(?:^|(?<!&)(?:[,.-]\s*|\s))([A-Z]{2,3})$")
+_CODE_START = re.compile(r"([A-Z]{2,3})(\s*-\s*|\s+)(?=[A-Z]\w*[^\W\dA-Z])")   # "CHN Hebei", not "RIO CLARO"
+
+
+@lru_cache(maxsize=50000)
+def place_text(location: str) -> str:
+    """A job's place, folded, with the countries its codes stand for added: "Buffalo NY" is in the USA,
+    "Auckland, NZ" in New Zealand. Only capital codes at the start or end of a place count, and an unknown
+    one changes nothing, so a small German town stays a place that no list knows (such jobs are kept)."""
+    found = []
+    for place in re.split(r"[;|]", location):
+        place = _PLACE_END.sub("", place.strip())
+        end, start = _CODE_END.search(place), _CODE_START.match(place)
+        if end and end[1] in _STATES and end.start():
+            found.append(_STATES[end[1]])
+        elif end and not (len(end[1]) == 2 and end[0].startswith(" ")):   # "Leitende ohne BR" is not in Brazil
+            found.append(_COUNTRIES.get(end[1], ""))
+        if start:   # a state needs its dash: "TX - Frisco"
+            found.append(_COUNTRIES.get(start[1]) or ("-" in start[2] and _STATES.get(start[1])) or "")
+    # "Geiselhöring, In Schicht" is not in Indiana.
+    text = re.sub(r",\s*[Ii]n\s+(?=\w)", " ", location)
+    return fold("; ".join([text, *dict.fromkeys(f for f in found if f)]))
+
+
 def keyword_regex(keywords: list[str]) -> re.Pattern[str] | None:
     """Match keywords as whole words, ignoring case.
 
@@ -192,7 +235,7 @@ class Filters:
         """True if a job at this location is wanted. An empty location is always kept."""
         if not self._locations or not location:
             return True
-        place = fold(location)
+        place = place_text(location)
         if self._locations.search(place):
             return True
         if self._outside:
@@ -253,7 +296,7 @@ class Filters:
         that names Germany too ("München; Wien"), any remote job, and an unknown place are kept."""
         if not self._abroad or not job.location:
             return True
-        place, title = fold(job.location), fold(job.title)
+        place, title = place_text(job.location), fold(job.title)
         if not self._abroad.search(place) or (self._home and self._home.search(place)):
             return True
         # Some days on site abroad are not remote, "kein Homeoffice" isn't either, and "Remote Sensing"
