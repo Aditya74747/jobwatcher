@@ -206,9 +206,11 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
             for j, first in items:
                 lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {first} |")
     if result.failed:
-        lines += ["", "### Sites that failed", "", "| Company | Error |", "|---|---|"]
+        lines += ["", "### Sites that failed (not checked; their jobs are unknown)", "", "| Company | Error |", "|---|---|"]
+        in_a_row = getattr(result, "in_a_row", None) or {}
         for company, err in sorted(result.failed.items()):
-            lines.append(f"| {company} | {err.replace('|', '/')} |")
+            times = f" **({in_a_row[company]} times in a row)**" if in_a_row.get(company, 0) >= 3 else ""
+            lines.append(f"| {company} | {err.replace('|', '/')}{times} |")
     if result.skipped:
         lines += ["", f"Resting this round: {', '.join(sorted(result.skipped))}"]
     if getattr(result, "retired", None):

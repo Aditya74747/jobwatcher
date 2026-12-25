@@ -54,6 +54,12 @@ def _rows(data: object, key: str, source: str) -> list[dict]:
     return rows
 
 
+def _lists_nothing(page: str, key: str) -> bool:
+    """True if a page has the list `key` and it is empty: the site itself says there are no jobs. A page
+    without the list (an error in HTTP 200, a login page, another format) says nothing."""
+    return bool(re.search(rf'\\?"{re.escape(key)}\\?"\s*:\s*\[\s*\]', page))
+
+
 def greenhouse(c: Company) -> list[Job]:
     board = c.require("board")
     data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{quote(board)}/jobs")
@@ -75,6 +81,8 @@ def lever(c: Company) -> list[Job]:
     site = c.require("site")
     host = "api.eu.lever.co" if str(c.options.get("region", "")).lower() == "eu" else "api.lever.co"
     data = get_json(f"https://{host}/v0/postings/{quote(site)}?mode=json")
+    if not isinstance(data, list):
+        raise FetchError(f"Lever answered without a job list for {site}")
     jobs = []
     for j in data:
         cats = j.get("categories") or {}
@@ -192,6 +200,8 @@ def personio(c: Company) -> list[Job]:
         return personio_page(base)
     except ElementTree.ParseError as e:
         raise FetchError(f"{base}/xml did not return a job list") from e
+    if root.tag != "workzag-jobs":
+        raise FetchError(f"{base}/xml did not return a job list (found <{root.tag}>)")
     jobs = []
     def text(pos: ElementTree.Element, tag: str) -> str:
         el = pos.find(tag)
@@ -237,7 +247,7 @@ def recruitee(c: Company) -> list[Job]:
     account = c.require("account")
     data = get_json(f"https://{quote(account)}.recruitee.com/api/offers/")
     jobs = []
-    for j in data.get("offers", []):
+    for j in _rows(data, "offers", "Recruitee"):
         if j.get("status") not in (None, "published"):
             continue
         # `location` names one place, and for a remote job none ("Remote job", "Werken op afstand");
@@ -269,7 +279,7 @@ def workable(c: Company) -> list[Job]:
     jobs: list[Job] = []
     for _ in range(MAX_PAGES):
         data = post_json(url, payload)
-        for j in data.get("results", []):
+        for j in _rows(data, "results", "Workable"):
             loc = j.get("location") or {}
             location = _join(loc.get("city"), loc.get("region"), loc.get("country"))
             if j.get("remote") and "remote" not in location.lower():
@@ -470,7 +480,7 @@ def eightfold(c: Company) -> list[Job]:
             if location:
                 params["location"] = location
             data = get_json(f"{base}/api/pcsx/search?" + urlencode(params)).get("data") or {}
-            page = data.get("positions") or []
+            page = _rows(data, "positions", "Eightfold")
             for j in page:
                 locs = j.get("standardizedLocations") or j.get("locations") or []
                 posted = j.get("postedTs")
@@ -496,7 +506,7 @@ def phenom_jobs(page_html: str) -> tuple[list[dict], int]:
     if i < 0:
         raise FetchError("page has no Phenom search results (has the site moved?)")
     obj, _ = json.JSONDecoder().raw_decode(page_html, page_html.index("{", i))
-    return (obj.get("data") or {}).get("jobs") or [], int(obj.get("totalHits") or 0)
+    return _rows(obj.get("data"), "jobs", "Phenom"), int(obj.get("totalHits") or 0)
 
 
 def phenom(c: Company) -> list[Job]:
@@ -555,6 +565,8 @@ def rss_jobs(xml: bytes) -> list[Job]:
         root = ElementTree.fromstring(xml)
     except ElementTree.ParseError as e:
         raise FetchError("feed is not valid RSS") from e
+    if root.tag.rsplit("}", 1)[-1] not in ("rss", "feed", "RDF"):   # a web page can be valid XML too
+        raise FetchError(f"feed is not valid RSS (found <{root.tag}>)")
     jobs = []
     for item in root.iter("item"):
         def text(tag: str, item=item) -> str:
@@ -713,14 +725,16 @@ def embedded(c: Company) -> list[Job]:
     payload = str(c.options.get("payload") or "")
     terms = [t for t in _search_terms(c) if t] if "{search}" in template + payload else [""]
     jobs: list[Job] = []
+    answered = False
     for term in terms:
         url = template.replace("{search}", quote(term))
         seen_first: set[str] = set()
         for page in range(1, (max_pages if page_param else 1) + 1):
             page_url = url if page == 1 else f"{url}{'&' if '?' in url else '?'}{page_param}={page}"
             body = json.loads(payload.replace("{search}", json.dumps(term)[1:-1])) if payload else None
-            items = embedded_jobs(request(page_url, payload=body).decode("utf-8", "replace") if body
-                                  else get_text(page_url), key)
+            text = request(page_url, payload=body).decode("utf-8", "replace") if body else get_text(page_url)
+            items = embedded_jobs(text, key)
+            answered = answered or bool(items) or _lists_nothing(text, key)
             ids = {str(_first(j, _ID_KEYS)) for j in items}
             if not items or ids <= seen_first:   # empty, or the site repeats its last page
                 break
@@ -737,6 +751,8 @@ def embedded(c: Company) -> list[Job]:
                     location=_place(_first(j, _LOCATION_KEYS)),
                     posted=str(j.get("displayDate") or j.get("postedDate") or j.get("datePosted") or ""),
                 ))
+    if not answered:
+        raise FetchError(f"No list {key!r} on {template} (the page changed)")
     return jobs
 
 
@@ -748,8 +764,13 @@ AGENCY_HEADERS = {"X-API-Key": "jobboerse-jobsuche"}   # the public client id us
 
 def agency_page(params: dict) -> tuple[list[dict], int]:
     data = get_json(f"{AGENCY_API}?{urlencode(params)}", headers=AGENCY_HEADERS)
-    items = data.get("ergebnisliste") or data.get("stellenangebote") or []
-    return items, int(data.get("maxErgebnisse") or 0)
+    items, total = data.get("ergebnisliste") or data.get("stellenangebote"), data.get("maxErgebnisse")
+    if not isinstance(items, list):
+        # Without a hit the Agency leaves the list out and says maxErgebnisse = 0.
+        if total is None or (params.get("page", 1) - 1) * params.get("size", 100) < int(total):
+            _rows(data, "ergebnisliste", "The Agency")
+        items = []
+    return items, int(total or 0)
 
 
 def agency_job(j: dict, term: str) -> Job | None:
@@ -806,7 +827,10 @@ def join(c: Company) -> list[Job]:
     jobs: list[Job] = []
     seen: set[str] = set()
     for page in range(1, 11):
-        items = embedded_jobs(get_text(base if page == 1 else f"{base}?page={page}"), "items")
+        text = get_text(base if page == 1 else f"{base}?page={page}")
+        items = embedded_jobs(text, "items")
+        if not items and not _lists_nothing(text, "items"):
+            raise FetchError(f"No job list on {base} (page {page})")
         ids = {str(j.get("id")) for j in items}
         if not items or ids <= seen:      # empty, or the same jobs again: no more pages
             break
@@ -957,8 +981,8 @@ def beesite(c: Company) -> list[Job]:
                                       "Sort": [{"Criterion": "PublicationStartDate", "Direction": "DESC"}],
                                       "MatchedObjectDescriptor": BEESITE_FIELDS},
                  "SearchCriteria": criteria}
-        result = get_json(f"{base}?data={quote(json.dumps(query))}").get("SearchResult") or {}
-        items = result.get("SearchResultItems") or []
+        result = get_json(f"{base}?data={quote(json.dumps(query))}").get("SearchResult")
+        items = _rows(result, "SearchResultItems", "Beesite")
         for item in items:
             j = item.get("MatchedObjectDescriptor") or {}
             if not j.get("PositionURI"):
@@ -985,7 +1009,7 @@ def arbeitnow(c: Company) -> list[Job]:
     jobs: list[Job] = []
     for page in range(1, max_pages + 1):
         data = get_json(f"https://www.arbeitnow.com/api/job-board-api?page={page}")
-        for j in data.get("data") or []:
+        for j in _rows(data, "data", "Arbeitnow"):
             slug = str(j.get("slug") or j.get("url") or "")
             if not slug:
                 continue
@@ -1459,7 +1483,7 @@ def hn_hiring(c: Company) -> list[Job]:
     thread = get_json(f"https://hn.algolia.com/api/v1/items/{story['objectID']}")
     student = c.filters._include
     jobs = []
-    for post in thread.get("children") or []:
+    for post in _rows(thread, "children", "Hacker News"):
         raw = post.get("text") or ""
         if not raw:
             continue

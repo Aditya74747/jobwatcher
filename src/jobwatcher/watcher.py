@@ -37,7 +37,8 @@ class CheckResult:
     alerted: dict[str, list[Job]] = field(default_factory=dict)
     fulltime: dict[str, list[Job]] = field(default_factory=dict)   # alerted by the full-time search
     fulltime_note: str = ""                                        # why the full-time search is off, if it should be on
-    failed: dict[str, str] = field(default_factory=dict)
+    failed: dict[str, str] = field(default_factory=dict)      # no usable answer: not checked, never "0 jobs"
+    in_a_row: dict[str, int] = field(default_factory=dict)    # how many checks of a failed company failed in a row
     baselined: dict[str, int] = field(default_factory=dict)
     skipped: list[str] = field(default_factory=list)
     not_due: list[str] = field(default_factory=list)   # heavy platforms waiting for their next slot
@@ -591,6 +592,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 result.failed[company.name] = str(e)
                 if backoff:
                     rounds = backoff.failed(company.name, str(e))
+                    result.in_a_row[company.name] = backoff.failures[company.name]
                     later = f" Next try in {rounds + 1} rounds." if rounds else ""
                     log.error("%s: %s.%s", company.name, e, later)
                 else:
