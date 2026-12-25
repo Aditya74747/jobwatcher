@@ -56,6 +56,12 @@ def test_the_readers_own_addresses_are_checked_without_reading_jobs(monkeypatch)
     assert "1 forbid it, 1 gave no answer" in text and "| feed.example | 1 | `/jobs.rss` |" in text and "30 s" in text
 
 
+def test_every_umantis_address_is_asked():
+    """Each has rules of its own: one allows its job list, the next forbids it (2026-12-25)."""
+    companies = [_company(f"U{i}", "umantis", url=f"https://recruitingapp-{i}.umantis.com") for i in range(5)]
+    assert len(robots.sites_of(companies)) == 5
+
+
 def test_a_sitemap_can_be_a_companys_job_list(monkeypatch):
     from jobwatcher import sources
     page = ('\ufeff<?xml version="1.0"?><urlset xmlns="x"><url><loc>https://jobs.example/en</loc></url><url><loc>https://jobs.example/en/job/hanau/working-student-ai-m-w-d/3105/46</loc></url>'

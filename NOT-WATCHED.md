@@ -257,3 +257,17 @@ The feed listed German openings. Each sample job pointed to a different host. Th
 - **Only PDFs or no list:** Kräuter Mix, SEG Automotive, ITQ, TII, Railslove, Berlin Heart. Edgeless Systems: its Personio board is empty. Boards of other companies with the same short name: CMS (a Dutch law firm), ITQ (itq.eu); Reply's Lever board lists US jobs only.
 - **Homepage not reached or no careers link:** Asset Ocean, T.A.S. force, ORmatiC, Valoon, Bioscientia, Münchener Verein, Mitsubishi Chemical, VSR, Reply. Kautex uses Taleo, which we don't read.
 - **MEAG:** its jobs are read with ERGO's, from careers.munichre.com's sitemap.
+
+### Employers that moved to a new job site, 25 December 2026
+
+Their old boards are still read, but show only a few old ads. New jobs are on sites we can't read, so check these by hand:
+
+- **Refuse automated visits (403):** Omio, Home24, Crowe, McDonald's Germany.
+- **rexx job system:** Veolia.
+- **Job system without a reader here:** Sennder (gem.com).
+
+### Umantis employers not added, 25 December 2026
+
+- **Their robots.txt forbids the job list:** EUCHNER, EUROGATE, OPTIMA packaging group, Flughafen Zürich.
+- **Refuse to show their robots.txt (403):** MDR, UBS Card Center.
+- **Job links answered 404:** Phoron.

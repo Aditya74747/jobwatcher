@@ -198,6 +198,81 @@ def hibob(c: Company) -> list[Job]:
     return jobs
 
 
+# --- concludis (AMAZONE, Aon, Schunk, BridgingIT) and Umantis -------------
+
+CONCLUDIS_PAGES = 12   # of 10 to 25 jobs, or everything on the first
+
+
+def concludis(c: Company) -> list[Job]:
+    """A job board on concludis, `url = "https://NAME.concludis.de"` (or the employer's own address of it). Its start page
+    lists the jobs, all at once or 10 to 25 a page; the links stand in scripts (openJob, loadPage). The list names a place
+    only sometimes, in free text; each new job that may match gets its page opened (JobPosting data: title, place, date)."""
+    base = c.require("url").rstrip("/") + "/"
+    jobs: dict[str, Job] = {}
+    page, number, last, count = get_text(base, headers=_HTML), 1, 1, 0
+    if "cJobboard" not in page:
+        raise FetchError(f"No concludis job list at {base}")
+    more = {}
+    while True:
+        for link, row in re.findall(r"""openJob\('([^']+)'\);?"[^>]*>(.*?)</div>""", page, re.DOTALL):
+            m = re.search(r"/prj/shw/[^/]+/(\d+)/", link)
+            title = re.search(r'<span[^>]*stellenlink[^>]*>(.*?)</span>', row, re.DOTALL)
+            if not m or not title:
+                _left_out()
+                continue
+            url = urljoin(base, html_lib.unescape(link)).split("?")[0]
+            jobs.setdefault(m.group(1), Job(id=m.group(1), title=_plain(title.group(1)), url=url, category=_plain(row.replace(title.group(0), " "))[:200]))
+        count = count or int((re.search(r"(\d+) Stellen? gefunden", page) or [0, 0])[1])
+        for link in re.findall(r"loadPage\('([^']+[?&](?:amp;)?page=\d+)'\)", page):
+            more[int(link.rsplit("=", 1)[1])] = urljoin(base, html_lib.unescape(link))
+        last = max([last, *more])
+        number += 1
+        if number > min(last, CONCLUDIS_PAGES):
+            break
+        first = more.get(number) or re.sub(r"page=\d+$", f"page={number}", more[last])
+        page = get_text(first, headers=_HTML)
+    if last > CONCLUDIS_PAGES:
+        _gap(f"only the first {CONCLUDIS_PAGES} of {last} pages were read")
+    elif count > len(jobs):
+        _gap(f"the site names {count} jobs, its list held {len(jobs)}")
+    return list(jobs.values())
+
+
+UMANTIS_PAGES = 15   # of 10 to 50 jobs
+
+
+def _umantis_place(parts: list[str], c: Company) -> str:
+    """The parts of a row that name a European place ("Geschäftsstelle Bern"); "" if none does."""
+    return "; ".join(dict.fromkeys(re.sub(r"^(?:Arbeitsort|Standort|Einsatzort|Ort|Location)\s*:\s*", "", x) for x in parts if len(x) <= 80 and c.filters.place_in(x)))
+
+
+def umantis(c: Company) -> list[Job]:
+    """A job board on Umantis (Haufe), `url = "https://recruitingapp-2660.umantis.com"`: `/Jobs/All` lists every open job in
+    pages; the address of the next page carries a mark of its own, so it is taken from the page. What stands beside the
+    title (place, field, start) differs by employer: a place in it is found by the filters."""
+    base = c.require("url").rstrip("/")
+    address, seen, jobs = base + "/Jobs/All", set(), {}
+    for number in range(1, UMANTIS_PAGES + 1):
+        page = get_text(address, headers=_HTML)
+        if number == 1 and "tableaslist" not in page and "/Vacancies/" not in page and "umantis" not in page.lower():
+            raise FetchError(f"No Umantis job list at {address}")
+        seen.add(address)
+        found = [m for m in re.finditer(r'<a\s[^>]*href="(?:https?://[^"/]+)?/Vacancies/(\d+)/Description/[^"]*"[^>]*>(.*?)</a>', page, re.DOTALL) if _plain(m.group(2))]
+        for i, m in enumerate(found):
+            if m.group(1) in jobs:
+                continue
+            beside = page[m.end():found[i + 1].start() if i + 1 < len(found) else m.end() + 3000]
+            parts = [x for x in (_plain(y).strip(" |") for y in re.findall(r'<span class="tableaslist_\w+[^>]*>(.*?)</span>', beside, re.DOTALL)) if x]
+            jobs[m.group(1)] = Job(id=m.group(1), title=_plain(m.group(2)), url=f"{base}/Vacancies/{m.group(1)}/Description/1", location=_umantis_place(parts, c), category=" | ".join(parts)[:300])
+        after = next((x for x in re.findall(r'href="(\?tc\d+=p' + str(number + 1) + r'\b[^"]*)"', page)), "")
+        address = urljoin(base + "/Jobs/All", html_lib.unescape(after).split("#")[0]) if after else ""
+        if not address or address in seen:
+            break
+    else:
+        _gap(f"only the first {UMANTIS_PAGES} pages were read")
+    return list(jobs.values())
+
+
 # --- Cornerstone OnDemand (OHB, Linde, netgo, Simon-Kucher) ----------------
 
 CORNERSTONE_PAGES = 3   # of 100 jobs, newest first
@@ -1515,6 +1590,8 @@ def html_links(page_url: str, html: str, pattern: str | None, title_class: str =
         named = found["title"] if "title" in regex.groupindex else ""
         title = text.strip("\ufeff ") or " ".join(re.sub(r"[-_]", " ", unquote(named) or absolute.rstrip("/").rsplit("/", 1)[-1]).split())
         location = "; ".join(dict.fromkeys(p for x in collector.places.get(number - place_before, []) if (p := " ".join(x.split()))))
+        if not location and "place" in regex.groupindex and found["place"]:   # ".../dusseldorf/north-rhine-westphalia/germany"
+            location = ", ".join(re.sub(r"[-_]", " ", unquote(x)).title() for x in found["place"].split("/"))
         m = _LINK_LOCATION.search(title)
         if m:   # "Intern X Location: Ghent, Belgium Category: R&D" -> title + location
             location = m.group(1).strip()
@@ -1992,6 +2069,8 @@ READERS = {
     "bite": bite,
     "hibob": hibob,
     "cornerstone": cornerstone,
+    "concludis": concludis,
+    "umantis": umantis,
     "oracle": oracle,
     "dynatrace": dynatrace,
     "greenhouse": greenhouse,

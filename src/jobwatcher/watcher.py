@@ -187,7 +187,7 @@ def _with_description(job: Job, unread: set[str] | None = None) -> Job:
 # Sources whose list gives only a rough title and place (Workday's sitemap: words from the link).
 # A new job that passes the filters gets its own page opened once for the exact title, place and
 # date; the filters then run again on those.
-PAGE_DETAIL_TYPES = {"workday", "successfactors"}   # and companies with `page_details = true` (BWI)
+PAGE_DETAIL_TYPES = {"workday", "successfactors", "concludis"}   # and companies with `page_details = true` (BWI)
 # Sources whose list names no title at all (BITE: only numbers). Every new job's page is opened once, before any
 # filter; those of a company's first check during the rounds after it, for the page of open jobs.
 UNTITLED_TYPES = {"bite"}

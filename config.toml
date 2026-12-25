@@ -31,7 +31,7 @@ max_parallel = 24
 # stay open for weeks, so a 30-60 minute delay costs nothing, and it keeps rounds short and light.
 # Workday refuses GitHub's shared servers ("too many requests") almost every time, so it is
 # only tried every 4 hours: one request per attempt, and alerts still come if it gets through.
-check_every_minutes = { workday = 120, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30, successfactors = 30, bite = 120, hibob = 60, cornerstone = 120 }
+check_every_minutes = { workday = 120, eightfold = 60, phenom = 30, embedded = 30, dvinci = 60, onlyfy = 60, beesite = 30, softgarden = 30, personio = 30, smartrecruiters = 30, jibe = 30, successfactors = 30, bite = 120, hibob = 60, cornerstone = 120, concludis = 60, umantis = 120 }
 
 # Sent to sites that search on their side (Workday, Eightfold, Phenom, RSS feeds and search pages
 # with {search} in the url). Each word costs requests on every such site every round, so keep the
@@ -983,8 +983,8 @@ company = "AxelSpringerNewsMediaNational"
 
 [[company]]
 name = "Webasto"
-type = "personio"
-account = "webasto"
+type = "successfactors"
+url = "https://jobs.webasto.com"
 
 [[company]]
 name = "Adyen"
@@ -2131,8 +2131,10 @@ company = "SennderGmbH"
 
 [[company]]
 name = "Picnic"
-type = "smartrecruiters"
-company = "Picnic"
+type = "html"
+url = "https://jobs.picnic.app/sitemap/vacancies.xml"
+link_pattern = "/(?:en/vacancies|de/jobangebot)/J\\w+/[^/]+/(?P<title>[^/]+)/(?P<place>[^/]+/[^/]+/[^/]+)$"
+check_every_minutes = 30
 
 [[company]]
 name = "Festo"
@@ -3031,8 +3033,8 @@ account = "auxmoney-gmbh"
 
 [[company]]
 name = "Bundesdruckerei Gruppe"
-type = "smartrecruiters"
-company = "Bundesdruckerei"
+type = "successfactors"
+url = "https://jobs.bundesdruckerei.de"
 
 [[company]]
 name = "Comdesk"
@@ -3520,8 +3522,8 @@ type = "html"
 url = "https://careers.tennet.eu/en_US/careers/SearchJobs/{search}"
 link_pattern = "/JobDetail\\?"
 page_param = "jobOffset"
-max_pages = 5
-check_every_minutes = 60
+max_pages = 30
+check_every_minutes = 120
 
 [[company]]
 name = "Schwäbisch Hall"
@@ -8533,8 +8535,10 @@ company = "CITECH"
 
 [[company]]
 name = "TOPdesk"
-type = "lever"
-site = "topdesk"
+type = "html"
+url = "https://careers.topdesk.com/vacancy-sitemap.xml"
+link_pattern = "/vacancies/(?P<place>[^/]+)/(?P<title>[^/]+)/"
+check_every_minutes = 60
 
 [[company]]
 name = "AdEx Partners"
@@ -8865,8 +8869,11 @@ site = "tinybird"
 
 [[company]]
 name = "SEGULA Technologies"
-type = "smartrecruiters"
-company = "SEGULATechnologies"
+type = "html"
+url = "https://careers.segulatechnologies.com/sitemap.xml"
+link_pattern = "/de/annonce/\\d+-(?P<title>[^/]+)"
+page_details = true
+check_every_minutes = 60
 
 [[company]]
 name = "Viseven"
@@ -32418,3 +32425,253 @@ url = "https://dover.wd103.myworkdayjobs.com/Dover"
 name = "NTT Global Data Centers"
 type = "workday"
 url = "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External"
+
+[[company]]
+name = "AMAZONE"
+type = "concludis"
+url = "https://amazone.concludis.de"
+
+[[company]]
+name = "HHLA"
+type = "concludis"
+url = "https://hhla.concludis.de"
+
+[[company]]
+name = "Schunk Group"
+type = "concludis"
+url = "https://schunk-group.concludis.de"
+
+[[company]]
+name = "Aon"
+type = "concludis"
+url = "https://aon.concludis.de"
+
+[[company]]
+name = "BridgingIT Gruppe"
+type = "concludis"
+url = "https://bridging-it-gruppe.concludis.de"
+
+[[company]]
+name = "Brötje-Automation"
+type = "concludis"
+url = "https://broetje-automation.concludis.de"
+
+[[company]]
+name = "hanseWasser"
+type = "concludis"
+url = "https://hansewasser.concludis.de"
+
+[[company]]
+name = "FES GmbH"
+type = "concludis"
+url = "https://fes.concludis.de"
+
+[[company]]
+name = "Stadtentwässerung Dresden"
+type = "concludis"
+url = "https://stadtentwaesserung-dresden.concludis.de"
+
+[[company]]
+name = "AMANN Group"
+type = "umantis"
+url = "https://recruitingapp-597.umantis.com"
+
+[[company]]
+name = "WIRTGEN GROUP"
+type = "umantis"
+url = "https://recruitingapp-906.de.umantis.com"
+
+[[company]]
+name = "Switch"
+type = "umantis"
+url = "https://recruitingapp-2563.umantis.com"
+
+[[company]]
+name = "Berner Fachhochschule"
+type = "umantis"
+url = "https://recruitingapp-2536.umantis.com"
+
+[[company]]
+name = "Sensirion"
+type = "umantis"
+url = "https://recruitingapp-2625.umantis.com"
+
+[[company]]
+name = "Alexander von Humboldt-Stiftung"
+type = "umantis"
+url = "https://recruitingapp-2649.umantis.com"
+
+[[company]]
+name = "Hochschule Luzern"
+type = "umantis"
+url = "https://recruitingapp-2678.umantis.com"
+
+[[company]]
+name = "Griesser"
+type = "umantis"
+url = "https://recruitingapp-2690.umantis.com"
+
+[[company]]
+name = "NetCologne"
+type = "umantis"
+url = "https://recruitingapp-2691.de.umantis.com"
+
+[[company]]
+name = "ITRIS Group"
+type = "umantis"
+url = "https://recruitingapp-2726.umantis.com"
+
+[[company]]
+name = "Landwirtschaftliche Rentenbank"
+type = "umantis"
+url = "https://recruitingapp-2764.umantis.com"
+
+[[company]]
+name = "Dectris"
+type = "umantis"
+url = "https://recruitingapp-2856.umantis.com"
+
+[[company]]
+name = "Universität Liechtenstein"
+type = "umantis"
+url = "https://recruitingapp-2913.umantis.com"
+
+[[company]]
+name = "Xovis"
+type = "umantis"
+url = "https://recruitingapp-2926.umantis.com"
+
+[[company]]
+name = "Ferag"
+type = "umantis"
+url = "https://recruitingapp-2970.umantis.com"
+
+[[company]]
+name = "Pilz"
+type = "umantis"
+url = "https://recruitingapp-5021.de.umantis.com"
+
+[[company]]
+name = "Hengst SE"
+type = "umantis"
+url = "https://recruitingapp-5080.de.umantis.com"
+
+[[company]]
+name = "KVWL"
+type = "umantis"
+url = "https://recruitingapp-5141.de.umantis.com"
+
+[[company]]
+name = "MENNEKES"
+type = "umantis"
+url = "https://recruitingapp-5150.de.umantis.com"
+
+[[company]]
+name = "Weckerle"
+type = "umantis"
+url = "https://recruitingapp-5160.de.umantis.com"
+
+[[company]]
+name = "NDR"
+type = "umantis"
+url = "https://recruitingapp-5261.de.umantis.com"
+
+[[company]]
+name = "TEAG"
+type = "umantis"
+url = "https://recruitingapp-5272.de.umantis.com"
+
+[[company]]
+name = "Stadtwerke Erfurt Gruppe"
+type = "umantis"
+url = "https://recruitingapp-5291.de.umantis.com"
+
+[[company]]
+name = "steep"
+type = "umantis"
+url = "https://recruitingapp-5320.de.umantis.com"
+
+[[company]]
+name = "Max-Planck-Institut für Innovation und Wettbewerb"
+type = "umantis"
+url = "https://recruitingapp-5341.de.umantis.com"
+
+[[company]]
+name = "Ziehm Imaging"
+type = "umantis"
+url = "https://recruitingapp-5351.de.umantis.com"
+
+[[company]]
+name = "FMS Logistics"
+type = "umantis"
+url = "https://recruitingapp-5380.de.umantis.com"
+
+[[company]]
+name = "Deutsche Welle"
+type = "umantis"
+url = "https://recruitingapp-5401.de.umantis.com"
+
+[[company]]
+name = "SCHLENK"
+type = "umantis"
+url = "https://recruitingapp-5440.de.umantis.com"
+
+[[company]]
+name = "Garmin Deutschland"
+type = "umantis"
+url = "https://recruitingapp-5450.de.umantis.com"
+
+[[company]]
+name = "SMC Deutschland"
+type = "umantis"
+url = "https://recruitingapp-5480.de.umantis.com"
+
+[[company]]
+name = "maxon group"
+type = "umantis"
+url = "https://recruitingapp-5631.de.umantis.com"
+
+[[company]]
+name = "Pfalzwerke"
+type = "umantis"
+url = "https://recruitingapp-5661.de.umantis.com"
+
+[[company]]
+name = "E-Werk Mittelbaden"
+type = "umantis"
+url = "https://recruitingapp-5681.de.umantis.com"
+
+[[company]]
+name = "prego services"
+type = "umantis"
+url = "https://recruitingapp-15134.de.umantis.com"
+
+[[company]]
+name = "Wacker Neuson Group"
+type = "umantis"
+url = "https://recruitingapp-60151.umantis.com"
+
+[[company]]
+name = "Centris"
+type = "umantis"
+url = "https://recruitingapp-2824.umantis.com"
+
+[[company]]
+name = "Yamaha Music"
+type = "umantis"
+url = "https://recruitingapp-5230.de.umantis.com"
+
+[[company]]
+name = "Verbraucherzentrale NRW"
+type = "umantis"
+url = "https://recruitingapp-5221.de.umantis.com"
+
+[[company]]
+name = "TX Logistik"
+type = "umantis"
+url = "https://recruitingapp-4151.de.umantis.com"
+
+[[company]]
+name = "V-ZUG"
+type = "umantis"
+url = "https://recruitingapp-2727.umantis.com"

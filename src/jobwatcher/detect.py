@@ -48,6 +48,8 @@ _PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
     ("onlyfy", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.onlyfy\.jobs)")),
     ("rss", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.teamtailor\.com)")),
     ("hibob", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.careers\.hibob\.com)")),
+    ("concludis", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.concludis\.de)")),
+    ("umantis", "url", re.compile(r"(?:https?://)?(recruitingapp-\d+(?:\.[a-z]{2})?\.umantis\.com)")),
     ("cornerstone", "url", re.compile(r"(https://[a-z0-9-]+\.csod\.com/ux/ats/careersite/\d+)\b")),
     ("deel", "url", re.compile(r"jobs\.deel\.com/(?:job-boards/)?([a-z0-9][a-z0-9-]*)")),
     ("workday", "url", re.compile(r"https?://[A-Za-z0-9-]+\.wd\d+\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?[A-Za-z0-9_-]+")),
@@ -80,7 +82,7 @@ def _scan(text: str) -> list[Detected]:
                 if value in ("job-boards", "_next", "api"):
                     continue
                 value = f"https://jobs.deel.com/{value}"
-            elif kind in ("softgarden", "dvinci", "onlyfy", "rss", "hibob"):   # the setting is the site's address
+            elif kind in ("softgarden", "dvinci", "onlyfy", "rss", "hibob", "concludis", "umantis"):   # the setting is the site's address
                 if value.split(".")[0] in _PLATFORM_HOSTS:
                     continue
                 value = f"https://{value}" + ("/jobs.rss" if kind == "rss" else "")

@@ -75,8 +75,8 @@ def sites_of(companies: list[Company]) -> list[Site]:
             lane = http.lane_of(host)[0]
             hosts = lanes.setdefault(lane, [])
             if host not in sites:
-                # Employers' own addresses on shared servers (SuccessFactors, BITE) each have a robots.txt of their own.
-                if lane != host and lane not in ("successfactors", "bite") and len(hosts) >= PER_PLATFORM:
+                # Employers' own addresses on shared servers (SuccessFactors, BITE), and Umantis and concludis addresses, each have a robots.txt of their own.
+                if lane != host and lane not in ("successfactors", "bite", "umantis", "concludis") and len(hosts) >= PER_PLATFORM:
                     sites[hosts[0]].stands_for += 1
                     continue
                 hosts.append(host)
