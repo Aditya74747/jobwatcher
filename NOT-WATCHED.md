@@ -248,11 +248,11 @@ The feed listed German openings. Each sample job pointed to a different host. Th
 
 ### Employers named in job-alert mails, 25 December 2026
 
-92 employers in alert mails weren't watched. 18 were added. Not added:
+92 employers in alert mails weren't watched. 20 were added. Not added:
 
 - **Refuse automated visits (403):** Freudenberg and EagleBurgmann, Swiss Life.
 - **rexx job system** (its robots.txt disallows scripted clients, see AGENTS.md; their own addresses answer "allowed", so the owner could decide otherwise): TeamBank, iteratec, SVA, Böllhoff, Reclay, Hosokawa Alpine, INNEO, AKDB, ADAC.
 - **Jobs load by script, address not found:** SWM (Stadtwerke München), ELO, HUK-COBURG, TÜV Rheinland, Provinzial, Kromberg & Schubert, ODDO BHF, Paul Horn.
-- **Only PDFs or no list:** Kräuter Mix, SEG Automotive, ITQ, TII, Railslove, Berlin Heart. Edgeless Systems: its Personio board is empty.
-- **Homepage not reached or no careers link:** Alphatrail, Asset Ocean, T.A.S. force, ORmatiC, Valoon, Bioscientia, Münchener Verein, Mitsubishi Chemical, VSR, Reply. Kautex uses Taleo, which we don't read.
+- **Only PDFs or no list:** Kräuter Mix, SEG Automotive, ITQ, TII, Railslove, Berlin Heart. Edgeless Systems: its Personio board is empty. Boards of other companies with the same short name: CMS (a Dutch law firm), ITQ (itq.eu); Reply's Lever board lists US jobs only.
+- **Homepage not reached or no careers link:** Asset Ocean, T.A.S. force, ORmatiC, Valoon, Bioscientia, Münchener Verein, Mitsubishi Chemical, VSR, Reply. Kautex uses Taleo, which we don't read.
 - **MEAG:** its jobs are read with ERGO's, from careers.munichre.com's sitemap.

@@ -32305,3 +32305,14 @@ type = "html"
 url = "https://karriere.fiege.com/search"
 link_pattern = "/offer-redirect/\\?offerApiId=[^&\"]+"
 check_every_minutes = 60
+
+[[company]]
+name = "Alphatrail"
+type = "join"
+company = "alphatrail"
+company_id = 13215
+
+[[company]]
+name = "anacision"
+type = "personio"
+account = "anacision"
