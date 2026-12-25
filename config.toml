@@ -26208,3 +26208,907 @@ link_pattern = "/(job-offers|stellenangebote)/detail/"
 title_class = "teaser-title"
 location = "Germany"
 check_every_minutes = 60
+
+[[company]]
+name = "smapOne AG"
+type = "rss"
+url = "https://karriere.smapone.com/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "Asseco Solutions AG"
+type = "personio"
+account = "asseco-solutions"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "BRC Solar GmbH"
+type = "recruitee"
+account = "brcsolargmbh"
+check_every_minutes = "60"
+
+[[company]]
+name = "AUCTUS Capital Partners AG"
+type = "rss"
+url = "https://auctuscapitalpartnersag-1743583356.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "CERTUSS GmbH"
+type = "recruitee"
+account = "certuss"
+check_every_minutes = "60"
+
+[[company]]
+name = "AssetMetrix GmbH"
+type = "personio"
+account = "assetmetrix-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "BES Systemhaus GmbH"
+type = "rss"
+url = "https://bessystemhausgmbh.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "KRIEG Industriegeräte GmbH"
+type = "recruitee"
+account = "kriegonline"
+check_every_minutes = "60"
+
+[[company]]
+name = "Bella & Bona Gmbh"
+type = "personio"
+account = "bellabona"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Cerdia International GmbH"
+type = "rss"
+url = "https://cerdiainternationalgmbh.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "Knuddels GmbH & Co. KG"
+type = "recruitee"
+account = "knuddels"
+check_every_minutes = "60"
+
+[[company]]
+name = "prismat GmbH"
+type = "rss"
+url = "https://prismatgmbh-1738940659.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "IT Nunweiler GmbH"
+type = "recruitee"
+account = "itnunweiler"
+check_every_minutes = "60"
+
+[[company]]
+name = "CRC Clean Room Consulting GmbH"
+type = "personio"
+account = "crc-clean-room-consulting-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Heras Germany Smart Security Solutions GmbH"
+type = "rss"
+url = "https://vi2vi-1743597718.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "Leadvise Reply GmbH"
+type = "recruitee"
+account = "leadvisereplygmbh"
+check_every_minutes = "60"
+
+[[company]]
+name = "CROZ DACH GmbH"
+type = "personio"
+account = "crozdach"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "MetaComp GmbH Computer + Netzwerke"
+type = "rss"
+url = "https://metacomp-1744273188.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "RoX Health"
+type = "recruitee"
+account = "roxhealth"
+check_every_minutes = "60"
+
+[[company]]
+name = "Proact Germany"
+type = "rss"
+url = "https://proactdk.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "Digital Charging Solutions GmbH"
+type = "personio"
+account = "digitalchargingsolutions-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Mainwebsolutions"
+type = "recruitee"
+account = "mainwebsolutions"
+check_every_minutes = "60"
+
+[[company]]
+name = "smartclip Europe GmbH"
+type = "rss"
+url = "https://smartclipeuropegmbh.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "DyeMansion GmbH"
+type = "personio"
+account = "dyemansion-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Deutsches Promotionszentrum"
+type = "recruitee"
+account = "deutschespromotionszentrum"
+check_every_minutes = "60"
+
+[[company]]
+name = "Acumetis"
+type = "rss"
+url = "https://acumetis.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "AeroDesignWorks GmbH"
+type = "recruitee"
+account = "aerodesignworksgmbh"
+check_every_minutes = "240"
+
+[[company]]
+name = "EVC Rheinland GmbH"
+type = "personio"
+account = "evc"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "BBHT Beratungsgesellschaft mbH & Co. KG"
+type = "recruitee"
+account = "bbht"
+check_every_minutes = "240"
+
+[[company]]
+name = "FRAISA GmbH"
+type = "personio"
+account = "fraisa-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "COPA Systeme GmbH & Co. KG"
+type = "recruitee"
+account = "copasystemegmbhcokg"
+check_every_minutes = "240"
+
+[[company]]
+name = "Flixcheck GmbH"
+type = "personio"
+account = "flixcheck"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "CipSoft GmbH"
+type = "recruitee"
+account = "cipsoft"
+check_every_minutes = "240"
+
+[[company]]
+name = "GeraNova Bruckmann Verlagshaus GmbH"
+type = "personio"
+account = "geranova"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Core-Backbone GmbH"
+type = "recruitee"
+account = "corebackbone"
+check_every_minutes = "240"
+
+[[company]]
+name = "HAT.tec GmbH"
+type = "personio"
+account = "hattec"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Friedrich PICARD GmbH & Co. KG"
+type = "recruitee"
+account = "friedrichpicardgmbhcokg"
+check_every_minutes = "240"
+
+[[company]]
+name = "HyPlus Technology GmbH"
+type = "recruitee"
+account = "hyand"
+check_every_minutes = "240"
+
+[[company]]
+name = "HolidayCheck Group AG"
+type = "personio"
+account = "holidaycheck"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Inpernell GmbH"
+type = "recruitee"
+account = "inpernellgmbh"
+check_every_minutes = "240"
+
+[[company]]
+name = "Innolizer GmbH"
+type = "personio"
+account = "innolizer-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Intersnack IT KG"
+type = "recruitee"
+account = "intersnackitkg"
+check_every_minutes = "240"
+
+[[company]]
+name = "IoT Venture GmbH"
+type = "personio"
+account = "iot-venture-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Mittwald CM Service GmbH & Co. KG"
+type = "recruitee"
+account = "mittwaldcmservicegmbhcokg"
+check_every_minutes = "240"
+
+[[company]]
+name = "Johner Institut GmbH"
+type = "personio"
+account = "johner-institut-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Primion Technology GmbH"
+type = "recruitee"
+account = "primion"
+check_every_minutes = "240"
+
+[[company]]
+name = "Stadtwerke Esslingen am Neckar GmbH & Co. KG"
+type = "recruitee"
+account = "stadtwerkeesslingen"
+check_every_minutes = "240"
+
+[[company]]
+name = "Juskys Gruppe GmbH"
+type = "personio"
+account = "juskys-gruppe-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "WetterOnline GmbH"
+type = "recruitee"
+account = "wetteronline"
+check_every_minutes = "240"
+
+[[company]]
+name = "KI-P GmbH"
+type = "personio"
+account = "ki-p"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "consulting1x1 GmbH"
+type = "recruitee"
+account = "consulting1x1"
+check_every_minutes = "240"
+
+[[company]]
+name = "KVL Bauconsult GmbH"
+type = "personio"
+account = "kvlgroup"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "digitalhoneycomb GmbH"
+type = "recruitee"
+account = "digitalhoneycomb"
+check_every_minutes = "240"
+
+[[company]]
+name = "leogistics GmbH"
+type = "recruitee"
+account = "leogistics"
+check_every_minutes = "240"
+
+[[company]]
+name = "SCALA stage systems & services GmbH"
+type = "personio"
+account = "scalastage"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Recare Deutschland GmbH"
+type = "recruitee"
+account = "recaregmbh"
+check_every_minutes = "240"
+
+[[company]]
+name = "Silpion IT Solutions GmbH"
+type = "personio"
+account = "silpion"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "resonads GmbH"
+type = "recruitee"
+account = "karriereresonads"
+check_every_minutes = "240"
+
+[[company]]
+name = "TAWO Building Solutions GmbH"
+type = "personio"
+account = "tawo-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "teccle group GmbH"
+type = "recruitee"
+account = "tecclegroup"
+check_every_minutes = "240"
+
+[[company]]
+name = "ZDF Digital Medienproduktion GmbH"
+type = "personio"
+account = "zdf-digital"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "mosaic IT GmbH"
+type = "personio"
+account = "mosaicit"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "NIC Systemhaus GmbH"
+type = "recruitee"
+account = "nicsystemhausgmbh"
+check_every_minutes = "240"
+
+[[company]]
+name = "APARAVI Software Europe GmbH"
+type = "personio"
+account = "aparavi"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "cloudopserve GmbH"
+type = "recruitee"
+account = "cloudopservegmbh"
+check_every_minutes = "240"
+
+[[company]]
+name = "cloudpunks GmbH"
+type = "recruitee"
+account = "cloudpunks"
+check_every_minutes = "240"
+
+[[company]]
+name = "dataholix solutions GmbH"
+type = "personio"
+account = "dataholix-solutions-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "HK EDV Beratung GmbH"
+type = "recruitee"
+account = "hkedv"
+check_every_minutes = "240"
+
+[[company]]
+name = "Halvotec Information Services GmbH"
+type = "personio"
+account = "halvotec"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Janitza electronics GmbH"
+type = "recruitee"
+account = "janitza"
+check_every_minutes = "240"
+
+[[company]]
+name = "Förster Tanktechnik GmbH"
+type = "personio"
+account = "jehle-gruppe"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "matrix Systems Consulting GmbH"
+type = "recruitee"
+account = "matrixsystemsconsultinggmbh"
+check_every_minutes = "240"
+
+[[company]]
+name = "Hypertrics GmbH"
+type = "recruitee"
+account = "hypertricsgmbh"
+check_every_minutes = "240"
+
+[[company]]
+name = "Konrad Autoteile GmbH"
+type = "personio"
+account = "konrad-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Bitcare GmbH"
+type = "recruitee"
+account = "bitcare"
+check_every_minutes = "240"
+
+[[company]]
+name = "Lautsprecher Teufel GmbH"
+type = "personio"
+account = "lautsprecherteufel"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Intus Workforce Solutions B.V."
+type = "recruitee"
+account = "intusworkforcesolutions"
+check_every_minutes = "240"
+
+[[company]]
+name = "Flow Factor"
+type = "recruitee"
+account = "flowfactor"
+check_every_minutes = "240"
+
+[[company]]
+name = "Lethe GmbH"
+type = "personio"
+account = "lethegmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "MINDEIGHT GmbH"
+type = "personio"
+account = "mindeight"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Moltomedia GmbH"
+type = "personio"
+account = "moltomedia"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Momenta Europe GmbH"
+type = "personio"
+account = "momenta-europe-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "A+F Automation + Fördertechnik GmbH"
+type = "personio"
+account = "afautomationfoerdertechnik"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ADventas Consulting GmbH"
+type = "personio"
+account = "adventas"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "AGIQON GmbH"
+type = "personio"
+account = "agiqon"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Administration Intelligence AG"
+type = "personio"
+account = "ai-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Aerofoils GmbH"
+type = "personio"
+account = "aerofoils-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Aktion Mensch e.V."
+type = "personio"
+account = "aktion-mensch"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Axess AG"
+type = "personio"
+account = "axess-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "BRIGHT Consulting GmbH"
+type = "personio"
+account = "bright-consulting"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Bürgelin GmbH"
+type = "personio"
+account = "buergelin-gmbh-1"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "CSP Intelligence GmbH"
+type = "personio"
+account = "csp-gmbh-co-kg"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Comsol Unternehmenslösungen AG"
+type = "personio"
+account = "comsol-unternehmensloesungen-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "DACHS IT GMBH"
+type = "personio"
+account = "dachs-it"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "DAMPSOFT GmbH"
+type = "personio"
+account = "dampsoft"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "DIGIT4U Business Solutions GmbH"
+type = "personio"
+account = "digit4u-bs"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "DMV Deutsche Mittelstandsversorgung GmbH"
+type = "personio"
+account = "dmv-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "EFR GmbH"
+type = "personio"
+account = "efr-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ESS Energy & Sales Services GmbH"
+type = "personio"
+account = "ess-energy-sales-services-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "EverReal GmbH"
+type = "personio"
+account = "everreal"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "FREICON GmbH & Co. KG"
+type = "personio"
+account = "freicon"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Finatix GmbH"
+type = "personio"
+account = "finatix-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Förster IT-Dienstleistungen GmbH"
+type = "personio"
+account = "foerster-it-dienstleistungen-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "GETEC ENERGIE GmbH"
+type = "personio"
+account = "getec-energie-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "GovTech Platforms GmbH"
+type = "personio"
+account = "govtech"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "GSL Groß GmbH"
+type = "personio"
+account = "gsl-it-solutions"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Green IT Solution GmbH"
+type = "personio"
+account = "greenit-solution"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "HUB.KI GmbH"
+type = "personio"
+account = "hub-ki"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "INES AG"
+type = "personio"
+account = "ines-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "INTENSE AG"
+type = "personio"
+account = "intense-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Indra Avitech GmbH"
+type = "personio"
+account = "indra-avitech"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "InterFace AG"
+type = "personio"
+account = "interface-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "JACOB Elektronik GmbH"
+type = "personio"
+account = "jacob-elektronik"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "KLB Kötztal Lacke + Beschichtungen GmbH"
+type = "personio"
+account = "klb"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Kalorimeta GmbH"
+type = "personio"
+account = "kalorimeta"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Kangoolutions GmbH"
+type = "personio"
+account = "kangoolutions"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Klauke Enterprises GmbH & Co. KG"
+type = "personio"
+account = "klauke-enterprises"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "NVision Quantum Technologies GmbH"
+type = "personio"
+account = "nvision-quantum-technologies"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Nexaris IT Solutions GmbH & Co. KG"
+type = "personio"
+account = "nexaris"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "PDV-Systeme GmbH"
+type = "personio"
+account = "pdv-systeme-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "PROFI Engineering Systems AG"
+type = "personio"
+account = "profi-engineering-systems-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Peter Communication Systems GmbH"
+type = "personio"
+account = "peter-communication-systems-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Roesberg Engineering GmbH"
+type = "personio"
+account = "roesberg-engineering-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Reflex Aerospace GmbH"
+type = "personio"
+account = "reflex-aerospace-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Rhein-Nadel Automation GmbH"
+type = "personio"
+account = "rhein-nadel-automation-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "STEGO Elektrotechnik GmbH"
+type = "personio"
+account = "stego-elektrotechnik"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "STEP Computer- und Datentechnik GmbH"
+type = "personio"
+account = "step-it-partner"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Scopeland Technology GmbH"
+type = "personio"
+account = "scopeland-technology-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Stegmann Systems GmbH"
+type = "personio"
+account = "stegmannsystems"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ai6 Solutions GmbH"
+type = "personio"
+account = "seleon"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "akdb.digitalfabriX GmbH"
+type = "personio"
+account = "digitalfabrix"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "betzemeier automotive software GmbH & Co. KG"
+type = "personio"
+account = "betzemeier"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "dataforest GmbH"
+type = "personio"
+account = "dataforest"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "edoc solutions gmbh"
+type = "personio"
+account = "edocag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "lector.ai GmbH"
+type = "personio"
+account = "lector-ai"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "MWAY DIGITAL GmbH"
+type = "personio"
+account = "mway"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
