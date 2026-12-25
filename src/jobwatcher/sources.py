@@ -723,12 +723,15 @@ def phenom(c: Company) -> list[Job]:
     site = c.require("url").rstrip("/")  # e.g. https://careers.dhl.com/global/en
     jobs: list[Job] = []
     for term in _search_terms(c):
-        offset = 0
-        for _ in range(10):
-            params = {"keywords": term}
-            if offset:
-                params.update({"from": offset, "s": 1})
+        offset, first = 0, 0
+        for _ in range(15):
+            # Never add the page's own "s=1": with it these sites drop the word and list every job (all 50 until 2026-12-25).
+            params = {"keywords": term, **({"from": offset} if offset else {})}
             found, total = phenom_jobs(get_text(f"{site}/search-results?" + urlencode(params)))
+            first = first or total
+            if total > 2 * first + 10:
+                _gap(f"the site forgot the word {term!r} on a later page: {total} hits instead of {first}")
+                break
             for j in found:
                 job_id = str(j.get("jobId") or j.get("reqId") or "")
                 if not job_id:

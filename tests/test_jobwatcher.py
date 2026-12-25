@@ -853,6 +853,25 @@ def test_html_search_template(monkeypatch):
     assert [j.title for j in jobs] == ["Werkstudent 1", "Werkstudent 2"]
 
 
+def test_phenom_later_pages_keep_the_word(monkeypatch):
+    import json
+    import re
+    asked = []
+
+    def page(url, **_):
+        asked.append(url)
+        start = int(re.search(r"from=(\d+)", url).group(1)) if "from=" in url else 0
+        total = 900 if "s=1" in url or ("forgets" in url and start) else 25
+        jobs = [{"jobId": f"{total}-{n}", "title": f"Werkstudent {n}", "location": "Bonn"} for n in range(start, min(start + 10, total))]
+        return '"eagerLoadRefineSearch":' + json.dumps({"totalHits": total, "data": {"jobs": jobs}})
+
+    monkeypatch.setattr(sources, "get_text", page)
+    jobs = sources.fetch_jobs(company("phenom", url="https://a", search="Werkstudent"))
+    assert len(jobs) == 25 and len(asked) == 3 and not any("s=1" in u for u in asked) and not jobs.gaps
+    jobs = sources.fetch_jobs(company("phenom", url="https://forgets", search="Werkstudent"))
+    assert len(jobs) == 10 and "forgot the word" in jobs.gaps[0]
+
+
 def test_detect_eightfold_and_phenom_pages(monkeypatch):
     pages = {
         "https://jobs.acme.com/": '<div id="pcsx-data">{&#34;domain&#34;: &#34;acme.com&#34;}</div>',

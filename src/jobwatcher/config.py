@@ -397,6 +397,8 @@ class Company:
                 "options": {k: v for k, v in self.options.items() if k not in ("check_every_minutes", "careers_url", "keep", "company_id")}}
         if self.type == "workday":  # read from its sitemap since 2026-12-16: the first such check saves silently
             what["reader"] = "sitemap"
+        if self.type == "phenom":   # later pages follow the search word since 2026-12-25: older jobs come into view
+            what["reader"] = "pages"
         return hashlib.sha256(json.dumps(what, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
     def require(self, key: str) -> str:
