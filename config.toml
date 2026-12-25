@@ -29421,3 +29421,59 @@ type = "personio"
 account = "l-mobile"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "LivEye"
+type = "personio"
+account = "liveye"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Meyle+Müller"
+type = "personio"
+account = "meylemueller"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "NEXperts"
+type = "personio"
+account = "qwp-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Nexis"
+type = "personio"
+account = "nexis"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Listan"
+type = "personio"
+account = "listan-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "M&L Corporate Group"
+type = "personio"
+account = "ml-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ML Gruppe (ML Consulting)"
+type = "personio"
+account = "mlgruppe"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "north.io"
+type = "personio"
+account = "north"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
