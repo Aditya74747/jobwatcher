@@ -1,13 +1,50 @@
-# The full-time search: full-time IT, software, data and AI jobs in Germany, Austria, Switzerland and
-# France. It uses the same companies, readers and rules as the student search (config.toml): each site
+# The full-time search. FOR NOW ONLY FULLY REMOTE JOBS ([remote_only] below; owner's choice, 2026-12-25).
+# As planned for January 2027: full-time IT, software, data and AI jobs in Germany, Austria, Switzerland and France. It uses the same companies, readers and rules as the student search (config.toml): each site
 # is read once and its jobs are judged by both searches. Only what differs is written here.
 #
-# To switch it on (planned for January 2027):
+# To switch the whole search on (planned for January 2027), set [remote_only] enabled = false and:
 #   1. make a new ntfy topic and save it as the repository secret JOBWATCHER_NTFY_TOPIC_FULLTIME
 #      (never the student topic: with that one, or with none, this search stays off);
 #   2. set enabled = true.
 # Jobs already seen by then are not alerted.
-enabled = false
+enabled = true
+
+# ONLY REMOTE JOBS FOR NOW (owner's choice, 2026-12-25): fully remote jobs for people in the ten countries below,
+# on a page of their own (OPEN-FULLTIME.md, and the "Full-time jobs" tab of the Apply Assistant). No phone alerts,
+# so no topic is needed, and no second searches with full-time words.
+# For the whole full-time search (planned for January 2027): enabled = false here, and step 1 above. Everything
+# below this block then works as it is written.
+[remote_only]
+enabled = true
+# Words that call a job remote. Home office on some days, "mobiles Arbeiten" and hybrid jobs don't count.
+remote = ["remote", "fully remote", "work from home", "work from anywhere", "home based", "anywhere", "worldwide", "remoto", "telecommute"]
+# Regions that people in Germany belong to; Germany's own places are in config.toml.
+open_to_germany = ["europe", "european union", "eu", "emea", "dach", "worldwide", "world wide", "global", "globally", "anywhere", "cet", "all locations"]
+# Titles seen in remote lists that are no IT jobs: paid AI training by the hour (one ad per city), sales.
+exclude_more = [
+  "ai training", "ai task*", "flexible hours", "no experience required", "ai trainer*", "ai tutor*", "freelance*", "contributor*", "annotat*", "transcription*", "fluent speaker*", "native speaker*",
+  "language specialist*", "evaluator*", "rater", "raters", "data collection", "participant*", "quality control specialist*", "talent pool", "talent community", "general application*",
+  "sales*", "seller*", "vertrieb*", "account executive*", "account manager*", "account director*", "business development*", "marketing*",
+]
+
+abroad_more = ["asia", "africa", "oceania", "latin america", "south america", "middle east"]
+
+# The ten countries: large tech markets with many remote jobs that are done in English. A remote job for any other
+# country only ("Portugal, Remote") is dropped; to add one, write a line. Towns are known from towns.txt.
+[remote_only.countries]
+Germany = ["germany", "deutschland"]
+USA = ["usa", "u.s.", "us", "united states", "vereinigte staaten", "etats-unis", "estados unidos", "north america", "americas", "remote us",
+  "us remote", "california", "texas", "new york", "san francisco", "boston", "seattle", "austin", "chicago", "los angeles", "denver", "atlanta",
+  "new jersey", "michigan", "illinois", "massachusetts", "north carolina", "south carolina", "ohio", "pennsylvania", "virginia", "florida",
+  "arizona", "colorado", "minnesota", "indiana", "tennessee", "oregon", "utah", "nevada", "wisconsin", "missouri", "maryland", "connecticut"]
+"United Kingdom" = ["united kingdom", "uk", "england", "scotland", "wales", "northern ireland", "london", "manchester", "edinburgh", "great britain"]
+Canada = ["canada", "kanada", "toronto", "vancouver", "montreal", "ontario", "quebec", "british columbia"]
+India = ["india", "indien", "bangalore", "bengaluru", "hyderabad", "pune", "mumbai", "chennai", "gurgaon", "gurugram", "noida", "delhi"]
+Netherlands = ["netherlands", "nederland", "niederlande", ", nl", "nld", "amsterdam", "rotterdam", "eindhoven", "utrecht"]
+Switzerland = ["switzerland", "schweiz", "suisse", ", ch", "che", "zurich", "geneva", "basel", "bern", "lausanne", "zug"]
+Sweden = ["sweden", "sverige", "schweden", ", se", "swe", "stockholm", "gothenburg", "malmo"]
+Israel = ["israel", "tel aviv"]
+Singapore = ["singapore", "singapur"]
 
 [settings]
 # Sites that must be asked for words (Zalando, the Agency...) get a second search with these.
@@ -18,7 +55,7 @@ check_every_minutes = 60   # how often those second searches run (at least)
 # [override] with that address instead (CHECK24, Brose...), or with the codes for professional levels.
 student_only = [
   "University chair thesis topics (CS, data, AI)", "Stellenticket (university job portals)",
-  "European tech internships (GitHub list)",
+  "European tech internships (GitHub list)", "Prolific Academic Ltd",   # Prolific: paid studies, not jobs
   "Mastodon research hashtags (fediscience.org)", "Universität Duisburg-Essen",
   "Salesforce (Futureforce internships)", "Lazard Student Careers",
   "Samsung Research America Internship", "ACLU - Internships",
@@ -64,6 +101,9 @@ field_less = ["analyst*", "dat", "datova*", "datove*", "datovych"]
 level = [
   "senior*", "sr", "lead", "leads", "teamlead*", "team lead*", "tech lead*", "technical lead*",
   "head", "head of", "principal*", "staff engineer*", "staff software*", "staff data*",
+  "staff platform*", "staff machine*", "staff embedded*", "staff ml*", "staff ai*", "staff backend*", "staff frontend*", "staff full*",
+  "staff devops*", "staff site*", "staff security*", "staff analytics*", "staff infrastructure*", "staff applied*", "staff research*",
+  "staff developer*", "staff cloud*", "staff system*", "staff technical*", "staff program*", "ceo",
   "staff forward*", "staff deployment*", "staff product*", "staff customer*", "staff quantitative*", "director*", "direktor*",
   "vp", "vice president*", "chief*", "cto", "cio", "cdo", "leiter", "leiterin",
   "leitung*", "bereichsleit*", "abteilungsleit*", "teamleit*", "gruppenleit*", "expert", "experte", "expertin",

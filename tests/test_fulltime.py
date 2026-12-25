@@ -19,13 +19,12 @@ ROOT = Path(__file__).parent.parent
 
 @pytest.fixture(scope="module")
 def cfg():
-    """The real files with the full-time search switched on, whatever fulltime.toml says."""
+    """The real files with the whole full-time search switched on, whatever fulltime.toml says."""
     with pytest.MonkeyPatch.context() as mp:
         mp.setenv("JOBWATCHER_NTFY_TOPIC", "student-topic")
         cfg = load(ROOT / "config.toml")
-        if not cfg.fulltime:
-            add_fulltime(cfg, ROOT / FULLTIME_CONFIG, force=True)
-        assert cfg.fulltime, cfg.fulltime_problem
+        add_fulltime(cfg, ROOT / FULLTIME_CONFIG, force=True)
+        assert cfg.fulltime and not cfg.fulltime.page_only, cfg.fulltime_problem
         return cfg
 
 
@@ -380,9 +379,11 @@ def test_a_country_can_be_added(tmp_path, monkeypatch):
     assert alert.matches(Job("x", "Data Engineer", "u", "Wien")) and not alert.matches(Job("x", "Data Engineer", "u", "Madrid, Spain"))
 
 
-def test_the_committed_file_stays_switched_off():
+def test_the_committed_file_is_remote_only():
+    """Owner, 2026-12-25: full-time jobs only if fully remote. The whole search waits for January and his word."""
     import tomllib
-    assert tomllib.loads((ROOT / FULLTIME_CONFIG).read_text(encoding="utf-8"))["enabled"] is False
+    data = tomllib.loads((ROOT / FULLTIME_CONFIG).read_text(encoding="utf-8"))
+    assert data["enabled"] is True and data["remote_only"]["enabled"] is True and len(data["remote_only"]["countries"]) == 10
 
 
 def test_the_command_writes_both_pages(tmp_path, monkeypatch):

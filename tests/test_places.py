@@ -33,8 +33,8 @@ def test_german_places_no_list_knows_are_kept(cfg):
              "Geiselhöring, In Schicht", "Remote, DE | Ahrensburg", "Belin, DE", "DE-Remote-NRW, DE-Remote-Bayern", "D-A-CH",
              "Klünenberg 15, 49401 Damme", "BAD HOMBURG", "Berlin; Belgrade, RS", "Auckland, NZ; München", "St. Gallen, SG"]
     assert passes(cfg.filters, *towns) == towns
-    # An unknown place gets no country added, so it stays unknown.
-    assert place_text("Weiterstadt") == "weiterstadt" and place_text("Buffalo NY") == "buffalo ny; usa"
+    # A town that towns.txt knows gets its country; an unknown place gets none, so it stays unknown.
+    assert place_text("Weiterstadt") == "weiterstadt; germany" and place_text("Gebäude 7") == "gebaude 7" and place_text("Buffalo NY") == "buffalo ny; usa"
 
 
 def test_codes_serve_the_full_time_search_too(cfg):

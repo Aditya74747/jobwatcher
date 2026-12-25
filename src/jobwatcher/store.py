@@ -121,13 +121,15 @@ def same_job_key(text: str) -> str:
     "Copy of" prefix (left by some job systems when a job is posted again) don't count."""
     # "Werkstudent:in", "Werkstudent*in", "Praktikant/-in" are the same words with another ending.
     text = re.sub(r"(?<=\w)[:*_/·](?:-)?(?:innen|in|r|n|e)\b", "", fold(text))
+    # Gender tags in words: NEURA posts each job as "(Mensch)" and as "(human)" (owner's report, 2026-12-25).
+    text = re.sub(r"\((?:mensch\w*|humans?|all humans)\)", " ", text)
     # C, C++ and C# are three different jobs.
     text = re.sub(r"(?<![a-z0-9])([cf])(\+\+|#)", lambda m: m[1] + ("pp" if m[2] == "++" else "sharp"), text)
     text = re.sub(r"\W+", " ", text).strip()
-    text = re.sub(r"^(copy of|kopie von) ", "", text)
+    text = re.sub(r"^(copy of|kopie von) |( (copy|kopie))+( \d+)?$", "", text)
     # The same job in two languages, or with other gender tags, is the same job (SAP posted
     # "Werkstudent (f/m/d) - X" and "Working Student (f/m/d) - X" 11 minutes apart, 2026-12-16).
-    text = re.sub(r"\b[mwfdx] [mwfdx]( (?:[mwfdx]|div))?( [mwfdx])?\b|\((?:gn)\)|\bgn$|\b[mwfdx]{3}\b|\b(all genders?|alle geschlechter)\b", " ", text)
+    text = re.sub(r"\b[mwfdx] [mwfdx]( (?:[mwfdx]|div))?( [mwfdx])?\b|\((?:gn)\)|\bgn$|\b[mwfdx]{3,4}\b|\b(all genders?|alle geschlechter)\b", " ", text)
     for words, same in ((r"werkstudent(in|innen|en)?|working students?|student assistant", "werkstudent"),
                         (r"praktikum|praktikant(in)?|pflichtpraktikum|internship|intern|stage|stagiaire|tirocinio", "intern"),
                         (r"abschlussarbeit|masterarbeit|bachelorarbeit|(master |bachelor )?thesis", "thesis")):

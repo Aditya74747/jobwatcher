@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Collection
 
 from .alert_text import FIELDS, _REMOTE, _find, _university, kind_of, short_places
-from .config import Filters, base_name, fold, says_remote
+from .config import Filters, base_name, countries_of, fold, says_remote
 from .models import Job
 from .store import name_key, same_employer, same_job_key
 
@@ -38,13 +38,19 @@ def _who(company: str, job: Job) -> str:
     return job.employer or _university(job.url) or base_name(company)
 
 
+def _without_town(title: str) -> str:
+    """"Software Engineer, AI Data - Reno, NV, USA" without its last part: some remote jobs are listed once per town."""
+    start, dash, end = title.rpartition(" - ")
+    return start if dash and countries_of(end) else title
+
+
 def _openings(rows: list[tuple[str, str, Job]]) -> list[list[tuple[str, str, Job]]]:
     """The jobs that are one opening: the same title of one employer in several towns, or also on a job board."""
     groups: dict[str, list[tuple[str, list]]] = {}
     # The employer's own site first, so its link is the one shown.
     for seen, company, job in sorted(rows, key=lambda r: (bool(r[2].employer), r[1], r[2].id)):
         who = name_key(job.employer or base_name(company))
-        same = groups.setdefault(same_job_key(job.title), [])
+        same = groups.setdefault(same_job_key(_without_town(job.title) if job.fulltime else job.title), [])
         for key, found in same:
             if key == who or same_employer(key, who):
                 found.append((seen, company, job))
@@ -77,6 +83,12 @@ def _fitting(rows: list[tuple[str, str, Job]], filters: Filters) -> list[tuple[s
     return [r for r in rows if fits(r[2].location or r[2].title, r[2])]
 
 
+def _from_germany(filters: Filters, found: list[tuple[str, str, Job]]) -> bool | None:
+    """Of an opening listed several times, the best answer counts."""
+    said = {filters.from_germany(j) for _, _, j in found}
+    return True if True in said else None if None in said else False
+
+
 def _link(job: Job) -> str:
     return _TRACKING.sub("", job.url).rstrip("?&").replace(" ", "%20").replace(")", "%29").replace("|", "%7C")
 
@@ -99,6 +111,8 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
                "remote": any(says_remote(_REMOTE, fold(x)) for x in (job.title, job.location)), "board": bool(found[0][2].employer), "openings": copies}
         if best:
             row["best"] = best.matches(replace(job, location=job.location or job.title))
+        if filters.remote_only:      # may someone living in Germany have it? True, False, or None: it doesn't say
+            row["from_germany"] = _from_germany(filters, found)
         out.append(row)
     head = {"search": search, "written": f"{now or datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ}", "count": len(out)}
     # One job per line, so git stores only the lines that changed.
@@ -125,6 +139,10 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
     lines = [f"# Open {what} jobs", "",
              f"{len(jobs)} open jobs that pass the filters, newest first. Written {now:%Y-%m-%d %H:%M} UTC, after every round. "
              "A job disappears when its employer takes it down (on some job boards up to 14 days later).", ""]
+    if filters.remote_only:
+        lines += ["Only fully remote jobs. **Most remote jobs are only for people who live in the country they name**; those open to "
+                  "people in Germany stand first in each part. Some come from Himalayas, Jobicy, Remote OK, Working Nomads and "
+                  "We Work Remotely; their links lead there.", ""]
     if best:
         lines += ["Only the best fitting jobs are alerted ([alert] in fulltime.toml); they stand first in each part. The others get no alert.", ""]
     out, left, shown, size = [], jobs, 0, 0
@@ -133,6 +151,10 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
         end = next((i for i, j in enumerate(left) if days and now - j[0] > timedelta(days=days)), len(left))
         part, left = left[:end], left[end:]
         groups = [(title, part)]
+        if filters.remote_only:
+            said = [filters.from_germany(j[2]) for j in part]
+            groups = [(f"{title}: {name}", [j for j, s in zip(part, said, strict=True) if s is answer]) for answer, name in
+                      ((True, "open to people in Germany"), (None, "doesn't say where you must live"), (False, "only for people living elsewhere"))]
         if best:
             good = [best.matches(replace(j[2], location=j[2].location or j[2].title)) for j in part]
             groups = [(f"{title}: best fitting", [j for j, g in zip(part, good, strict=True) if g]), (f"{title}: others", [j for j, g in zip(part, good, strict=True) if not g])]

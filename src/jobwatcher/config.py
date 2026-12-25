@@ -28,7 +28,7 @@ FULLTIME_SUFFIX = " [full-time]"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
-                "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch")
+                "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch", "remoteboard")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).
@@ -64,7 +64,8 @@ _ALL_DAYS = re.compile(r"\b100 ?(?:%|prozent)|\b(?:fully|full(?![- ]time)|vollst
 # Not a senior role; "(Senior) Data Analyst" is open to both.
 _NO_LEVEL = re.compile(r"\blead[- ]gen(?:eration)?\b|\bsenior living\b|\bhead ?office\b|\((?:senior|sr\.?|lead)\)")
 _JUNIOR = re.compile(r"\b(?:junior\w*|jr|entry[- ]level|einsteiger\w*|berufseinsteiger\w*|absolvent\w*|graduate\w*|trainee\w*)\b")
-_HYBRID = re.compile(r"\b(?:hybrid\w*|hibrido|ibrido|teilweise|teils|partially|partly|partiel\w*|parcial\w*)\b")
+_HYBRID = re.compile(r"\b(?:hybrid\w*|hibrido|ibrido|teilweise|teils|partially|partly|partiel\w*|parcial\w*)\b"
+                     r"|\b[1-4](?: ?- ?[1-5])? (?:tage?|days?) (?:\w+ ){0,2}(?:remote|home)")
 
 
 # Characters nobody sees, which split words for a search: soft hyphens, zero-width spaces and marks
@@ -123,6 +124,32 @@ _CODE_END = re.compile(r"(?:^|(?<!&)(?:[,.-]\s*|\s))([A-Z]{2,3})$")
 _CODE_START = re.compile(r"([A-Z]{2,3})(\s*-\s*|\s+)(?=[A-Z]\w*[^\W\dA-Z])")   # "CHN Hebei", not "RIO CLARO"
 
 
+_PLACE_PARTS = re.compile(r"[;|,/()]|\s[-–—]\s|\r|\n")
+
+
+def town_key(folded: str) -> str:
+    """A town's name as towns.txt spells it: no postcode, hyphens and apostrophes as spaces ("78140 Vélizy-Villacoublay")."""
+    return " ".join(re.sub(r"\b[\d-]*\d\b|\bcedex\b|[-'’.]", " ", folded).split())
+
+
+@lru_cache(maxsize=1)
+def _towns() -> dict[str, str]:
+    """Town -> country (towns.txt, from GeoNames). A foreign town whose name a German place has too is not in it."""
+    towns = {}
+    for line in Path(__file__).with_name("towns.txt").read_text(encoding="utf-8").splitlines():
+        country, tab, names = line.partition("\t")
+        if tab and not line.startswith("#"):
+            towns.update(dict.fromkeys(names.split("|"), country))
+    return towns
+
+
+def countries_of(text: str) -> list[str]:
+    """The countries of the towns that stand alone in a place or title ("Stage Data H/F - Cholet"): only a
+    whole part between commas, brackets or dashes counts, so a town's name inside other words says nothing."""
+    towns = _towns()
+    return list(dict.fromkeys(towns[k] for part in _PLACE_PARTS.split(fold(text)) if (k := town_key(part)) in towns))
+
+
 _UK_POSTCODE = re.compile(r"\b[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}\b")   # "Winnersh, Berkshire, RG41 5TP"
 
 
@@ -143,6 +170,7 @@ def place_text(location: str) -> str:
             found.append(_COUNTRIES.get(start[1]) or ("-" in start[2] and _STATES.get(start[1])) or "")
     if _UK_POSTCODE.search(location):
         found.append("united kingdom")
+    found += countries_of(location)
     # "Geiselhöring, In Schicht" is not in Indiana.
     text = re.sub(r",\s*[Ii]n\s+(?=\w)", " ", location)
     return fold("; ".join([text, *dict.fromkeys(f for f in found if f)]))
@@ -220,6 +248,14 @@ class Filters:
     home: list[str] = field(default_factory=list)
     abroad: list[str] = field(default_factory=list)
     remote: list[str] = field(default_factory=list)
+    # Title words of other languages ("Stage", "Stagiaire", "Praktyki"): such a job is abroad unless its place
+    # or title names Germany, whatever its place says ("Tout", "Remote" or nothing).
+    abroad_titles: list[str] = field(default_factory=list)
+    # Only fully remote jobs, also in `home` (the full-time search, owner's choice 2026-12-25). `home` then
+    # holds the countries whose remote jobs count, `abroad` all others.
+    remote_only: bool = False
+    # Of those, the places whose people include you: Germany, Europe, worldwide. See from_germany.
+    open_to_germany: list[str] = field(default_factory=list)
     # Seniority words ("senior", "lead"): such a job isn't alerted, but the market log still records
     # it (matches(job, ignore_level=True)). Empty for student jobs.
     level: list[str] = field(default_factory=list)
@@ -245,6 +281,8 @@ class Filters:
         self._remote = keyword_regex(self.remote)
         self._broad = keyword_regex(self.broad)
         self._level = keyword_regex(self.level)
+        self._abroad_titles = keyword_regex(self.abroad_titles)
+        self._open_to_germany = keyword_regex(self.open_to_germany)
 
     def in_field(self, job: Job, strong_only: bool = False) -> bool:
         """Does the job mention a wanted field? Its title counts; so do the search words that found
@@ -319,7 +357,7 @@ class Filters:
         # link's title must already name the field, and no senior role gets its page opened.
         if not self._include and self.only_field and not self.in_field(job):
             return False
-        if self._senior(title):
+        if self._senior(title) or (self.remote_only and not self.fully_remote(job)):
             return False
         return not (self._exclude and self._exclude.search(title)) and self.location_ok(job.location)
 
@@ -332,17 +370,47 @@ class Filters:
 
     def abroad_ok(self, job: Job) -> bool:
         """False for an on-site job elsewhere in Europe while `abroad` is set (Germany only). A place
-        that names Germany too ("München; Wien"), any remote job, and an unknown place are kept."""
-        if not self._abroad or not job.location:
+        that names Germany too ("München; Wien"), any remote job, and an unknown place are kept. When the
+        place says nothing ("Tout", "In-Office", empty), a town in the title counts ("Stage Data - Annecy")."""
+        if self.remote_only and not self.fully_remote(job):
+            return False
+        if not self._abroad:
             return True
         place, title = place_text(job.location), fold(job.title)
-        if not self._abroad.search(place) or (self._home and self._home.search(place)):
+        if self._home and self._home.search(place):
             return True
+        if self._abroad_titles and self._abroad_titles.search(title):
+            return bool(self._home and self._home.search(place_text(job.title)))
+        if not self._abroad.search(place):
+            if (self._locations and self._locations.search(place)) or (self._outside and self._outside.search(place)):
+                return True
+            towns = countries_of(job.title)
+            if not towns or "Germany" in towns or (self._home and self._home.search(place_text(job.title))):
+                return True
+        if self.remote_only:
+            return False
         # Some days on site abroad are not remote, "kein Homeoffice" and "Homeoffice möglich" aren't either,
         # and "Remote Sensing" is a subject.
         if _HYBRID.search(place) or _HYBRID.search(title):
             return False
         return bool(self._remote and any(says_remote(self._remote, x) for x in (place, title)))
+
+    def fully_remote(self, job: Job) -> bool:
+        """True if the place or the title calls the job remote, not hybrid and not only for some days."""
+        texts = fold(job.location), fold(job.title)
+        if not self._remote or not any(self._remote.search(x) for x in texts):   # most jobs end here
+            return False
+        return not any(_HYBRID.search(x) for x in texts) and any(says_remote(self._remote, x) for x in texts)
+
+    def from_germany(self, job: Job) -> bool | None:
+        """Can someone living in Germany have this remote job? True if its place or title names Germany, Europe or the
+        whole world, False if it names other countries only ("Remote - US"), None if it names none."""
+        for text in (place_text(job.location), place_text(job.title)):
+            if self._open_to_germany and self._open_to_germany.search(text):
+                return True
+            if (self._home and self._home.search(text)) or (self._abroad and self._abroad.search(text)):
+                return False
+        return None
 
     def matches(self, job: Job, ignore_level: bool = False) -> bool:
         return not self.why_not(job, ignore_level)
@@ -357,6 +425,8 @@ class Filters:
         return self._drop(job)[0]
 
     def _drop(self, job: Job, ignore_level: bool = False) -> tuple[str, str]:
+        if self.remote_only and not self.fully_remote(job):   # first, because it settles most jobs
+            return "remote", "neither its place nor its title says that it is fully remote (fulltime.toml, remote_only)"
         title = fold(job.title)
         if self._include and not self._include.search(title):
             return "include", "its title has no student word (filters.include)"
@@ -422,6 +492,7 @@ class FullTime:
     filters: Filters                          # which jobs count at all: they go onto the page of open jobs
     alert: Filters = field(default_factory=Filters)   # which of those are also alerted ([alert]); empty: all
     max_per_day: int = 0                      # alerts a day at most; 0: no limit
+    page_only: bool = False                   # no phone alerts at all, only the page of open jobs ([remote_only])
 
 
 @dataclass
@@ -488,6 +559,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         home=_str_list(table["home"], f"{where}.home") if "home" in table else fallback.home,
         abroad=_str_list(table["abroad"], f"{where}.abroad") if "abroad" in table else fallback.abroad,
         remote=_str_list(table["remote"], f"{where}.remote") if "remote" in table else fallback.remote,
+        abroad_titles=_str_list(table["abroad_titles"], f"{where}.abroad_titles") if "abroad_titles" in table else fallback.abroad_titles,
         own_name=str(table.get("name") or ""),
         level=_str_list(table["level"], f"{where}.level") if "level" in table else fallback.level,
     )
@@ -512,6 +584,19 @@ def _fulltime_filters(table: dict[str, Any], student: Filters, places: list[str]
         lists["locations"] += [w for w in places if w not in known]
     lists["home"], lists["abroad"] = _at_home(lists["home"], lists["abroad"], places)
     return Filters(**lists, only_field=bool(table.get("only_field", student.only_field)))
+
+
+def _remote_only(table: dict[str, Any], filters: Filters, german: list[str]) -> Filters:
+    """[remote_only] of fulltime.toml: only fully remote jobs, and only those for people in the chosen countries
+    or in a region with Germany in it ("Remote - Europe"). A remote job that names no country is kept."""
+    countries = table.get("countries") or {}
+    open_to_germany = _str_list(table.get("open_to_germany"), "fulltime remote_only.open_to_germany") + german
+    home = open_to_germany + [w for name, words in countries.items() for w in _str_list(words, f"fulltime remote_only.countries.{name}")]
+    known = {fold(w) for w in home}
+    abroad = [w for w in dict.fromkeys(filters.abroad + filters.home + filters.outside + _str_list(table.get("abroad_more"), "fulltime remote_only.abroad_more")) if fold(w) not in known]
+    return replace(filters, home=home, abroad=abroad, locations=[], outside=[], remote_only=True, open_to_germany=open_to_germany,
+                   remote=_str_list(table.get("remote"), "fulltime remote_only.remote") or filters.remote,
+                   exclude=filters.exclude + _str_list(table.get("exclude_more"), "fulltime remote_only.exclude_more"))
 
 
 def _at_home(home: list[str], abroad: list[str], places: list[str]) -> tuple[list[str], list[str]]:
@@ -551,15 +636,19 @@ def is_searched(kind: str, options: dict[str, Any]) -> bool:
 def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
     """Switch the full-time search on when fulltime.toml says `enabled = true`: every company's jobs
     are then judged twice, and searched sites get a second search with full-time words. Its alerts
-    must have their own ntfy topic: with none, or with the student one, it stays off (owner's rule)."""
+    must have their own ntfy topic: with none, or with the student one, it stays off (owner's rule).
+    `force` (tests): the whole search as planned for January, whatever `enabled` and [remote_only] say."""
     if not path.exists():
         return
     try:
         data = tomllib.loads(path.read_text(encoding="utf-8-sig"))
         if not (data.get("enabled") or force):
             return
+        # Only remote jobs for now (owner, 2026-12-25): a page of their own, no phone alerts, no second searches.
+        only_remote = data.get("remote_only") or {}
+        only_remote = only_remote if only_remote.get("enabled") and not force else {}
         channels = {}
-        for name, table in (data.get("notify") or {}).items():
+        for name, table in {} if only_remote else (data.get("notify") or {}).items():
             channels[name] = {k: v if force else resolve_secret(v) for k, v in table.items()} \
                 if table.get("enabled") else table
         topic = str((channels.get("ntfy") or {}).get("topic") or "")
@@ -570,6 +659,8 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
         countries = {fold(name): _str_list(places, f"fulltime countries.{name}")
                      for name, places in (data.get("countries") or {}).items()}
         filters = _fulltime_filters(data.get("filters", {}), cfg.filters, [w for places in countries.values() for w in places])
+        if only_remote:
+            filters = _remote_only(only_remote, filters, cfg.filters.home)
         rules = data.get("alert") or {}
         alert = _alert_rules(rules, filters, cfg.filters, countries)
         terms = _str_list(settings.get("search_terms"), "fulltime settings.search_terms")
@@ -591,12 +682,15 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
             if not own and not is_searched(c.type, c.options):
                 c.fulltime, c.fulltime_junior_only = judged, junior
                 continue
+            if only_remote:
+                continue
             options = {**c.options, "search": by_type.get(c.type) or terms, **own}
             options["check_every_minutes"] = own.get("check_every_minutes") or max(
                 every, float(c.options.get("check_every_minutes") or 0), cfg.check_every.get(c.type, 0))
             searches.append(Company(c.name + FULLTIME_SUFFIX, c.type, options, c.filters, c.enabled,
                                     fulltime=judged, student=False, fulltime_junior_only=junior))
-        cfg.fulltime = FullTime(channels, searches, filters, alert, max(0, int(rules.get("max_per_day") or 0)))
+        cfg.fulltime = FullTime(channels, searches, filters, alert, max(0, int(rules.get("max_per_day") or 0)),
+                                page_only=bool(only_remote))
     except (ConfigError, ValueError, TypeError, AttributeError) as e:   # a broken file, or a value of the wrong kind
         # Never let the full-time search stop the student one.
         for c in cfg.companies:

@@ -1073,7 +1073,7 @@ def test_real_config_filters(monkeypatch):
     monkeypatch.setenv("JOBWATCHER_NTFY_TOPIC", "test")
     from dataclasses import replace
     f = replace(load(Path(__file__).parent.parent / "config.toml").filters, only_field=False)   # student words only
-    assert [t for t in STUDENT_TITLES if not f.matches(Job("x", t, "u"))] == []
+    assert [t for t in STUDENT_TITLES if not f.matches(Job("x", t, "u", "Berlin"))] == []      # a French title without a place counts as abroad
     assert [t for t in NOT_STUDENT_TITLES if f.matches(Job("x", t, "u"))] == []
     # Still recognised as Europe (all of Europe comes back with abroad = []) ...
     assert [l for l in EUROPE if not f.location_ok(l)] == []
@@ -1289,8 +1289,8 @@ def test_unknown_small_towns_are_kept(monkeypatch):
 def test_outside_list_only_applies_when_set():
     strict = Filters(locations=["germany"])
     lenient = Filters(locations=["germany"], outside=["usa"])
-    town = Job("x", "x", "u", "Weiterstadt")
-    assert not strict.matches(town) and lenient.matches(town)
+    town = Job("x", "x", "u", "Kleinstdorf")
+    assert not strict.matches(town) and strict.matches(Job("x", "x", "u", "Weiterstadt")) and lenient.matches(town)
     assert not lenient.matches(Job("x", "x", "u", "Denver, USA"))
     assert lenient.matches(Job("x", "x", "u", "Berlin, Germany; Denver, USA"))   # Europe wins
 
@@ -2067,7 +2067,7 @@ def test_tech_inside_other_jobs_counts_but_does_not_rescue_unwanted_fields(monke
                "Praktikant*in im Bereich Production Technology Assembly (m/w/d)",
                "Werkstudent HR Controlling & Reporting (all genders)", "Praktikant HR Digital Transformation (m/w/d)",
                "Werkstudent Graphic Design & Digital Content Production", "Praktikum Marketing (m/w/d)"]
-    assert [t for t in kept if not f.matches(Job("x", t, "u"))] == []
+    assert [t for t in kept if not f.matches(Job("x", t, "u", "Berlin"))] == []
     assert [t for t in dropped if f.matches(Job("x", t, "u"))] == []
 
 

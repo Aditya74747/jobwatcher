@@ -72,6 +72,8 @@ def fetch_jobs(company: Company) -> JobList:
     for job in jobs:
         if "&" in job.title and ";" in job.title:   # "Reporting &amp; Data" (859 saved titles, 2026-12-25)
             job = replace(job, title=html_lib.unescape(job.title))
+        if not job.location and company.options.get("default_place"):   # an employer in one country whose list names no places
+            job = replace(job, location=str(company.options["default_place"]))
         unique.setdefault(job.id, job)
     found.extend(unique.values())
     if found.left_out * 10 > len(found) + found.left_out:
@@ -2058,7 +2060,116 @@ def markdown(c: Company) -> list[Job]:
     return list(jobs.values())
 
 
+def _live_in(places: list[str]) -> str:
+    """The place of a remote job from the list of countries whose people may apply (none: everywhere)."""
+    places = [p for p in places if p]
+    if not places:
+        return "Remote - Worldwide"
+    if len(places) > 6 and "Germany" in places:
+        return f"Remote - Germany and {len(places) - 1} other countries"
+    return "Remote - " + "; ".join(places[:12])
+
+
+def _himalayas(c: Company) -> list[Job]:
+    """All remote jobs open to people in Germany, newest first, and the newest of all countries."""
+    found: dict[str, Job] = {}
+    feeds = (("Germany", "https://himalayas.app/jobs/api/search?country=DE&sort=recent&page={page}"),
+             ("all countries", "https://himalayas.app/jobs/api?limit=20&cursor={cursor}"))
+    for what, form in feeds:
+        cursor, ids = "", []
+        for page in range(1, int(c.options.get("max_pages") or 5) + 1):
+            data = get_json(form.format(page=page, cursor=cursor).removesuffix("&cursor="))
+            rows = _rows(data, "jobs", "Himalayas")
+            for j in rows:
+                link = str(j.get("guid") or j.get("applicationLink") or "")
+                ids.append(link)
+                found.setdefault(link, Job(
+                    id=link, title=str(j.get("title") or "").strip(), url=link, location=_live_in(_as_list(j.get("locationRestrictions"))),
+                    posted=_epoch(j.get("pubDate")), employer=str(j.get("companyName") or "").strip()))
+            cursor = str(data.get("nextCursor") or "")
+            if not rows or ("cursor" in form and not cursor):
+                break
+        else:
+            _newest(ids, what)
+    return list(found.values())
+
+
+def _epoch(value: object) -> str:
+    return datetime.fromtimestamp(int(value), tz=timezone.utc).isoformat() if str(value or "").isdigit() else ""
+
+
+def _jobicy(c: Company) -> list[Job]:
+    data = get_json("https://jobicy.com/api/jobs?count=100")
+    jobs = [Job(id=str(j.get("id")), title=html_lib.unescape(str(j.get("jobTitle") or "")).strip(), url=str(j.get("url") or ""),
+                location=_live_in([p.strip() for p in str(j.get("jobGeo") or "").split(",")]),
+                posted=str(j.get("pubDate") or ""), employer=html_lib.unescape(str(j.get("companyName") or "")).strip())
+            for j in _rows(data, "jobs", "Jobicy")]
+    _newest([j.id for j in jobs])
+    return jobs
+
+
+def _remoteok(c: Company) -> list[Job]:
+    """The newest 100. The first row holds the terms: link back and name Remote OK as the source."""
+    rows = json.loads(get_text("https://remoteok.com/api"))
+    if not isinstance(rows, list) or len(rows) < 2:
+        raise FetchError("Remote OK sent no job list")
+    jobs = [Job(id=str(j["id"]), title=_repaired(j.get("position")), url=str(j.get("url") or ""),
+                location=_live_in([re.sub(r"\s+Only$", "", _repaired(j.get("location")))]),
+                posted=str(j.get("date") or ""), employer=_repaired(j.get("company")))
+            for j in rows if isinstance(j, dict) and j.get("id") and j.get("position")]
+    _newest([j.id for j in jobs])
+    return jobs
+
+
+def _repaired(value: object) -> str:
+    """Remote OK sends UTF-8 read as Latin-1 ("MÃ¼nchen")."""
+    text = html_lib.unescape(str(value or "")).strip()
+    try:
+        return text.encode("latin-1").decode("utf-8")
+    except UnicodeError:
+        return text
+
+
+def _workingnomads(c: Company) -> list[Job]:
+    rows = json.loads(get_text("https://www.workingnomads.com/api/exposed_jobs/"))
+    if not isinstance(rows, list):
+        raise FetchError("Working Nomads sent no job list")
+    return [Job(id=str(j["url"]), title=str(j.get("title") or "").strip(), url=str(j["url"]),
+                location=_live_in([str(j.get("location") or "").strip()]), posted=str(j.get("pub_date") or ""),
+                employer=str(j.get("company_name") or "").strip()) for j in rows if j.get("url")]
+
+
+def _weworkremotely(c: Company) -> list[Job]:
+    """Its programming feed; a title reads "Employer: Job"."""
+    root = ElementTree.fromstring(request("https://weworkremotely.com/categories/remote-programming-jobs.rss"))
+    jobs = []
+    for item in root.iter("item"):
+        employer, colon, title = (item.findtext("title") or "").strip().partition(": ")
+        link = (item.findtext("guid") or item.findtext("link") or "").strip()
+        region = re.sub(r"\s+Only$", "", (item.findtext("region") or "").strip())
+        jobs.append(Job(id=link, title=(title if colon else employer).strip(), url=link,
+                        location=_live_in([re.sub(r"(?i)^anywhere in the world$", "", region)]),
+                        posted=item.findtext("pubDate") or "", employer=employer if colon else ""))
+    if not jobs:
+        raise FetchError("We Work Remotely sent no jobs")
+    return jobs
+
+
+REMOTE_BOARDS = {"himalayas": _himalayas, "jobicy": _jobicy, "remoteok": _remoteok,
+                 "workingnomads": _workingnomads, "weworkremotely": _weworkremotely}
+
+
+def remoteboard(c: Company) -> list[Job]:
+    """Public feeds of job boards for remote work only. The place there says where you may live, not where the office
+    is. All of them ask for a link back and a mention: each job links to the board, and the page of jobs names them."""
+    site = c.require("site")
+    if site not in REMOTE_BOARDS:
+        raise FetchError(f"Unknown remote board {site!r}; use one of {', '.join(REMOTE_BOARDS)}")
+    return REMOTE_BOARDS[site](c)
+
+
 READERS = {
+    "remoteboard": remoteboard,
     "markdown": markdown,
     "xmljobs": xmljobs,
     "hn_hiring": hn_hiring,

@@ -695,7 +695,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
     def best_only(company: Company, jobs: list[Job], search: FullTime, went: dict[str, str]) -> list[Job]:
         """The full-time jobs to alert: the best fitting ones ([alert] in fulltime.toml), within the day's
         limit. The others are on the page of open jobs already (note_open) and go into the market log."""
-        best = [j for j in jobs if search.alert.matches(j)]
+        best = [j for j in jobs if search.alert.matches(j)] if not search.page_only else []
         for j in [j for j in jobs if j not in best]:
             result.page_only += 1
             went[j.id] = "page only"

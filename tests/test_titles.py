@@ -27,7 +27,8 @@ def test_titles_get_the_answer_a_person_gives(search, monkeypatch):
     rows = [line.split("\t") for line in (ROOT / "titles.tsv").read_text(encoding="utf-8").splitlines()]
     mine = [(want == "yes", title) for kind, want, title in rows if kind == search]
     assert len(mine) > 150 and 0.3 < sum(want for want, _ in mine) / len(mine) < 0.6      # both answers are tested
-    wrong = {title: filters.why_not(Job("x", title, "u")) or "let through" for want, title in mine
-             if filters.matches(Job("x", title, "u")) != want}
+    # In Germany: titles in French, Italian... that name no place count as abroad (test_remote_only.py).
+    wrong = {title: filters.why_not(Job("x", title, "u", "Germany")) or "let through" for want, title in mine
+             if filters.matches(Job("x", title, "u", "Germany")) != want}
     assert {t: why for t, why in wrong.items() if t not in KNOWN} == {}
     assert {t for _, t in mine if t in KNOWN} == set(wrong)      # one that is judged rightly now leaves KNOWN

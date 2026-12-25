@@ -268,6 +268,7 @@ home = [
   "salzgitter", "emden",
 ]
 abroad = [
+  "=nice", "aguadilla",   # Nice in France, as a whole place only ("nice office"); a town in Puerto Rico
   "europe", "european union", "eu", "remote europe", "europe remote", "austria", "osterreich", "oesterreich", ", at", "aut",
   "switzerland", "schweiz", "suisse", "svizzera", ", ch", "che", "liechtenstein", "netherlands", "nederland", "niederlande",
   "holland", ", nl", "nld", "belgium", "belgie", "belgique", "belgien", ", be", "bel", "luxembourg",
@@ -300,6 +301,21 @@ remote = [
   "remote", "fully remote", "100% remote", "remote first", "remote-first", "work from home",
   "home office", "homeoffice", "mobiles arbeiten", "mobile arbeit", "telearbeit", "anywhere",
   "teletravail", "telelavoro", "teletrabajo", "thuiswerk", "praca zdalna", "zdalnie", "distanciel",
+]
+
+# Student words of other languages. Such a job is abroad unless its place or title names a German town, whatever
+# else its place says: French internships came through as "Tout", "Remote" or with no place (2026-12-25). Together
+# with `abroad` empty this does nothing.
+abroad_titles = [
+  "stage", "stages", "stagiaire*", "alternance*", "alternant*", "etudiant*", "fin d etudes", "pfe", "h/f", "f/h",
+  "tirocini*", "tirocinant*", "stagista*", "tesi", "practicas", "becari*", "estudiante*", "estagio*", "estagiari*", "estudante*",
+  "trabajo fin de master", "trabajo fin de grado", "tfm", "tfg", "dissertacao",
+  "stagiair*", "afstudeer*", "meewerkstage*", "bachelorstage*", "masterstage*", "onderzoeksstage*", "marketingstage*",
+  "graduaatstage*", "snuffelstage*", "staz*", "praktyk*", "praca magisterska", "praca dyplomowa", "praca inzynierska",
+  "diplomova prace", "diplomovou praci", "bakalarska prace", "bakalarskou praci", "diplomova praca", "diplomovu pracu",
+  "exjobb*", "examensarbete*", "specialestuderende", "studentermedhjaelper*", "studentmedhjaelper*", "studiejob*",
+  "sommarjobb*", "sommerjobb*", "masteroppgave*", "harjoittelija*", "harjoittelu*", "opinnaytetyo*", "diplomityo*",
+  "kesatyo*", "gyakornok*", "szakdolgozat*", "stagiu*",
 ]
 
 
@@ -32486,16 +32502,19 @@ url = "https://recruitingapp-906.de.umantis.com"
 name = "Switch"
 type = "umantis"
 url = "https://recruitingapp-2563.umantis.com"
+default_place = "Switzerland"
 
 [[company]]
 name = "Berner Fachhochschule"
 type = "umantis"
 url = "https://recruitingapp-2536.umantis.com"
+default_place = "Switzerland"
 
 [[company]]
 name = "Sensirion"
 type = "umantis"
 url = "https://recruitingapp-2625.umantis.com"
+default_place = "Switzerland"
 
 [[company]]
 name = "Alexander von Humboldt-Stiftung"
@@ -32506,11 +32525,13 @@ url = "https://recruitingapp-2649.umantis.com"
 name = "Hochschule Luzern"
 type = "umantis"
 url = "https://recruitingapp-2678.umantis.com"
+default_place = "Switzerland"
 
 [[company]]
 name = "Griesser"
 type = "umantis"
 url = "https://recruitingapp-2690.umantis.com"
+default_place = "Switzerland"
 
 [[company]]
 name = "NetCologne"
@@ -32536,6 +32557,7 @@ url = "https://recruitingapp-2856.umantis.com"
 name = "Universität Liechtenstein"
 type = "umantis"
 url = "https://recruitingapp-2913.umantis.com"
+default_place = "Liechtenstein"
 
 [[company]]
 name = "Xovis"
@@ -32676,3 +32698,47 @@ url = "https://recruitingapp-4151.de.umantis.com"
 name = "V-ZUG"
 type = "umantis"
 url = "https://recruitingapp-2727.umantis.com"
+
+# ---- Job boards for remote work only (2026-12-25; found through the career-ops study). Their place says where you
+# may live, not where the office is. They ask for a link back and a mention; the page of open jobs names them.
+# Not read: Remotive (its robots.txt forbids /api/).
+
+[[company]]
+name = "Himalayas"
+type = "remoteboard"
+site = "himalayas"
+careers_url = "https://himalayas.app/jobs/countries/germany"
+many_employers = true
+check_every_minutes = 60
+
+[[company]]
+name = "Jobicy"
+type = "remoteboard"
+site = "jobicy"
+careers_url = "https://jobicy.com/jobs"
+many_employers = true
+check_every_minutes = 60
+
+[[company]]
+name = "Remote OK"
+type = "remoteboard"
+site = "remoteok"
+careers_url = "https://remoteok.com"
+many_employers = true
+check_every_minutes = 120
+
+[[company]]
+name = "Working Nomads"
+type = "remoteboard"
+site = "workingnomads"
+careers_url = "https://www.workingnomads.com/jobs"
+many_employers = true
+check_every_minutes = 360
+
+[[company]]
+name = "We Work Remotely"
+type = "remoteboard"
+site = "weworkremotely"
+careers_url = "https://weworkremotely.com"
+many_employers = true
+check_every_minutes = 120

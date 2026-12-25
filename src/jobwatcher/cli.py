@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import time
+from dataclasses import replace
 from datetime import datetime
 from importlib import resources
 from pathlib import Path
@@ -90,7 +91,7 @@ def _preview(company: Company) -> list[Job]:
 
 
 _SETTING_FOR_TYPE = {"greenhouse": "board", "lever": "site", "ashby": "board", "smartrecruiters": "company",
-                     "oracle": "url", "dynatrace": "url", "bsh": "url", "deutschebahn": "search", "successfactors": "url", "bite": "url", "hibob": "url", "cornerstone": "url", "concludis": "url", "umantis": "url", "markdown": "url", "xmljobs": "url", "hn_hiring": "max_pages", "pagewatch": "url",
+                     "oracle": "url", "dynatrace": "url", "bsh": "url", "deutschebahn": "search", "successfactors": "url", "bite": "url", "hibob": "url", "cornerstone": "url", "concludis": "url", "umantis": "url", "markdown": "url", "xmljobs": "url", "hn_hiring": "max_pages", "pagewatch": "url", "remoteboard": "site",
                      "workable": "account", "workday": "url", "personio": "account", "recruitee": "account",
                      "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "arbeitnow": "max_pages", "join": "company",
                      "softgarden": "url", "dvinci": "url", "onlyfy": "url", "beesite": "url", "html": "url", "jibe": "url", "eures": "search", "deel": "url"}
@@ -679,8 +680,9 @@ def cmd_open(args: argparse.Namespace) -> int:
         for search, filters in (("student", cfg.filters), ("fulltime", cfg.fulltime.filters if cfg.fulltime else None)):
             if not filters:
                 continue
-            best = cfg.fulltime.alert if search == "fulltime" else None
-            texts = pages(store.open_jobs(search), filters, search, best=best, over_limit=store.over_limit(),
+            best = cfg.fulltime.alert if search == "fulltime" and not cfg.fulltime.page_only else None
+            rows = [(seen, company, replace(j, fulltime=search == "fulltime")) for seen, company, j in store.open_jobs(search)]
+            texts = pages(rows, filters, search, best=best, over_limit=store.over_limit(),
                           most=STUDENT_PAGES if search == "student" else FULLTIME_PAGES)
             for n, text in enumerate(texts, start=1):
                 if args.out:
@@ -692,7 +694,7 @@ def cmd_open(args: argparse.Namespace) -> int:
                     print(text)
             if args.json:
                 out = Path(args.json).with_stem(Path(args.json).stem + ("" if search == "student" else "-fulltime"))
-                out.write_text(data(store.open_jobs(search), filters, search, best=best), encoding="utf-8")
+                out.write_text(data(rows, filters, search, best=best), encoding="utf-8")
                 print(f"Wrote {out}")
     finally:
         store.close()
