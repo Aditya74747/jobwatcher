@@ -29206,7 +29206,7 @@ domain = "jobs.personio.com"
 check_every_minutes = "240"
 
 [[company]]
-name = "EM Networks"
+name = "emNETWORKS"
 type = "personio"
 account = "emnetworksgmbh"
 domain = "jobs.personio.com"
@@ -29353,7 +29353,7 @@ domain = "jobs.personio.com"
 check_every_minutes = "240"
 
 [[company]]
-name = "HMF"
+name = "HMF Smart Solutions"
 type = "personio"
 account = "hmf"
 domain = "jobs.personio.com"
@@ -29559,5 +29559,124 @@ check_every_minutes = "240"
 name = "Refinestudio"
 type = "personio"
 account = "refinestudio"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "SASSYCLASSY"
+type = "personio"
+account = "sassyclassy"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "SKOPOS GROUP"
+type = "personio"
+account = "skopos-group"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Scaled Asset Services"
+type = "personio"
+account = "scaled"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Shipzero"
+type = "personio"
+account = "shipzero"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "TILIA"
+type = "personio"
+account = "tilia-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "SEITENBAU"
+type = "personio"
+account = "seitenbau-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "SLA (Personio)"
+type = "personio"
+account = "sla"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "STAHL Computertechnik"
+type = "personio"
+account = "stahl-computertechnik-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "STAN Studios"
+type = "personio"
+account = "stan-studios-gmbh-co-kg"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Schilling Group"
+type = "personio"
+account = "center"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Septeo CNEE (STP.One)"
+type = "personio"
+account = "stp-one"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Sivonic"
+type = "personio"
+account = "sivonic"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Stackmeister"
+type = "personio"
+account = "stackmeister-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Strivion"
+type = "personio"
+account = "strivion-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "SysEleven"
+type = "personio"
+account = "syseleven"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "TASKOM"
+type = "personio"
+account = "taskom"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Tecvia"
+type = "personio"
+account = "tecvia"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
