@@ -30072,3 +30072,87 @@ type = "personio"
 account = "weltenbauer-software-entwicklung-gmbh"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "FarmX (Precision)"
+type = "personio"
+account = "farmx"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Honest Catch"
+type = "personio"
+account = "honest-catch"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Touchpoint"
+type = "personio"
+account = "touchpoint-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Gehrke Econ"
+type = "personio"
+account = "gehrke-econ"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Lupp + Partner"
+type = "personio"
+account = "lupp-partner"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "NatuGena"
+type = "personio"
+account = "natugena-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Navalis Group"
+type = "personio"
+account = "navalisgroup"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "p-manent"
+type = "personio"
+account = "p-manent-consulting-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Reitzner"
+type = "personio"
+account = "reitzner-ag"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "SISTRIX"
+type = "personio"
+account = "sistrix-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ZINKPOWER Gruppe"
+type = "personio"
+account = "zinkpower"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "42watt"
+type = "personio"
+account = "42watt"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
