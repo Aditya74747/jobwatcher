@@ -30156,3 +30156,29 @@ type = "personio"
 account = "42watt"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "ACCSAS Group"
+type = "personio"
+account = "accasgroup"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "CTO Balzuweit"
+type = "personio"
+account = "cto-balzuweit-gmbh"
+check_every_minutes = "60"
+
+[[company]]
+name = "EgeTrans"
+type = "personio"
+account = "egetrans"
+check_every_minutes = "240"
+
+[[company]]
+name = "erhardt nxt"
+type = "personio"
+account = "erhardt-itservices"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
