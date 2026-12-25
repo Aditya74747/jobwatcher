@@ -662,6 +662,31 @@ def cmd_market(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_unwatched(args: argparse.Namespace) -> int:
+    """List employers with matching jobs on the public job boards that aren't watched, as input for `discover`."""
+    from . import market
+    cfg = load(config_path(args.config))
+    folder = Path(args.folder) if args.folder else cfg.market_log
+    if not folder or not folder.exists():
+        print("No market log yet (settings.market_log, or --folder).")
+        return 0
+    found, guessed = market.unwatched(market.read(folder, args.days), {
+        c.name: [str(c.options[k]) for k in ("board", "site", "company", "account") if c.options.get(k)] for c in cfg.companies})
+    out = [f"# Employers with matching jobs on the Agency, Arbeitnow and EURES in the last {args.days:g} days that aren't watched:",
+           f"# the first {min(len(found), args.limit)} of {len(found)}. Try them with: jobwatcher discover FILE"]
+    out += [f"{name.replace('#', ' ')}  # {n} job{'s' if n > 1 else ''}, e.g. {title}" for name, n, title in found[:args.limit]]
+    if guessed:
+        out += ["#", "# Taken as watched under another name (check when in doubt):"]
+        out += [f"#   {employer} = {name}" for employer, name in sorted(guessed.items())]
+    text = "\n".join(out)
+    if args.out:
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+        print(f"Wrote {args.out}")
+    else:
+        print(text)
+    return 0
+
+
 def cmd_why(args: argparse.Namespace) -> int:
     """Say why a job found by hand was not alerted."""
     from . import market
@@ -806,6 +831,13 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--folder", help="the log folder (default: settings.market_log)")
     s.add_argument("--out", help="write Markdown here instead of printing it")
     s.set_defaults(func=cmd_market)
+
+    s = sub.add_parser("unwatched", help="list employers with matching jobs on the public job boards that aren't watched")
+    s.add_argument("--days", type=float, default=30, help="how far back (default 30)")
+    s.add_argument("--limit", type=int, default=40, help="most employers to list (default 40)")
+    s.add_argument("--folder", help="the market log's folder (default: settings.market_log)")
+    s.add_argument("--out", help="write the list here, ready for `discover`")
+    s.set_defaults(func=cmd_unwatched)
 
     s = sub.add_parser("why", help="say why a job you found yourself was not alerted")
     s.add_argument("link", help="the job's link")

@@ -33,6 +33,8 @@ SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "w
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
 # request) is far lighter than one search per word (617 requests per round when it was searched).
 SEARCHABLE = ("deutschebahn", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
+# Boards listing many employers: the same title there is usually another employer's job.
+MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures"}
 
 
 class ConfigError(Exception):

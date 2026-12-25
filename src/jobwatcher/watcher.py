@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 from . import http, market
 from .alert_text import is_junior, kind_of
-from .config import Company, Config, Filters, base_name, fold
+from .config import MANY_EMPLOYERS, Company, Config, Filters, base_name, fold
 from .models import Job
 from .notify import Notifier, send_all
 from .sources import fetch_jobs, page_description, page_location, page_posting
@@ -269,8 +269,6 @@ REPOST_MAX_DAYS = 30
 # A copy whose first version went up this recently is the same opening posted twice (another
 # language, a second location entry): the first was alerted already, so the copy is not.
 DUPLICATE_DAYS = 7
-# Boards listing many employers: the same title there is usually another employer's job.
-MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures"}
 
 
 def repost_age_days(store: Store, company: Company, job: Job, skip_ids: set[str],

@@ -27,8 +27,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable
 
-from .config import _NOT_REMOTE, fold
+from .config import _NOT_REMOTE, MANY_EMPLOYERS, fold
 from .models import Job
+from .store import name_key, same_job_key
 
 log = logging.getLogger(__name__)
 
@@ -245,6 +246,49 @@ def read(folder: Path, days: float | None = None, now: datetime | None = None) -
                 if line.get("seen", "") >= since:
                     lines.append(line)
     return lines
+
+
+# Recruiters and temp agencies name themselves so; the employer behind the job stays unknown.
+_RECRUITER = re.compile(r"\b(recruit\w*|staffing|headhunt\w*|zeitarbeit|personal(dienst|berat|vermittl|leasing|service|management)\w*"
+                        r"|personal (consulting|service|management)|executive search|talent solutions)\b")
+
+
+# "Tchibo GmbH Abteilung HRO/HRO-P" is "Tchibo GmbH": what follows the legal form is a department or plant.
+_AFTER_LEGAL_FORM = re.compile(r"(?i)(?<=\w )((?:gmbh|ag|se)(?:\s*(?:&|und)\s*co\.?\s*(?:kgaa|kg|ohg))?)(?=[\s,]).*")
+
+
+def _name_words(name: str) -> tuple[str, ...]:
+    """A name's words without legal form: "Voith SE & Co. KG" is ("voith",)."""
+    words = re.sub(r"[^a-z0-9]+", " ", fold(re.sub(r"\([^)]*\)", " ", name))).split()
+    return tuple(w for w in words if name_key(w) and w not in ("the", "und", "and"))
+
+
+def unwatched(lines: Iterable[dict], watched: dict[str, Iterable[str]]) -> tuple[list[tuple[str, int, str]], dict[str, str]]:
+    """Employers the public job boards named that aren't among `watched` (each company's name, with the names its
+    board has: "Mistral" is "mistral.ai" on Ashby): (name, matching jobs, a title), most jobs first. Also those taken as watched under a shorter or longer name, with that name, so that a
+    wrong guess can be seen ("Knorr-Bremse Systeme für Schienenfahrzeuge" is "Knorr-Bremse")."""
+    keys = {"".join(_name_words(x)) for name, boards in watched.items() for x in (name, *boards)}
+    full = {_name_words(name): name for name in watched}
+    starts = {words[:n]: name for words, name in full.items() for n in range(1, len(words))}
+    jobs, names, guessed = {}, {}, {}
+    for x in lines:
+        employer = _AFTER_LEGAL_FORM.sub(r"\1", (x.get("employer") or "").strip())
+        if x.get("source") not in MANY_EMPLOYERS or employer in ("", x.get("company")) \
+                or x.get("status", "").startswith("not alerted") or _RECRUITER.search(fold(employer)):
+            continue
+        words = _name_words(employer)
+        key = "".join(words)
+        if not key or key in keys:
+            continue
+        near = next((full[words[:n]] for n in range(len(words) - 1, 0, -1) if words[:n] in full), "") or starts.get(words)
+        if near:
+            guessed[employer] = near
+            continue
+        names.setdefault(key, employer)
+        # The same opening on two boards, or for both searches, is one job.
+        jobs.setdefault(key, {})[same_job_key(x.get("title", ""))] = x.get("title", "")
+    found = [(names[k], len(titles), next(iter(titles.values()))) for k, titles in jobs.items()]
+    return sorted(found, key=lambda f: (-f[1], f[0].lower())), guessed
 
 
 def _table(title: str, counts: Counter, total: int, top: int = 15) -> list[str]:
