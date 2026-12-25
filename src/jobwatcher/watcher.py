@@ -51,6 +51,7 @@ class CheckResult:
     deferred: list[str] = field(default_factory=list)      # due, but over their site's time budget: next round
     duplicates: dict[str, list[tuple[Job, str]]] = field(default_factory=dict)  # (job, company that listed it first)
     shrunken: list[tuple[str, int, int, str, str]] = field(default_factory=list)  # boards that lost half their jobs (Store.shrunken)
+    late_pages: tuple[int, int] = (0, 0)      # pages read after the checks: for generic titles, for a missing place or date
     unsent: int = 0                                        # alerts still to be sent (tried again next round)
     # Three results per source: failed (above), incomplete (why some of its jobs may be missing), complete.
     incomplete: dict[str, list[str]] = field(default_factory=dict)
@@ -159,6 +160,9 @@ PAGE_TRIES = 5
 # never reach the page of open jobs. Their pages are read after the round's checks, this many a round.
 FIRST_CHECK_PAGES_PER_RUN = 10
 FIRST_CHECK_PAGES_SECONDS = 60
+# These two steps come after all checks and have their own time. A round uses its whole 10½ minutes since we watch 5,000
+# employers: until 2026-12-25 they only got what was left of it, so they never ran.
+LATE_PAGES_SECONDS = 45
 FACT_PAGES_PER_RUN = 20   # both kinds of pages together; about 1,900 a day
 FACT_PAGES_PER_SITE = 2
 
@@ -310,7 +314,7 @@ def note_open(store: Store, company: Company, jobs: list[Job]) -> None:
 def read_first_check_pages(store: Store, companies: list[Company], deadline: float | None) -> int:
     """Judge generic titles ("Werkstudent (m/w/d)") that were open before a company's first check by their
     own pages, for the page of open jobs. Never an alert. Runs after the round's checks, so it never waits
-    in a site's queue, and only in time the round has left. Returns how many pages were asked for."""
+    in a site's queue, in time of its own (LATE_PAGES_SECONDS). Returns how many pages were asked for."""
     by_name = {c.name: c for c in companies}
     stop = time.monotonic() + FIRST_CHECK_PAGES_SECONDS
     asked = 0
@@ -846,8 +850,10 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             if not new:
                 log.debug("%s: no new jobs (%d listed)", company.name, len(jobs))
     everyone = cfg.companies + (cfg.fulltime.searches if cfg.fulltime else [])
-    read = read_first_check_pages(store, everyone, deadline)
-    read_missing_facts(store, everyone, deadline, FACT_PAGES_PER_RUN - read)
+    late = time.monotonic() + LATE_PAGES_SECONDS
+    http.set_round_deadline(None if deadline is None else late + 15)
+    read = read_first_check_pages(store, everyone, late)
+    result.late_pages = (read, read_missing_facts(store, everyone, late, FACT_PAGES_PER_RUN - read))
     watched = {c.name for c in cfg.companies}
     result.shrunken = [row for row in store.shrunken() if base_name(row[0]) in watched]
     return result

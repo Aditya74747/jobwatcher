@@ -125,3 +125,21 @@ def test_a_saved_job_whose_german_place_is_read_only_now_reaches_the_page_not_th
     listing[:] = [J("1", place="Paris; Berlin")]
     assert round_() == ["1"] and store.open_jobs()[0][2].location == "Paris; Berlin"
     assert phone.sent == []
+
+
+def test_the_pages_are_read_although_the_round_used_all_its_time(world, monkeypatch, tmp_path):
+    """Until 2026-12-25 they only got the time that was left, which was none with 5,000 employers."""
+    listing, pages, asked, _, store, round_ = world
+    listing[:] = [J("data", "Werkstudent (m/w/d)"), J("where", place="")]
+    pages["https://x.example/data"] = "Data pipelines"
+    for step in ("read_first_check_pages", "read_missing_facts"):
+        monkeypatch.setattr(watcher, step, lambda *a: 0)
+    round_()
+    monkeypatch.undo()
+    monkeypatch.setattr(watcher, "fetch_jobs", lambda c: list(listing))
+    monkeypatch.setattr(watcher, "page_description", lambda url: pages.get(url, ""))
+    monkeypatch.setattr(watcher, "page_facts", lambda url: ("Berlin", ""))
+    monkeypatch.setattr(watcher, "ROUND_LIMIT_SHARE", 0)
+    result = check_once(load(tmp_path / "config.toml"), store, [])
+    assert result.late_pages == (1, 2)
+    assert {j.id: j.location for _, _, j in store.open_jobs()} == {"data": "Berlin", "where": "Berlin"}

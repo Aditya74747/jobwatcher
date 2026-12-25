@@ -279,6 +279,8 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         lines += [f"| {company} | {'; '.join(why).replace('|', '/')[:300]} |" for company, why in sorted(incomplete.items())[:INCOMPLETE_SHOWN]]
         if len(incomplete) > INCOMPLETE_SHOWN:
             lines.append(f"\n... and {len(incomplete) - INCOMPLETE_SHOWN} more")
+    titles, facts = getattr(result, "late_pages", None) or (0, 0)
+    lines += ["", f"Jobs' own pages read after the checks: {titles} for a generic title, {facts} for a missing place or date"]
     shrunken = getattr(result, "shrunken", None) or []
     if shrunken:
         lines += ["", "### Boards that suddenly lost half their jobs or more (moved, or read wrongly?)", "",
