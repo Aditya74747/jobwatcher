@@ -28439,3 +28439,205 @@ type = "personio"
 account = "elexon-gmbh"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "ALL IN GROUP"
+type = "recruitee"
+account = "allingroup"
+check_every_minutes = "60"
+
+[[company]]
+name = "IE München"
+type = "personio"
+account = "ie-industrial-engineering"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Thüga Group"
+type = "softgarden"
+url = "https://thuegagroup.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Gnotec Sweden AB"
+type = "rss"
+url = "https://gnotecsweden.teamtailor.com/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "Kieser"
+type = "recruitee"
+account = "kiesertrainingag"
+check_every_minutes = "240"
+
+[[company]]
+name = "Stahlkontor GmbH & Co. KG"
+type = "softgarden"
+url = "https://stahlkontor.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Intershop Communications AG"
+type = "personio"
+account = "intershop"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Volue"
+type = "rss"
+url = "https://volue.teamtailor.com/jobs.rss"
+check_every_minutes = "240"
+
+[[company]]
+name = "Wimex-Gruppe"
+type = "recruitee"
+account = "wimexgruppe"
+check_every_minutes = "240"
+
+[[company]]
+name = "VHV Gruppe"
+type = "softgarden"
+url = "https://vhv-gruppe.softgarden.io"
+check_every_minutes = "240"
+
+[[company]]
+name = "Lanes & Planes GmbH"
+type = "personio"
+account = "lanes-planes"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Lang Consulting GmbH"
+type = "personio"
+account = "lang-consulting-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "LEOGY GmbH"
+type = "personio"
+account = "leogy"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "BITS GmbH"
+type = "personio"
+account = "mybits"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "reisetopia GmbH"
+type = "personio"
+account = "reisetopia"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Gastronovi GmbH"
+type = "personio"
+account = "gastronovi"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "GEWI AG"
+type = "personio"
+account = "gewi"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "integration-factory GmbH & Co. KG"
+type = "personio"
+account = "integration-factory"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "items GmbH & Co. KG"
+type = "personio"
+account = "items-gmbh-co-kg"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "jemix GmbH"
+type = "personio"
+account = "jemix-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Leafworks GmbH"
+type = "personio"
+account = "leafworks-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Magirus GmbH"
+type = "personio"
+account = "magirus"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "MDSYSTEC GmbH"
+type = "personio"
+account = "mdsystecgmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "mobilistics GmbH"
+type = "personio"
+account = "mobilistics"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "NetPlans GmbH"
+type = "personio"
+account = "netplans"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ORGATEX GmbH"
+type = "personio"
+account = "orgatex"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "PLENTICON GROUP GmbH"
+type = "personio"
+account = "plenticon"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "premier experts GmbH"
+type = "personio"
+account = "premier-experts-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "proWIN Winter GmbH"
+type = "personio"
+account = "prowin"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "schauinsland-reisen gmbh"
+type = "personio"
+account = "schauinsland-reisen-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
