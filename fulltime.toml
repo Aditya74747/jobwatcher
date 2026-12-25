@@ -165,10 +165,6 @@ max_pages = 2
 codes = []
 max_pages = 2
 
-[override."Lufthansa Group"]
-codes = []
-max_pages = 2
-
 [override."Daimler Truck"]
 codes = []
 max_pages = 2
