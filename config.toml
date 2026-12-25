@@ -29680,3 +29680,73 @@ type = "personio"
 account = "tecvia"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "Tree Logistics"
+type = "personio"
+account = "tree-logistics"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "DATAGROUP Rhein-Main (URANO)"
+type = "personio"
+account = "urano"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Voltaro"
+type = "personio"
+account = "voltaro"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "WHU - Otto Beisheim School of Management"
+type = "personio"
+account = "whu-otto-beisheim-school-of-management-1"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Unternehmensberatung Heckner"
+type = "personio"
+account = "heckner-coaching-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Var Group"
+type = "personio"
+account = "var-group"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Vindelici"
+type = "personio"
+account = "vindelici"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "WEFRA LIFE"
+type = "personio"
+account = "wefralife"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Westbridge Gruppe"
+type = "personio"
+account = "westbridge-group"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "WidasConcepts"
+type = "personio"
+account = "widas"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
