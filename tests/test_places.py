@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from jobwatcher import sources
-from jobwatcher.config import FULLTIME_CONFIG, add_fulltime, load, place_text
+from jobwatcher.config import FULLTIME_CONFIG, Company, add_fulltime, load, place_text
 from jobwatcher.models import Job
 
 ROOT = Path(__file__).parent.parent
@@ -53,3 +53,21 @@ def test_a_search_form_is_no_place(monkeypatch):
                  ) == "Barasoain, ES, 31395"
     assert place("<p>Some offers may vary by location. ** Hybrid working</p>") == ""
     assert place("<p>Standort: Halle (Saale)</p><p>Standort: Weiterstadt</p>") == "Weiterstadt"   # brackets: as before
+
+
+def test_recruitee_reads_every_place_and_remote(cfg, monkeypatch):
+    def at(city, country, name=None):
+        return {"name": name or city, "city": city, "state": None, "country": country}
+    offers = [
+        {"id": 1, "title": "Two places", "location": "Zürich, Schweiz", "locations": [at("Zürich", "Schweiz"), at("Köln", "Deutschland", "Büro Köln")]},
+        {"id": 2, "title": "Remote elsewhere", "location": "Zürich", "locations": [at("Zürich", None), at("", "Germany", "Remote in Germany")]},
+        {"id": 3, "title": "Remote job in London", "location": "Remote job", "remote": True, "locations": [at("London", "United Kingdom")]},
+        {"id": 4, "title": "Remote from Lohne", "location": "Homeoffice", "remote": True, "locations": [at("Lohne", "Deutschland")]},
+        {"id": 5, "title": "No list", "location": "Remote job", "remote": True},
+        {"id": 6, "title": "Old answer", "city": "Berlin", "country": "Germany"},
+    ]
+    monkeypatch.setattr(sources, "get_json", lambda url: {"offers": offers})
+    jobs = sources.recruitee(Company("Acme", "recruitee", {"account": "acme"}, cfg.filters))
+    assert [j.location for j in jobs] == ["Zürich, Schweiz; Köln, Deutschland", "Zürich; Remote in Germany, Germany",
+                                          "London, United Kingdom, Remote", "Lohne, Deutschland, Remote", "Remote job", "Berlin, Germany"]
+    assert [bool(passes(cfg.filters, j.location)) for j in jobs] == [True, True, False, True, True, True]

@@ -240,7 +240,14 @@ def recruitee(c: Company) -> list[Job]:
     for j in data.get("offers", []):
         if j.get("status") not in (None, "published"):
             continue
-        location = j.get("location") or _join(j.get("city"), j.get("country"))
+        # `location` names one place, and for a remote job none ("Remote job", "Werken op afstand");
+        # `locations` has them all. An entry can say it in its name only ("Remote in Germany").
+        places = [_join(p.get("name") if "remote" in str(p.get("name")).lower() or not p.get("city") else "",
+                        p.get("city"), p.get("state"), p.get("country")) for p in j.get("locations") or []]
+        main = j.get("location") or _join(j.get("city"), j.get("country"))
+        if not (j.get("remote") and any(places)):
+            places.insert(0, main)
+        location = "; ".join(dict.fromkeys(p for p in places if p))
         if j.get("remote") and "remote" not in location.lower():
             location = _join(location, "Remote")
         jobs.append(Job(
