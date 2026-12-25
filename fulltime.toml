@@ -24,7 +24,6 @@ student_only = [
   "Samsung Research America Internship", "ACLU - Internships",
   # own page needed:
   "CHECK24", "Siemens Energy", "Brose", "Fresenius",
-  "Mercedes-Benz", "Porsche", "Commerzbank", "Lufthansa Group", "Daimler Truck", "KfW", "Union Investment",
 ]
 
 [filters]
@@ -109,3 +108,32 @@ search = ["fedihire", "getfedihired", "hiring", "techjobs"]
 
 [override."European Space Agency"]
 url = "https://jobs.esa.int/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+
+# Read for student career levels only in config.toml; here all levels, the newest 200 jobs.
+[override."Mercedes-Benz"]
+codes = []
+max_pages = 2
+
+[override."Porsche"]
+codes = []
+max_pages = 2
+
+[override."Commerzbank"]
+codes = []
+max_pages = 2
+
+[override."Lufthansa Group"]
+codes = []
+max_pages = 2
+
+[override."Daimler Truck"]
+codes = []
+max_pages = 2
+
+[override."KfW"]
+codes = []
+max_pages = 2
+
+[override."Union Investment"]
+codes = []
+max_pages = 2

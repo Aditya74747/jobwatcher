@@ -24381,3 +24381,331 @@ company = "smartmicro"
 name = "think about IT GmbH"
 type = "join"
 company = "think-about"
+
+[[company]]
+name = "AMETEK"
+type = "successfactors"
+url = "https://jobs.ametek.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Busch Group"
+type = "successfactors"
+url = "https://jobs.buschvacuum.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "EFW"
+type = "successfactors"
+url = "https://jobs.efw.aero"
+check_every_minutes = "60"
+
+[[company]]
+name = "FUNKE Mediengruppe"
+type = "successfactors"
+url = "https://jobs.funkemedien.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "BRITA"
+type = "successfactors"
+url = "https://brita.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Paul Hartmann"
+type = "successfactors"
+url = "https://careers.hartmann.info"
+check_every_minutes = "60"
+
+[[company]]
+name = "Universitätsklinikum Münster"
+type = "successfactors"
+url = "https://jobs-sf.ukmuenster.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "CAF"
+type = "successfactors"
+url = "https://jobs.caf.net"
+check_every_minutes = "60"
+
+[[company]]
+name = "Sesotec"
+type = "successfactors"
+url = "https://jobs.sesotec.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "SSI SCHÄFER"
+type = "successfactors"
+url = "https://jobs.ssi-schaefer.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Vorwerk"
+type = "successfactors"
+url = "https://jobs.vorwerkgroup.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "SMA Solar Technology"
+type = "successfactors"
+url = "https://sma.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "DAT Deutsche Automobil Treuhand"
+type = "successfactors"
+url = "https://career.dat.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Deutz"
+type = "successfactors"
+url = "https://career.deutz.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "KARL STORZ"
+type = "successfactors"
+url = "https://career.karlstorz.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Würth IT"
+type = "successfactors"
+url = "https://career.witglobal.net"
+check_every_minutes = "60"
+
+[[company]]
+name = "Fressnapf Maxizoo"
+type = "successfactors"
+url = "https://careers.fressnapf-maxizoo.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Mitsubishi Heavy Industries EMEA"
+type = "successfactors"
+url = "https://mhicareers.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Unternehmensgruppe Theo Müller"
+type = "successfactors"
+url = "https://careers.muellergroup.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Nemak"
+type = "successfactors"
+url = "https://careers.nemak.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "schülke"
+type = "successfactors"
+url = "https://careers.schuelke.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "TSG Hoffenheim"
+type = "successfactors"
+url = "https://careers.tsg-hoffenheim.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "BayernLB"
+type = "successfactors"
+url = "https://jobs.bayernlb.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "De Nora"
+type = "successfactors"
+url = "https://jobs.denora.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Endress Elektrogerätebau"
+type = "successfactors"
+url = "https://jobs.endress-ehs.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Implenia"
+type = "successfactors"
+url = "https://jobs.implenia.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Karriere bei Champignon-Hofmeister Familienunternehmen"
+type = "successfactors"
+url = "https://jobs.karriere-bei-champignon.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "PreZero"
+type = "successfactors"
+url = "https://jobs.prezero.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Richard Wolf"
+type = "successfactors"
+url = "https://jobs.richard-wolf.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "GISA"
+type = "successfactors"
+url = "https://karriere.gisa.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "NORD/LB"
+type = "successfactors"
+url = "https://karriere.nordlb.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Mainova"
+type = "successfactors"
+url = "https://mainova-karriere.de"
+check_every_minutes = "60"
+
+[[company]]
+name = "Die Autobahn GmbH des Bundes"
+type = "successfactors"
+url = "https://karriere.autobahn.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Conitas GmbH"
+type = "successfactors"
+url = "https://jobs.conitas.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Stadt Zürich"
+type = "successfactors"
+url = "https://jobs.stadt-zuerich.ch"
+check_every_minutes = "240"
+
+[[company]]
+name = "Universität Wien"
+type = "successfactors"
+url = "https://jobs.univie.ac.at"
+check_every_minutes = "240"
+
+[[company]]
+name = "BwFuhrparkService GmbH"
+type = "successfactors"
+url = "https://karriere.bwfuhrpark.de"
+check_every_minutes = "240"
+
+[[company]]
+name = "Element Solutions"
+type = "successfactors"
+url = "https://careers.elementsolutionsinc.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Leadec"
+type = "successfactors"
+url = "https://jobs.leadec-services.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ASSA ABLOY"
+type = "successfactors"
+url = "https://assaabloy.jobs2web.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Generali Deutschland"
+type = "dvinci"
+url = "https://generali-gruppe.dvinci-hr.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Nagel-Group"
+type = "successfactors"
+url = "https://careers.nagel-group.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "InnoGames"
+type = "lever"
+site = "innogames"
+region = "eu"
+
+[[company]]
+name = "HRS Group"
+type = "ashby"
+board = "HRS"
+
+[[company]]
+name = "NKT"
+type = "successfactors"
+url = "https://jobs.nkt.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "EGGER"
+type = "successfactors"
+url = "https://careers.egger.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ocell"
+type = "personio"
+account = "ocell"
+check_every_minutes = "60"
+
+[[company]]
+name = "RENOLIT"
+type = "successfactors"
+url = "https://sf.renolit.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ubiMaster"
+type = "softgarden"
+url = "https://ubimaster.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "BAUHAUS"
+type = "successfactors"
+url = "https://bewerben.bauhaus.info"
+check_every_minutes = "240"
+
+[[company]]
+name = "parcelLab"
+type = "rss"
+url = "https://parcellab.teamtailor.com/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "NTT DATA (SuccessFactors)"
+type = "successfactors"
+url = "https://bewerben.de.nttdata.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Almato AG"
+type = "softgarden"
+url = "https://almato-ag.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "ArianeGroup"
+type = "workday"
+url = "https://arianegroup.wd3.myworkdayjobs.com/fr-FR/EXTERNALALL"
+
+[[company]]
+name = "Rosenberger"
+type = "successfactors"
+url = "https://career.rosenberger.com"
+check_every_minutes = "240"

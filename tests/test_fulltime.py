@@ -112,7 +112,8 @@ def test_searches(cfg):
     assert by_name["SAP"].fulltime and "SAP" not in searches          # read without words since 2026-12-25
     assert searches["Zalando"].options["search"] == ["Software", "Developer", "Entwickler", "Data", "Cloud", "SAP", "KI", "AI"]
     assert by_name["Henkel"].fulltime and "Henkel" not in searches     # its `search` holds page numbers
-    for name in ("CHECK24", "Mercedes-Benz", "University chair thesis topics (CS, data, AI)"):
+    assert searches["Mercedes-Benz"].options["codes"] == [] and by_name["Mercedes-Benz"].options["codes"] == ["19", "25"]
+    for name in ("CHECK24", "Brose", "University chair thesis topics (CS, data, AI)"):
         assert by_name[name].fulltime is None and name not in searches
     judged = sum(bool(c.fulltime) for c in cfg.companies)
     assert judged > 4000 and 50 < len(searches) < 250
