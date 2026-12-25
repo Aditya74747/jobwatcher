@@ -723,8 +723,11 @@ def phenom(c: Company) -> list[Job]:
     site = c.require("url").rstrip("/")  # e.g. https://careers.dhl.com/global/en
     jobs: list[Job] = []
     for term in _search_terms(c):
-        offset, first = 0, 0
-        for _ in range(15):
+        offset, first, total = 0, 0, 0
+        for page in range(25):
+            if page >= 15 and total > 250:   # so many hits for a word are mostly loose ones, the best come first
+                _gap(f"page limit reached: {offset} of {total} hits read{f' for {term!r}' if term else ''}")
+                break
             # Never add the page's own "s=1": with it these sites drop the word and list every job (all 50 until 2026-12-25).
             params = {"keywords": term, **({"from": offset} if offset else {})}
             found, total = phenom_jobs(get_text(f"{site}/search-results?" + urlencode(params)))
@@ -1349,6 +1352,8 @@ def posting_location(item: dict) -> str:
         for addr in address if isinstance(address, list) else [address]:
             if not isinstance(addr, dict):
                 continue
+            # Rheinmetall gives each part as a list: ["Kassel"], ["Germany"].
+            addr = {k: ", ".join(str(x) for x in v if isinstance(x, str) and x) if isinstance(v, list) else v for k, v in addr.items()}
             country = addr.get("addressCountry")
             country = country.get("name") if isinstance(country, dict) else country
             country = _COUNTRY_CODES.get(str(country).strip().upper(), country)   # BITE writes "de"
@@ -1508,7 +1513,7 @@ def html_links(page_url: str, html: str, pattern: str | None, title_class: str =
             continue
         # In a sitemap or an item list the address names the job; the pattern says where: ".../job/[^/]+/(?P<title>[^/]+)/\\d+".
         named = found["title"] if "title" in regex.groupindex else ""
-        title = text.strip("\ufeff ") or unquote(named).replace("-", " ") or absolute.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
+        title = text.strip("\ufeff ") or " ".join(re.sub(r"[-_]", " ", unquote(named) or absolute.rstrip("/").rsplit("/", 1)[-1]).split())
         location = "; ".join(dict.fromkeys(p for x in collector.places.get(number - place_before, []) if (p := " ".join(x.split()))))
         m = _LINK_LOCATION.search(title)
         if m:   # "Intern X Location: Ghent, Belgium Category: R&D" -> title + location
@@ -1546,12 +1551,18 @@ def html(c: Company) -> list[Job]:
     jobs: list[Job] = []
     no_answer: list[str] = []
     # A list in pages (Avature: always 6 jobs a page): `page_param` is the site's offset parameter.
-    param, size = c.options.get("page_param"), int(c.options.get("page_size") or 6)
+    # Where it is a page number (Diehl, Apple), `first_page` is the number of the first page.
+    param, size, first = c.options.get("page_param"), int(c.options.get("page_size") or 6), c.options.get("first_page")
     for url in urls:
         seen: set[str] = set()
         for page in range(int(c.options.get("max_pages") or 10) if param else 1):
-            address = f"{url}{'&' if '?' in url else '?'}{param}={page * size}" if page else url
-            text = get_text(address)
+            address = f"{url}{'&' if '?' in url else '?'}{param}={page * size if first is None else int(first) + page}" if page else url
+            try:
+                text = get_text(address)
+            except FetchError as e:
+                if page and "HTTP 404" in str(e):   # past the last page (Diehl)
+                    break
+                raise
             found = html_links(address, text, pattern, str(c.options.get("title_class") or ""),
                                str(c.options.get("place_class") or ""), c.options.get("place_before") is True)
             if not found and (why := _no_result_page(text)):

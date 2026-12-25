@@ -193,6 +193,10 @@ page_size = 20
 max_pages = 30
 check_every_minutes = 120
 
+# Diehl asks for 10 s between requests: the first 3 pages of each word.
+[override."Diehl"]
+max_pages = 3
+
 # Saab: every open job (917 worldwide, most in Sweden), the place stands before each link.
 [override."Saab"]
 url = "https://www.saab.com/career/job-opportunities"

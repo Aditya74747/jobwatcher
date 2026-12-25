@@ -77,3 +77,27 @@ def test_a_sitemap_with_a_stylesheet_line_and_places_before_the_link(monkeypatch
         return [(j.title, j.location) for j in sources.fetch_jobs(Company(name="X", type="html", options={"url": url, **options}, filters=Filters()))]
     assert read("https://jobs.example/sitemap.xml", link_pattern=r"/jobs/(?P<title>[a-z0-9-]+)/") == [("werkstudent data", "")]
     assert read("https://saab.example/jobs", link_pattern="/job/", place_class="^location$", place_before=True) == [("Werkstudent IT", "Bremen"), ("Ingenj\u00f6r", "Halmstad")]
+
+
+def test_numbered_pages_end_at_a_404(monkeypatch):
+    from jobwatcher import sources
+    asked = []
+
+    def page(url, **kw):
+        asked.append(url)
+        n = int(url.split("p=")[1]) if "p=" in url else 1
+        if n > 2:
+            raise sources.FetchError(f"HTTP 404 from {url}")
+        return "".join(f'<a href="/job/{n}{i}">Job {n}{i}</a>' for i in range(2))
+    monkeypatch.setattr(sources, "get_text", page)
+    c = Company(name="X", type="html", options={"url": "https://x.example/jobs?q={search}", "search": ["a"], "link_pattern": "/job/", "page_param": "p", "first_page": 1, "page_size": 2}, filters=Filters())
+    assert [j.title for j in sources.fetch_jobs(c)] == ["Job 10", "Job 11", "Job 20", "Job 21"]
+    assert asked == ["https://x.example/jobs?q=a", "https://x.example/jobs?q=a&p=2", "https://x.example/jobs?q=a&p=3"]
+
+
+def test_underscores_in_addresses_and_places_given_as_lists(monkeypatch):
+    from jobwatcher import sources
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: "<urlset><url><loc>https://r.example/de/job/werkstudent_it__m_w_d_/12</loc></url></urlset>")
+    c = Company(name="X", type="html", options={"url": "https://r.example/s.xml", "link_pattern": r"/de/job/(?P<title>[^/]+)/\d+"}, filters=Filters())
+    assert [j.title for j in sources.fetch_jobs(c)] == ["werkstudent it m w d"]
+    assert sources.posting_location({"jobLocation": {"address": {"addressLocality": ["Kassel"], "addressCountry": ["Germany"]}}}) == "Kassel, Germany"

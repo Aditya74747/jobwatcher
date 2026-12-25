@@ -1,18 +1,2 @@
 # Workday boards waiting to be added. Format as in companies-germany.txt: Name | careers URL | type
 # Workday is read from sitemaps (see AGENTS.md); add new finds straight to config.toml.
-# Found through career-ops on 2026-12-24; Workday answered 429 during add-many, so add them on another day.
-Littelfuse | https://littelfuse.wd1.myworkdayjobs.com/Littelfuse-Careers | workday
-Unilever | https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals | workday
-Hach | https://veralto.wd1.myworkdayjobs.com/HachJobs | workday
-WTS Germany | https://wts.wd3.myworkdayjobs.com/wts | workday
-Iberdrola | https://iberdrola.wd3.myworkdayjobs.com/Iberdrola | workday
-Aptiv | https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS | workday
-Villeroy & Boch | https://villeroyboch.wd3.myworkdayjobs.com/careers | workday
-ING | https://ing.wd3.myworkdayjobs.com/ICSGBLCOR | workday
-Mondelēz International | https://mdlz.wd3.myworkdayjobs.com/External | workday
-Cadence | https://cadence.wd1.myworkdayjobs.com/External_Careers | workday
-Analog Devices | https://analogdevices.wd1.myworkdayjobs.com/External | workday
-Investitionsbank des Landes Brandenburg | https://ilb.wd103.myworkdayjobs.com/ilb_karriere | workday
-Mercedes-Benz Tech Innovation | https://mercedesbenztechinnovation.wd3.myworkdayjobs.com/MBTI_JOBPORTAL | workday
-Dover | https://dover.wd103.myworkdayjobs.com/Dover | workday
-NTT Global Data Centers | https://nttglobaldatacenters.wd501.myworkdayjobs.com/External | workday

@@ -19,6 +19,7 @@ The site's robots.txt (a file in which a site says what programs may read) or it
 | Company | Careers page | What forbids it | Other ways in |
 |---|---|---|---|
 | H&M's own site | https://career.hm.com | Answers 403, robots.txt too (2026-12-25) | H&M's SmartRecruiters board is watched |
+| Voith | https://jobs.voith.com | robots.txt disallows `/services/`, where its feed and its search page get the jobs; no sitemap. Switched off on 2026-12-25 | Email alerts on its career site; its jobs often reach the Agency |
 | Meta | https://www.metacareers.com/jobs | robots.txt: no automated collection without written permission | Email alerts |
 | Amazon | https://www.amazon.jobs/en/locations/germany | robots.txt disallows the whole site | Email alerts ("Job alerts" on amazon.jobs) |
 | Spotify | https://www.lifeatspotify.com/jobs | robots.txt disallows its job API | Email alerts |

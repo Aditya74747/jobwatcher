@@ -1358,8 +1358,10 @@ board = "dataiku"
 [[company]]
 name = "Deloitte Germany"
 type = "html"
-url = "https://job.deloitte.com/search?search={search}"
-link_pattern = "/job-[^/\"]+_\\d+"
+url = "https://job.deloitte.com/sitemap.xml"   # all 570 jobs; its search shows 10 a page
+link_pattern = "/job-(?P<title>[^/]+?)-*_\\d+$"
+page_details = true
+check_every_minutes = 60
 
 [[company]]
 name = "Wise"
@@ -1455,9 +1457,9 @@ url = "https://jobs.aldi-sued.de"
 [[company]]
 name = "Zalando"
 type = "html"
-url = "https://jobs.zalando.com/en/jobs?search={search}"
-link_pattern = "/en/jobs/\\d+"
-search = "Werkstudent"
+url = "https://jobs.zalando.com/sitemap.xml"   # all jobs; its search shows the first 15
+link_pattern = "/en/jobs/\\d+-(?P<title>[^/]+)"
+check_every_minutes = 60
 
 [[company]]
 name = "KPMG Germany"
@@ -1673,9 +1675,10 @@ account = "tozero"
 [[company]]
 name = "Rheinmetall"
 type = "html"
-url = "https://www.rheinmetall.com/de/karriere/aktuelle-stellenangebote?9dc11c304b4c06c2f71c48cc6574e7e5term={search}"
-link_pattern = "/job/[^/]+/\\d+"
-search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+url = "https://www.rheinmetall.com/sitemap.site_1.xml"   # all 1,440 jobs; its search shows 10 a page
+link_pattern = "/de/job/(?P<title>[^/]+)/\\d+"
+page_details = true
+check_every_minutes = 120
 
 [[company]]
 name = "Exolaunch"
@@ -1692,7 +1695,12 @@ name = "Diehl"
 type = "html"
 url = "https://new.diehl.com/career/de/jobs-bewerbung/stellenboerse?q={search}"
 link_pattern = "/stellenboerse/vacancies/[^/?#]+$"
-search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+title_end = "\\s+\\d\\d\\.\\d\\d\\.\\d{4}\\b"
+page_param = "p"
+first_page = 1
+page_size = 12
+check_every_minutes = 120   # its robots.txt asks for 10 s between requests
+search = ["Werkstudent", "Praktikum", "Abschlussarbeit", "Masterarbeit"]
 
 [[company]]
 name = "Lanxess"
@@ -1948,9 +1956,10 @@ account = "workist-gmbh"
 [[company]]
 name = "Sanofi"
 type = "html"
-url = "https://jobs.sanofi.com/en/search-jobs/{search}/2649/1"
-link_pattern = "/job/[^/]+/[^/]+/2649/\\d+"
-search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
+url = "https://jobs.sanofi.com/sitemap.xml"
+link_pattern = "/en/job/[^/]+/(?P<title>[^/]+)/2649/\\d+"
+page_details = true
+check_every_minutes = 60
 
 [[company]]
 name = "BayWa"
@@ -3410,7 +3419,7 @@ careers_url = "https://schwarz-digits.de/jobsearch"
 [[company]]
 name = "Kaufland"
 type = "embedded"
-url = "https://jobs.kaufland.de/api/v1/search?term={search}&general=%7B%22page%22%3A1%2C%22resultsPerPage%22%3A10%2C%22sortField%22%3A%22%22%2C%22sortOrder%22%3A%22asc%22%7D"
+url = "https://jobs.kaufland.de/api/v1/search?term={search}&general=%7B%22page%22%3A1%2C%22resultsPerPage%22%3A100%2C%22sortField%22%3A%22%22%2C%22sortOrder%22%3A%22asc%22%7D"
 search = ["Werkstudent", "Praktikum"]
 careers_url = "https://jobs.kaufland.de"
 
@@ -3451,6 +3460,7 @@ url = "https://kind.softgarden.io"
 
 [[company]]
 name = "Voith"
+enabled = false   # its robots.txt forbids the feed, and there is no other way in (owner, 2026-12-25)
 type = "rss"
 url = "https://jobs.voith.com/services/rss/job/?keywords=({search})"
 
@@ -3573,7 +3583,12 @@ url = "https://ebnerstolz.dvinci-hr.com"
 name = "Apple"
 type = "html"
 url = "https://jobs.apple.com/de-de/search?location=germany-DEU&search={search}"
-link_pattern = "/details/\\d+"
+link_pattern = "/details/[\\d-]+/[^/?]+(?:\\?[^/]*)?$"
+page_param = "page"
+first_page = 1
+page_size = 20
+max_pages = 4
+check_every_minutes = 60
 search = ["student", "intern", "Werkstudent", "Praktikum"]
 
 [[company]]
@@ -3616,8 +3631,9 @@ url = "https://careers.nextpharma.com"
 [[company]]
 name = "Lidl"
 type = "embedded"
-url = "https://jobs.lidl.de/api/v1/search?term={search}&general=%7B%22page%22%3A1%2C%22resultsPerPage%22%3A10%2C%22sortField%22%3A%22%22%2C%22sortOrder%22%3A%22asc%22%7D"
+url = "https://jobs.lidl.de/api/v1/search?term={search}&general=%7B%22page%22%3A1%2C%22resultsPerPage%22%3A1500%2C%22sortField%22%3A%22%22%2C%22sortOrder%22%3A%22asc%22%7D"
 search = ["Werkstudent", "Praktikum"]
+check_every_minutes = 180   # 1,110 internships in one answer of 6 MB
 careers_url = "https://jobs.lidl.de"
 
 [[company]]
@@ -3642,7 +3658,8 @@ careers_url = "https://karriere.fresenius.de/job-suche"
 name = "Beiersdorf"
 type = "html"
 url = "https://www.beiersdorf.com/career/your-application/job-search?query={search}"
-link_pattern = "/career/jobs/[0-9a-f]{20}"
+title_class = "cw-job-title"
+link_pattern = "/(?:career|karriere)/jobs/[0-9a-f]{20}"
 search = ["Werkstudent", "Working Student", "Praktikum", "Internship", "Thesis"]
 
 [[company]]
@@ -3651,7 +3668,7 @@ type = "html"
 url = "https://jobs.rohde-schwarz.com/en_US/careers/SearchJobs/{search}"
 link_pattern = "/JobDetail/"
 page_param = "jobOffset"
-max_pages = 10
+max_pages = 25
 check_every_minutes = 60
 
 [[company]]
@@ -4022,9 +4039,12 @@ account = "westfalia-immobilienverwaltung-gmbh"
 [[company]]
 name = "RWTH Aachen University"
 type = "html"
-url = "https://www.rwth-aachen.de/cms/root/Die-RWTH/Arbeiten-an-der-RWTH/~buym/Stellenangebote/"
+url = "https://www.rwth-aachen.de/cms/root/wir/Karriere/~buym/RWTH-Jobportal/"
 link_pattern = "/go/id/kbag/file/V\\d+/"
-careers_url = "https://www.rwth-aachen.de/cms/root/Die-RWTH/Arbeiten-an-der-RWTH/~buym/Stellenangebote/"
+page_param = "page"   # from 1, 50 a page
+first_page = 1
+page_size = 50
+check_every_minutes = 60
 
 [[company]]
 name = "Alan"
@@ -17968,7 +17988,10 @@ type = "html"
 url = "https://www.deutschetelekomitsolutions.sk/en/career"
 link_pattern = "^https://jobs\\.smartrecruiters\\.com/DeutscheTelekomITSolutionsSlovakia/[0-9]+-"
 location = "Slovakia"
-check_every_minutes = 30
+page_param = "page"
+first_page = 1
+page_size = 25
+check_every_minutes = 60
 
 [[company]]
 name = "Kaiko"
@@ -18112,8 +18135,10 @@ check_every_minutes = 30
 [[company]]
 name = "Liebherr Germany"
 type = "embedded"
-url = "https://www.liebherr.com/de-de/karriere/offene-stellen-3364212"
-check_every_minutes = 15
+url = "https://www.liebherr.com/de-de/karriere/offene-stellen-3364212"   # 547 jobs, 10 a page
+page_param = "p"
+max_pages = 70
+check_every_minutes = 120
 
 [[company]]
 name = "Brose"
@@ -19393,10 +19418,11 @@ check_every_minutes = 90
 [[company]]
 name = "FZI Forschungszentrum Informatik"
 type = "html"
-url = "https://karriere.fzi.de/Jobs/1?lang=ger"
+url = "https://karriere.fzi.de/Jobs/1?lang=ger&tc66856=p{search}"   # 10 a page, 9 pages on 2026-12-25; past the end comes the last one again
+search = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
 location = "Germany"
 link_pattern = "^https://karriere[.]fzi[.]de/Vacancies/[0-9]+/Description/1$"
-check_every_minutes = 30
+check_every_minutes = 60
 
 [[company]]
 name = "Siltronic"
@@ -25968,8 +25994,8 @@ check_every_minutes = "60"
 [[company]]
 name = "Gühring"
 type = "html"
-url = "https://jobs.guehring.de/Jobs/1?lang=ger&tc66856=p{search}"   # 10 a page
-search = ["1", "2", "3", "4", "5", "6"]
+url = "https://jobs.guehring.de/Jobs/1?lang=ger&tc66856=p{search}"   # 10 a page, 7 pages on 2026-12-25
+search = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 link_pattern = "/Vacancies/\\d+/Description/"
 location = "Germany"
 check_every_minutes = 60
@@ -25997,9 +26023,10 @@ check_every_minutes = "60"
 [[company]]
 name = "TKMS"
 type = "html"
-url = "https://jobs.tkmsgroup.com/de"   # the newest 20 of 328, newest first; its other pages come by script
-link_pattern = "/de/job/.+/\\d+$"
-check_every_minutes = 30
+url = "https://jobs.tkmsgroup.com/sitemap.xml"   # all 317 jobs; its page shows the newest 20
+link_pattern = "/en/job/(?P<title>[^/]+)/\\d+$"
+page_details = true
+check_every_minutes = 60
 
 [[company]]
 name = "BJ Automotive"
@@ -32316,3 +32343,78 @@ company_id = 13215
 name = "anacision"
 type = "personio"
 account = "anacision"
+
+[[company]]
+name = "Littelfuse"
+type = "workday"
+url = "https://littelfuse.wd1.myworkdayjobs.com/Littelfuse-Careers"
+
+[[company]]
+name = "Unilever"
+type = "workday"
+url = "https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals"
+
+[[company]]
+name = "Hach"
+type = "workday"
+url = "https://veralto.wd1.myworkdayjobs.com/HachJobs"
+
+[[company]]
+name = "WTS Germany"
+type = "workday"
+url = "https://wts.wd3.myworkdayjobs.com/wts"
+
+[[company]]
+name = "Iberdrola"
+type = "workday"
+url = "https://iberdrola.wd3.myworkdayjobs.com/Iberdrola"
+
+[[company]]
+name = "Aptiv"
+type = "workday"
+url = "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS"
+
+[[company]]
+name = "Villeroy & Boch"
+type = "workday"
+url = "https://villeroyboch.wd3.myworkdayjobs.com/careers"
+
+[[company]]
+name = "ING"
+type = "workday"
+url = "https://ing.wd3.myworkdayjobs.com/ICSGBLCOR"
+
+[[company]]
+name = "Mondelēz International"
+type = "workday"
+url = "https://mdlz.wd3.myworkdayjobs.com/External"
+
+[[company]]
+name = "Cadence"
+type = "workday"
+url = "https://cadence.wd1.myworkdayjobs.com/External_Careers"
+
+[[company]]
+name = "Analog Devices"
+type = "workday"
+url = "https://analogdevices.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "Investitionsbank des Landes Brandenburg"
+type = "workday"
+url = "https://ilb.wd103.myworkdayjobs.com/ilb_karriere"
+
+[[company]]
+name = "Mercedes-Benz Tech Innovation"
+type = "workday"
+url = "https://mercedesbenztechinnovation.wd3.myworkdayjobs.com/MBTI_JOBPORTAL"
+
+[[company]]
+name = "Dover"
+type = "workday"
+url = "https://dover.wd103.myworkdayjobs.com/Dover"
+
+[[company]]
+name = "NTT Global Data Centers"
+type = "workday"
+url = "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External"

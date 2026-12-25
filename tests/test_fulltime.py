@@ -111,7 +111,8 @@ def test_searches(cfg):
     assert agency.fulltime_junior_only and not agency.student and by_name["Jobbörse Arbeitsagentur"].fulltime is None
     assert by_name["Arbeitnow"].fulltime_junior_only and "Arbeitnow" not in searches
     assert by_name["SAP"].fulltime and "SAP" not in searches          # read without words since 2026-12-25
-    assert searches["Zalando"].options["search"] == ["Software", "Developer", "Entwickler", "Data", "Cloud", "SAP", "KI", "AI"]
+    assert by_name["Zalando"].fulltime and "Zalando" not in searches   # read from its sitemap since 2026-12-25
+    assert searches["Diehl"].options["search"] == ["Software", "Developer", "Entwickler", "Data", "Cloud", "SAP", "KI", "AI"]
     assert by_name["Henkel"].fulltime and "Henkel" not in searches     # its `search` holds page numbers
     assert searches["Mercedes-Benz"].options["codes"] == [] and by_name["Mercedes-Benz"].options["codes"] == ["19", "25", "20"]
     assert by_name["Lufthansa Group"].fulltime and "Lufthansa Group" not in searches     # every level is read once, for both
@@ -129,7 +130,7 @@ def test_searches(cfg):
     judged = sum(bool(c.fulltime) for c in cfg.companies)
     assert judged > 4000 and 50 < len(searches) < 250
     # Everything else about a search is the company's: only what is fetched for it changes.
-    assert searches["Zalando"].options["url"] == by_name["Zalando"].options["url"]
+    assert searches["Diehl"].options["url"] == by_name["Diehl"].options["url"]
 
 
 def test_every_name_in_the_file_exists(cfg):
