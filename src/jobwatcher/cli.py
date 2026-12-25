@@ -679,7 +679,7 @@ def cmd_open(args: argparse.Namespace) -> int:
     cfg = load(config_path(args.config))
     store = Store(Path(args.db) if args.db else cfg.database)
     if cfg.market_log and cfg.market_log.exists():
-        store.alerts_from_log(market.read(cfg.market_log))
+        store.alerts_from_log(lambda: market.read(cfg.market_log))
     try:
         for search, filters in (("student", cfg.filters), ("fulltime", cfg.fulltime.filters if cfg.fulltime else None)):
             if not filters:

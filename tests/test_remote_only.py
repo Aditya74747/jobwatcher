@@ -233,8 +233,8 @@ def test_the_list_says_what_went_to_the_phone(tmp_path):
     log = [{"status": "alerted", "watcher": "student", "company": "Acme", "url": "https://x.example/1", "seen": now},
            {"status": "repost", "watcher": "student", "company": "Acme", "url": "https://x.example/3", "seen": now},
            {"status": "alerted", "watcher": "student", "company": "Acme", "url": "https://x.example/gone", "seen": now}]
-    assert store.alerts_from_log(log) == 1 and store.alerts_from_log(log) == 0        # only once
-    store.note_alerts("Acme", jobs[1:2], "student")
+    store.note_alerts("Acme", jobs[1:2], "student")                                   # a new alert came first (2026-12-25)
+    assert store.alerts_from_log(lambda: log) == 1 and store.alerts_from_log(lambda: log) == 0        # only once
     alerts = store.alerts("student", 60)
     assert [j.id for _, _, _, j in alerts] == ["1", "2"] and store.alerts("fulltime", 60) == []
     from jobwatcher.config import Filters

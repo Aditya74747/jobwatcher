@@ -533,18 +533,21 @@ class Store:
             self.db.executemany("INSERT OR IGNORE INTO alerts VALUES (?, ?, ?, ?)", [(company, j.id, search, at or _now()) for j in jobs])
             self.db.execute("DELETE FROM alerts WHERE at < ?", (old,))
 
-    def alerts_from_log(self, lines: Iterable[dict]) -> int:
-        """Once, while the table is empty: the alerts sent before it existed (2026-12-25), from the job-market log."""
-        if self.db.execute("SELECT 1 FROM alerts LIMIT 1").fetchone():
+    def alerts_from_log(self, read: Callable[[], Iterable[dict]]) -> int:
+        """Once per database: the alerts sent before the table existed (2026-12-25), from the job-market log.
+        A mark in the database says it is done: "while the table is empty" missed them when a new alert came first."""
+        if self.db.execute("PRAGMA user_version").fetchone()[0] >= 1:
             return 0
         n = 0
-        for x in lines:
+        for x in read():
             if x.get("status") != "alerted" or x.get("watcher") != "student" or not x.get("url"):
                 continue
             row = self.db.execute("SELECT job_id FROM jobs WHERE company = ? AND url = ?", (x.get("company"), x["url"])).fetchone()
             if row:
                 self.note_alerts(x["company"], [Job(row[0], "", "")], "student", str(x.get("seen") or ""))
                 n += 1
+        self.db.execute("PRAGMA user_version = 1")
+        self.db.commit()
         return n
 
     def alerts(self, search: str, days: float) -> list[tuple[str, bool, str, Job]]:
