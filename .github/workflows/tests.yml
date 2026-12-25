@@ -1,0 +1,41 @@
+# Runs the tests on every push that changes code or settings, so a mistake shows up here and not in the alerts.
+name: tests
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "tests/**", "scripts/**", "*.toml", "uv.lock", ".github/workflows/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false
+      # The repository is public: no database, log or export, and never the alert topic.
+      - name: No private files
+        env:
+          TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
+          TOPIC_FULLTIME: ${{ secrets.JOBWATCHER_NTFY_TOPIC_FULLTIME }}
+        run: |
+          if git ls-files | grep -E '\.(db|db\.gz|log|env|pem|key)$|(^|/)current-student-jobs\.csv$'; then
+            echo "::error::These files must not be in the repository."; exit 1
+          fi
+          for secret in "$TOPIC" "$TOPIC_FULLTIME"; do
+            if [ -n "$secret" ] && git grep -q -F -e "$secret"; then echo "::error::An alert topic is in a file."; exit 1; fi
+          done
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e   # v6.8.0
+      - name: Tests
+        run: uv run --frozen pytest -q
+      - name: Lint
+        run: uvx ruff@0.14.0 check src tests scripts --select F,E9,B

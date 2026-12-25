@@ -1,0 +1,56 @@
+"""`jobwatcher robots`: reading robots.txt by the standard's rules, for the addresses the readers really use."""
+
+import pytest
+
+from jobwatcher import http, robots
+from jobwatcher.config import Company, Filters
+
+TEXT = """\ufeffUser-agent: Googlebot
+Disallow: /only-google
+
+User-agent: otherbot
+User-agent: *   # everybody
+Crawl-delay: 10
+Disallow: /api/
+Allow: /api/jobs
+Disallow: /*?
+Disallow: /search$
+Disallow:
+"""
+
+
+@pytest.mark.parametrize("path, rule", [
+    ("/jobs", ""), ("/only-google", ""), ("/api/users", "/api/"), ("/api/jobs/1", ""), ("/jobs?q=x", "/*?"), ("/search", "/search$"), ("/search/x", ""), ("/%61pi/x", "/api/"), ("", ""),
+])
+def test_the_longest_rule_decides(path, rule):
+    rules, delay = robots.rules_for(TEXT)
+    assert delay == 10
+    assert robots.forbidding(rules, "https://x.example" + path) == rule
+
+
+def test_a_group_that_names_us_counts_alone():
+    rules, delay = robots.rules_for("User-agent: *\nDisallow: /\n\nUser-agent: jobwatcher\nDisallow: /private\n")
+    assert not robots.forbidding(rules, "https://x.example/jobs") and robots.forbidding(rules, "https://x.example/private/1") and delay == 0
+    assert robots.forbidding(robots.rules_for("User-agent: *\nDisallow: /")[0], "https://x.example/")
+
+
+def _company(name, kind, **options):
+    return Company(name=name, type=kind, options=options, filters=Filters())
+
+
+def test_the_readers_own_addresses_are_checked_without_reading_jobs(monkeypatch):
+    companies = [_company(f"P{i}", "personio", account=f"p{i}") for i in range(5)] + [_company("Feed", "rss", url="https://feed.example/jobs.rss"), _company("Gone", "rss", url="https://gone.example/x")]
+    sites = {s.host: s for s in robots.sites_of(companies)}   # tests have no network: a real request would fail loudly
+    assert len([h for h in sites if "personio" in h]) == robots.PER_PLATFORM and "https://feed.example/jobs.rss" in sites["feed.example"].urls
+    assert sum(s.stands_for for h, s in sites.items() if "personio" in h) >= 5
+    asked = []
+
+    def answer(url, **kw):
+        asked.append(url)
+        if "gone" in url:
+            raise http.FetchError(f"HTTP 503 from {url}")
+        return "User-agent: *\nDisallow: /jobs.rss\nCrawl-delay: 30" if "feed" in url else "User-agent: *\nDisallow: /admin"
+    monkeypatch.setattr(http, "get_text", answer)
+    text = robots.report(robots.check_sites(companies))
+    assert all(u.endswith("/robots.txt") for u in asked) and len(asked) == len(sites)
+    assert "1 forbid it, 1 gave no answer" in text and "| feed.example | 1 | `/jobs.rss` |" in text and "30 s" in text

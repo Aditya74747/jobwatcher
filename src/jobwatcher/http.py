@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Callable
 from typing import Any
 
 try:
@@ -72,6 +73,21 @@ class RoundOver(FetchError):
     """The round's time is up: this check stops and the company goes first next round."""
 
 
+_only_note = threading.local()   # set by requests_of(): addresses are noted, nothing is sent
+
+
+def requests_of(read: Callable[[], Any]) -> list[str]:
+    """The addresses `read` asks for first, without contacting any site: every request fails at once."""
+    _only_note.urls = urls = []
+    try:
+        read()
+    except Exception:  # noqa: BLE001 - every reader fails here
+        pass
+    finally:
+        _only_note.urls = None
+    return urls
+
+
 def request(
     url: str,
     *,
@@ -79,6 +95,9 @@ def request(
     headers: dict[str, str] | None = None,
     timeout: float = TIMEOUT,
 ) -> bytes:
+    if getattr(_only_note, "urls", None) is not None:
+        _only_note.urls.append(url)
+        raise FetchError(f"not sent: {url}")
     hdrs = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json, text/html;q=0.9, */*;q=0.8",

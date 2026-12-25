@@ -28,7 +28,7 @@ jobs:
       - name: Note the start time
         run: echo "RUN_STARTED=$(date +%s)" >> "$GITHUB_ENV"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
 
       # Pause switch: while a file named PAUSED exists in the repository, runs do nothing at all
       # (no checks, no re-enabling, no next run). Delete the file and click "Run workflow" to resume.
@@ -76,7 +76,7 @@ jobs:
           echo "SAVED_JOBS=$saved" >> "$GITHUB_ENV"
           echo "STATE_OK=1" >> "$GITHUB_ENV"
 
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e   # v6.8.0
         if: env.PAUSED != '1'
 
       - name: Check career pages
@@ -90,6 +90,7 @@ jobs:
         run: |
           uv run --frozen jobwatcher check --summary last-run.md
           uv run --frozen jobwatcher market --out MARKET.md || echo "::warning::The market summary failed."
+          uv run --frozen jobwatcher open --out OPEN.md || echo "::warning::The page of open jobs failed."
 
       # Once a day: check every company end to end (jobs load, jobs in Europe, a job link and the
       # careers page open) and keep the result as HEALTH.md on the state branch, so a link that
@@ -132,7 +133,7 @@ jobs:
             echo "::warning::The saved state is $(( size / 1000000 )) MB compressed; GitHub refuses files over 100 MB."
           fi
           if [ -f last-run.md ]; then cp last-run.md "$dir/README.md"; fi   # the report shows on the branch page
-          for f in HEALTH.md health-date.txt MARKET.md; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
+          for f in HEALTH.md health-date.txt MARKET.md OPEN.md OPEN-FULLTIME.md; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
           if [ -d market ]; then cp -r market "$dir/"; fi
           # One commit with no parent, replaced each run, so the branch never grows. It is built in this
           # checkout, which already holds the last saved state: the push then uploads only the files

@@ -69,6 +69,16 @@ CREATE TABLE IF NOT EXISTS listed (
     since   TEXT NOT NULL,         -- when it lost them
     sample  TEXT NOT NULL          -- three of the jobs it lists now
 );
+CREATE TABLE IF NOT EXISTS open_jobs (
+    company      TEXT NOT NULL,    -- jobs that pass a search's filters, and when they were last listed
+    job_id       TEXT NOT NULL,
+    search       TEXT NOT NULL,    -- student or full-time
+    employer     TEXT NOT NULL,    -- named by a job board
+    wanted       INTEGER NOT NULL, -- 0: its own page showed that it doesn't fit
+    last_listed  TEXT NOT NULL,
+    closed       TEXT NOT NULL,    -- when it was found gone; '' while it is open
+    PRIMARY KEY (company, search, job_id)
+);
 CREATE TABLE IF NOT EXISTS backoff (
     name      TEXT PRIMARY KEY,
     failures  INTEGER NOT NULL,
@@ -142,6 +152,10 @@ def _places(location: str) -> frozenset[str]:
 # boards halve all the time. After SHRUNK_DAYS the new number is taken as normal.
 SHRUNK_MIN_JOBS = 10
 SHRUNK_DAYS = 7
+# Open jobs (note_open).
+OPEN_CAPPED_DAYS = 14
+STALE_DAYS = 14
+KEEP_CLOSED_DAYS = 400
 
 
 def _now() -> str:
@@ -360,6 +374,47 @@ class Store:
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO listed (name, jobs, before, since, sample) VALUES (?, ?, ?, ?, ?)",
                             (name, len(jobs), before, since, sample))
+
+    def note_open(self, company: str, search: str, listed: set[str], fitting: list[Job], capped: bool = False) -> None:
+        """Remember which fitting jobs a board lists now. One that is gone is closed; a capped source shows only
+        its newest jobs, so there a job closes OPEN_CAPPED_DAYS after it was last listed. Closed jobs are kept
+        KEEP_CLOSED_DAYS: only the day a job was last listed tells a new opening from a repost."""
+        now, today = _now(), datetime.now(timezone.utc)
+        old = (today - timedelta(days=OPEN_CAPPED_DAYS)).isoformat(timespec="seconds")
+        known = dict(self.db.execute("SELECT job_id, last_listed FROM open_jobs WHERE company = ? AND search = ?", (company, search)))
+        with self.db:
+            self.db.executemany("UPDATE open_jobs SET last_listed = ?, closed = '' WHERE company = ? AND search = ? AND job_id = ?",
+                                [(now, company, search, i) for i in known if i in listed])
+            self.db.executemany("UPDATE open_jobs SET closed = ? WHERE company = ? AND search = ? AND job_id = ? AND closed = ''",
+                                [(now, company, search, i) for i, last in known.items() if i not in listed and (not capped or last < old)])
+            self.db.executemany("INSERT OR IGNORE INTO open_jobs VALUES (?, ?, ?, ?, 1, ?, '')",
+                                [(company, j.id, search, j.employer, now) for j in fitting if j.id not in known])
+            self.db.execute("DELETE FROM open_jobs WHERE company = ? AND closed != '' AND closed < ?",
+                            (company, (today - timedelta(days=KEEP_CLOSED_DAYS)).isoformat(timespec="seconds")))
+
+    def judged(self, company: str, search: str, passed: dict[str, str], failed: set[str]) -> None:
+        """What a new job's own page or description decided: `passed` maps ids to employers."""
+        now = _now()
+        with self.db:
+            self.db.executemany("INSERT INTO open_jobs VALUES (?, ?, ?, ?, ?, ?, '') ON CONFLICT DO UPDATE SET wanted = excluded.wanted",
+                                [(company, i, search, employer, 1, now) for i, employer in passed.items()]
+                                + [(company, i, search, "", 0, now) for i in failed])
+
+    def open_jobs(self, search: str = "student") -> list[tuple[str, str, Job]]:
+        """(first_seen or "" if it was there before, company, job) of every open job that fits. One not listed for STALE_DAYS isn't shown:
+        its board can't be read, so nobody knows."""
+        since = (datetime.now(timezone.utc) - timedelta(days=STALE_DAYS)).isoformat(timespec="seconds")
+        # A job saved by a company's first check (or the first after a settings change) was there before: its age
+        # is unknown, so first_seen is "".
+        rows = self.db.execute("SELECT CASE WHEN abs(julianday(j.first_seen) - julianday(c.baselined_at)) < 0.002 THEN '' ELSE j.first_seen END, "
+                               "j.company, j.job_id, j.title, j.url, j.location, j.posted, o.employer FROM open_jobs o "
+                               "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id LEFT JOIN companies c ON c.name = o.company "
+                               "WHERE o.search = ? AND o.wanted = 1 AND o.closed = '' AND o.last_listed >= ?", (search, since))
+        return [(seen, company, Job(i, title, url, place, posted, employer=employer)) for seen, company, i, title, url, place, posted, employer in rows]
+
+    def saved_places(self, company: str) -> dict[str, tuple[str, str]]:
+        """Saved (title, place) by job id: for links that name them roughly, the job's own page has been read."""
+        return {i: (t, p) for i, t, p in self.db.execute("SELECT job_id, title, location FROM jobs WHERE company = ?", (company,))}
 
     def shrunken(self) -> list[tuple[str, int, int, str, str]]:
         """Boards that suddenly lost half their jobs or more: (name, before, now, since, sample), biggest loss first."""

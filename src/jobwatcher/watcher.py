@@ -263,6 +263,18 @@ def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> b
     return posted is not None and (now or datetime.now(timezone.utc)) - posted > timedelta(days=OLD_JOB_DAYS)
 
 
+def note_open(store: Store, company: Company, jobs: list[Job]) -> None:
+    """Remember which of a company's jobs are open and fit, for the page of open jobs (`jobwatcher open`)."""
+    listed = {j.id for j in jobs}
+    if company.type in PAGE_DETAIL_TYPES:   # the link's title and place are rough: take those of the job's page
+        saved = store.saved_places(company.name)
+        jobs = [replace(j, title=saved.get(j.id, (j.title,))[0], location=saved.get(j.id, ("", ""))[1] or j.location or j.title) for j in jobs]
+    capped = company.type in CAPPED_TYPES or company.type in MANY_EMPLOYERS or bool(company.options.get("many_employers"))
+    for fulltime, filters in company.judges():
+        fitting = [j for j in jobs if filters.matches(j) and not (fulltime and company.fulltime_junior_only and not is_junior(j.title))]
+        store.note_open(company.name, "fulltime" if fulltime else "student", listed, fitting, capped)
+
+
 # A job taken down and put up again under a new id is a repost. If the first copy went up this
 # long ago, the job is likely a ghost job (always open, rarely filled), so it is not alerted.
 REPOST_MAX_DAYS = 30
@@ -512,6 +524,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                     if filters.location_ok(j.location) and filters.abroad_ok(j)]
         new_ids = {j.id for j in listed}
         passed = {j.id for j in matching}
+        if company.type != "pagewatch":
+            store.judged(company.name, "fulltime" if fulltime else "student", {j.id: j.employer for j in matching},
+                         {j.id for j in listed if filters.matches(j)} - passed - unread)
         fresh = []
         for j in matching:
             many = company.type in MANY_EMPLOYERS or company.options.get("many_employers")
@@ -618,6 +633,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             new = store.record(company.name, jobs)
             if company.type not in MANY_EMPLOYERS and not company.options.get("many_employers"):
                 store.note_listed(company.name, jobs, reset=first_run)   # job boards list only the last days' jobs
+
+            if company.type != "pagewatch":
+                note_open(store, company, jobs)
 
             if first_run:
                 store.mark_baselined(company.name, fingerprint)

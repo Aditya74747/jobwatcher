@@ -1,0 +1,112 @@
+"""The page of open jobs (`jobwatcher open`): what is on it, when a job leaves it, and how ages are told."""
+
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from jobwatcher import watcher
+from jobwatcher.config import load
+from jobwatcher.models import Job
+from jobwatcher.open_page import page
+from jobwatcher.store import Store
+from jobwatcher.watcher import check_once
+
+CONFIG = """
+[settings]
+database = "jobs.db"
+request_gap_seconds = 0
+skip_off_hours = false
+[filters]
+include = ["werkstudent", "praktikum"]
+field = ["data", "ki"]
+only_field = true
+locations = ["berlin", "paris"]
+home = ["berlin"]
+abroad = ["paris", "austria"]
+outside = ["india"]
+[[company]]
+name = "Muster AG"
+type = "greenhouse"
+board = "muster"
+[[company]]
+name = "Feed GmbH"
+type = "rss"
+url = "https://feed.example/jobs.rss"
+"""
+
+
+@pytest.fixture()
+def world(tmp_path, monkeypatch):
+    (tmp_path / "config.toml").write_text(CONFIG, encoding="utf-8")
+    cfg, store, lists = load(tmp_path / "config.toml"), Store(tmp_path / "jobs.db"), {"Muster AG": [], "Feed GmbH": []}
+    monkeypatch.setattr(watcher, "fetch_jobs", lambda c: list(lists[c.name]))
+    monkeypatch.setattr(watcher, "_with_page_location", lambda job: job)
+    monkeypatch.setattr(watcher, "_with_description", lambda job, unread=None: Job(job.id, job.title, job.url, job.location, category="data") if job.id == "generic" else job)
+
+    def round_():
+        check_once(cfg, store, [], force_all=True)
+        with store.db:   # the first check was an hour before the next one
+            store.db.execute("UPDATE companies SET baselined_at = strftime('%Y-%m-%dT%H:%M:%S+00:00', baselined_at, '-1 hour')")
+            store.db.execute("UPDATE jobs SET first_seen = strftime('%Y-%m-%dT%H:%M:%S+00:00', first_seen, '-1 hour')")
+        return page(store.open_jobs(), cfg.filters)
+    yield lists, store, round_
+    store.close()
+
+
+def J(i, title, place="Berlin", **more):
+    return Job(i, title, f"https://x.example/{i}", place, **more)
+
+
+def test_only_open_fitting_jobs_are_on_the_page(world):
+    lists, store, round_ = world
+    lists["Muster AG"] = [J("1", "Werkstudent Data"), J("2", "Werkstudent Einkauf"), J("3", "Senior Data Engineer"), J("4", "Praktikum KI", "Paris"), J("5", "Praktikum KI", "Delhi, India")]
+    text = round_()
+    assert "1 open jobs" in text and "Werkstudent Data" in text and "Older, or age unknown (1)" in text   # there before the first check
+    lists["Muster AG"] = [J("6", "Praktikum KI (m/w/d)"), J("generic", "Werkstudent (m/w/d)"), J("7", "Werkstudent (w/m/d)")]
+    text = round_()
+    assert "Werkstudent Data" not in text                                  # taken down
+    assert "New in the last 24 hours (2)" in text and "/6)" in text and "/generic)" in text and "/7)" not in text
+    assert "/generic)" in round_()                                         # its description isn't read again
+    lists["Muster AG"] = [J("1", "Werkstudent Data")]
+    assert "/1)" in round_()                                               # and up again
+
+
+def test_a_job_whose_page_shows_a_foreign_place_stays_off(world, monkeypatch):
+    lists, store, round_ = world
+    round_()
+    monkeypatch.setattr(watcher, "_with_page_location", lambda job: J(job.id, job.title, "Delhi, India"))
+    lists["Muster AG"] = [J("1", "Werkstudent Data", "")]
+    assert "0 open jobs" in round_()
+    assert "0 open jobs" in round_()
+
+
+def test_a_feed_shows_only_its_newest_so_its_jobs_stay_for_two_weeks(world):
+    lists, store, round_ = world
+    lists["Feed GmbH"] = [J("1", "Werkstudent Data")]
+    round_()
+    lists["Feed GmbH"] = [J("2", "Praktikum KI")]
+    assert "2 open jobs" in round_()
+    with store.db:
+        store.db.execute("UPDATE open_jobs SET last_listed = ? WHERE job_id = '1'", ((datetime.now(timezone.utc) - timedelta(days=15)).isoformat(),))
+    text = round_()
+    assert "1 open jobs" in text and "/2)" in text
+    assert store.db.execute("SELECT closed != '' FROM open_jobs WHERE job_id = '1'").fetchone()[0]   # kept: when was it last listed?
+
+
+def test_one_line_per_opening_and_clean_cells(world):
+    _, store, _ = world
+    filters = load(store_path(store)).filters
+    now = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
+    rows = [("2026-12-25T08:00:00+00:00", "Agency", J("a", "Werkstudent Data", employer="Muster AG")),
+            ("2026-12-25T09:00:00+00:00", "Muster AG", J("b", "Werkstudent (m/w/d) Data", "Berlin, Germany")),
+            ("2026-12-10T09:00:00+00:00", "Andere GmbH", Job("c", "Praktikum | KI [Berlin]", "https://x.example/a (1)?utm_source=J2W&id=5&utm_medium=rss", "")),
+            ("", "Alt GmbH", J("d", "Praktikum Data")), ("", "Foto GmbH", J("e", "Praktikum Data Austria", ""))]
+    text = page(rows, filters, now=now)
+    assert "3 open jobs" in text and "(2 openings) | Muster AG" in text and "x.example/b)" in text and "x.example/a)" not in text
+    assert "[Praktikum / KI (Berlin)](https://x.example/a%20(1%29?id=5)" in text and "| 10.12.2026 |" in text
+    assert "Austria" not in text and "|  | Internship | [Praktikum Data]" in text
+
+
+def store_path(store):
+    return Path(store.db.execute("PRAGMA database_list").fetchone()[2]).with_name("config.toml")

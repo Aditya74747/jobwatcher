@@ -662,6 +662,41 @@ def cmd_market(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_open(args: argparse.Namespace) -> int:
+    """Write the page of all open jobs that pass the filters, also those of a missed alert."""
+    from .open_page import page
+    cfg = load(config_path(args.config))
+    store = Store(Path(args.db) if args.db else cfg.database)
+    try:
+        for search, filters in (("student", cfg.filters), ("fulltime", cfg.fulltime.filters if cfg.fulltime else None)):
+            if not filters:
+                continue
+            text = page(store.open_jobs(search), filters, search)
+            if args.out:
+                out = Path(args.out) if search == "student" else Path(args.out).with_stem(Path(args.out).stem + "-FULLTIME")
+                out.write_text(text, encoding="utf-8")
+                print(f"Wrote {out}")
+            else:
+                print(text)
+    finally:
+        store.close()
+    return 0
+
+
+def cmd_robots(args: argparse.Namespace) -> int:
+    """Compare what jobwatcher reads with each site's robots.txt."""
+    from .robots import check_sites, report
+    cfg = load(config_path(args.config))
+    companies = [c for c in cfg.companies if c.enabled and (not args.only or c.type in args.only)]
+    text = report(check_sites(companies, limit=args.limit))
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+        print(f"Wrote {args.out}")
+    else:
+        print(text)
+    return 0
+
+
 def cmd_unwatched(args: argparse.Namespace) -> int:
     """List employers with matching jobs on the public job boards that aren't watched, as input for `discover`."""
     from . import market
@@ -831,6 +866,17 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--folder", help="the log folder (default: settings.market_log)")
     s.add_argument("--out", help="write Markdown here instead of printing it")
     s.set_defaults(func=cmd_market)
+
+    s = sub.add_parser("open", help="write a page with all open jobs that pass your filters")
+    s.add_argument("--db", help="database to read (default: the configured one; use the state branch's)")
+    s.add_argument("--out", help="write Markdown here instead of printing it")
+    s.set_defaults(func=cmd_open)
+
+    s = sub.add_parser("robots", help="check that every site's robots.txt allows what is read there")
+    s.add_argument("--only", nargs="+", metavar="PLATFORM", help="only these platforms")
+    s.add_argument("--limit", type=int, default=0, help="most sites to ask (default: all; one request per site)")
+    s.add_argument("--out", help="write Markdown here instead of printing it")
+    s.set_defaults(func=cmd_robots)
 
     s = sub.add_parser("unwatched", help="list employers with matching jobs on the public job boards that aren't watched")
     s.add_argument("--days", type=float, default=30, help="how far back (default 30)")
