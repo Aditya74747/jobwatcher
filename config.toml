@@ -29918,3 +29918,115 @@ type = "personio"
 account = "hasomed"
 domain = "jobs.personio.com"
 check_every_minutes = "240"
+
+[[company]]
+name = "InterNations"
+type = "personio"
+account = "internations"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "IÖW"
+type = "personio"
+account = "ioew"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Lund Group"
+type = "personio"
+account = "lund"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "NZYM"
+type = "personio"
+account = "nzym"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "PEIQ"
+type = "personio"
+account = "peiq"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "pyck"
+type = "personio"
+account = "pyck"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "RZL Software"
+type = "personio"
+account = "rzl"
+domain = "jobs.personio.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "m3connect"
+type = "personio"
+account = "m3connect"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "mexxon"
+type = "personio"
+account = "mexxon"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "moguru"
+type = "personio"
+account = "moguru"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "noventive"
+type = "personio"
+account = "noventive"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "omniIT"
+type = "personio"
+account = "omniit"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "paretos"
+type = "personio"
+account = "paretos-gmbh"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "polarise"
+type = "personio"
+account = "polarise"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Postnova"
+type = "personio"
+account = "postnova"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Prof. Thome Gruppe"
+type = "personio"
+account = "ptg"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
