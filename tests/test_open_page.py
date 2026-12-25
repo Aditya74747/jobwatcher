@@ -1,5 +1,6 @@
 """The page of open jobs (`jobwatcher open`): what is on it, when a job leaves it, and how ages are told."""
 
+import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -110,3 +111,23 @@ def test_one_line_per_opening_and_clean_cells(world):
 
 def store_path(store):
     return Path(store.db.execute("PRAGMA database_list").fetchone()[2]).with_name("config.toml")
+
+
+def test_the_list_for_programs_keeps_every_copy_and_has_no_limit(world, monkeypatch):
+    from jobwatcher.open_page import data
+    _, store, _ = world
+    filters = load(store_path(store)).filters
+    now = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
+    monkeypatch.setattr("jobwatcher.open_page.MOST_BYTES", 10)
+    rows = [("2026-12-25T08:00:00+00:00", "Agency", J("a", "Werkstudent Data", employer="Muster AG")),
+            ("2026-12-25T09:00:00+00:00", "Muster AG", J("b", "Werkstudent (m/w/d) Data &amp; KI", "Berlin, Germany")),
+            ("2026-12-25T09:00:00+00:00", "Muster AG", J("a2", "Werkstudent (m/w/d) Data", "Berlin, Germany; Remote")),
+            ("", "Alt GmbH", J("d", "Praktikum KI")), ("", "Foto GmbH", J("e", "Praktikum Data Austria", ""))]
+    d = json.loads(data(rows, filters, now=now))
+    assert d["count"] == 3 == len(d["jobs"]) and d["search"] == "student" and d["written"] == "2026-12-25T12:00Z"
+    by = {j["title"]: j for j in d["jobs"]}
+    both = by["Werkstudent (m/w/d) Data"]
+    assert both["openings"] == 2 == len(set(both["ids"])) and not both["board"] and both["remote"] and both["employer"] == "Muster AG"
+    assert both["kind"] == "Werkstudent" and both["field"] == ["Data"] and both["seen"] == "2026-12-25T08:00:00+00:00"
+    old = by["Praktikum KI"]
+    assert old["seen"] == "" and old["day"] == "" and "best" not in old and by["Werkstudent (m/w/d) Data & KI"]["field"] == ["AI", "Data"]

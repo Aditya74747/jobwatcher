@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
+import json
 import re
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from typing import Collection
 
-from .alert_text import kind_of, short_places
-from .config import Filters, base_name
+from .alert_text import FIELDS, _REMOTE, _find, _university, kind_of, short_places
+from .config import Filters, base_name, fold, says_remote
 from .models import Job
 from .store import name_key, same_employer, same_job_key
 
@@ -17,8 +19,12 @@ MOST_BYTES = 470_000   # GitHub shows Markdown files up to 512 KB
 _TRACKING = re.compile(r"(?<=[?&])(utm_\w+|feedId)=[^&#]*&?")
 
 
+def _text(text: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
 def _cell(text: str) -> str:
-    return re.sub(r"\s+", " ", html.unescape(text)).replace("|", "/").replace("[", "(").replace("]", ")").strip()
+    return _text(text).replace("|", "/").replace("[", "(").replace("]", ")")
 
 
 def _day(job: Job, seen: str) -> datetime:
@@ -28,8 +34,12 @@ def _day(job: Job, seen: str) -> datetime:
     return min(found) if found else datetime.min.replace(tzinfo=timezone.utc)
 
 
-def merged(rows: list[tuple[str, str, Job]]) -> list[tuple[datetime, str, Job, int]]:
-    """One line per opening: the same title of one employer in several towns, or also on a job board."""
+def _who(company: str, job: Job) -> str:
+    return job.employer or _university(job.url) or base_name(company)
+
+
+def _openings(rows: list[tuple[str, str, Job]]) -> list[list[tuple[str, str, Job]]]:
+    """The jobs that are one opening: the same title of one employer in several towns, or also on a job board."""
     groups: dict[str, list[tuple[str, list]]] = {}
     # The employer's own site first, so its link is the one shown.
     for seen, company, job in sorted(rows, key=lambda r: (bool(r[2].employer), r[1], r[2].id)):
@@ -41,15 +51,58 @@ def merged(rows: list[tuple[str, str, Job]]) -> list[tuple[datetime, str, Job, i
                 break
         else:
             same.append((who, [(seen, company, job)]))
+    return [found for same in groups.values() for _, found in same]
+
+
+def _line(found: list[tuple[str, str, Job]]) -> tuple[datetime, str, Job, int]:
+    _, company, job = found[0]
+    places = dict.fromkeys(p.strip() for _, _, j in found for p in j.location.split(";") if p.strip())
+    shown = Job(job.id, job.title, job.url, "; ".join(places), job.posted, employer=job.employer,
+                note=next((j.note for _, _, j in found if j.note), ""))
+    return max((_day(j, s) for s, _, j in found), key=lambda d: d.timestamp() if d.year > 1 else 0), _who(company, job), shown, len(found)
+
+
+def _newest_first(x: tuple[datetime, str, Job, int]) -> tuple:
+    return -x[0].timestamp() if x[0].year > 1 else 0, x[1].lower(), x[2].title
+
+
+def merged(rows: list[tuple[str, str, Job]]) -> list[tuple[datetime, str, Job, int]]:
+    """One line per opening, newest first."""
+    return sorted((_line(found) for found in _openings(rows)), key=_newest_first)
+
+
+def _fitting(rows: list[tuple[str, str, Job]], filters: Filters) -> list[tuple[str, str, Job]]:
+    # The filters may have changed since a job was noted; without a place, the title may name one ("Mladá Boleslav Stáž").
+    fits = lambda place, job: filters.location_ok(place) and filters.abroad_ok(replace(job, location=place))   # noqa: E731
+    return [r for r in rows if fits(r[2].location or r[2].title, r[2])]
+
+
+def _link(job: Job) -> str:
+    return _TRACKING.sub("", job.url).rstrip("?&").replace(" ", "%20").replace(")", "%29").replace("|", "%7C")
+
+
+def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "student", now: datetime | None = None,
+         best: Filters | None = None) -> str:
+    """The same jobs for a program (the Apply Assistant's job page), without a limit on their number. Per job: ids (every
+    copy, so a mark set on one stays when another becomes the link), title, employer, place, url, day (posted, "" if
+    unknown), seen (first seen here, "" if it was there before), kind, field, remote, board (found on a job board),
+    openings; full-time jobs also say whether they are worth an alert (best)."""
     out = []
-    for same in groups.values():
-        for _, found in same:
-            seen, company, job = found[0]
-            places = dict.fromkeys(p.strip() for _, _, j in found for p in j.location.split(";") if p.strip())
-            shown = Job(job.id, job.title, job.url, "; ".join(places), job.posted, employer=job.employer,
-                        note=next((j.note for _, _, j in found if j.note), ""))
-            out.append((max((_day(j, s) for s, _, j in found), key=lambda d: d.timestamp() if d.year > 1 else 0), job.employer or base_name(company), shown, len(found)))
-    return sorted(out, key=lambda x: (-x[0].timestamp() if x[0].year > 1 else 0, x[1].lower(), x[2].title))
+    for found in sorted(_openings(_fitting(rows, filters)), key=lambda f: _newest_first(_line(f))):
+        day, employer, job, copies = _line(found)
+        seen = [s for s, _, _ in found]
+        row = {"ids": [hashlib.sha1(f"{c}|{j.id}".encode()).hexdigest()[:12] for _, c, j in found],
+               "title": _text(job.title), "employer": _text(employer), "place": _text(job.location), "url": _link(job),
+               "day": f"{day:%Y-%m-%d}" if day.year > 1 else "", "seen": "" if "" in seen else min(seen),
+               "kind": kind_of(Job(job.id, job.title, job.url, fulltime=search != "student")),
+               "field": [name for _, name in _find(FIELDS, fold(job.title))],
+               "remote": any(says_remote(_REMOTE, fold(x)) for x in (job.title, job.location)), "board": bool(found[0][2].employer), "openings": copies}
+        if best:
+            row["best"] = best.matches(replace(job, location=job.location or job.title))
+        out.append(row)
+    head = {"search": search, "written": f"{now or datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ}", "count": len(out)}
+    # One job per line, so git stores only the lines that changed.
+    return json.dumps(head)[:-1] + ', "jobs": [\n' + ",\n".join(json.dumps(r, ensure_ascii=False) for r in out) + "\n]}\n"
 
 
 PARTS = [("New in the last 24 hours", 1), ("Last 7 days", 7), ("Last 30 days", 30), ("Older, or age unknown", None)]
@@ -65,9 +118,7 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
     `best`: which full-time jobs are worth an alert; they stand first in each part. `over_limit`: those
     the day's limit kept from alerting."""
     now = now or datetime.now(timezone.utc)
-    # The filters may have changed since a job was noted; without a place, the title may name one ("Mladá Boleslav Stáž").
-    fits = lambda place, job: filters.location_ok(place) and filters.abroad_ok(replace(job, location=place))   # noqa: E731
-    rows = [r for r in rows if fits(r[2].location or r[2].title, r[2])]
+    rows = _fitting(rows, filters)
     rows = [(seen, company, replace(j, note=" (no alert: over the day's limit)" if (company, j.id) in over_limit else "")) for seen, company, j in rows]
     jobs = merged(rows)
     what = "student" if search == "student" else "full-time"
@@ -98,8 +149,7 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
                 more = f" ({copies} openings)" if copies > 1 else ""
                 date = f"{day:%d.%m.%Y}" if day.year > 1 else ""
                 job_kind = kind_of(Job(job.id, job.title, job.url, fulltime=search != "student"))
-                url = _TRACKING.sub("", job.url).rstrip("?&").replace(" ", "%20").replace(")", "%29").replace("|", "%7C")
-                lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({url}){more}{job.note} | {_cell(employer)} | {_cell(short_places(job.location, 3))} |")
+                lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({_link(job)}){more}{job.note} | {_cell(employer)} | {_cell(short_places(job.location, 3))} |")
                 shown += 1
                 size += len(lines[-1].encode()) + 1
             if group and size <= MOST_BYTES:

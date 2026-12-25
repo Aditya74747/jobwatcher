@@ -662,12 +662,13 @@ def cmd_market(args: argparse.Namespace) -> int:
     return 0
 
 
+STUDENT_PAGES = 4    # one file holds about 2,200 jobs and was full on 2026-12-25
 FULLTIME_PAGES = 8   # files of about 2,200 jobs; 14,000 jobs passed the full-time filters on 2026-12-25
 
 
 def cmd_open(args: argparse.Namespace) -> int:
     """Write the page of all open jobs that pass the filters, also those of a missed alert."""
-    from .open_page import pages
+    from .open_page import data, pages
     cfg = load(config_path(args.config))
     store = Store(Path(args.db) if args.db else cfg.database)
     try:
@@ -676,7 +677,7 @@ def cmd_open(args: argparse.Namespace) -> int:
                 continue
             best = cfg.fulltime.alert if search == "fulltime" else None
             texts = pages(store.open_jobs(search), filters, search, best=best, over_limit=store.over_limit(),
-                          most=1 if search == "student" else FULLTIME_PAGES)
+                          most=STUDENT_PAGES if search == "student" else FULLTIME_PAGES)
             for n, text in enumerate(texts, start=1):
                 if args.out:
                     name = Path(args.out).stem + ("" if search == "student" else "-FULLTIME") + (f"-{n}" if n > 1 else "")
@@ -685,6 +686,10 @@ def cmd_open(args: argparse.Namespace) -> int:
                     print(f"Wrote {out}")
                 else:
                     print(text)
+            if args.json:
+                out = Path(args.json).with_stem(Path(args.json).stem + ("" if search == "student" else "-fulltime"))
+                out.write_text(data(store.open_jobs(search), filters, search, best=best), encoding="utf-8")
+                print(f"Wrote {out}")
     finally:
         store.close()
     return 0
@@ -877,6 +882,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("open", help="write a page with all open jobs that pass your filters")
     s.add_argument("--db", help="database to read (default: the configured one; use the state branch's)")
     s.add_argument("--out", help="write Markdown here instead of printing it")
+    s.add_argument("--json", help="also write the list for programs here (the Apply Assistant's job page reads it)")
     s.set_defaults(func=cmd_open)
 
     s = sub.add_parser("robots", help="check that every site's robots.txt allows what is read there")
