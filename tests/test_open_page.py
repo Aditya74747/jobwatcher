@@ -154,3 +154,13 @@ def test_missing_places_and_dates_come_from_the_jobs_own_pages(world, monkeypatc
     round_()
     assert len(asked) == 4                                                  # each page once, also the one that failed
     assert store.share_with_place("Muster AG") == 0.25                      # what the list says is untouched
+
+
+def test_a_word_excluded_later_counts_for_jobs_noted_before(world):
+    from jobwatcher.config import Filters
+    from jobwatcher.open_page import _fitting
+
+    rows = [("Muster AG", "", J("1", "Schulpraktikum Data")), ("Muster AG", "", J("2", "Praktikum Data"))]
+    old, new = (Filters(include=["*praktikum"], exclude=x, locations=["berlin"]) for x in ([], ["schulpraktik*"]))
+    assert len(_fitting(rows, old)) == 2
+    assert [r[2].id for r in _fitting(rows, new)] == ["2"]

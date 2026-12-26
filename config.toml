@@ -85,7 +85,7 @@ include = [
 ]
 exclude = [
   # school-level and apprenticeship programmes, not for university students
-  "schuler*", "pupil*", "school internship*", "high school*", "retraining*", "umschul*", "duales studium", "dual*", "dhbw*", "dh studium", "vertiefter praxis", "praxisintegrier*", "kombistudium*",
+  "schuler*", "pupil*", "school internship*", "schulpraktik*", "fachoberschulpraktik*", "high school*", "retraining*", "umschul*", "duales studium", "dual*", "dhbw*", "dh studium", "vertiefter praxis", "praxisintegrier*", "kombistudium*",
   "ausbildung*", "lehrausbildung*", "auszubildend*", "azubi*", "lehrling*", "apprentice*",
   # English phrases where "stage" or "student" is not about a student job
   "early stage*", "late stage*", "growth stage*", "seed stage*", "clinical stage*", "multi stage*",
@@ -10510,6 +10510,7 @@ board = "avepoint"
 
 [[company]]
 name = "BDO Germany"
+enabled = false   # a demo page of Teamtailor with invented jobs, not BDO (2026-12-26)
 type = "rss"
 url = "https://bdo.teamtailor.com/jobs.rss"
 

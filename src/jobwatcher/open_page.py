@@ -103,7 +103,9 @@ def merged(rows: list[tuple[str, str, Job]]) -> list[tuple[datetime, str, Job, i
 def _fitting(rows: list[tuple[str, str, Job]], filters: Filters) -> list[tuple[str, str, Job]]:
     # The filters may have changed since a job was noted; without a place, the title may name one ("Mladá Boleslav Stáž").
     fits = lambda place, job: filters.location_ok(place) and filters.abroad_ok(replace(job, location=place))   # noqa: E731
-    return [r for r in rows if fits(r[2].location or r[2].title, r[2])]
+    # An unwanted word added later ("Schulpraktikum") counts for jobs noted before, too. Not for the remote list: its filters shut out student words.
+    unwanted = lambda job: filters.student is None and filters.dropped_by(job) == "exclude"   # noqa: E731
+    return [r for r in rows if fits(r[2].location or r[2].title, r[2]) and not unwanted(r[2])]
 
 
 def _live_in(filters: Filters, found: list[tuple[str, str, Job]]) -> list[str]:
