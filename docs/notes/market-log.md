@@ -1,0 +1,10 @@
+# The job-market log
+
+Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest facts win; correct a line here instead of adding a second one.
+
+## Job-market log (owner's request, 2026-12-23)
+
+- **What:** every new job that passes the filters is written to `market/YYYY-MM-DD.jsonl.gz` (`[settings] market_log = "market"`), also those held back (repost, duplicate, night/weekend; in the full-time watcher also senior and lead roles, through `Filters.level` and `matches(job, ignore_level=True)`). Each line: seen, watcher (`student` / `fulltime`), status, company, employer, source, title, kind, role, level, location, country, remote, posted, url, tech, german, english, language, salary, desc. Alerted jobs without a description get their page read once (`market.PAGES_PER_RUN` = 20 a run; never on Workday hosts, never for pagewatch).
+- **Why:** to learn what the market asks for (skills for the CV and the Apply Assistant, employers that hire, how often German is required). The full-time watcher ([Aditya74747/fulltimejobwatcher](https://github.com/Aditya74747/fulltimejobwatcher)) writes the same format.
+- **Where:** on the `state` branch next to the database, and `MARKET.md` there summarises the last 7 and 30 days (written after each check). To read it locally: `git fetch origin state`, then `git show origin/state:market/<day>.jsonl.gz > <day>.jsonl.gz`, or the summary with `git show origin/state:MARKET.md`.
+- **Size limits:** one file per day, appended as a new gzip member each run (no re-compression); a day stops at 4 MB compressed (`MAX_DAY_BYTES`); the oldest days are deleted while the folder is over 60 MB (`MAX_TOTAL_BYTES`). The save step builds the state commit in the checkout, which already holds the last saved state, so a push uploads only the files that changed (the database and today's log file), not the whole history (tested: 2.9 MB pushed, the earlier day file not sent). The state branch stays one commit with no parent. A log error never breaks a round.
