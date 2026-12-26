@@ -45,7 +45,7 @@ Masterarbeit / thesis) in tech, data and AI, so the alerts stay few and useful.
 | Interamt (public sector) | No feed | https://www.interamt.de (Suchprofil with email) |
 | Stellenwerk (university student job boards) | Refuses automated visits | https://www.stellenwerk.de (Jobmail) |
 
-Job boards such as LinkedIn, StepStone, XING and academics.de forbid automated reading, but their own
+Job boards such as LinkedIn, StepStone, XING and academics.de aren't read by jobwatcher, but their own
 email job alerts are fine to use and forward the same way.
 
 ## 4. Things to know

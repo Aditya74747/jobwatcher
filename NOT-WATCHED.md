@@ -28,7 +28,7 @@ The site's robots.txt (a file in which a site says what programs may read) or it
 | ING | https://careers.ing.com/en/search-jobs | robots.txt disallows `/search-jobs/`; no sitemap | Email alerts |
 | Companies on **rexx** systems (many German Mittelstand firms) | *(various)* | rexx's robots.txt disallows scripted clients | Their jobs often reach the Agency |
 
-Big job boards (LinkedIn, Indeed, StepStone, XING, Glassdoor) and Stellenwerk also forbid automated reading in their terms. jobwatcher doesn't read them, not even for company names.
+Big job boards (StepStone, Glassdoor) and Stellenwerk also forbid automated reading in their terms. jobwatcher doesn't read them, not even for company names.
 
 ## 2. Refuses automated visits (403, 429 or a bot check)
 
