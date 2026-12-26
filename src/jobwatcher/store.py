@@ -513,6 +513,17 @@ class Store:
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO page_facts VALUES (?, ?, ?, ?)", (company, job_id, location, posted))
 
+    def forget_wrong_places(self, is_place: Callable[[str], bool]) -> int:
+        """Once per database (its mark goes from 1 to 2): sentences and menus saved as places until 2026-12-26 are taken out, so these pages are read again."""
+        if self.db.execute("PRAGMA user_version").fetchone()[0] != 1:
+            return 0
+        wrong = [r[:2] for r in self.db.execute("SELECT company, job_id, location FROM page_facts WHERE trim(location) != ''") if not is_place(r[2])]
+        with self.db:
+            self.db.executemany("DELETE FROM page_facts WHERE company = ? AND job_id = ?", wrong)
+        self.db.execute("PRAGMA user_version = 2")
+        self.db.commit()
+        return len(wrong)
+
     def page_unread(self, company: str, search: str, job_id: str, most: int) -> None:
         """The page could not be read: tried again in a later round, `most` times in all."""
         with self.db:

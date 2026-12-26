@@ -18,7 +18,7 @@ from .alert_text import is_junior, kind_of
 from .config import MANY_EMPLOYERS, Company, Config, Filters, FullTime, base_name, fold
 from .models import Job
 from .notify import Notifier, send_all
-from .sources import fetch_jobs, page_description, page_facts, page_location, page_posting
+from .sources import fetch_jobs, is_place, page_description, page_facts, page_location, page_posting
 from .store import Store
 
 log = logging.getLogger(__name__)
@@ -416,6 +416,7 @@ def read_missing_facts(store: Store, companies: list[Company], deadline: float |
     an alert. A few a round, at most two on one site; a page is asked once, whatever it says."""
     known = {c.name for c in companies if c.type not in ("workday", "pagewatch")}      # Workday's pages are left alone
     stop, asked, sites = time.monotonic() + FIRST_CHECK_PAGES_SECONDS, 0, Counter()
+    store.forget_wrong_places(is_place)
     for name, job in store.facts_to_read(4000):
         site = urlsplit(job.url).netloc
         if name not in known or sites[site] >= FACT_PAGES_PER_SITE or http.is_paused(job.url):

@@ -7,6 +7,7 @@ import pytest
 from jobwatcher import sources
 from jobwatcher.config import FULLTIME_CONFIG, Company, add_fulltime, load, place_text
 from jobwatcher.models import Job
+from jobwatcher.store import Store
 
 ROOT = Path(__file__).parent.parent
 
@@ -71,3 +72,34 @@ def test_recruitee_reads_every_place_and_remote(cfg, monkeypatch):
     assert [j.location for j in jobs] == ["Zürich, Schweiz; Köln, Deutschland", "Zürich; Remote in Germany, Germany",
                                           "London, United Kingdom, Remote", "Lohne, Deutschland, Remote", "Remote job", "Berlin, Germany"]
     assert [bool(passes(cfg.filters, j.location)) for j in jobs] == [True, True, False, True, True, True]
+
+
+@pytest.mark.parametrize("html, want", [
+    ("<li>Unsere Standorte und Divisionen</li><p>ARBEITSORT: <b>München / Deutschland</b></p>", "München / Deutschland"),
+    ("<a>Search By Location</a><a>Join Talent Community</a><b>Location: </b><span>Korntal-Munchingen, DE</span>", "Korntal-Munchingen, DE"),
+    ("<p>Praktikum am Standort Köln für einen Zeitraum von 6 Monaten</p>", "Köln"), ("<p>Einsatzort ist Wuppertal / Laaken</p>", "Wuppertal / Laaken"),
+    ("<p>für unseren Standort in Föhren . Die Position</p>", "Föhren"), ("<p>Der Arbeitsort befindet sich in Luzern in unmittelbarer Nähe zum See.</p>", "Luzern"),
+    ("<p>an über 100 Standorten fokussieren wir uns auf die Branchen Tech</p>", ""), ("<p>Ein Standort in zentraler Lage</p>", ""), ("<p>Central location near the Ostbahnhof station</p>", ""),
+    ("<p>work location, as well as degree type and education</p>", ""), ("<p>Standort der Stelle: </p><p>Luxemburg</p>", "Luxemburg"), ("<p>Location: Carmel, IN, US, 46032</p>", "Carmel, IN, US, 46032"),
+    ("<h4>Standorte</h4><a>Augsburg</a><a>Berlin</a>", ""), ("<p>Standort Frankfurt am Main</p>", "Frankfurt am Main"), ("<p>Location</p><p>Only a 2-minute walk from the station</p>", ""),
+])
+def test_a_sentence_or_a_menu_is_no_place(monkeypatch, html, want):
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: html)
+    monkeypatch.setattr(sources, "final_url", lambda url: url)
+    assert sources.page_location("https://jobs.example/1") == want
+
+
+def test_the_address_of_the_job_comes_before_a_sentence():
+    page = "<p>an unserem Standort Stuttgart und Mannheim</p>"
+    assert sources._location_on(page, {}, "Meppen, Germany") == "Meppen, Germany"
+    assert sources._location_on("<p>Standort: Rastatt</p>", {}, "Meppen, Germany") == "Rastatt"
+
+
+def test_wrong_places_are_forgotten_once(tmp_path):
+    store = Store(tmp_path / "x.db")
+    store.db.execute("PRAGMA user_version = 1")
+    for i, place in enumerate(["und Divisionen", "Köln", "", "Berlin, Germany"]):
+        store.note_facts("A", str(i), place, "")
+    assert (store.forget_wrong_places(sources.is_place), store.forget_wrong_places(sources.is_place)) == (1, 0)
+    assert [r[0] for r in store.db.execute("SELECT job_id FROM page_facts ORDER BY 1")] == ["1", "2", "3"]
+    store.close()

@@ -1398,7 +1398,7 @@ def arbeitnow(c: Company) -> list[Job]:
 # --- Location of a single job, read from its own page (for sources that list none) ---------
 
 _LOCATION_LABEL = re.compile(
-    r"\b(?:Location\(s\)|Locations?|Job location|Standorte?|Arbeitsort|Einsatzort|Dienstort|Lieu)\s*:?\s*"
+    r"\b(?:Location\(s\)|(?:Locations?|Job location|Standorte?|Arbeitsort|Einsatzort|Dienstort|Lieu)\b)(?: der Stelle| of the job)?\s*(:?)\s*"
     r"([^<>|\n]{3,120}?)(?=\s{2,}|\s(?:Job ID|Job Family|Company|Organization|Unternehmen|Bereich|Department)\b|$)",
     re.IGNORECASE)
 
@@ -1407,6 +1407,41 @@ _LOCATION_LABEL = re.compile(
 # "Search by Location  Clear" (Nordex, a job in Spain) were alerted as places (2026-12-24).
 _FORM_WORDS = re.compile(r"(?:\W|\b(?:suchen?|search|find(?:en)?|clear|reset|zurucksetzen|select|auswahlen|wahlen|andern|change|filter\w*|"
                          r"show|anzeigen|more|mehr|less|weniger|options?|optionen|all|alle|jobs?|by|nach|locations?|standorte?)\b)+")
+
+
+# What follows "Standort" is often the rest of a sentence or a menu ("Standorte und Divisionen", "Location  Join our Talent
+# Network", "am Standort Köln für einen Zeitraum von 6 Monaten"): 72 jobs had such a place (2026-12-26).
+_BEFORE_PLACE = re.compile(r"(?:(?:ist|is|are|sind|befindet sich|located|in|at)\b\s*)+")
+_SENTENCE = re.compile(r"\b(?:wir|uns|unser\w*|sie|ihre?[mnrs]?|du|dich|dir|deine?\w*|join|submit|apply|only|we|our|us|you|your|the|this|that|as|for|fur|eine?[mnrs]?|mit|with|sich|ist|is|"
+                       r"sind|are|werden|wird|will|bieten|haben|has|have|und idealerweise|und im|sowie|zum|zur|ab)\b")
+_NO_TOWN = re.compile(r"(?:search|nach|unterstutzung|about|prepare|afficher|a propos|carriere|gekommen|req id|job id)\b")
+_SMALL_WORDS = re.compile(r"(?:nahe|an|am|im|in|der|den|dem|die|bei|ob|vor|auf|und|and|oder|or|de|del|della|di|da|do|la|le|les|sur|sous|en|et|upon|on|near|of|"
+                          r"remote|hybrid|home|office|homeoffice|deutschlandweit|bundesweit|europaweit|v\.?\s?d\.?|a\.?\s?[dm]\.?)")
+
+
+def _as_place(text: str, labelled: bool) -> str:
+    """The place in what follows a label; "" for a sentence or a menu. Without a colon (`labelled`) every word must look like a name."""
+    text = re.sub(r"\s+", " ", text).split(" . ")[0].strip(" -,:")
+    text = text[_BEFORE_PLACE.match(text).end():] if _BEFORE_PLACE.match(text) else text
+    if m := next((m for m in _SENTENCE.finditer(text.lower().replace("ü", "u")) if not text[m.start():m.end()].isupper()), None):   # "US" is a country
+        text = text[:m.start()]
+    if not labelled:
+        for m in re.finditer(r"[^\s,/]+", text):
+            if m[0][0].islower() and not _SMALL_WORDS.fullmatch(m[0]):
+                text = text[:m.start()]
+                break
+    words = text.strip(" -,:./").split(" ")
+    while words and words[-1][:1].islower() and not re.match(r"remote|hybrid|\w+weit$|homeoffice|office", words[-1]):
+        words.pop()                                      # "Mönchengladbach und"
+    text = " ".join(words).strip(" -,:./")
+    if text and not (text[0].isupper() or text[0].isdigit() or re.match(r"remote|\w+weit\b", text)) or _NO_TOWN.match(fold(text)):
+        return ""
+    return text
+
+
+def is_place(text: str) -> bool:
+    """Not a sentence or a menu that was taken for a place before 2026-12-26."""
+    return _as_place(text, True) == text.strip(" -,:./")
 
 
 # Job pages are read as HTML: some sites (Workday) answer an "Accept: application/json" request
@@ -1440,17 +1475,20 @@ def posting_location(item: dict) -> str:
 
 def page_location(url: str) -> str:
     """Where a job is, read from its own page: schema.org JobPosting data, else a "Location:" label."""
-    return _location_on(*_job_page(url))
+    page, item = _job_page(url)
+    return _location_on(page, item, "" if item else _sf_posting(url, page).get("location", ""))
 
 
 def page_facts(url: str) -> tuple[str, str]:
     """(place, posting date) of a job from its own page, in one request; "" for what it doesn't say."""
     page, item = _job_page(url)
     rough = {} if item else _sf_posting(url, page)
-    return _location_on(page, item) or rough.get("location", ""), str((item or {}).get("datePosted") or "") or rough.get("posted", "")
+    return _location_on(page, item, rough.get("location", "")), str((item or {}).get("datePosted") or "") or rough.get("posted", "")
 
 
-def _location_on(page: str, item: dict | None) -> str:
+def _location_on(page: str, item: dict | None, rough: str = "") -> str:
+    """The page's data, else a label with a colon ("Arbeitsort: München"), else `rough` (what the address says), else
+    "am Standort Köln" in a sentence."""
     found = posting_location(item)
     if found:
         return found
@@ -1458,17 +1496,23 @@ def _location_on(page: str, item: dict | None) -> str:
     visible = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", page, flags=re.S | re.I)
     visible = html_lib.unescape(re.sub(r"<[^>]+>", "  ", visible))
     if not item and _CLOSED.search(visible):   # what else it says is about other jobs
-        return ""
+        return rough
+    loose = ""
     for m in _LOCATION_LABEL.finditer(visible):
-        value = re.sub(r"\s+", " ", m.group(1)).strip(" -,:")
+        value = re.sub(r"\s+", " ", m.group(2)).strip(" -,:")
         if re.search(r"[=;{}()]|https?:", value) or not re.match(r"\w", value):   # code, a link or a sentence's end
             continue
         if value.islower() and "remote" not in value:   # "type" (ANDRITZ): a place has a capital letter
             continue
-        if _FORM_WORDS.fullmatch(fold(value)):
+        value = _as_place(value, bool(m[1]))
+        if len(value) < 3 or _FORM_WORDS.fullmatch(fold(value)):
             continue
-        return value
-    return ""
+        if m[1]:
+            return value
+        if re.match(r"(?:Standorte|Locations)\b", m[0], re.I):   # a menu of towns: "Standorte  Augsburg  Berlin ..." (CHECK24)
+            continue
+        loose = loose or value
+    return rough or loose
 
 
 _PRIVACY = re.compile(r"[^.!?]*(personal data|personenbezogen|datenschutz|data protection|privacy|gdpr|dsgvo"
