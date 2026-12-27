@@ -7,7 +7,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from .config import Company, Filters
+from .config import MANUAL_LINK_TYPES, SNAPSHOT_TYPES, Company, Filters
 import time
 from urllib.parse import quote, urlsplit
 
@@ -54,7 +54,7 @@ _SEARCHED_PLATFORMS = ("smartrecruiters", "rss", "phenom", "eightfold", "workday
 
 
 def _board_answers_without_jobs(company: Company) -> bool:
-    if company.type in ("bite", "germany_index"):
+    if company.type == "bite" or company.type in SNAPSHOT_TYPES:
         return True
     if company.type not in _SEARCHED_PLATFORMS or not company.options.get("search"):
         return False
@@ -99,7 +99,7 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
     if require_germany and germany.locations and v.with_location and not v.in_germany:
         v.problem = f"none of its {v.jobs} jobs is in Europe (per the location filter)"
         return v
-    if company.type == "germany_index":
+    if company.type in MANUAL_LINK_TYPES:
         v.link_note = "GitHub snapshot checked. Board links are for manual use only."
     elif open_link:
         # A feed can still list a job that closed minutes ago, so one dead link is not enough.
@@ -133,7 +133,7 @@ def quick_verify(company: Company, saved: list, problems: dict[str, str],
         v.problem = problems[company.name]
         return v
     v.jobs = len(saved)
-    if company.type == "germany_index":
+    if company.type in MANUAL_LINK_TYPES:
         v.unchecked = "Board links are for manual use only. The scheduled check verifies the GitHub snapshot."
         return v
     if company.type == "workday":

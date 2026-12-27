@@ -272,3 +272,18 @@ Aiven | https://aiven.io/careers/job | html | link_pattern=^https://careers\.aiv
 TÜV Rheinland | https://jobs.tuv.com/sitemap.xml | html | careers_url=https://jobs.tuv.com/de | format=tuv_rheinland | link_pattern=^https://jobs\.tuv\.com/[a-zA-Z-]+/job/(?P<title>[^/]+)/(?P<id>c?\d+)/?$ | page_details=true | check_every_minutes=30
 DFKI Augmented Vision | https://av.dfki.de/wp-sitemap-posts-av_job-1.xml | html | careers_url=https://av.dfki.de/jobs/ | link_pattern=^https://av\.dfki\.de/jobs/(?:forschungs(?=praktikant))?(?P<title>(?![^/]*scientific-dissemination[^/]*social-media)[^/]+)/?$ | location=Kaiserslautern, Germany | check_every_minutes=60
 Bending Spoons | https://opportunities.bendingspoons.com/ | embedded | json_type=bending_spoons
+
+# Public employer and university boards, 2026-12-27.
+LMU München | https://job-portal.lmu.de | bite
+EAH Jena | https://jobs.eah-jena.de | bite
+TU Dresden | https://tu-dresden.de/tu-dresden/arbeiten-an-der-tud/stellenangebote/stellenangebote?set_language=de | html | link_pattern=^https://www\.verw\.tu-dresden\.de/StellAus/stelle\.asp\?id=(?P<id>\d+)&lang=de&style=cms2$ | count_pattern=(\d+) Stellen gefunden | location=Dresden, Germany | check_every_minutes=60
+Stadtwerke München (SWM) | https://www.swm.de/karriere/jobboerse | embedded | json_type=swm
+Paul Horn | https://horn-group.helixjobs.com/_/joblist?lang=de_DE | html | link_pattern=^https://horn-group\.helixjobs\.com/_/jobad\?prj=(?P<id>[A-Za-z0-9]+)$ | title_class=^job-title-wrapper$ | place_class=^company-location$ | page_details=true
+Kromberg & Schubert | https://www.karriere-ist-lila.de/jobs | html | format=kromberg | check_every_minutes=60
+Encavis | https://encavis.dvinci-easy.com | dvinci | careers_url=https://encavis.dvinci-easy.com/en/jobs
+OneFootball | https://onefootball.applytojob.com/ | html | link_pattern=^https://onefootball\.applytojob\.com/apply/(?P<id>[A-Za-z0-9]+)/[^/]+/?$ | place_class=list-group-item-text | page_details=true
+Clinomic | https://jobs.gohire.io/clinomic-group-gmbh-ptelknyg/ | html | link_pattern=^https://jobs\.gohire\.io/clinomic-group-gmbh-ptelknyg/[^/]+-(?P<id>\d+)/?$ | title_class=job-title | place_class=^careers-location$
+Futurail | https://futurail.factorial.com/ | html | format=factorial
+Factorial | https://careers.factorial.com/ | html | format=factorial
+Framer | https://www.framer.com/careers/ | html | link_pattern=^https://www\.framer\.com/careers/[a-z0-9-]+/?$ | title_class=^Role$ | place_class=^Location$ | text_attribute=data-framer-name | check_every_minutes=60
+ManoMano | https://careers.manomano.jobs/jobs | html | link_pattern=^https://careers\.manomano\.jobs/(?:[A-Za-z-]+/)?jobs/(?P<id>\d+)-[^/]+/?$ | place_class=^text-md mt-4$ | page_details=true | check_every_minutes=30

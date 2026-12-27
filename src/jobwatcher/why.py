@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import unquote, urlsplit
 
 from .alert_text import is_junior
-from .config import FULLTIME_SUFFIX, Company, Config, Filters, base_name
+from .config import FULLTIME_SUFFIX, MANUAL_LINK_TYPES, Company, Config, Filters, base_name
 from .detect import from_url
 from .models import Job
 from .report import careers_link
@@ -18,8 +18,8 @@ from .store import Store, name_key
 from .watcher import (CAPPED_TYPES, DUPLICATE_DAYS, MANY_EMPLOYERS, OLD_JOB_DAYS, REPOST_MAX_DAYS, _date, check_every_minutes,
                       company_groups, is_old_posting, off_hours, repost_age_days)
 
-# Sites whose terms forbid automated reading: not even this one page is opened.
-_NEVER_READ = re.compile(r"(^|\.)(linkedin|xing|stepstone|indeed|glassdoor)\.[a-z.]+$")
+# Restricted sites and the internship tracker's employer links are for manual visits only.
+_NEVER_READ = re.compile(r"(^|\.)(?:(linkedin|xing|stepstone|indeed|glassdoor)\.[a-z.]+|amazon\.jobs|metacareers\.com|careers\.microsoft\.com|careers\.ibm\.com)$")
 _SAME_SITE = re.compile(r"^(www|careers?|jobs?|karriere|stellen|join|apply|boards?)\.")
 
 
@@ -99,9 +99,11 @@ def _dropped(store: Store, c: Company, job: Job, filters: Filters, fulltime: boo
              skip_off_hours: bool, open_page: bool) -> str:
     """The rule that keeps this job from alerting, in the order of a real check (watcher.judge); "" if none."""
     if is_old_posting(c, job, seen):
+        if c.type == "tech_index":
+            return "the posting or its first listing in the internship tracker was older than yesterday"
         return f"its board shows only its newest jobs, and this one was dated more than {OLD_JOB_DAYS} days back when it was found"
     why = filters.why_not(job)
-    if why and open_page and filters.needs_description(job):
+    if why and open_page and c.type not in MANUAL_LINK_TYPES and filters.needs_description(job):
         try:
             text = page_description(job.url)
         except Exception as e:  # noqa: BLE001 - the page is only a help here
@@ -144,7 +146,7 @@ def explain(cfg: Config, store: Store, url: str, open_page: bool = True, log: li
     companies = cfg.companies + (cfg.fulltime.searches if cfg.fulltime else [])
     boards = watched_by(companies, url)
     saved = saved_job(store, url, boards[0].name if boards else None)
-    host = urlsplit(url).netloc.lower()
+    host = (urlsplit(url).hostname or "").lower().rstrip(".")
     if _NEVER_READ.search(host):
         open_page = False
     if saved:
@@ -158,7 +160,7 @@ def explain(cfg: Config, store: Store, url: str, open_page: bool = True, log: li
         name = name_key(_SAME_SITE.sub("", host).split(".")[0])
         same = [c for c in companies if len(name) >= 4 and name_key(base_name(c.name)) == name]
         if _NEVER_READ.search(host):
-            out.append(f"{host} is never read (its terms forbid it). Try the job's link on the employer's own site.")
+            out.append(f"{host} is never read automatically. Check the listing manually.")
         elif same:
             out.append(f"{same[0].name} is watched, but through {careers_link(same[0])}, not through this page.")
         else:

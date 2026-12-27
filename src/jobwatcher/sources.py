@@ -1011,6 +1011,80 @@ def _place(value: object) -> str:
     return str(value or "")
 
 
+def _swm(url: str) -> list[Job]:
+    """SWM embeds publication records in a Vue attribute. Read fields without executing any JS."""
+    page = get_text(url)
+    block = re.search(r':job-items="(.*?)"', page, re.S)
+    if not block:
+        raise FetchError("SWM page has no job list")
+    text = html_lib.unescape(block[1])
+    starts = list(re.finditer(r"\bid:\s*(\d+),\s*status:\s*'([^']+)'", text))
+    if not starts or len(starts) != text.count("jobAdTitle:"):
+        raise FetchError("SWM job IDs and titles do not agree")
+    jobs = []
+    for i, start in enumerate(starts):
+        row = text[start.end():starts[i + 1].start() if i + 1 < len(starts) else len(text)]
+        title = re.search(r"jobAdTitle:\s*'((?:\\.|[^'\\])*)'", row)
+        place = re.search(r"name:'Ort',.{0,300}?valueTranslations:\{\s*de:'([^']+)'", row, re.S)
+        day = re.search(r"postingStartDate:\s*(\d{13})\b", row)
+        if start[2] != "Published" or not title or not title[1].strip() or not place or not day:
+            raise FetchError(f"Unexpected SWM listing {start[1]}")
+        # The posting period begins at German midnight, not an exact publication hour.
+        stamp = datetime.fromtimestamp(int(day[1]) / 1000, tz=timezone.utc)
+        date = (stamp + timedelta(hours=2)).date().isoformat()
+        jobs.append(Job(id=start[1], title=title[1].strip().replace("\\'", "'"), location=place[1],
+                        url=f"{url}?id={start[1]}", posted=date))
+    return jobs
+
+
+def _factorial(url: str) -> list[Job]:
+    """Factorial groups openings by city. The anchor contains only an Apply button."""
+    page = get_text(url)
+    cards = re.findall(r"<li\b([^>]*\bdata-job-postings-url=[^>]*)>(.*?)</li>", page, re.S)
+    if not cards:
+        raise FetchError("No Factorial job cards")
+    jobs = []
+    for tag, card in cards:
+        attrs = dict(re.findall(r"""\bdata-([\w-]+)=['"]([^'"]*)['"]""", tag))
+        link = html_lib.unescape(attrs.get("job-postings-url", ""))
+        vacancy = re.fullmatch(re.escape(url.rstrip("/")) + r"/job_posting/[^/]+-(\d+)/?", link)
+        title = re.search(r'<div class="[^"]*factorial__headingFontFamily[^"]*">(.*?)</div>', card, re.S)
+        place = attrs.get("location-key", "").removeprefix("city:").replace("-", " ").title()
+        if not vacancy or not title or not _plain(title[1]) or not place:
+            raise FetchError("Incomplete Factorial job card")
+        if attrs.get("is-remote") == "true":
+            place = _join(place, "Remote")
+        jobs.append(Job(id=vacancy[1], title=_plain(title[1]), url=link, location=place))
+    return jobs
+
+
+def _kromberg(url: str) -> list[Job]:
+    """The employer supplies a different signed relative link for each results page."""
+    pages = [url]
+    jobs = []
+    for address in pages:
+        page = get_text(address)
+        for href in re.findall(r'href="(/jobs\?tx_jobapplications_frontend[^"]+)"', page):
+            if not (number := re.search(r"%5Bpage%5D=(\d+)", href)) or int(number[1]) <= 1:
+                continue
+            link = urljoin(url, html_lib.unescape(href))
+            if link not in pages:
+                if len(pages) >= 10:
+                    raise FetchError("Kromberg & Schubert pagination limit exceeded")
+                pages.append(link)
+        cards = re.findall(r'<a href="(/jobs/id/[^"]+)"[^>]*>(.*?)</a>', page, re.S)
+        if not cards:
+            raise FetchError("No Kromberg & Schubert job cards")
+        for path, card in cards:
+            title = re.search(r'class="jli-title">\s*([^<]+)', card)
+            city = re.search(r'Standort:</span>\s*<span class="jli-info-value">(.*?)</span>', card, re.S)
+            if not title or not city:
+                raise FetchError("Incomplete Kromberg & Schubert job card")
+            jobs.append(Job(id=path, title=_plain(title[1]), url=urljoin(url, path),
+                            location=_plain(city[1]).replace("(DE)", "(Germany)")))
+    return jobs
+
+
 def _bending_spoons(url: str) -> list[Job]:
     """The public Next.js list includes events and advance registrations alongside open jobs."""
     data = re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>', get_text(url), re.S)
@@ -1046,6 +1120,8 @@ def embedded(c: Company) -> list[Job]:
     template = c.require("url")
     if c.options.get("json_type") == "bending_spoons":
         return _bending_spoons(template)
+    if c.options.get("json_type") == "swm":
+        return _swm(template)
     if c.options.get("json_type") == "Joboffer":
         # Plone lists its public vacancies as direct children. Other "items" lists
         # contain navigation links. The effective date can be a 1969 placeholder.
@@ -1580,8 +1656,9 @@ class _LinkCollector(HTMLParser):
     whose class matches it: cards that glue department, title and place together ("ServiceTeamleiter"). With
     `place_class`, `places` holds the texts of such elements in or after each link, by the link's number."""
 
-    def __init__(self, title_class: str = "", place_class: str = "") -> None:
+    def __init__(self, title_class: str = "", place_class: str = "", text_attribute: str = "class") -> None:
         super().__init__(convert_charrefs=True)
+        self._text_attribute = text_attribute
         self.links: list[tuple[str, str]] = []
         self._href: str | None = None
         self._text: list[str] = []
@@ -1593,7 +1670,7 @@ class _LinkCollector(HTMLParser):
         self.places: dict[int, list[str]] = {}
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if self._place_class and self._place_class.search(dict(attrs).get("class") or ""):
+        if self._place_class and self._place_class.search(dict(attrs).get(self._text_attribute) or ""):
             self._place_tag = tag
             self.places.setdefault(len(self.links) - (self._href is None), []).append("")
         if tag == "a":
@@ -1603,7 +1680,7 @@ class _LinkCollector(HTMLParser):
             if self._inside:
                 if tag == self._inside[0]:
                     self._inside = (tag, self._inside[1] + 1)
-            elif self._class.search(dict(attrs).get("class") or ""):
+            elif self._class.search(dict(attrs).get(self._text_attribute) or ""):
                 self._inside = (tag, 1)
                 self._named.append(" ")
 
@@ -1646,9 +1723,9 @@ def _item_list(page: str) -> list[str]:
 
 
 def html_links(page_url: str, html: str, pattern: str | None, title_class: str = "", place_class: str = "",
-               place_before: bool = False) -> list[Job]:
+               place_before: bool = False, text_attribute: str = "class") -> list[Job]:
     regex = re.compile(pattern or DEFAULT_LINK_PATTERN, re.IGNORECASE)
-    collector = _LinkCollector(title_class, place_class)
+    collector = _LinkCollector(title_class, place_class, text_attribute)
     if re.match(r"\s*(<\?xml[^>]*>\s*)*<urlset", html.lstrip("\ufeff")):   # a sitemap: addresses without text
         collector.links = [(html_lib.unescape(u.strip()), "") for u in re.findall(r"<loc>(.*?)</loc>", html, re.S)]
     elif "title" in regex.groupindex and (listed := _item_list(html)):
@@ -1752,6 +1829,10 @@ def html(c: Company) -> list[Job]:
         return _united_internet(template, get_text(template))
     if c.options.get("format") == "tuv_rheinland":
         return _tuv_rheinland(c)
+    if c.options.get("format") == "factorial":
+        return _factorial(template)
+    if c.options.get("format") == "kromberg":
+        return _kromberg(template)
     pattern = c.options.get("link_pattern")
     if "{search}" in template:
         terms = c.options.get("search") or []
@@ -1777,7 +1858,12 @@ def html(c: Company) -> list[Job]:
                     break
                 raise
             found = html_links(address, text, pattern, str(c.options.get("title_class") or ""),
-                               str(c.options.get("place_class") or ""), c.options.get("place_before") is True)
+                               str(c.options.get("place_class") or ""), c.options.get("place_before") is True,
+                               str(c.options.get("text_attribute") or "class"))
+            if c.options.get("count_pattern"):
+                total = re.search(c.require("count_pattern"), text)
+                if not total or len(found) != int(total[1]):
+                    raise FetchError(f"Job count disagrees with {len(found)} links at {address}")
             if not found and (why := _no_result_page(text)):
                 no_answer.append(f"{address}: {why}")
             jobs += [j for j in found if j.id not in seen]
@@ -2309,6 +2395,76 @@ def remoteboard(c: Company) -> list[Job]:
     return REMOTE_BOARDS[site](c)
 
 
+_TECH_JOBS = "https://raw.githubusercontent.com/Emjumaev/FAANG-2027-Internships-Tracker-Europe/main/data/jobs.json"
+# Only these employers lack a reliable direct source. Never open links supplied by an index.
+_TECH_LINKS = {
+    "Amazon": r"https://www\.amazon\.jobs/en/jobs/(\d+)/[a-zA-Z0-9_-]+",
+    "IBM": r"https://careers\.ibm\.com/careers/JobDetail\?jobId=(\d+)",
+    "Microsoft": r"https://apply\.careers\.microsoft\.com/careers/job/(\d+)",
+    "Meta": r"https://www\.metacareers\.com/jobs/(\d+)/?",
+}
+
+
+def tech_index(c: Company, previous: str = "") -> list[Job]:
+    """European internship tracker. Publication, first appearance and last confirmation are separate."""
+    data = get_json(_TECH_JOBS, headers={"User-Agent": "jobwatcher/0.1"}, max_bytes=5_000_000)
+    if not isinstance(data, dict) or not isinstance(data.get("jobs"), dict) or not data["jobs"]:
+        raise FetchError("Missing European internship index")
+    try:
+        stamp = datetime.fromisoformat(data["updated_at"].replace("Z", "+00:00"))
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        raise FetchError("Missing internship index timestamp") from error
+    now = datetime.now(timezone.utc)
+    if not stamp.tzinfo or not -timedelta(minutes=5) <= now - stamp <= timedelta(hours=18):
+        raise FetchError("Stale or future-dated internship index")
+    version = stamp.astimezone(timezone.utc).isoformat()
+    if previous and version < previous:
+        raise FetchError("Internship index moved backwards")
+    _note().snapshot = version
+    if previous == version:
+        _note().unchanged = True
+        return []
+    jobs = []
+    observed = set()
+    for key, row in data["jobs"].items():
+        if not isinstance(row, dict) or not isinstance(row.get("company"), str):
+            raise FetchError("Invalid internship index record")
+        employer = row["company"]
+        if employer not in _TECH_LINKS:
+            continue
+        observed.add(employer)
+        if not isinstance(row.get("active"), bool):
+            raise FetchError("Missing internship status")
+        link = str(row.get("url") or "")
+        found = re.fullmatch(_TECH_LINKS[employer], link)
+        places = row.get("locations")
+        title = row.get("title")
+        if (not found or key != f"{employer.lower()}:{found[1]}" or str(row.get("external_id")) != found[1]
+                or not isinstance(title, str) or not title.strip() or not isinstance(places, list)
+                or not places or any(not isinstance(p, str) or not p.strip() for p in places)):
+            _gap(f"Invalid {employer} internship record")
+            continue
+        try:
+            first = datetime.strptime(row["first_seen"], "%Y-%m-%d").date()
+            last = datetime.strptime(row["last_seen"], "%Y-%m-%d").date()
+            posted = datetime.strptime(row["posted"], "%Y-%m-%d").date() if row.get("posted") else None
+        except (KeyError, ValueError, TypeError) as error:
+            raise FetchError("Invalid internship dates") from error
+        if not first <= last <= stamp.date() or (posted and posted > now.date()):
+            raise FetchError("Inconsistent internship dates")
+        # A reactivated listing can still carry an earlier closing date. Do not reset its age.
+        job = Job(id=key, title=" ".join(title.split()), url=link, employer=employer,
+                  location="; ".join(p.strip() for p in places).replace(", DEU", ", Germany"),
+                  posted=posted.isoformat() if posted else "", board_posted=first.isoformat(), indexed=first.isoformat())
+        if row["active"] and (stamp.date() - last).days <= 1:
+            jobs.append(job)
+        elif (stamp.date() - last).days <= 60:
+            _note().history.append(job)
+    if observed != set(_TECH_LINKS) or not jobs:
+        raise FetchError("Internship index missing target employers or current listings")
+    return jobs
+
+
 _GERMANY_DATA = "https://raw.githubusercontent.com/ashishtiwari03/work-in-germany/main/data/"
 _INDEED_JOB = re.compile(r"https://de\.indeed\.com/viewjob\?jk=([a-f0-9]{16})")
 
@@ -2378,6 +2534,7 @@ def germany_index(c: Company, previous: str = "") -> list[Job]:
 
 READERS = {
     "germany_index": germany_index,
+    "tech_index": tech_index,
     "remoteboard": remoteboard,
     "markdown": markdown,
     "xmljobs": xmljobs,

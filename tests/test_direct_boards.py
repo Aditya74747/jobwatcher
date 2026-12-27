@@ -157,3 +157,62 @@ def test_bending_spoons_excludes_events_and_registration_forms(boards, monkeypat
         monkeypatch.setattr(sources, "get_text", lambda url, broken=broken: broken)
         with pytest.raises(FetchError):
             sources.fetch_jobs(board)
+
+
+def test_swm_publication_day_and_missing_card(boards, monkeypatch):
+    board = boards["Stadtwerke München (SWM)"]
+    page = """<div :job-items="[{id:30800,status:'Published',jobAdTitle:'IT &amp; Data',
+        postingStartDate:1768431600000,fields:[{name:'Ort',valueTranslations:{de:'München'}}]}]"></div>"""
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    job, = sources.fetch_jobs(board)
+    assert (job.id, job.title, job.location, job.posted) == ("30800", "IT & Data", "München", "2026-01-15")
+    assert job.url.endswith("?id=30800")
+    page = page.replace("jobAdTitle", "otherTitle")
+    with pytest.raises(FetchError):
+        sources.fetch_jobs(board)
+
+
+def test_factorial_title_and_location_outside_apply_button(boards, monkeypatch):
+    page = """<li data-location-key="city:munich" data-is-remote="true"
+        data-job-postings-url="https://futurail.factorial.com/job_posting/tech-1234">
+        <div class="factorial__headingFontFamily">Data &amp; AI Intern</div><a>Apply</a></li>"""
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    job, = sources.fetch_jobs(boards["Futurail"])
+    assert job.id == "1234" and job.title == "Data & AI Intern"
+    assert "Munich" in job.location and "Remote" in job.location
+    page = page.replace("futurail.", "other.")
+    with pytest.raises(FetchError):
+        sources.fetch_jobs(boards["Futurail"])
+
+
+def test_kromberg_only_uses_published_pagination_and_requires_all_pages(boards, monkeypatch):
+    board = boards["Kromberg & Schubert"]
+    root = board.require("url")
+    second = "?tx_jobapplications_frontend%5Bpage%5D=2&amp;cHash=abcd"
+    card = """<a href="/jobs/id/tech"><span class="jli-title"> IT Intern <b>Neu</b></span>
+        <span>Standort:</span><span class="jli-info-value">Leipzig (DE)</span></a>"""
+    url = root + second.replace("&amp;", "&")
+    pages = {root: card + f'<a href="/jobs{second}">2</a><a href="https://other.invalid/jobs{second}">2</a>',
+             url: card.replace("/tech", "/dev")}
+    monkeypatch.setattr(sources, "get_text", pages.__getitem__)
+    first, last = sources.fetch_jobs(board)
+    assert first.location == "Leipzig (Germany)" and first.title == "IT Intern"
+    assert last.url.endswith("/jobs/id/dev")
+    pages[url] = "missing"
+    with pytest.raises(FetchError):
+        sources.fetch_jobs(board)
+
+
+def test_dresden_requires_advertised_total_and_framer_uses_named_blocks(boards, monkeypatch):
+    page = """1 Stellen gefunden
+        <a href="https://www.verw.tu-dresden.de/StellAus/stelle.asp?id=13107&amp;lang=de&amp;style=cms2">HiWi</a>"""
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    job, = sources.fetch_jobs(boards["TU Dresden"])
+    assert job.id == "13107"
+    page = page.replace("1 Stellen", "2 Stellen")
+    with pytest.raises(FetchError, match="count"):
+        sources.fetch_jobs(boards["TU Dresden"])
+    page = """<a href="/careers/backend"><div data-framer-name="Role">Engineer</div>
+        <div data-framer-name="Location">Remote</div>Apply</a>""" * 2
+    job, = sources.fetch_jobs(boards["Framer"])
+    assert job.title == "Engineer" and job.location == "Remote"

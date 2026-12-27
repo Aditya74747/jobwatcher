@@ -1,10 +1,12 @@
 # Companies jobwatcher doesn't watch, and why
 
-These employers' jobs don't reach you automatically. The list is here so you can look for another way in yourself. Each section says why the companies in it are left out and what might work instead.
+These employers lack full direct coverage. Some openings reach the watcher through a parent company or another public list. The tables record gaps and why each direct site was left out.
 
 Updated 2026-12-27. **This file is yours to edit:** note what you find. If you find a page that lists a company's jobs in a form jobwatcher can read (see "How to add companies" in [AGENTS.md](AGENTS.md)), the company can be added. [CAREER-SITES.md](CAREER-SITES.md) has career pages filtered for student jobs, for checking by hand.
 
 On 27 December, [26 boards](docs/notes/adding-employers.md#direct-boards-reviewed-on-27-december-2026) and [ten more technology boards](docs/notes/adding-employers.md#ten-more-technology-boards-on-27-december-2026) joined both searches. The latter include United Internet (1&1 and GMX) and HELLA. FlixBus is covered by Flix. All 15 former Workday queue addresses are now configured.
+
+[Thirteen additional boards](docs/notes/adding-employers.md#thirteen-boards-and-a-github-tracker-on-27-december-2026) are now active. Encavis lists some Asset Ocean jobs. TravelPerk is already tracked as Perk. The [European internship tracker](https://github.com/Emjumaev/FAANG-2027-Internships-Tracker-Europe) supplies some Amazon, IBM, Meta and Microsoft roles indirectly. Their direct sites remain off.
 
 These options can help with gaps in coverage.
 
@@ -98,11 +100,9 @@ The Ashby API returned 401 on the robots file during research. These employer li
 
 | University | Notes |
 |---|---|
-| LMU München | Its job list loads by script |
 | [DFKI](https://jobs.dfki.de/ausschreibungen.html) | The Augmented Vision department is watched separately. The central public search returned 18 of 18 jobs on 27 December. The sample vacancy redirected from HTTPS to HTTP. Job Watcher stopped before following it. |
-| TU Dresden | Readable, but only a few student posts with generic titles |
 | Bonn, Saarland, Göttingen, Paderborn, Würzburg, KIT | They list jobs by script or send students to Stellenwerk, which refuses automated visits |
-| HWR Berlin, UdK Berlin, TH Brandenburg, HTWK Leipzig, EAH Jena, Dresden-concept | Their Stellenticket feeds kept answering 429 |
+| HWR Berlin, UdK Berlin, TH Brandenburg, HTWK Leipzig, EAH Jena, Dresden-concept | Their Stellenticket feeds kept answering 429. EAH Jena’s own BITE board is now watched |
 | HU Berlin | Its feed isn't valid XML |
 | TUM legacy portal | The old portal required a login. The public [TUM Jobportal](https://jobs.tum.de/stellen) is now covered through its German RSS feed. |
 | Universität Münster, Wirtschaftsinformatik | [Department job offers](https://www.wi.uni-muenster.de/de/karriere/jobangebote) include external employers. Its robots file specifies a 10-second gap. No feed request was made. Set up that delay and verify employer attribution before enabling. |
@@ -116,7 +116,7 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | service.bund.de (BSI, BND and other federal employers) | https://www.service.bund.de | robots.txt disallows its job pages |
 | academics.de (ZEIT, science jobs) | https://www.academics.de | Commercial job board, left alone like StepStone |
 | University job pages using Stellenwerk (TU Darmstadt, Uni Hamburg, Duisburg-Essen) | https://www.stellenwerk.de | Stellenwerk answers 403 |
-| Other university job pages (TU Dresden, Freiburg, Heidelberg, Bayreuth, Siegen…) | their own sites | No feed on their job pages; several load jobs by script |
+| Other university job pages (Freiburg, Heidelberg, Bayreuth, Siegen…) | their own sites | No feed on their job pages; several load jobs by script |
 
 ## 6. Top employers and scale-ups from web lists, not watched yet (2026-12-17)
 
@@ -135,25 +135,20 @@ From the Trendence 2026 ranking of employers for computer science students, list
 | Makersite | https://makersite.io | Its Recruitee job links answer 404 |
 | Scoutbee | https://scoutbee.com | No job board on a supported platform found from its homepage |
 | German Bionic | https://germanbionic.com | The Personio board disallows automated visits in robots.txt. |
-| Clinomic | https://clinomic.ai | No job board on a supported platform found from its homepage |
 | Kittl | https://www.kittl.com | No job board on a supported platform found from its homepage |
 | Jina AI | https://jina.ai | Its parent Elastic is already watched. Coverage of Jina-specific vacancies remains unconfirmed. |
-| Solsten | https://solsten.io | No job board on a supported platform found from its homepage |
+| Solsten | https://solsten.io | The published Greenhouse board returned 404 on 27 December |
 | Superlist | https://www.superlist.com | Its Recruitee board answers 404 |
 | Nyris | https://nyris.io | No job board on a supported platform found from its homepage |
 | hallo theo | https://hallotheo.de | No job board on a supported platform found from its homepage |
 | Flank | https://www.getflank.ai | No job board on a supported platform found from its homepage |
-| Futurail | https://futurail.com | No job board on a supported platform found from its homepage |
 | Cognigy | https://www.cognigy.com | Its Workable board is empty (Cognigy is now part of NICE) |
 | Mambu | https://mambu.com | iCIMS job portal (no reader yet) |
 | wefox | https://www.wefox.com | No job board on a supported platform found from its homepage |
 | Bird | https://bird.com | No job board on a supported platform found from its homepage |
-| TravelPerk | https://www.perk.com | No job board on a supported platform found from its homepage |
-| ManoMano | https://www.manomano.com | Teamtailor on its own domain, but the feed isn't valid RSS |
 | Etraveli | https://www.etraveligroup.com | No job board on a supported platform found from its homepage |
-| Forto | https://forto.com | No job board on a supported platform found from its homepage |
+| Forto | https://forto.com | The published Lever board returned 404 on 27 December |
 | Viva Wallet | https://www.vivawallet.com | No job board on a supported platform found from its homepage |
-| Framer | https://www.framer.com | No job board on a supported platform found from its homepage |
 | Razor Group | https://www.razor-group.com | No job board on a supported platform found from its homepage |
 | DFINITY | https://dfinity.org | No job board on a supported platform found from its homepage |
 | Nothing | https://nothing.tech | No job board on a supported platform found from its homepage |
@@ -161,8 +156,6 @@ From the Trendence 2026 ranking of employers for computer science students, list
 | Einride | https://www.einride.tech | Jobylon job system (no reader yet) |
 | Sygnum | https://www.sygnum.com | No job board on a supported platform found from its homepage |
 | HMD | https://www.hmd.com | No job board on a supported platform found from its homepage |
-| Factorial | https://factorialhr.com | No job board on a supported platform found from its homepage |
-| OneFootball | https://onefootball.com | Careers page loads jobs by script |
 | Meero | https://www.meero.com | No job board on a supported platform found from its homepage |
 | SellerX | https://sellerx.com | No job board on a supported platform found from its homepage |
 | Blizzard Entertainment | https://www.blizzard.com | Phenom site readable, but none of its 47 jobs is in Europe |
@@ -228,9 +221,10 @@ The feed listed German openings. Each sample job pointed to a different host. Th
 
 - **Refuse automated visits (403):** Freudenberg and EagleBurgmann, Swiss Life.
 - **rexx job system** (its robots.txt disallows scripted clients, see AGENTS.md; their own addresses answer "allowed", so the owner could decide otherwise): TeamBank, iteratec, SVA, Böllhoff, Reclay, Hosokawa Alpine, INNEO, AKDB, ADAC.
-- **Jobs load by script, address not found:** SWM (Stadtwerke München), ELO, HUK-COBURG, Provinzial, Kromberg & Schubert, ODDO BHF, Paul Horn.
+- **Jobs load by script, address not found:** ELO, Provinzial, ODDO BHF.
+- **HUK-COBURG:** the Oracle host refused the robots.txt check (403) on 27 December. Leave it alone.
 - **Only PDFs or no list:** Kräuter Mix, SEG Automotive, ITQ, TII, Railslove, Berlin Heart. Edgeless Systems: its Personio board is empty. Boards of other companies with the same short name: CMS (a Dutch law firm), ITQ (itq.eu); Reply's Lever board lists US jobs only.
-- **Homepage not reached or no careers link:** Asset Ocean, T.A.S. force, ORmatiC, Valoon, Bioscientia, Münchener Verein, Mitsubishi Chemical, VSR, Reply. Kautex uses Taleo, which we don't read.
+- **Homepage not reached or no careers link:** T.A.S. force, ORmatiC, Valoon, Bioscientia, Münchener Verein, Mitsubishi Chemical, VSR, Reply. Kautex uses Taleo, which we don't read.
 - **MEAG:** its jobs are read with ERGO's, from careers.munichre.com's sitemap.
 
 ### Employers that moved to a new job site, 25 December 2026

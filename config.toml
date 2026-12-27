@@ -32972,3 +32972,106 @@ name = "Bending Spoons"
 type = "embedded"
 url = "https://opportunities.bendingspoons.com/"
 json_type = "bending_spoons"
+
+# Additional employer boards and a GitHub-only internship list, 2026-12-27.
+[[company]]
+name = "LMU München"
+type = "bite"
+url = "https://job-portal.lmu.de"
+
+[[company]]
+name = "EAH Jena"
+type = "bite"
+url = "https://jobs.eah-jena.de"
+
+[[company]]
+name = "TU Dresden"
+type = "html"
+url = "https://tu-dresden.de/tu-dresden/arbeiten-an-der-tud/stellenangebote/stellenangebote?set_language=de"
+link_pattern = '^https://www\.verw\.tu-dresden\.de/StellAus/stelle\.asp\?id=(?P<id>\d+)&lang=de&style=cms2$'
+count_pattern = '(\d+) Stellen gefunden'
+location = "Dresden, Germany"
+check_every_minutes = 60
+
+[[company]]
+name = "Stadtwerke München (SWM)"
+type = "embedded"
+url = "https://www.swm.de/karriere/jobboerse"
+json_type = "swm"
+
+[[company]]
+name = "Paul Horn"
+type = "html"
+url = "https://horn-group.helixjobs.com/_/joblist?lang=de_DE"
+link_pattern = '^https://horn-group\.helixjobs\.com/_/jobad\?prj=(?P<id>[A-Za-z0-9]+)$'
+title_class = "^job-title-wrapper$"
+place_class = "^company-location$"
+page_details = true
+
+[[company]]
+name = "Kromberg & Schubert"
+type = "html"
+url = "https://www.karriere-ist-lila.de/jobs"
+format = "kromberg"
+check_every_minutes = 60
+
+[[company]]
+name = "Encavis"
+type = "dvinci"
+url = "https://encavis.dvinci-easy.com"
+careers_url = "https://encavis.dvinci-easy.com/en/jobs"
+
+[[company]]
+name = "OneFootball"
+type = "html"
+url = "https://onefootball.applytojob.com/"
+link_pattern = '^https://onefootball\.applytojob\.com/apply/(?P<id>[A-Za-z0-9]+)/[^/]+/?$'
+place_class = "list-group-item-text"
+page_details = true
+
+[[company]]
+name = "Clinomic"
+type = "html"
+url = "https://jobs.gohire.io/clinomic-group-gmbh-ptelknyg/"
+link_pattern = '^https://jobs\.gohire\.io/clinomic-group-gmbh-ptelknyg/[^/]+-(?P<id>\d+)/?$'
+title_class = "job-title"
+place_class = "^careers-location$"
+
+[[company]]
+name = "Futurail"
+type = "html"
+url = "https://futurail.factorial.com/"
+format = "factorial"
+
+[[company]]
+name = "Factorial"
+type = "html"
+url = "https://careers.factorial.com/"
+format = "factorial"
+
+[[company]]
+name = "Framer"
+type = "html"
+url = "https://www.framer.com/careers/"
+link_pattern = '^https://www\.framer\.com/careers/[a-z0-9-]+/?$'
+title_class = "^Role$"
+place_class = "^Location$"
+text_attribute = "data-framer-name"
+check_every_minutes = 60
+
+[[company]]
+name = "ManoMano"
+type = "html"
+url = "https://careers.manomano.jobs/jobs"
+link_pattern = '^https://careers\.manomano\.jobs/(?:[A-Za-z-]+/)?jobs/(?P<id>\d+)-[^/]+/?$'
+place_class = "^text-md mt-4$"
+page_details = true
+check_every_minutes = 30
+
+[[company]]
+name = "European tech internships (Emjumaev on GitHub)"
+type = "tech_index"
+careers_url = "https://github.com/Emjumaev/FAANG-2027-Internships-Tracker-Europe"
+check_every_minutes = 60
+exclude_more = ["business developer","phd","ph.d."]
+only_field = true

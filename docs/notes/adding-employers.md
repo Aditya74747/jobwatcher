@@ -2,6 +2,16 @@
 
 Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest facts win; correct a line here instead of adding a second one.
 
+## Thirteen boards and a GitHub tracker on 27 December 2026
+
+The 13 direct boards returned 337 listings before filtering. The first run saves them silently for both searches.
+
+- LMU München (82) and EAH Jena (1) publish BITE sitemaps. Titles and places come later, subject to the existing detail budget. EAH's sample had no structured job data. TU Dresden (57) requires the displayed total to match the German links. Generic titles still need a field match.
+- Stadtwerke München (59) embeds published records in `:job-items`. Read the German start day only. Kromberg & Schubert (22) publishes signed links for pages of 10, 10 and 2. Follow only those relative links. Paul Horn (22) uses Helix jobs. Encavis (25) includes Asset Ocean on d.vinci.
+- OneFootball (5) uses JazzHR and Clinomic (1) uses GoHire. Futurail (3) and Factorial (36) put IDs and cities on Factorial cards. Framer (9) marks Role and Location via `data-framer-name`. ManoMano (15) has a public HTML list on Teamtailor. Check pagination if it grows.
+
+[Emjumaev's European internship tracker](https://github.com/Emjumaev/FAANG-2027-Internships-Tracker-Europe) supplies `tech_index` hourly from GitHub. The publisher targets six-hour updates. Of 154 active entries, 82 belonged to Amazon, IBM, Meta or Microsoft. Only use matching host, path and ID. Never fetch linked pages, even in verification, diagnostics or market logging. Reject stale (>18 h), future or regressing snapshots. An active listing needs confirmation today or yesterday relative to the snapshot. For alerts, its first listing and any known posting day must also fall today or yesterday UTC. A missing posting day stays unknown. Only use the date first listed as a listing date. Keep the existing duplicate rules. `exclude_more` adds board-specific student exclusions without replacing the common list.
+
 ## Ten more technology boards on 27 December 2026
 
 Both searches share the boards below. Their first check saves existing jobs without sending alerts. The public lists yielded 1,638 entries after the exclusions below. This includes international and nontechnical jobs. Counts describe the checks on this date. Keep the existing location, field and remote filters.

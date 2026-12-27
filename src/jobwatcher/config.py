@@ -26,7 +26,7 @@ FULLTIME_CONFIG = "fulltime.toml"
 # A site that must be asked for words gets a second, full-time search, saved under its own name.
 FULLTIME_SUFFIX = " [full-time]"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
-                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "join",
+                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "tech_index", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
                 "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch", "remoteboard")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
@@ -34,7 +34,9 @@ SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "w
 # request) is far lighter than one search per word (617 requests per round when it was searched).
 SEARCHABLE = ("deutschebahn", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
 # Boards listing many employers: the same title there is usually another employer's job.
-MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures", "germany_index"}
+SNAPSHOT_TYPES = {"germany_index", "tech_index"}
+MANUAL_LINK_TYPES = SNAPSHOT_TYPES | {"markdown"}
+MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures"} | SNAPSHOT_TYPES
 
 
 class ConfigError(Exception):
@@ -557,7 +559,8 @@ def _str_list(value: Any, where: str) -> list[str]:
 def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
     return Filters(
         include=_str_list(table["include"], f"{where}.include") if "include" in table else fallback.include,
-        exclude=_str_list(table["exclude"], f"{where}.exclude") if "exclude" in table else fallback.exclude,
+        exclude=(_str_list(table["exclude"], f"{where}.exclude") if "exclude" in table else fallback.exclude)
+                + _str_list(table.get("exclude_more"), f"{where}.exclude_more"),
         locations=_str_list(table["locations"], f"{where}.locations") if "locations" in table else fallback.locations,
         outside=_str_list(table["outside"], f"{where}.outside") if "outside" in table else fallback.outside,
         avoid=_str_list(table["avoid"], f"{where}.avoid") if "avoid" in table else fallback.avoid,

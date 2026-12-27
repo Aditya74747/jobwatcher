@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 from . import http, market
 from .alert_text import is_junior, kind_of
-from .config import MANY_EMPLOYERS, Company, Config, Filters, FullTime, base_name, fold
+from .config import MANUAL_LINK_TYPES, MANY_EMPLOYERS, SNAPSHOT_TYPES, Company, Config, Filters, FullTime, base_name, fold
 from .models import Job
 from .notify import Notifier, send_all
 from .sources import fetch_jobs, is_place, page_description, page_facts, page_location, page_posting
@@ -198,7 +198,7 @@ PAGEWATCH_MAX_NEW = 10   # more new text blocks on one watched page at once mean
 
 
 def _rough_titles(company: Company) -> bool:
-    return company.type in PAGE_DETAIL_TYPES or company.options.get("page_details") is True
+    return company.type not in MANUAL_LINK_TYPES and (company.type in PAGE_DETAIL_TYPES or company.options.get("page_details") is True)
 
 
 def _with_page_details(job: Job, unread: set[str] | None = None) -> Job:
@@ -312,6 +312,10 @@ def off_hours(job: Job) -> str:
 
 def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> bool:
     """True if a capped source itself dates this job weeks back. Unknown dates count as new."""
+    if company.type == "tech_index":
+        # Date-only tracker entries may alert today or yesterday, never on a late import.
+        day = (now or datetime.now(timezone.utc)).date()
+        return any((day - datetime.fromisoformat(d).date()).days > 1 for d in (job.posted, job.indexed) if d)
     if company.type not in CAPPED_TYPES and company.type != "join":
         return False
     # JOIN gives the day an ad was written. Some employers there switch years-old ads off and on again (27 of one
@@ -341,7 +345,7 @@ def note_open(store: Store, company: Company, jobs: list[Job], first_run: bool =
             drop = filters.dropped_by(j)
             if not drop:
                 fitting.append(j)
-            elif drop == "field" and j.url and company.type not in ("workday", "germany_index") and filters.needs_description(j):
+            elif drop == "field" and j.url and company.type != "workday" and company.type not in MANUAL_LINK_TYPES and filters.needs_description(j):
                 unclear.append(j)
         store.note_open(company.name, "fulltime" if fulltime else "student", listed, fitting, capped, unclear,
                         exact=not _rough_titles(company) and company.type not in UNTITLED_TYPES)
@@ -361,7 +365,7 @@ def read_first_check_pages(store: Store, companies: list[Company], deadline: flo
         if time.monotonic() > (stop if deadline is None else min(stop, deadline)):
             break
         fits = filters.matches(job)      # the word lists may have changed since
-        if not fits and filters.needs_description(job):
+        if not fits and by_name[name].type not in MANUAL_LINK_TYPES and filters.needs_description(job):
             if http.is_paused(job.url):
                 continue
             asked += 1
@@ -381,7 +385,9 @@ def read_first_titles(waiting: list[tuple[str, str, Job]], by_name: dict[str, Co
     Only reads; judge_first_titles saves. By (company, job id): the job as its page names it, and if a page is still missing."""
     read: dict[tuple[str, str], tuple[Job, bool]] = {}
     for name, _search, job in waiting:
-        if name not in by_name or (name, job.id) in read or http.is_paused(job.url):
+        if name not in by_name or by_name[name].type in MANUAL_LINK_TYPES:
+            continue
+        if (name, job.id) in read or http.is_paused(job.url):
             continue
         if deadline is not None and time.monotonic() > deadline:
             break
@@ -415,7 +421,7 @@ def judge_first_titles(store: Store, waiting: list[tuple[str, str, Job]], by_nam
 def read_missing_facts(store: Store, companies: list[Company], deadline: float | None, limit: int) -> int:
     """Place and date of open jobs whose list names none, from their own pages, for the page of open jobs. Never
     an alert. A few a round, at most two on one site; a page is asked once, whatever it says."""
-    known = {c.name for c in companies if c.type not in ("workday", "pagewatch", "germany_index")}
+    known = {c.name for c in companies if c.type not in ("workday", "pagewatch") and c.type not in MANUAL_LINK_TYPES}
     stop, asked, sites = time.monotonic() + FIRST_CHECK_PAGES_SECONDS, 0, Counter()
     store.forget_wrong_places(is_place)
     for name, job in store.facts_to_read(4000):
@@ -465,7 +471,7 @@ _API_HOSTS = {"greenhouse": "boards-api.greenhouse.io", "lever": "api.lever.co",
               "smartrecruiters": "api.smartrecruiters.com", "join": "join.com", "personio": "x.jobs.personio.de",
               "recruitee": "x.recruitee.com", "workable": "apply.workable.com",
               "arbeitsagentur": "rest.arbeitsagentur.de", "arbeitnow": "www.arbeitnow.com",
-              "eures": "europa.eu", "germany_index": "raw.githubusercontent.com"}
+              "eures": "europa.eu", **dict.fromkeys(SNAPSHOT_TYPES, "raw.githubusercontent.com")}
 
 
 def company_lane(company: Company) -> tuple[str, float]:
@@ -683,7 +689,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         """Add the job to the market log; alerted jobs with no description get their page read once."""
         if not mlog.folder:
             return
-        if (describe and not job.category and job.url and market_pages[0] > 0 and company.type not in ("pagewatch", "germany_index")
+        if (describe and not job.category and job.url and market_pages[0] > 0 and company.type != "pagewatch" and company.type not in MANUAL_LINK_TYPES
                 and "myworkdayjobs.com" not in job.url):
             market_pages[0] -= 1
             job = _with_description(job)
@@ -695,7 +701,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
     def fetch_in_time(c: Company) -> list[Job]:
         if deadline is not None and time.monotonic() > deadline:
             raise _TooLate()
-        if c.type == "germany_index" and c.name in previous:
+        if c.type in SNAPSHOT_TYPES and c.name in previous:
             return fetch_jobs(c, previous_snapshot=previous[c.name])
         return fetch_jobs(c)
 
@@ -742,7 +748,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         went.update((j.id, "old date") for j in old)
         described_ids = set()
         for j in new:
-            if company.type != "germany_index" and j.url and filters.needs_description(j) and not is_old_posting(company, j):
+            if company.type not in MANUAL_LINK_TYPES and j.url and filters.needs_description(j) and not is_old_posting(company, j):
                 if pages_left[0] <= 0:
                     unread.add(j.id)
                     continue
@@ -752,7 +758,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 if filters.matches(described):
                     log.info("Field found in the description: %s | %s", company.name, j.title)
                     matching.append(described)
-        if company.type != "germany_index":
+        if company.type not in MANUAL_LINK_TYPES:
             matching = [_with_page_location(j) for j in matching]
         latest.update((j.id, j) for j in matching)
         matching = [j for j in matching if filters.location_ok(j.location) and filters.abroad_ok(j)]
@@ -897,7 +903,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
 
             snapshot = getattr(jobs, "snapshot", "")
             if snapshot:
-                status = "unchanged" if jobs.unchanged else f"{len(jobs)} recent listings"
+                label = "active listings" if company.type == "tech_index" else "recent listings"
+                status = "unchanged" if jobs.unchanged else f"{len(jobs)} {label}"
                 result.snapshots[company.name] = f"{snapshot} ({status})"
                 if jobs.unchanged:
                     continue
