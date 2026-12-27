@@ -2,6 +2,10 @@
 
 Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest facts win; correct a line here instead of adding a second one.
 
+## Needle boards on 27 December 2026
+
+The public [Kittl](https://jobs.needle.so/kittl) and [General Mind](https://jobs.needle.so/general-mind) lists yielded 3 and 14 unique links. Both totals agreed with the displayed counts and a sample job opened on each. Kittl's separate Leapsome page did not expose a list. General Mind had two matching AI internships in Berlin. Check hourly using `html` with `format = "needle"`. Use the globe icon to distinguish the city from the start date and keep the vacancy ID if the title changes.
+
 ## Thirteen boards and a GitHub tracker on 27 December 2026
 
 The 13 direct boards returned 337 listings before filtering. The first run saves them silently for both searches.

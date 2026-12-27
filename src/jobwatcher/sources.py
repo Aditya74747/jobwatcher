@@ -1058,6 +1058,24 @@ def _factorial(url: str) -> list[Job]:
     return jobs
 
 
+def _needle(url: str) -> list[Job]:
+    """Needle uses identical spans for the city and the start date. Only take the globe field."""
+    page = get_text(url)
+    total = re.search(r"Open Positions \((\d+)\)", page.replace("<!-- -->", ""))
+    path = re.escape(urlparse(url).path.rstrip("/"))
+    cards = re.findall(rf'<a\b[^>]*href="{path}/([0-9a-f-]{{36}})"[^>]*>(.*?)</a>', page, re.S)
+    if not total or not cards or int(total[1]) != len({key for key, _ in cards}):
+        raise FetchError("Needle job links disagree with the advertised count")
+    jobs = {}
+    for key, card in cards:
+        title = re.search(r"<h4\b[^>]*>(.*?)</h4>", card, re.S)
+        city = re.search(r'lucide-globe\b.*?</svg>\s*<span[^>]*>(.*?)</span>', card, re.S)
+        if not title or not _plain(title[1]) or not city or not _plain(city[1]):
+            raise FetchError("Incomplete Needle job card")
+        jobs[key] = Job(id=key, title=_plain(title[1]), url=f"{url.rstrip('/')}/{key}", location=_plain(city[1]))
+    return list(jobs.values())
+
+
 def _kromberg(url: str) -> list[Job]:
     """The employer supplies a different signed relative link for each results page."""
     pages = [url]
@@ -1831,6 +1849,8 @@ def html(c: Company) -> list[Job]:
         return _tuv_rheinland(c)
     if c.options.get("format") == "factorial":
         return _factorial(template)
+    if c.options.get("format") == "needle":
+        return _needle(template)
     if c.options.get("format") == "kromberg":
         return _kromberg(template)
     pattern = c.options.get("link_pattern")

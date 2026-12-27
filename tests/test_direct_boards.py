@@ -216,3 +216,20 @@ def test_dresden_requires_advertised_total_and_framer_uses_named_blocks(boards, 
         <div data-framer-name="Location">Remote</div>Apply</a>""" * 2
     job, = sources.fetch_jobs(boards["Framer"])
     assert job.title == "Engineer" and job.location == "Remote"
+
+
+def test_needle_keeps_city_separate_from_hours_and_start_date(boards, monkeypatch):
+    board = boards["General Mind"]
+    key = "12345678-1234-1234-1234-123456789012"
+    page = f"""Open Positions (<!-- -->1<!-- -->)
+        <a href="/general-mind/{key}"><h4>AI Engineering Intern</h4>
+        <span>Full Time</span><svg class="lucide lucide-globe"></svg><span>Berlin</span>
+        <svg class="lucide lucide-calendar-days"></svg><span>Now</span></a>"""
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    job, = sources.fetch_jobs(board)
+    assert (job.id, job.title, job.location, job.posted) == (key, "AI Engineering Intern", "Berlin", "")
+    assert board.filters.matches(job)
+    for broken in (page.replace("globe", "calendar"), page.replace("/general-mind/", "/another/")):
+        monkeypatch.setattr(sources, "get_text", lambda url, broken=broken: broken)
+        with pytest.raises(FetchError):
+            sources.fetch_jobs(board)

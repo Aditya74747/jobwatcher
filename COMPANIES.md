@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-27 12:14 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-27 12:22 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -2098,6 +2098,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Gen Digital | ashby | [jobs.ashbyhq.com/gen-digital](https://jobs.ashbyhq.com/gen-digital) |  |
 | Gen Re | cornerstone | [genre.csod.com/ux/ats/careersite/1/home?c=genre](https://genre.csod.com/ux/ats/careersite/1/home?c=genre) |  |
 | General Atlantic | greenhouse | [job-boards.greenhouse.io/generalatlantic](https://job-boards.greenhouse.io/generalatlantic) |  |
+| General Mind | html | [jobs.needle.so/general-mind](https://jobs.needle.so/general-mind) |  |
 | Generali Deutschland | dvinci | [generali-gruppe.dvinci-hr.com](https://generali-gruppe.dvinci-hr.com) |  |
 | Generate | ashby | [jobs.ashbyhq.com/generate](https://jobs.ashbyhq.com/generate) |  |
 | Generix Group | smartrecruiters | [jobs.smartrecruiters.com/GenerixGroup](https://jobs.smartrecruiters.com/GenerixGroup) |  |
@@ -2957,6 +2958,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Kiteworks | hibob | [kiteworks.careers.hibob.com](https://kiteworks.careers.hibob.com) |  |
 | KITRO | personio | [kitro-ch.jobs.personio.com](https://kitro-ch.jobs.personio.com) |  |
 | Kitron Lithuania | rss | [kitronlithuania.teamtailor.com/jobs.rss](https://kitronlithuania.teamtailor.com/jobs.rss) |  |
+| Kittl | html | [jobs.needle.so/kittl](https://jobs.needle.so/kittl) |  |
 | Kiva.org | greenhouse | [job-boards.greenhouse.io/kivaorg](https://job-boards.greenhouse.io/kivaorg) |  |
 | KKS GmbH | softgarden | [kks-group.career.softgarden.de](https://kks-group.career.softgarden.de) |  |
 | Klar Seifen GmbH | join | [join.com/companies/klarseifen](https://join.com/companies/klarseifen) |  |

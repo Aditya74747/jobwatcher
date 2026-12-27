@@ -33075,3 +33075,17 @@ careers_url = "https://github.com/Emjumaev/FAANG-2027-Internships-Tracker-Europe
 check_every_minutes = 60
 exclude_more = ["business developer","phd","ph.d."]
 only_field = true
+
+[[company]]
+name = "Kittl"
+type = "html"
+url = "https://jobs.needle.so/kittl"
+format = "needle"
+check_every_minutes = 60
+
+[[company]]
+name = "General Mind"
+type = "html"
+url = "https://jobs.needle.so/general-mind"
+format = "needle"
+check_every_minutes = 60

@@ -135,13 +135,13 @@ From the Trendence 2026 ranking of employers for computer science students, list
 | Makersite | https://makersite.io | Its Recruitee job links answer 404 |
 | Scoutbee | https://scoutbee.com | No job board on a supported platform found from its homepage |
 | German Bionic | https://germanbionic.com | The Personio board disallows automated visits in robots.txt. |
-| Kittl | https://www.kittl.com | No job board on a supported platform found from its homepage |
+| Kittl | https://www.kittl.com | [Needle](https://jobs.needle.so/kittl) is watched. Coverage of the separate Leapsome board is unconfirmed. |
 | Jina AI | https://jina.ai | Its parent Elastic is already watched. Coverage of Jina-specific vacancies remains unconfirmed. |
 | Solsten | https://solsten.io | The published Greenhouse board returned 404 on 27 December |
 | Superlist | https://www.superlist.com | Its Recruitee board answers 404 |
 | Nyris | https://nyris.io | No job board on a supported platform found from its homepage |
-| hallo theo | https://hallotheo.de | No job board on a supported platform found from its homepage |
-| Flank | https://www.getflank.ai | No job board on a supported platform found from its homepage |
+| hallo theo | https://hallotheo.de | The softgarden vacancy list returned 404 on 27 December. |
+| Flank | https://flank.work/careers | The careers page returned 429 on 27 December. Leave it alone. |
 | Cognigy | https://www.cognigy.com | Its Workable board is empty (Cognigy is now part of NICE) |
 | Mambu | https://mambu.com | iCIMS job portal (no reader yet) |
 | wefox | https://www.wefox.com | No job board on a supported platform found from its homepage |
@@ -152,7 +152,7 @@ From the Trendence 2026 ranking of employers for computer science students, list
 | Razor Group | https://www.razor-group.com | No job board on a supported platform found from its homepage |
 | DFINITY | https://dfinity.org | No job board on a supported platform found from its homepage |
 | Nothing | https://nothing.tech | No job board on a supported platform found from its homepage |
-| Mews | https://www.mews.com | No job board on a supported platform found from its homepage |
+| Mews | https://www.mews.com/en/careers | The public HTML lacked the vacancies shown in search results. |
 | Einride | https://www.einride.tech | Jobylon job system (no reader yet) |
 | Sygnum | https://www.sygnum.com | No job board on a supported platform found from its homepage |
 | HMD | https://www.hmd.com | No job board on a supported platform found from its homepage |

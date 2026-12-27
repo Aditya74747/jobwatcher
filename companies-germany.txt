@@ -287,3 +287,5 @@ Futurail | https://futurail.factorial.com/ | html | format=factorial
 Factorial | https://careers.factorial.com/ | html | format=factorial
 Framer | https://www.framer.com/careers/ | html | link_pattern=^https://www\.framer\.com/careers/[a-z0-9-]+/?$ | title_class=^Role$ | place_class=^Location$ | text_attribute=data-framer-name | check_every_minutes=60
 ManoMano | https://careers.manomano.jobs/jobs | html | link_pattern=^https://careers\.manomano\.jobs/(?:[A-Za-z-]+/)?jobs/(?P<id>\d+)-[^/]+/?$ | place_class=^text-md mt-4$ | page_details=true | check_every_minutes=30
+Kittl | https://jobs.needle.so/kittl | html | format=needle | check_every_minutes=60
+General Mind | https://jobs.needle.so/general-mind | html | format=needle | check_every_minutes=60
