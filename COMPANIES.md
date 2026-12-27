@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-27 19:24 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-27 19:32 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -5515,7 +5515,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Universität Regensburg | bite | [karriere.uni-regensburg.de](https://karriere.uni-regensburg.de) |  |
 | Universität Rostock | bite | [jobs.uni-rostock.de](https://jobs.uni-rostock.de) |  |
 | Universität Siegen | successfactors | [jobs.uni-siegen.de/search/?q=Werkstudent](https://jobs.uni-siegen.de/search/?q=Werkstudent) |  |
-| Universität Tübingen | rss | [www.uni-tuebingen.de/universitaet/karriere/freie-stellen/](https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/) |  |
+| Universität Tübingen | rss | [uni-tuebingen.de/universitaet/karriere/freie-stellen/](https://uni-tuebingen.de/universitaet/karriere/freie-stellen/) |  |
 | Universität Ulm | bite | [stellenangebote.uni-ulm.de](https://stellenangebote.uni-ulm.de) |  |
 | Universität Wien | successfactors | [jobs.univie.ac.at/search/?q=Werkstudent](https://jobs.univie.ac.at/search/?q=Werkstudent) |  |
 | Universität zu Köln | html | [jobportal.uni-koeln.de/](https://jobportal.uni-koeln.de/) |  |

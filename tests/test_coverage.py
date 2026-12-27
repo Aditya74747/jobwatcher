@@ -21,6 +21,24 @@ def boards(cfg):
     return {c.name: c for c in cfg.companies}
 
 
+def test_tuebingen_published_feed_and_department(boards, monkeypatch):
+    c = boards["Universität Tübingen"]
+    base = "https://uni-tuebingen.de/universitaet/karriere/freie-stellen/"
+    calls = []
+
+    def feed(url):
+        calls.append(url)
+        return b"""<rss><channel><item><guid>42</guid><title>Studentische Hilfskraft</title>
+        <description>Fachbereich Informatik</description><link>https://uni-tuebingen.de/article/42/</link>
+        <pubDate>Tue, 22 Dec 2026 14:56:25 +0100</pubDate></item></channel></rss>"""
+
+    monkeypatch.setattr(sources, "request", feed)
+    job, = sources.fetch_jobs(c)
+    assert calls == [base + "feed.xml"] and c.require("careers_url") == base
+    assert job.id == "42" and "Informatik" in job.category
+    assert watcher._date(job.posted) == datetime(2026, 12, 22, 13, 56, 25, tzinfo=timezone.utc)
+
+
 def test_german_index_extends_existing_ids_without_extra_requests(boards, monkeypatch, tmp_path):
     c = next(c for c in boards.values() if c.type == "germany_index")
     stamp = datetime.now(timezone.utc)

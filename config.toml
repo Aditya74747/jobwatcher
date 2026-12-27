@@ -4315,8 +4315,8 @@ url = "https://rentschler.wd3.myworkdayjobs.com/Rentschler_Career"
 [[company]]
 name = "Universität Tübingen"
 type = "rss"
-url = "https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/feed.xml"
-careers_url = "https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/"
+url = "https://uni-tuebingen.de/universitaet/karriere/freie-stellen/feed.xml"
+careers_url = "https://uni-tuebingen.de/universitaet/karriere/freie-stellen/"
 
 [[company]]
 name = "Hasso-Plattner-Institut"
