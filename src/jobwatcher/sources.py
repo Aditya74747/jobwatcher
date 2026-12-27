@@ -20,6 +20,7 @@ from html.parser import HTMLParser
 from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 from xml.etree import ElementTree
 
+from . import indexes
 from .config import US_STATES, Company, ConfigError, fold
 from .http import FetchError, final_url, get_json, get_text, post_json, request
 from .models import Job
@@ -2706,7 +2707,28 @@ def nrw(c: Company) -> list[Job]:
     return list(jobs.values())
 
 
+def published_index(c: Company, previous: str = "") -> list[Job]:
+    if c.type == "ats_index":
+        snap = indexes.ats(c, previous)
+    elif c.type == "careerkit":
+        snap = indexes.careerkit(previous)
+    else:
+        snap = indexes.level(previous)
+    note = _note()
+    note.snapshot = snap.version
+    note.unchanged = previous == snap.version
+    if note.unchanged:
+        return []
+    if snap.invalid:
+        _gap(f"{snap.invalid} unverified listing links, fields or dates skipped")
+    note.history = snap.history
+    return snap.jobs
+
+
 READERS = {
+    "careerkit": published_index,
+    "level_index": published_index,
+    "ats_index": published_index,
     "public_jobs": public_jobs,
     "nrw": nrw,
     "germany_index": germany_index,

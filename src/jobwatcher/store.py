@@ -299,7 +299,8 @@ class Store:
         since = (datetime.now(timezone.utc) - timedelta(days=60)).date().isoformat()
         saved = self.db.execute(
             "SELECT DISTINCT j.job_id, j.title, j.location, j.board_posted, o.employer FROM jobs j "
-            "JOIN open_jobs o USING(company, job_id) WHERE j.company = ? AND j.board_posted >= ? AND o.wanted = 1",
+            "JOIN open_jobs o USING(company, job_id) WHERE j.company IN (SELECT company FROM snapshots UNION SELECT ?) "
+            "AND j.board_posted >= ? AND o.wanted = 1",
             (company, since))
         prior = [Job(i, title, "", place, employer=who, board_posted=day) for i, title, place, day, who in saved]
         employers = {name_key(j.employer) for j in jobs}
@@ -316,7 +317,7 @@ class Store:
             if key:
                 previous = earliest.setdefault(key, j)
                 if previous.id != j.id:
-                    jobs[n] = replace(j, earlier_listing=min(previous.board_posted, j.board_posted))
+                    jobs[n] = replace(j, earlier_listing=min(previous.board_posted, j.board_posted)[:10])
 
     def record(self, company: str, jobs: list[Job]) -> list[Job]:
         """Save jobs and return the ones not seen before."""
@@ -460,7 +461,7 @@ class Store:
         for other, t, place in rows:
             if base_name(other) == base_name(company) or not same_opening(t, place, job):
                 continue
-            if job.indexed:
+            if job.indexed or job.board_posted:
                 here, there = _cities(job.location), _cities(place)
                 if here and there and here.isdisjoint(there):
                     continue
@@ -489,7 +490,7 @@ class Store:
             there = _cities(place)
             # The index sometimes gives a repost a new id. Keep separate employers and towns distinct.
             if board == company:
-                if job.indexed and who == employer and _places(place) == _places(job.location):
+                if (job.indexed or job.board_posted) and who == employer and _places(place) == _places(job.location):
                     return board
             elif same_employer(who, employer) and (not towns or not there or towns & there):
                 return board

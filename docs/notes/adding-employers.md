@@ -2,6 +2,8 @@
 
 Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest facts win; correct a line here instead of adding a second one.
 
+For Careerkit, Level and the five Stapply platform exports, see [published datasets](datasets.md).
+
 ## Public boards and repairs on 27 December 2026
 
 [Karriere.NRW open data](https://karriere.nrw/karriere.nrw-opendata-api.pdf) now returns count/pages/items. Seven searches yielded 107 distinct IDs in 16 pages. Reject repeated pages or count changes. Bundesbank (40) and Hamburg (109) publish jobad IDs. Read titles gradually as for BITE. Bonn central HTML (25) and Siegen (22) cover university jobs only. These feeds supplement public and academic sources independently of Interamt, Stellenwerk and academics.de.
@@ -44,7 +46,7 @@ The Volkswagen Group sitemap already included nine Audi URLs. DESY is one of the
 
 [NOT-WATCHED.md](../../NOT-WATCHED.md) yielded [26 new boards](https://github.com/Aditya74747/jobwatcher/commit/7d297ad704ac2f4792b2b798ea78d277e499572d). Both searches share each list. The settings and addresses are also in [companies-germany.txt](../../companies-germany.txt).
 
-The [first scheduled GitHub run](https://github.com/Aditya74747/jobwatcher/actions/runs/52096875897) reported all 26 under “First check (no alerts)” at 10:58 UTC. It saved 2,973 existing listings silently. Five appeared on the student page and two on the full-time page. See the [open filter review](matching.md#open-review-of-dm-and-noxtua-matches). No site refused a request and the report listed no unexplained losses. The failed board (Brose) and incomplete lists (B Works, BRP and Philips) were outside this group.
+The [first scheduled GitHub run](https://github.com/Aditya74747/jobwatcher/actions/runs/52096875897) reported all 26 under “First check (no alerts)” at 10:58 UTC. It saved 2,973 existing listings silently. Five appeared on the student page and two on the full-time page. See the [filter review](matching.md#dm-and-noxtua-matches). No site refused a request and the report listed no unexplained losses. The failed board (Brose) and incomplete lists (B Works, BRP and Philips) were outside this group.
 
 The 15-minute schedule starts a round. The new HTML and Recruitee boards normally run every round, Personio and softgarden every 30 minutes, and d.vinci every 60 minutes. After the 14-day trial, these boards move to daily checks if neither search has found a match (`Company.wants`). Request limits and backoff still apply.
 

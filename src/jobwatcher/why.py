@@ -37,7 +37,7 @@ def _ids(url: str) -> list[str]:
 def saved_job(store: Store, url: str, company: str | None = None) -> tuple[str, str, Job] | None:
     """(company, first seen, job) of the saved job behind this link: by its address, else by its number."""
     wanted, words = _plain_url(url), re.findall(r"[A-Za-z0-9]{3,}", unquote(urlsplit(url).path))
-    columns = "SELECT company, first_seen, job_id, title, url, location, posted FROM jobs WHERE "
+    columns = "SELECT company, first_seen, job_id, title, url, location, posted, board_posted, indexed_at FROM jobs WHERE "
     query = urlsplit(url).query
     rows = store.db.execute(columns + "url LIKE ?", (f"%{max(words, key=len)}%",)).fetchall() if words else []
     rows = [r for r in rows if _plain_url(r[4]) == wanted]
@@ -54,8 +54,8 @@ def saved_job(store: Store, url: str, company: str | None = None) -> tuple[str, 
                 break
     if not rows:
         return None
-    comp, seen, jid, title, link, place, posted = min(rows, key=lambda r: r[1])
-    return comp, seen, Job(id=jid, title=title, url=link, location=place, posted=posted)
+    comp, seen, jid, title, link, place, posted, board, indexed = min(rows, key=lambda r: r[1])
+    return comp, seen, Job(id=jid, title=title, url=link, location=place, posted=posted, board_posted=board, indexed=indexed)
 
 
 def watched_by(companies: list[Company], url: str) -> list[Company]:
@@ -99,6 +99,8 @@ def _dropped(store: Store, c: Company, job: Job, filters: Filters, fulltime: boo
              skip_off_hours: bool, open_page: bool) -> str:
     """The rule that keeps this job from alerting, in the order of a real check (watcher.judge); "" if none."""
     if is_old_posting(c, job, seen):
+        if c.type in {"careerkit", "level_index", "ats_index"}:
+            return "the listing was outside the alert window (24 hours, or today/yesterday for day-only dates)"
         if c.type == "tech_index":
             return "the posting or its first listing in the internship tracker was older than yesterday"
         return f"its board shows only its newest jobs, and this one was dated more than {OLD_JOB_DAYS} days back when it was found"

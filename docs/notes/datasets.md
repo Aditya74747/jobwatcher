@@ -1,0 +1,23 @@
+# Published job datasets
+
+Read [AGENTS.md](../../AGENTS.md) first. Both searches share the readers in [indexes.py](../../src/jobwatcher/indexes.py). Only GitHub's raw file host and Stapply storage receive requests from these readers. Never follow a job link for page details, verification, diagnostics or market logging. People open the links themselves.
+
+## Sources added 27 December 2026
+
+| Config type | Source and usual publication schedule | Check when due | Reject after |
+|---|---|---|---|
+| `careerkit` | [Werkstudent Praktikum Jobs](https://github.com/heynish/werkstudent-praktikum-jobs) publishes [DACH roles](https://raw.githubusercontent.com/heynish/werkstudent-praktikum-jobs/main/jobs.json) daily | 120 min | 36 h |
+| `level_index` | [AI Jobs List](https://github.com/finalburner/ai-jobs-list) rebuilds an AI selection hourly using data from [Level (jobsbylevel.com)](https://jobsbylevel.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 60 min | 8 h |
+| `ats_index` | [ATS Scrapers](https://github.com/kalil0321/ats-scrapers) publishes [Stapply datasets](https://data.stapply.ai/) daily | 180 min per platform | 36 h |
+
+These are check intervals. Source updates can lag. For comparison, [Work in Germany](https://github.com/ashishtiwari03/work-in-germany/actions/workflows/scrape.yml) targets every six hours. Its jobs file changed 39 times during 14–26 December 2026 in Berlin, with a median gap of 8.25 hours. Keep checking its small publication notice each round.
+
+## Selection and dates
+
+- Validate counts, timestamp order and vacancy links. Use the career listing date from Careerkit and Level. Their timestamps are labelled “listed”. Level can repeat an identical link in two tables, so count unique rows and resolve its month/day against the publication year. Do not assign a time of day. Preserve Level job links and give credit when sharing the filtered data.
+- ATS Scrapers uses separate [manifest](https://storage.stapply.ai/jobs/v1/manifest.json) entries for Amazon, rexx, coveto, onapply and Breezy. A change to one platform's configuration starts only its own silent baseline. Skip unchanged versions. Fetch only the fixed per-platform Parquet path, at most 25 MB per file, validate length, checksum, schema and row count, then read selected columns in memory using PyArrow. No API key, browser, full export or dataset on disk.
+- Take German rows and explicitly remote EU/EEA/Swiss rows, then apply the usual filters. Combine Amazon location variants. Exclude stale records, expired deadlines, missing posting dates and records fetched more than 48 hours ago. Midnight or unzoned timestamps are day-only. Never use a collection or edit time as a publication time. Google, Meta, Tesla, Pinpoint and TikTok samples lacked dates. Some Apple timestamps tracked collection time. These exports remain off.
+- Ingest the latest seven UTC calendar days. Older rows up to 60 days supply duplicate evidence only. A silent first import, a changed ID for a known opening, or a late import must not alert. A timed listing must be at most 24 hours old. Day-only listings must be dated today or yesterday UTC. The existing capped-board retention and both searches' location and job filters still apply. The full-time list has no phone alerts.
+- On 27 December the initial local check found 1,748 Careerkit rows, 255 distinct Level entries and five ATS files with 31,448 Amazon, 23,743 rexx, 32,910 coveto, 3,358 onapply and 42,698 Breezy rows worldwide. It yielded 21 student and 15 remote matches before merging with existing sources. All seven baselines were silent.
+
+Run [the offline integration tests](../../tests/test_published_indexes.py) before changing any of these rules.

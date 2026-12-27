@@ -100,7 +100,8 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
         v.problem = f"none of its {v.jobs} jobs is in Europe (per the location filter)"
         return v
     if company.type in MANUAL_LINK_TYPES:
-        v.link_note = "GitHub snapshot checked. Board links are for manual use only."
+        origin = "Stapply" if company.type == "ats_index" else "GitHub"
+        v.link_note = f"{origin} snapshot checked. Board links are for manual use only."
     elif open_link:
         # A feed can still list a job that closed minutes ago, so one dead link is not enough.
         tried = []
@@ -134,7 +135,8 @@ def quick_verify(company: Company, saved: list, problems: dict[str, str],
         return v
     v.jobs = len(saved)
     if company.type in MANUAL_LINK_TYPES:
-        v.unchecked = "Board links are for manual use only. The scheduled check verifies the GitHub snapshot."
+        origin = "Stapply" if company.type == "ats_index" else "GitHub"
+        v.unchecked = f"Board links are for manual use only. The scheduled check verifies the {origin} snapshot."
         return v
     if company.type == "workday":
         # All Workday sites share one strict rate limit; the round itself proves the board works.

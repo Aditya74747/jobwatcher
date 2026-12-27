@@ -194,8 +194,8 @@ def request(
             answer = urllib.parse.quote_from_bytes(answer.encode("latin-1"), safe="/:?#[]@!$&'()*+,;=%")
         target = urllib.parse.urljoin(url, answer.replace(" ", "%20"))
         if urllib.parse.urlsplit(url).netloc.lower() != urllib.parse.urlsplit(target).netloc.lower():
-            if host == "raw.githubusercontent.com":
-                raise FetchError("Refusing to follow a GitHub data link to a different host")
+            if host in {"raw.githubusercontent.com", "storage.stapply.ai"}:
+                raise FetchError("Refusing to follow a dataset link to a different host")
             headers = None   # never pass a token or site-specific headers to another host
         if url.lower().startswith("https:") and not target.lower().startswith("https:"):
             raise FetchError(f"Refusing an insecure redirect from {host}")
@@ -321,6 +321,7 @@ def set_min_gap(seconds: float) -> None:
 # Platforms where many companies' sites run on the same servers and share one rate limit:
 # their requests queue in one lane, and Workday (which answers 429 quickly) gets a longer gap.
 SHARED_LANES = {
+    "storage.stapply.ai": ("storage.stapply.ai", 3.0),
     ".oraclecloud.com": ("oracle", None),
     ".myworkdayjobs.com": ("workday", 15.0),   # Cloudflare refused 12 a minute (2026-12-17)
     ".jobs.personio.de": ("personio", None),

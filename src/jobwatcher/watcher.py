@@ -328,6 +328,15 @@ def off_hours(job: Job) -> str:
 
 def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> bool:
     """True if a capped source itself dates this job weeks back. Unknown dates count as new."""
+    if company.type in {"careerkit", "level_index", "ats_index"}:
+        # A week is useful for browsing. Only dated, recent listings qualify for alerts.
+        current = now or datetime.now(timezone.utc)
+        stamp = _date(job.board_posted)
+        if not stamp:
+            return True
+        if len(job.board_posted) == 10:
+            return not 0 <= (current.date() - stamp.date()).days <= 1
+        return not timedelta(0) <= current - stamp <= timedelta(hours=24)
     if company.type == "tech_index":
         # Date-only tracker entries may alert today or yesterday, never on a late import.
         day = (now or datetime.now(timezone.utc)).date()
@@ -508,7 +517,8 @@ _API_HOSTS = {"greenhouse": "boards-api.greenhouse.io", "lever": "api.lever.co",
               "smartrecruiters": "api.smartrecruiters.com", "join": "join.com", "personio": "x.jobs.personio.de",
               "recruitee": "x.recruitee.com", "workable": "apply.workable.com",
               "arbeitsagentur": "rest.arbeitsagentur.de", "arbeitnow": "www.arbeitnow.com",
-              "eures": "europa.eu", **dict.fromkeys(SNAPSHOT_TYPES, "raw.githubusercontent.com")}
+              "eures": "europa.eu", **dict.fromkeys(SNAPSHOT_TYPES, "raw.githubusercontent.com"),
+              "ats_index": "storage.stapply.ai"}
 
 
 def company_lane(company: Company) -> tuple[str, float]:
@@ -521,6 +531,8 @@ def check_cost(company: Company) -> int:
     """About how many requests one check of this company sends."""
     from .sources import _search_terms
     t, o = company.type, company.options
+    if t == "ats_index":
+        return 2
     if t == "nrw":
         return int(o.get("max_pages", 40))
     if t == "html" and o.get("format") == "kromberg":

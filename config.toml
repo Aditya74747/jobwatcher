@@ -33152,3 +33152,51 @@ max_pages = 24
 careers_url = "https://karriere.nrw/"
 check_every_minutes = 120
 only_field = true
+
+# Published data only. Keep the links for people, never automated detail checks.
+[[company]]
+name = "Careerkit DACH (Werkstudent Praktikum Jobs)"
+type = "careerkit"
+careers_url = "https://github.com/heynish/werkstudent-praktikum-jobs"
+check_every_minutes = 120
+
+[[company]]
+name = "Level (jobsbylevel.com) via AI Jobs List"
+type = "level_index"
+careers_url = "https://github.com/finalburner/ai-jobs-list"
+check_every_minutes = 60
+
+[[company]]
+name = "ATS Scrapers (amazon)"
+type = "ats_index"
+platform = "amazon"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 180
+
+[[company]]
+name = "ATS Scrapers (rexx)"
+type = "ats_index"
+platform = "rexx"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 180
+
+[[company]]
+name = "ATS Scrapers (coveto)"
+type = "ats_index"
+platform = "coveto"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 180
+
+[[company]]
+name = "ATS Scrapers (onapply)"
+type = "ats_index"
+platform = "onapply"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 180
+
+[[company]]
+name = "ATS Scrapers (breezy)"
+type = "ats_index"
+platform = "breezy"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 180

@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-27 19:32 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-27 21:05 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -467,6 +467,11 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | ATOMS Careers page | greenhouse | [job-boards.greenhouse.io/cssmerge](https://job-boards.greenhouse.io/cssmerge) |  |
 | ATP architekten ingenieure | smartrecruiters | [jobs.smartrecruiters.com/ATParchitekteningenieure](https://jobs.smartrecruiters.com/ATParchitekteningenieure) |  |
 | Atruvia | oracle | [fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateEx](https://fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/de/sites/CX_3/jobs) |  |
+| ATS Scrapers (amazon) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |
+| ATS Scrapers (breezy) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |
+| ATS Scrapers (coveto) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |
+| ATS Scrapers (onapply) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |
+| ATS Scrapers (rexx) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |
 | attempto GmbH & Co. KG | personio | [attempto.jobs.personio.com](https://attempto.jobs.personio.com) |  |
 | Attendo Sverige | rss | [attendosverige.teamtailor.com/jobs.rss](https://attendosverige.teamtailor.com/jobs.rss) |  |
 | Attio | ashby | [jobs.ashbyhq.com/attio](https://jobs.ashbyhq.com/attio) |  |
@@ -923,6 +928,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Cara Care | workable | [apply.workable.com/cara-care](https://apply.workable.com/cara-care) |  |
 | carbmee | personio | [carbmee.jobs.personio.de](https://carbmee.jobs.personio.de) |  |
 | Carebrook Ireland | rss | [carebrookireland.teamtailor.com/jobs.rss](https://carebrookireland.teamtailor.com/jobs.rss) |  |
+| Careerkit DACH (Werkstudent Praktikum Jobs) | careerkit | [github.com/heynish/werkstudent-praktikum-jobs](https://github.com/heynish/werkstudent-praktikum-jobs) |  |
 | Carefeed | greenhouse | [job-boards.greenhouse.io/carefeed](https://job-boards.greenhouse.io/carefeed) |  |
 | Careship | join | [join.com/companies/careship](https://join.com/companies/careship) |  |
 | Careyn | recruitee | [careyn.recruitee.com](https://careyn.recruitee.com) |  |
@@ -3190,6 +3196,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | LESORA GmbH | personio | [lesora.jobs.personio.de](https://lesora.jobs.personio.de) |  |
 | Lethe GmbH | personio | [lethegmbh.jobs.personio.com](https://lethegmbh.jobs.personio.com) |  |
 | Lettria | join | [join.com/companies/lettria](https://join.com/companies/lettria) |  |
+| Level (jobsbylevel.com) via AI Jobs List | level_index | [github.com/finalburner/ai-jobs-list](https://github.com/finalburner/ai-jobs-list) |  |
 | Leversys | lever | [jobs.lever.co/leversys](https://jobs.lever.co/leversys) |  |
 | LexisNexis | workday | [relx.wd3.myworkdayjobs.com/en-US/LexisNexisLegal](https://relx.wd3.myworkdayjobs.com/en-US/LexisNexisLegal) |  |
 | Lexroom | ashby | [jobs.ashbyhq.com/lexroom](https://jobs.ashbyhq.com/lexroom) |  |

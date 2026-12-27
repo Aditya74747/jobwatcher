@@ -61,7 +61,7 @@ def without_glued_town(title: str, place: str, where: str) -> str:
 
 def _different_towns(a: Job, b: Job) -> bool:
     """A historical index copy in one town must not age a new opening in another."""
-    if not (a.indexed or b.indexed):
+    if not (a.indexed or b.indexed or a.board_posted or b.board_posted):
         return False
     here, there = _cities(a.location), _cities(b.location)
     return bool(here and there and here.isdisjoint(there))
@@ -283,4 +283,9 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
     out.append(lines)
     if len(out) > 1:
         out[0][4:4] = [f"The list goes on in {len(out) - 1} more file(s) next to this one, named -2, -3...", ""]
+    if any(company.startswith("Level (jobsbylevel.com)") for _, company, _ in rows):
+        for part in out:
+            part += ["", "Includes filtered [Level (jobsbylevel.com)](https://jobsbylevel.com/) listings "
+                     "via [AI Jobs List](https://github.com/finalburner/ai-jobs-list) "
+                     "under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."]
     return ["\n".join(x) + "\n" for x in out]

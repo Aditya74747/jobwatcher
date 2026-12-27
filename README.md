@@ -115,6 +115,8 @@ Alerts and the student and full-time lists show **under 1 hour**, **under 6 hour
 
 The [Work in Germany index](https://github.com/ashishtiwari03/work-in-germany) includes selected Indeed, LinkedIn and Glassdoor listings. Job Watcher checks GitHub on each due round. The publisher refreshes less often, so these feeds can lag by hours. The old Indeed Germany source name preserves saved job IDs. Links are for manual use. The index checks 60 days of history for matching employer, title and town across portals. Repeats keep the earlier date without another alert. An undated first-check job shows when it was already listed. That date never makes it a fresh posting.
 
+[Careerkit DACH](https://github.com/heynish/werkstudent-praktikum-jobs), [AI Jobs List](https://github.com/finalburner/ai-jobs-list) from [Level (jobsbylevel.com)](https://jobsbylevel.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), and [ATS Scrapers](https://github.com/kalil0321/ats-scrapers) supply additional listings. Job Watcher filters and merges their public data. It imports the last seven calendar days and only alerts on new matches dated within 24 hours, or today/yesterday UTC for dates without a time. See [coverage, source delays and safeguards](docs/notes/datasets.md).
+
 `settings.priority_companies` starts selected employers early when due. Time limits, site pauses and longer intervals still apply. See the [round report](https://github.com/Aditya74747/jobwatcher/blob/state/README.md) for time since the last successful response.
 
 #### Finding more companies

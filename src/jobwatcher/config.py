@@ -25,7 +25,7 @@ DEFAULT_CONFIG = "config.toml"
 FULLTIME_CONFIG = "fulltime.toml"
 # A site that must be asked for words gets a second, full-time search, saved under its own name.
 FULLTIME_SUFFIX = " [full-time]"
-SOURCE_TYPES = ("public_jobs", "nrw", "greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
+SOURCE_TYPES = ("careerkit", "level_index", "ats_index", "public_jobs", "nrw", "greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "tech_index", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
                 "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch", "remoteboard")
@@ -34,7 +34,7 @@ SOURCE_TYPES = ("public_jobs", "nrw", "greenhouse", "lever", "ashby", "workday",
 # request) is far lighter than one search per word (617 requests per round when it was searched).
 SEARCHABLE = ("deutschebahn", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
 # Boards listing many employers: the same title there is usually another employer's job.
-SNAPSHOT_TYPES = {"germany_index", "tech_index"}
+SNAPSHOT_TYPES = {"germany_index", "tech_index", "careerkit", "level_index", "ats_index"}
 MANUAL_LINK_TYPES = SNAPSHOT_TYPES | {"markdown"}
 MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures", "nrw"} | SNAPSHOT_TYPES
 
