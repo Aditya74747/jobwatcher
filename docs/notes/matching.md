@@ -2,6 +2,15 @@
 
 Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest facts win; correct a line here instead of adding a second one.
 
+## Open review of dm and Noxtua matches
+
+The [27 December 2026 board check](adding-employers.md#direct-boards-reviewed-on-27-december-2026) exposed three likely false positives on the open-job pages. The first check sent no alerts. The filters are unchanged.
+
+- **Students** — dm’s “Praktikant Glückskind Content Marketing SEO Social Media Marketing” appeared on the student page. Check which field term matched. Keep genuine IT roles and fortiss theses eligible.
+- **Full-time** — Noxtua’s “PR Manager” and “Rechtsreferendar” both included “Legal AI Tech Scale-up” in the title. Check whether the employer description alone triggered an AI match. Preserve technical jobs at the same employer.
+
+Before changing either filter, reproduce these cases with the respective search settings and add positive and negative examples. Treat age separately. The dmTECH general application was over six years old, and both matching fortiss theses had unknown posting dates. First discovery alone cannot establish publication time.
+
 ## Matching (filters in `config.toml`)
 
 - **Accents ignored:** title, location and keywords all go through `fold()`, so "München" = "munchen" and "Stażysta" = "stazysta".

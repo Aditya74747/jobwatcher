@@ -4,12 +4,18 @@ Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest f
 
 ## Direct boards reviewed on 27 December 2026
 
-[NOT-WATCHED.md](../../NOT-WATCHED.md) yielded 26 boards. Both searches share each list. The first check saves existing jobs silently. The settings and addresses are also in `companies-germany.txt`.
+[NOT-WATCHED.md](../../NOT-WATCHED.md) yielded [26 new boards](https://github.com/Aditya74747/jobwatcher/commit/7d297ad704ac2f4792b2b798ea78d277e499572d). Both searches share each list. The settings and addresses are also in [companies-germany.txt](../../companies-germany.txt).
+
+The [first scheduled GitHub run](https://github.com/Aditya74747/jobwatcher/actions/runs/52096875897) reported all 26 under “First check (no alerts)” at 10:58 UTC. It saved 2,973 existing listings silently. Five appeared on the student page and two on the full-time page. See the [open filter review](matching.md#open-review-of-dm-and-noxtua-matches). No site refused a request and the report listed no unexplained losses. The failed board (Brose) and incomplete lists (B Works, BRP and Philips) were outside this group.
+
+The 15-minute schedule starts a round. The new HTML and Recruitee boards normally run every round, Personio and softgarden every 30 minutes, and d.vinci every 60 minutes. After the 14-day trial, these boards move to daily checks if neither search has found a match (`Company.wants`). Request limits and backoff still apply.
 
 - The 12 Recruitee lists, six d.vinci lists, Merz Pharma on softgarden and four Personio pages yielded 291 entries. Each count matched the public list and a sample vacancy opened on each board. Noxtua uses `jobs.personio.com`. Eye-Able, coconet and DWI use `jobs.personio.de`. All four have `feed = "page"` because XML was unavailable. Wacom Europe and share had only general applications.
 - Flix was already watched. All 166 IDs in its sitemap matched Greenhouse. Merz Pharma had no IDs or links in common with Merz Therapeutics, nor did Intersnack Deutschland with Intersnack Group or Intersnack IT.
 - [dm](https://www.dm-jobs.de/sitemap/jobs.xml) listed 4,273 URLs twice, 22 more than the homepage count of 4,251. The sitemap can lag, so this is not a verified count of active jobs. Excluding 1,753 `schuelerpraktikum-` URLs leaves 2,520, including dmTECH. [CANCOM](https://karriere.cancom.de/jobs-sitemap.xml) listed 157 jobs plus its index page. Both use the HTML reader's `(?P<id>...)` for the stable vacancy number and `(?P<title>...)` for a rough title. With `page_details = true`, new candidates get their exact title, place and posting date from the job page when available. Never use sitemap modification times as posting times.
 - [fortiss](https://www.fortiss.org/karriere/stellenangebote) had five thesis links. The label sits outside the anchor. The HTML reader restores it from the `(?P<kind>...)` part of the URL when missing from the text. This covers student links with those prefixes only.
+
+Keep the [direct board tests](../../tests/test_direct_boards.py) passing when changing the HTML reader. DFKI and German Bionic remain on the manual list for the reasons recorded in [NOT-WATCHED.md](../../NOT-WATCHED.md).
 
 ## How to add companies
 
