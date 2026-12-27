@@ -32750,3 +32750,156 @@ site = "weworkremotely"
 careers_url = "https://weworkremotely.com"
 many_employers = true
 check_every_minutes = 120
+
+# Public employer boards verified from NOT-WATCHED.md, 2026-12-27.
+[[company]]
+name = "Ginmon GmbH"
+type = "recruitee"
+account = "ginmon"
+
+[[company]]
+name = "UP42 GmbH"
+type = "recruitee"
+account = "up42gmbh"
+
+[[company]]
+name = "Intersnack Deutschland SE"
+type = "recruitee"
+account = "intersnackdeutschlandse"
+
+[[company]]
+name = "Debitos GmbH"
+type = "recruitee"
+account = "debitosgmbh"
+
+[[company]]
+name = "Eight Advisory"
+type = "recruitee"
+account = "8advisory"
+
+[[company]]
+name = "CCM Europe"
+type = "recruitee"
+account = "ccmeurope"
+
+[[company]]
+name = "MKH Greenergy Cert GmbH"
+type = "recruitee"
+account = "mkh"
+
+[[company]]
+name = "CAELISTIC Ulm GmbH"
+type = "recruitee"
+account = "caelisticgroup"
+
+[[company]]
+name = "TREUREAL Property Management GmbH"
+type = "recruitee"
+account = "trp"
+
+[[company]]
+name = "U-Need GmbH"
+type = "recruitee"
+account = "uneedgmbh"
+
+[[company]]
+name = "Wacom Europe GmbH"
+type = "recruitee"
+account = "wacomeurope"
+careers_url = "https://careersineurope.wacom.com/"
+
+[[company]]
+name = "share GmbH"
+type = "recruitee"
+account = "share"
+careers_url = "https://jobs.share.eu/"
+
+[[company]]
+name = "CENIT"
+type = "dvinci"
+url = "https://cenit.dvinci-hr.com"
+careers_url = "https://cenit.dvinci-hr.com/de/jobs"
+
+[[company]]
+name = "DHC"
+type = "dvinci"
+url = "https://dhc.dvinci-hr.com"
+careers_url = "https://dhc.dvinci-hr.com/de/jobs"
+
+[[company]]
+name = "INTERMED"
+type = "dvinci"
+url = "https://intermed-karriere.dvinci-hr.com"
+careers_url = "https://intermed-karriere.dvinci-hr.com/de/jobs"
+
+[[company]]
+name = "Kayser Automotive"
+type = "dvinci"
+url = "https://kayser-karriere.dvinci-hr.com"
+careers_url = "https://kayser-karriere.dvinci-hr.com/de/jobs"
+
+[[company]]
+name = "DOLL Fahrzeugbau"
+type = "dvinci"
+url = "https://doll-jobs.dvinci-hr.com"
+careers_url = "https://doll-jobs.dvinci-hr.com/de/jobs"
+
+[[company]]
+name = "HUSEMANN"
+type = "dvinci"
+url = "https://husemannpartner-karriere.dvinci-hr.com"
+careers_url = "https://husemannpartner-karriere.dvinci-hr.com/de/jobs"
+
+[[company]]
+name = "Merz Pharma"
+type = "softgarden"
+url = "https://merz-pharma.career.softgarden.de"
+
+[[company]]
+name = "DWI Leibniz-Institut für Interaktive Materialien"
+type = "personio"
+account = "dwi"
+feed = "page"
+
+[[company]]
+name = "coconet"
+type = "personio"
+account = "coconet"
+feed = "page"
+
+[[company]]
+name = "Eye-Able"
+type = "personio"
+account = "eye-able"
+feed = "page"
+
+[[company]]
+name = "Noxtua"
+type = "personio"
+account = "noxtua"
+feed = "page"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "CANCOM"
+type = "html"
+url = "https://karriere.cancom.de/jobs-sitemap.xml"
+careers_url = "https://karriere.cancom.de/jobs/"
+link_pattern = '^https://karriere\.cancom\.de/jobs/(?P<title>[^/]+)-[a-z]{2}-j(?P<id>\d+)/$'
+page_details = true
+
+[[company]]
+name = "dm-drogerie markt"
+type = "html"
+url = "https://www.dm-jobs.de/sitemap/jobs.xml"
+careers_url = "https://www.dm-jobs.de/"
+link_pattern = '^https://www\.dm-jobs\.de/job/(?P<title>(?!schuelerpraktikum-)[^/]+)/(?P<id>\d+)/$'
+location = "Germany"
+page_details = true
+
+[[company]]
+name = "fortiss München"
+type = "html"
+url = "https://www.fortiss.org/karriere/stellenangebote"
+link_pattern = '^https://www\.fortiss\.org/karriere/(?P<kind>masterarbeit|bachelorarbeit|abschlussarbeit|praktikum|werkstudent)-[^/]+/?$'
+location = "München, Germany"

@@ -2,7 +2,9 @@
 
 These employers' jobs don't reach you automatically. The list is here so you can look for another way in yourself. Each section says why the companies in it are left out and what might work instead.
 
-Updated 2026-12-16. **This file is yours to edit:** note what you find. If you find a page that lists a company's jobs in a form jobwatcher can read (see "How to add companies" in [AGENTS.md](AGENTS.md)), the company can be added. [CAREER-SITES.md](CAREER-SITES.md) has career pages filtered for student jobs, for checking by hand.
+Updated 2026-12-27. **This file is yours to edit:** note what you find. If you find a page that lists a company's jobs in a form jobwatcher can read (see "How to add companies" in [AGENTS.md](AGENTS.md)), the company can be added. [CAREER-SITES.md](CAREER-SITES.md) has career pages filtered for student jobs, for checking by hand.
+
+On 27 December, 26 boards from this list joined both searches. See [the checks and coverage limits](docs/notes/adding-employers.md#direct-boards-reviewed-on-27-december-2026). FlixBus is already covered by Flix on Greenhouse. All 166 IDs on its careers site matched.
 
 These options can help with gaps in coverage.
 
@@ -67,13 +69,10 @@ These sites allow programs, but their job lists are built in the browser. They m
 | Deutsche Telekom IT Solutions Hungary | https://www.deutschetelekomitsolutions.hu/en/open-positions/ | Dynamic search. Look for Gyakornok (intern). The group feed may cover some results. |
 | Magyar Telekom | https://www.telekom.hu/karrier | The internship page loads positions separately. |
 | Würth | https://www.wuerth.de/web/de/awkg/karriere/stellenangebote/stellenangebote.php | |
-| Jenoptik | https://www.jenoptik.com/career | References SuccessFactors. No verified vacancy feed yet. |
 | Eberspächer | https://www.eberspaecher.com/en/career | |
-| Cancom | https://www.cancom.com/karriere | |
 | Hella (Forvia) | https://www.forvia.com/en/careers | |
 | Ørsted | https://orsted.com/en/careers/vacancies-list | |
 | Otto Group | https://www.ottogroup.com/de/karriere | |
-| dm | https://www.dm-jobs.com/ | A sitemap may list its jobs |
 | 1&1 | https://www.1und1.net/karriere | |
 | DESY | https://v22.desy.de/ | Check by hand. Its robots file restricts AI crawlers. Also see [IT student jobs](https://it.desy.de/wir_ueber_uns/studentenjobs/). |
 | Netflix | https://explore.jobs.netflix.net/careers | Readable, but no student jobs in Europe, so not added |
@@ -88,19 +87,9 @@ These sites allow programs, but their job lists are built in the browser. They m
 | GeoComply | https://jobs.lever.co/geocomply-2 | No confirmed European sample in the 13 listings checked |
 | INSIDE M2M | https://insidem2m.recruitee.com | The robots file redirected. The new host has not been checked. |
 | Robotics and AI Institute | https://jobs.lever.co/rai | No open postings on this board during verification |
-| RoX Health | https://roxhealth.recruitee.com/ | Both openings said remote without a country. Could not confirm European availability. |
 | Netural | https://netural.recruitee.com/ | The employer's career.netural.com link host did not resolve locally. |
 | FieldBuddy | https://fieldbuddy.recruitee.com/ | Job pages use career.fieldbuddy.com. Its robots file redirected, so the destination was left for manual verification. |
-| FNZ Bank SE | https://fnz-bank-se.onlyfy.jobs/ | The job list returned 404. |
-| Disy Informationssysteme | https://disy.onlyfy.jobs/ | The sample posting redirected again after its locale redirect. The final posting could not be verified. |
 | Rubix Germany | https://rubix.onlyfy.jobs/ | The localized sample posting redirected again. Rubix France is monitored separately. |
-| anacision | https://anacision.jobs.personio.de/ | The XML feed returned 404. |
-| LivEye | https://liveye.jobs.personio.de/ | The XML feed returned 404. |
-| Brayn.io | https://brayn.jobs.personio.de/ | The XML feed returned 404. |
-| Entelios | https://entelios.jobs.personio.de/ | The XML feed returned 404. |
-| elaboratum | https://elaboratum.jobs.personio.de/ | The XML feed returned 404. |
-| ramblr.ai | https://ramblr.jobs.personio.com/ | The XML feed returned 404. |
-| IFA Berlin | https://ifa-berlin.jobs.personio.com/ | The XML feed returned 404. |
 | Amperecloud | https://jobs.amperecloud.com/ | The sample job on the employer's domain returned HTTP 307. The destination remains unverified. |
 
 The Ashby API returned 401 on the robots file during research. These employer links came from public search results. No feed requests were made for them. The status of existing Ashby integrations is unchanged.
@@ -113,8 +102,7 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | University | Notes |
 |---|---|
 | LMU München | Its job list loads by script |
-| [fortiss München](https://www.fortiss.org/karriere/stellenangebote) | The Masterarbeit label is outside the job link. Reading only linked titles would miss the student status. |
-| [DFKI](https://jobs.dfki.de/ausschreibungen.html) | The page has a script-driven list and offers its own Job-Alarm. |
+| [DFKI](https://jobs.dfki.de/ausschreibungen.html) | The public search returned 18 of 18 jobs on 27 December. The sample vacancy redirected from HTTPS to HTTP. Job Watcher stopped before following it. |
 | TU Dresden | Readable, but only a few student posts with generic titles |
 | Bonn, Saarland, Göttingen, Paderborn, Würzburg, KIT | They list jobs by script or send students to Stellenwerk, which refuses automated visits |
 | HWR Berlin, UdK Berlin, TH Brandenburg, HTWK Leipzig, EAH Jena, Dresden-concept | Their Stellenticket feeds kept answering 429 |
@@ -127,7 +115,6 @@ The Ashby API returned 401 on the robots file during research. These employer li
 
 | Source | Link | Why not watched |
 |---|---|---|
-| DFKI (German Research Center for AI) | https://jobs.dfki.de/en/vacancies.html | Its job list needs a login; it offers an email job alert, worth setting up for theses |
 | Interamt (public sector: federal, state and city employers) | https://www.interamt.de | No feed found; its search pages redirect |
 | service.bund.de (BSI, BND and other federal employers) | https://www.service.bund.de | robots.txt disallows its job pages |
 | academics.de (ZEIT, science jobs) | https://www.academics.de | Commercial job board, left alone like StepStone |
@@ -148,10 +135,9 @@ From the Trendence 2026 ranking of employers for computer science students, list
 | AXA | https://www.axa.de | iCIMS job portal (no reader yet) |
 | Skanska | https://www.skanska.de | No job board on a supported platform found from its homepage |
 | Bionorica | https://www.bionorica.de | rexx job system; its robots.txt disallows scripted clients |
-| Noxtua | https://www.noxtua.com | Its Personio board answers 404 |
 | Makersite | https://makersite.io | Its Recruitee job links answer 404 |
 | Scoutbee | https://scoutbee.com | No job board on a supported platform found from its homepage |
-| German Bionic | https://germanbionic.com | No job board on a supported platform found from its homepage |
+| German Bionic | https://germanbionic.com | The Personio board disallows automated visits in robots.txt. |
 | Clinomic | https://clinomic.ai | No job board on a supported platform found from its homepage |
 | Kittl | https://www.kittl.com | No job board on a supported platform found from its homepage |
 | Jina AI | https://jina.ai | No job board on a supported platform found from its homepage |
@@ -162,7 +148,6 @@ From the Trendence 2026 ranking of employers for computer science students, list
 | Flank | https://www.getflank.ai | No job board on a supported platform found from its homepage |
 | Futurail | https://futurail.com | No job board on a supported platform found from its homepage |
 | Cognigy | https://www.cognigy.com | Its Workable board is empty (Cognigy is now part of NICE) |
-| Mistral AI | https://mistral.ai | No job board on a supported platform found from its homepage |
 | Bending Spoons | https://bendingspoons.com | No job board on a supported platform found from its homepage |
 | Mambu | https://mambu.com | iCIMS job portal (no reader yet) |
 | wefox | https://www.wefox.com | No job board on a supported platform found from its homepage |
@@ -170,7 +155,6 @@ From the Trendence 2026 ranking of employers for computer science students, list
 | Nscale | https://www.nscale.com | No job board on a supported platform found from its homepage |
 | Backbase | https://www.backbase.com | No job board on a supported platform found from its homepage |
 | Bird | https://bird.com | No job board on a supported platform found from its homepage |
-| FlixBus | https://www.flix.com | flix.careers loads by script |
 | TravelPerk | https://www.perk.com | No job board on a supported platform found from its homepage |
 | ManoMano | https://www.manomano.com | Teamtailor on its own domain, but the feed isn't valid RSS |
 | Etraveli | https://www.etraveligroup.com | No job board on a supported platform found from its homepage |
@@ -197,7 +181,7 @@ From the Trendence 2026 ranking of employers for computer science students, list
 
 [Walter360](https://walter360gmbh.recruitee.com/) returned HTTP 403 on its listing feed. No retry was attempted. The rest of the Recruitee checks were cancelled for this search.
 
-These employer pages remain **unverified** after that stop. There is no indication that they refused access individually. [Eight Advisory](https://8advisory.recruitee.com/), [UP42](https://up42gmbh.recruitee.com/), [share GmbH](https://share.recruitee.com/), [CCM Europe](https://ccmeurope.recruitee.com/), [Foodji](https://foodji.recruitee.com/), [MKH Greenergy Cert](https://mkh.recruitee.com/), [U-Need](https://uneedgmbh.recruitee.com/), [Cefetra Group](https://cefetragroup.recruitee.com/), [LOGEX](https://logex.recruitee.com/), [CAELISTIC Ulm](https://caelisticgroup.recruitee.com/), [Debitos](https://debitosgmbh.recruitee.com/), [TREUREAL](https://trp.recruitee.com/), [Ginmon](https://ginmon.recruitee.com/), [DTE Consult](https://dteconsultgmbh.recruitee.com/), [Digital Beat](https://digitalbeatgmbh.recruitee.com/), [epilot](https://epilot.recruitee.com/), [Intersnack Deutschland](https://intersnackdeutschlandse.recruitee.com/), [Wacom Europe](https://wacomeurope.recruitee.com/), [OnlineDialog](https://onlinedialog.recruitee.com/), [Elephant Digital](https://elephantdigital.recruitee.com/), [ARCUS Planung](https://arcus.recruitee.com/).
+Still unverified after the 27 December review are [Foodji](https://foodji.recruitee.com/), [Cefetra Group](https://cefetragroup.recruitee.com/), [DTE Consult](https://dteconsultgmbh.recruitee.com/), [OnlineDialog](https://onlinedialog.recruitee.com/). Digital Beat had an empty list. Foodji’s sample redirected to a separate host that still needs checking.
 
 ### Other German leads
 
@@ -205,12 +189,13 @@ These employer pages remain **unverified** after that stop. There is no indicati
 
 ### Germany follow-up, 16 December 2026
 
-- **The listing address returned HTTP 404** — [Finanztip](https://finanztip.jobs.personio.de/), [Gini](https://gini.jobs.personio.de/), [Barrabytes](https://barra-technologies.jobs.personio.de/), [Legal OS](https://legalos-gmbh.jobs.personio.de/), [Reservix](https://reservix-gmbh.jobs.personio.de/), [Cofinpro](https://cofinproag.jobs.personio.de/), [coconet](https://coconet.jobs.personio.de/), [DWI Leibniz-Institut für Interaktive Materialien](https://dwi.jobs.personio.de/), [Eye-Able](https://eye-able.jobs.personio.de/), [WAVELABS Eternal Sun](https://wavelabs.jobs.personio.de/), [weinor](https://weinor.jobs.personio.de/), [oli.k](https://okluge.jobs.personio.de/), [Bertrandt](https://bertrandtgroup.onlyfy.jobs/).
+- **The listing address returned HTTP 404** — [Legal OS](https://legalos-gmbh.jobs.personio.de/), [WAVELABS Eternal Sun](https://wavelabs.jobs.personio.de/), [weinor](https://weinor.jobs.personio.de/), [oli.k](https://okluge.jobs.personio.de/), [Bertrandt](https://bertrandtgroup.onlyfy.jobs/).
 - **No jobs appeared in the feed** — [fulfin](https://fulfin.jobs.personio.de/), [GREENPEAK Partners](https://greenpeak.jobs.personio.de/), [EssilorLuxottica Germany](https://essilorluxottica.dvinci-hr.com/de/jobs), [HR Group](https://hrg-hotels.onlyfy.jobs/).
 - **Site rules exclude this request. Do not automate** — [Arteus Energy](https://arteus-energy.jobs.personio.de/).
 - **Could not confirm a German location from the listing data** — [Bitkom](https://bitkomev.softgarden.io/de/vacancies), [Sunfire](https://sunfire.softgarden.io/de/vacancies), [Gräfe und Unzer](https://graefe-und-unzer.softgarden.io/de/vacancies), [Hertener Stadtwerke](https://hertenerstadtwerke-karriere.dvinci-hr.com/de/jobs), [Samsung SDI](https://samsungsdi.onlyfy.jobs/).
 - **The page lacked the expected softgarden job list** — [Interone](https://interone-jobs.softgarden.io/de/vacancies).
-- **Could not verify a public careers or job link after a redirect** — [Generali Deutschland](https://generali-gruppe.dvinci-hr.com/de/jobs), [Lotto Baden-Württemberg](https://lotto-bw-karriere.dvinci-hr.com/de/jobs), [CENIT](https://cenit.dvinci-hr.com/de/jobs), [HUSEMANN](https://husemannpartner-karriere.dvinci-hr.com/de/jobs), [DHC](https://dhc.dvinci-hr.com/de/jobs), [INTERMED](https://intermed-karriere.dvinci-hr.com/de/jobs), [DOLL Fahrzeugbau](https://doll-jobs.dvinci-hr.com/de/jobs), [Kayser Automotive](https://kayser-karriere.dvinci-hr.com/de/jobs).
+- **Could not verify a public careers or job link after a redirect** — [Generali Deutschland](https://generali-gruppe.dvinci-hr.com/de/jobs).
+- **Empty on 27 December** — [Lotto Baden-Württemberg](https://lotto-bw-karriere.dvinci-hr.com/de/jobs).
 - **Overlapping boards** — use the VDI group listing instead of also polling VDI Wissensforum. The same Düsseldorf role appeared under two different IDs. The short name AGA led to AGAPLESION, whose group board is already covered.
 
 ### Employer RSS checks, 16 December 2026
@@ -225,8 +210,6 @@ The feed listed German openings. Each sample job pointed to a different host. Th
 
 | Manual employer page | Host named by its job link |
 |---|---|
-| [Merz Pharma](https://merz-pharma.career.softgarden.de/) | `merz-pharma.softgarden.io` |
-| [Verlag Der Tagesspiegel](https://verlagdertagesspiegelgmbh.career.softgarden.de/) | `verlagdertagesspiegelgmbh.softgarden.io` |
 | [IKA Werke](https://trainee-ikajobs.career.softgarden.de/) | `ikajobs.career.softgarden.de` |
 | [Schütz Studierende](https://studierende-absolventen-schuetz.career.softgarden.de/) | `karriere.schuetz.net` |
 | [Schoeller Werk](https://nachwuchs-schoellerwerk.career.softgarden.de/) | `schoellerwerk.softgarden.io` |

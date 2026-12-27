@@ -232,3 +232,31 @@ Studitemps | studitemps | personio
 # ---- Checked by hand: job links are on the page --------------------------------
 adidas | https://jobs.adidas-group.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc | html | link_pattern=/job/[^/]+/\d+
 MTU Aero Engines | https://www.mtu.de/careers/online-job-market/ | html | link_pattern=/(stellenanzeige|job-posting)/
+
+# Public employer boards verified from NOT-WATCHED.md, 2026-12-27.
+Ginmon GmbH | ginmon | recruitee
+UP42 GmbH | up42gmbh | recruitee
+Intersnack Deutschland SE | intersnackdeutschlandse | recruitee
+Debitos GmbH | debitosgmbh | recruitee
+Eight Advisory | 8advisory | recruitee
+CCM Europe | ccmeurope | recruitee
+MKH Greenergy Cert GmbH | mkh | recruitee
+CAELISTIC Ulm GmbH | caelisticgroup | recruitee
+TREUREAL Property Management GmbH | trp | recruitee
+U-Need GmbH | uneedgmbh | recruitee
+Wacom Europe GmbH | wacomeurope | recruitee | careers_url=https://careersineurope.wacom.com/
+share GmbH | share | recruitee | careers_url=https://jobs.share.eu/
+CENIT | https://cenit.dvinci-hr.com | dvinci | careers_url=https://cenit.dvinci-hr.com/de/jobs
+DHC | https://dhc.dvinci-hr.com | dvinci | careers_url=https://dhc.dvinci-hr.com/de/jobs
+INTERMED | https://intermed-karriere.dvinci-hr.com | dvinci | careers_url=https://intermed-karriere.dvinci-hr.com/de/jobs
+Kayser Automotive | https://kayser-karriere.dvinci-hr.com | dvinci | careers_url=https://kayser-karriere.dvinci-hr.com/de/jobs
+DOLL Fahrzeugbau | https://doll-jobs.dvinci-hr.com | dvinci | careers_url=https://doll-jobs.dvinci-hr.com/de/jobs
+HUSEMANN | https://husemannpartner-karriere.dvinci-hr.com | dvinci | careers_url=https://husemannpartner-karriere.dvinci-hr.com/de/jobs
+Merz Pharma | https://merz-pharma.career.softgarden.de | softgarden
+DWI Leibniz-Institut für Interaktive Materialien | dwi | personio | feed=page
+coconet | coconet | personio | feed=page
+Eye-Able | eye-able | personio | feed=page
+Noxtua | noxtua | personio | feed=page | domain=jobs.personio.com
+CANCOM | https://karriere.cancom.de/jobs-sitemap.xml | html | careers_url=https://karriere.cancom.de/jobs/ | link_pattern=^https://karriere\.cancom\.de/jobs/(?P<title>[^/]+)-[a-z]{2}-j(?P<id>\d+)/$ | page_details=true
+dm-drogerie markt | https://www.dm-jobs.de/sitemap/jobs.xml | html | careers_url=https://www.dm-jobs.de/ | link_pattern=^https://www\.dm-jobs\.de/job/(?P<title>(?!schuelerpraktikum-)[^/]+)/(?P<id>\d+)/$ | location=Germany | page_details=true
+fortiss München | https://www.fortiss.org/karriere/stellenangebote | html | link_pattern=^https://www\.fortiss\.org/karriere/(?P<kind>masterarbeit|bachelorarbeit|abschlussarbeit|praktikum|werkstudent)-[^/]+/?$ | location=München, Germany

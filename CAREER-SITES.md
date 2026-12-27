@@ -32,7 +32,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | McKinsey | https://www.mckinsey.com/careers/search-jobs | blocks bots | German site https://karriere.mckinsey.de |
 | Roland Berger | https://www.rolandberger.com/en/Join/All-Jobs/ | | |
 | Otto Group | https://www.ottogroup.com/de/karriere | opens | |
-| dm | https://www.dm-jobs.com/ | opens | |
 | Puma | https://about.puma.com/en/careers/job-openings | opens | |
 | Bertelsmann / RTL | https://createyourowncareer.com/students | | |
 | 1&1 | https://www.1und1.net/karriere | | |
@@ -52,7 +51,7 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Fraunhofer | watched automatically | | See COMPANIES.md |
 | FZI Forschungszentrum Informatik | https://karriere.fzi.de/Jobs/1?lang=ger | first page watched | Look beyond the first ten posts for older thesis and HiWi openings in Karlsruhe. |
 | DFKI | https://jobs.dfki.de/ausschreibungen.html | check manually | The page offers a Job-Alarm for saved criteria. |
-| fortiss München | https://www.fortiss.org/karriere/stellenangebote | check manually | Look under Masterarbeit for machine learning, AI and network research. |
+| fortiss München | https://www.fortiss.org/karriere/stellenangebote | partly watched | Job Watcher reads student links labelled in their URLs. Check other sections manually. |
 | Universität Duisburg-Essen | https://www.uni-due.de/stellenmarkt/werkstudenten.shtml | RSS watched | SHK and WHK postings can link directly to PDFs. |
 
 ## Other places to look

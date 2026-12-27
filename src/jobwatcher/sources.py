@@ -1641,6 +1641,9 @@ def html_links(page_url: str, html: str, pattern: str | None, title_class: str =
         # In a sitemap or an item list the address names the job; the pattern says where: ".../job/[^/]+/(?P<title>[^/]+)/\\d+".
         named = found["title"] if "title" in regex.groupindex else ""
         title = text.strip("\ufeff ") or " ".join(re.sub(r"[-_]", " ", unquote(named) or absolute.rstrip("/").rsplit("/", 1)[-1]).split())
+        # fortiss puts the thesis label outside the link, but also in its URL.
+        if "kind" in regex.groupindex and (kind := found["kind"]) and fold(kind) not in fold(title):
+            title = f"{kind.capitalize()} – {title}"
         location = "; ".join(dict.fromkeys(p for x in collector.places.get(number - place_before, []) if (p := " ".join(x.split()))))
         if not location and "place" in regex.groupindex and found["place"]:   # ".../dusseldorf/north-rhine-westphalia/germany"
             location = ", ".join(re.sub(r"[-_]", " ", unquote(x)).title() for x in found["place"].split("/"))
@@ -1648,8 +1651,10 @@ def html_links(page_url: str, html: str, pattern: str | None, title_class: str =
         if m:   # "Intern X Location: Ghent, Belgium Category: R&D" -> title + location
             location = m.group(1).strip()
             title = title[:m.start()].strip()
-        if absolute not in jobs or (text and not jobs[absolute].title):
-            jobs[absolute] = Job(id=absolute, title=title[:200], url=absolute, location=location)
+        # A renamed sitemap slug can still point to the same vacancy.
+        key = (found["id"] or absolute) if "id" in regex.groupindex else absolute
+        if key not in jobs or (text and not jobs[key].title):
+            jobs[key] = Job(id=key, title=title[:200], url=absolute, location=location)
     return list(jobs.values())
 
 
