@@ -54,7 +54,7 @@ _SEARCHED_PLATFORMS = ("smartrecruiters", "rss", "phenom", "eightfold", "workday
 
 
 def _board_answers_without_jobs(company: Company) -> bool:
-    if company.type == "bite":   # no sitemap is an error; an empty one is a board without jobs today
+    if company.type in ("bite", "germany_index"):
         return True
     if company.type not in _SEARCHED_PLATFORMS or not company.options.get("search"):
         return False
@@ -99,7 +99,9 @@ def verify_company(company: Company, germany: Filters, open_link: bool = True,
     if require_germany and germany.locations and v.with_location and not v.in_germany:
         v.problem = f"none of its {v.jobs} jobs is in Europe (per the location filter)"
         return v
-    if open_link:
+    if company.type == "germany_index":
+        v.link_note = "GitHub snapshot checked. Board links are for manual use only."
+    elif open_link:
         # A feed can still list a job that closed minutes ago, so one dead link is not enough.
         tried = []
         for job in list(dict.fromkeys(matching + jobs))[:3]:
@@ -131,6 +133,9 @@ def quick_verify(company: Company, saved: list, problems: dict[str, str],
         v.problem = problems[company.name]
         return v
     v.jobs = len(saved)
+    if company.type == "germany_index":
+        v.unchecked = "Board links are for manual use only. The scheduled check verifies the GitHub snapshot."
+        return v
     if company.type == "workday":
         # All Workday sites share one strict rate limit; the round itself proves the board works.
         v.unchecked = "Workday: links not opened (shared rate limit); the last check worked"
@@ -228,6 +233,8 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
     complete = getattr(result, "complete", 0)
     if complete or incomplete:
         lines.append(f"- Lists read this round: {complete} complete, {len(incomplete)} incomplete, {len(result.failed)} failed")
+    for name, snapshot in getattr(result, "snapshots", {}).items():
+        lines.append(f"- {name} snapshot: {snapshot}")
     if getattr(result, "pause_minutes", 0):
         lines.append(f"- **No round for {result.pause_minutes / 60:.1f} hours before this one** (they should start every 15 minutes)")
     lines += went_lines(result)

@@ -138,10 +138,16 @@ def request(
     payload: Any = None,
     headers: dict[str, str] | None = None,
     timeout: float = TIMEOUT,
+    max_bytes: int | None = None,
 ) -> bytes:
     if getattr(_only_note, "urls", None) is not None:
         _only_note.urls.append(url)
         raise FetchError(f"not sent: {url}")
+    # Links from external indexes are for applicants only, including in 'why' and health checks.
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
+    if any(host == board or host.endswith("." + board) for board in ("indeed.com", "indeed.de", "stepstone.de", "xing.com")):
+        raise FetchError(f"Manual job link on {host}: no automated visits")
+    max_bytes = MAX_RESPONSE_BYTES if max_bytes is None else max_bytes
     hdrs = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json, text/html;q=0.9, */*;q=0.8",
@@ -169,11 +175,11 @@ def request(
         try:
             ctx = _context_for(host)
             with urllib.request.urlopen(req, timeout=timeout, **({"context": ctx} if ctx else {})) as resp:
-                data = resp.read(MAX_RESPONSE_BYTES + 1)
-            if len(data) > MAX_RESPONSE_BYTES:
+                data = resp.read(max_bytes + 1)
+            if len(data) > max_bytes:
                 # One board answered with 90 MB and broke off halfway (Emplyfy, 2026-12-18): a job list
                 # that size isn't a company's student jobs, and reading it stalls the round.
-                raise FetchError(f"Response from {url} is larger than {MAX_RESPONSE_BYTES // 1_000_000} MB: not read")
+                raise FetchError(f"Response from {url} is larger than {max_bytes // 1_000_000} MB: not read")
             left = getattr(resp, "length", None)
             if left:   # read(n) says nothing when the site breaks off; half a list would look like fewer jobs
                 raise http.client.IncompleteRead(data[:0], left)

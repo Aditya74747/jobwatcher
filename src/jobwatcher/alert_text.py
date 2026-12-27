@@ -89,19 +89,22 @@ def _when(posted: str, now: datetime) -> str:
     except ValueError:
         try:
             when = parsedate_to_datetime(posted)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return ""
     if when.tzinfo is None:
         when = when.replace(tzinfo=timezone.utc)
-    if len(posted.strip()) <= 10:              # a date without a time: count in days
+    if len(posted.strip()) <= 10 or when.time() == datetime.min.time() or re.search(r"\s2:0[0-2]:00 GMT$", posted):
         days = (now.date() - when.date()).days
         return "" if days < 0 else "posted today" if days == 0 else \
             "posted yesterday" if days == 1 else f"posted {days} days ago"
-    hours = (now - when).total_seconds() / 3600
-    if hours < 0:
+    seconds = (now - when).total_seconds()
+    if seconds < 0:
         return ""
-    if hours < 1:
+    if seconds < 60:
         return "posted just now"
+    if seconds < 3600:
+        return f"posted {int(seconds // 60)} min ago"
+    hours = seconds / 3600
     if hours < 24:
         return f"posted {int(hours)} h ago"
     days = int(hours // 24)
@@ -157,6 +160,10 @@ def describe(company: str, job: Job, openings: int = 1, now: datetime | None = N
     elif any(home_office_open(x) for x in spots):
         where.append("🏠 home office possible, ask how many days")
     age = _when(job.posted, now)
+    if not age:
+        age = _when(job.board_posted, now).replace("posted", "listed")
+    if not age:
+        age = _when(job.first_seen, now).replace("posted", "first seen")
     if age:
         where.append(f"🕒 {age}")
     if where:

@@ -912,13 +912,15 @@ def test_export_matching_jobs(tmp_path, monkeypatch):
     path = write_config(tmp_path)
     cfg = load(path)
     store = Store(cfg.database)
-    store.record("Acme", [Job("1", "Werkstudent Data", "u1", "Berlin"), Job("2", "Summer Intern", "u2", "Berlin")])
+    store.record("Acme", [Job("1", "Werkstudent Data", "u1", "Berlin", "2026-12-10", board_posted="2026-12-11",
+                              updated="2026-12-13", indexed="2026-12-12"), Job("2", "Summer Intern", "u2", "Berlin")])
     store.close()
     out = tmp_path / "jobs.csv"
     assert cli.main(["-c", str(path), "export", str(out)]) == 0
     text = out.read_text(encoding="utf-8-sig")
     assert "Werkstudent Data" in text and "Summer Intern" not in text   # "intern" is excluded in this config
-    assert text.splitlines()[0] == "Company;Title;Location;Link;First seen;Posted"
+    assert text.splitlines()[0] == "Company;Title;Location;Link;First seen;Posted;Board posted;Updated;Indexed"
+    assert text.splitlines()[1].endswith(";2026-12-10;2026-12-11;2026-12-13;2026-12-12")
 
 
 def test_backoff_survives_between_check_runs(tmp_path):
@@ -1649,7 +1651,8 @@ def test_arbeitnow_reader(monkeypatch):
     monkeypatch.setattr(sources, "get_json", fake)
     [job] = sources.fetch_jobs(company("arbeitnow"))
     assert pages == ["https://www.arbeitnow.com/api/job-board-api?page=1"]   # stops when there is no next page
-    assert (job.employer, job.location) == ("Acme GmbH", "Berlin, Remote") and job.posted.startswith("2026")
+    assert (job.employer, job.location) == ("Acme GmbH", "Berlin, Remote") and job.board_posted.startswith("2026")
+    assert job.posted == ""
 
 
 def test_join_reader(monkeypatch):

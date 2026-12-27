@@ -15,7 +15,7 @@ import threading
 import zlib
 from collections.abc import Collection, Iterable
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 from xml.etree import ElementTree
@@ -37,6 +37,8 @@ class JobList(list):
         self.gaps: list[str] = []
         self.newest: list[tuple[str, set[str]]] = []
         self.left_out = 0
+        self.snapshot = ""
+        self.unchanged = False
 
 
 _noted = threading.local()   # the JobList of the check that runs in this thread
@@ -60,11 +62,11 @@ def _left_out() -> None:
     _note().left_out += 1
 
 
-def fetch_jobs(company: Company) -> JobList:
+def fetch_jobs(company: Company, *, previous_snapshot: str = "") -> JobList:
     reader = READERS[company.type]
     found = _noted.list = JobList()
     try:
-        jobs = reader(company)
+        jobs = reader(company, previous_snapshot) if previous_snapshot else reader(company)
     finally:
         _noted.list = None
     # De-duplicate by id, keeping the first.
@@ -114,7 +116,8 @@ def greenhouse(c: Company) -> list[Job]:
             title=(j.get("title") or "").strip(),
             url=j.get("absolute_url") or "",
             location=((j.get("location") or {}).get("name") or "").strip(),
-            posted=j.get("first_published") or j.get("updated_at") or "",
+            posted=j.get("first_published") or "",
+            updated=j.get("updated_at") or "",
         )
         for j in _rows(data, "jobs", "Greenhouse")
     ]
@@ -929,7 +932,7 @@ def atom_jobs(root: ElementTree.Element) -> list[Job]:
         ident = text(f"{_ATOM}id") or link
         vacancy = re.search(r"Vacancy/(\d+)$", ident)
         jobs.append(Job(id=f"Vacancy/{vacancy.group(1)}" if vacancy else ident, title=text(f"{_ATOM}title"),
-                        url=link, posted=text(f"{_ATOM}published"), category=category,
+                        url=link, posted=text(f"{_ATOM}published"), updated=text(f"{_ATOM}updated"), category=category,
                         employer=text(f"{_ATOM}author/{_ATOM}name")))
     return jobs
 
@@ -1101,7 +1104,9 @@ def agency_job(j: dict, term: str) -> Job | None:
         title=str(j.get("stellenangebotsTitel") or j.get("titel") or "").strip(),
         url=f"https://www.arbeitsagentur.de/jobsuche/jobdetail/{ref}",
         location="; ".join(dict.fromkeys(places)),
-        posted=str(j.get("datumErsteVeroeffentlichung") or j.get("aktuelleVeroeffentlichungsdatum") or ""),
+        posted=str(j.get("datumErsteVeroeffentlichung") or ""),
+        board_posted=str(j.get("aktuelleVeroeffentlichungsdatum") or ""),
+        updated=str(j.get("modifikationsTimestamp") or ""),
         employer=str(j.get("firma") or j.get("arbeitgeber") or "").strip(),
         category=str(j.get("hauptberuf") or j.get("beruf") or ""),
         tags=term,
@@ -1384,7 +1389,7 @@ def arbeitnow(c: Company) -> list[Job]:
                 title=str(j.get("title") or "").strip(),
                 url=str(j.get("url") or f"https://www.arbeitnow.com/view/{slug}"),
                 location=location,
-                posted=datetime.fromtimestamp(created, tz=timezone.utc).isoformat()
+                board_posted=datetime.fromtimestamp(created, tz=timezone.utc).isoformat()
                 if isinstance(created, (int, float)) else "",
                 employer=str(j.get("company_name") or "").strip(),
             ))
@@ -1777,7 +1782,7 @@ def eures(c: Company) -> list[Job]:
             description = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", str(j.get("description") or ""))))
             jobs[jid] = Job(id=jid, title=str(j.get("title") or "").strip(), url=EURES_JOB.format(id=jid),
                             location=", ".join(places),
-                            posted=datetime.fromtimestamp(created / 1000, tz=timezone.utc).isoformat()
+                            board_posted=datetime.fromtimestamp(created / 1000, tz=timezone.utc).isoformat()
                             if created else "",
                             employer="" if re.fullmatch(r"(?i)\s*(none|null|n/?a|non renseign\w*|not specified|"
                                                         r"nicht angegeben|onbekend|-)?\s*", str(employer or ""))
@@ -2219,7 +2224,71 @@ def remoteboard(c: Company) -> list[Job]:
     return REMOTE_BOARDS[site](c)
 
 
+_GERMANY_DATA = "https://raw.githubusercontent.com/ashishtiwari03/work-in-germany/main/data/"
+_INDEED_JOB = re.compile(r"https://de\.indeed\.com/viewjob\?jk=([a-f0-9]{16})")
+
+
+def germany_index(c: Company, previous: str = "") -> list[Job]:
+    """Check the small publication notice each round. Only GitHub is contacted, even for generic titles."""
+    headers = {"User-Agent": "jobwatcher/0.1"}
+    stats = get_json(_GERMANY_DATA + "stats.json", headers=headers)
+    if not isinstance(stats, dict) or not isinstance(stats.get("total_jobs"), int) or stats["total_jobs"] <= 0:
+        raise FetchError("Work in Germany has no usable job count")
+    try:
+        stamp = datetime.strptime(stats["last_updated"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+    except (KeyError, ValueError, TypeError) as error:
+        raise FetchError("Work in Germany has no usable update time") from error
+    now = datetime.now(timezone.utc)
+    if not -timedelta(minutes=5) <= now - stamp <= timedelta(hours=18):
+        raise FetchError(f"Work in Germany snapshot is stale or future-dated ({stamp.isoformat()})")
+    version = stamp.isoformat()
+    if previous and version < previous:
+        raise FetchError("Work in Germany snapshot moved backwards")
+    if previous == version:
+        _note().snapshot = version
+        _note().unchanged = True
+        return []
+    data = get_json(_GERMANY_DATA + "jobs.json", headers=headers, max_bytes=50_000_000)
+    rows = _rows(data, "jobs", "Work in Germany")
+    meta = data.get("metadata") or {}
+    if (len(rows) != stats["total_jobs"] or meta.get("total") != len(rows)
+            or meta.get("last_updated") != stats["last_updated"]):
+        raise FetchError("Work in Germany count or timestamp disagrees with the snapshot")
+    jobs = []
+    count = invalid = 0
+    for row in rows:
+        if not isinstance(row, dict):
+            raise FetchError("Work in Germany has an invalid job record")
+        if row.get("source") != "jobspy_indeed":
+            continue
+        count += 1
+        link = _INDEED_JOB.fullmatch(str(row.get("url") or ""))
+        title, employer, place = (" ".join(str(row.get(k) or "").split()) for k in ("title", "company", "location"))
+        try:
+            day = datetime.strptime(row["posted_at"], "%Y-%m-%d").date()
+            indexed = datetime.fromisoformat(row["first_seen"])
+        except (KeyError, ValueError, TypeError, OverflowError):
+            invalid += 1
+            continue
+        if (not link or not title or not employer or not place or not indexed.tzinfo
+                or indexed > now or day > now.date()):
+            invalid += 1
+            continue
+        # A re-indexed old job isn't new. The source only gives a calendar day for publication.
+        if (now.date() - day).days > 1 or now - indexed > timedelta(hours=24):
+            continue
+        jobs.append(Job(id="indeed:" + link[1], title=title, url=link[0], location=place,
+                        board_posted=day.isoformat(), employer=employer, indexed=indexed.isoformat()))
+    if not count or invalid == count:
+        raise FetchError("Work in Germany has no readable Indeed listings")
+    if invalid:
+        _gap(f"{invalid} of {count} Indeed rows had invalid dates, fields or links")
+    _note().snapshot = version
+    return sorted(jobs, key=lambda j: (j.board_posted, j.indexed), reverse=True)
+
+
 READERS = {
+    "germany_index": germany_index,
     "remoteboard": remoteboard,
     "markdown": markdown,
     "xmljobs": xmljobs,

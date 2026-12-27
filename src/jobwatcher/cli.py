@@ -616,12 +616,12 @@ def cmd_export(args: argparse.Namespace) -> int:
     # utf-8-sig so Excel shows umlauts correctly.
     with open(args.file, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=args.delimiter)
-        w.writerow(["Company", "Title", "Location", "Link", "First seen", "Posted"])
+        w.writerow(["Company", "Title", "Location", "Link", "First seen", "Posted", "Board posted", "Updated", "Indexed"])
         for seen, company, job in rows:
             when = datetime.fromisoformat(seen).astimezone().strftime("%Y-%m-%d %H:%M")
             # Excel runs a cell that starts with one of these as a formula; titles come from strangers.
             w.writerow(["'" + x if re.match(r"\s*[=+\-@]", x) else x
-                        for x in (company, job.title, job.location, job.url, when, job.posted)])
+                        for x in (company, job.title, job.location, job.url, when, job.posted, job.board_posted, job.updated, job.indexed)])
     print(f"Wrote {len(rows)} job(s) to {args.file}")
     return 0
 

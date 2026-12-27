@@ -19,3 +19,8 @@ class Job:
     tags: str = field(default="", compare=False)
     note: str = field(default="", compare=False)      # extra line for the alert, e.g. "reposted"
     fulltime: bool = field(default=False, compare=False)   # found for the full-time search (fulltime.toml)
+    # Keep a board's listing time and a later edit separate from the original publication.
+    board_posted: str = field(default="", compare=False)
+    updated: str = field(default="", compare=False)
+    indexed: str = field(default="", compare=False)  # first seen by an upstream index
+    first_seen: str = field(default="", compare=False)

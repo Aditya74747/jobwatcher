@@ -30,7 +30,7 @@ def _cell(text: str) -> str:
 def _day(job: Job, seen: str) -> datetime:
     """When the job went up: the site's own date, else when it was first seen."""
     from .watcher import _date
-    found = [d for d in (_date(job.posted), _date(seen)) if d is not None]
+    found = [d for d in (_date(job.posted), _date(job.board_posted), _date(seen)) if d is not None]
     return min(found) if found else datetime.min.replace(tzinfo=timezone.utc)
 
 
@@ -86,9 +86,11 @@ def _same(a: Job, b: Job) -> bool:
 def _line(found: list[tuple[str, str, Job]]) -> tuple[datetime, str, Job, int]:
     _, company, job = found[0]
     places = dict.fromkeys(p.strip() for _, _, j in found for p in j.location.split(";") if p.strip())
-    shown = Job(job.id, job.title, job.url, "; ".join(places), job.posted, employer=job.employer,
-                note=next((j.note for _, _, j in found if j.note), ""))
-    return max((_day(j, s) for s, _, j in found), key=lambda d: d.timestamp() if d.year > 1 else 0), _who(company, job), shown, len(found)
+    shown = replace(job, location="; ".join(places), first_seen=min(s for s, _, _ in found),
+                    note=next((j.note for _, _, j in found if j.note), ""))
+    # A later board copy must not put an old opening back at the front. A baseline copy
+    # without any publication date cannot establish that the opening is fresh either.
+    return min(_day(j, s) for s, _, j in found), _who(company, job), shown, len(found)
 
 
 def _newest_first(x: tuple[datetime, str, Job, int]) -> tuple:
@@ -143,13 +145,18 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
     sent = {(company, j.id): at for at, _, company, j in alerts}
     for found in sorted(_openings(_fitting(rows, filters)), key=lambda f: _newest_first(_line(f))):
         day, employer, job, copies = _line(found)
-        seen = [s for s, _, _ in found]
         row = {"ids": [_id(c, j) for _, c, j in found],
                "title": _text(job.title), "employer": _text(employer), "place": _text(job.location), "url": _link(job),
-               "day": f"{day:%Y-%m-%d}" if day.year > 1 else "", "seen": "" if "" in seen else min(seen),
+               "day": f"{day:%Y-%m-%d}" if day.year > 1 else "", "seen": job.first_seen,
                "kind": _kind(job, search),
                "field": [name for _, name in _find(FIELDS, fold(job.title))],
                "remote": any(says_remote(_REMOTE, fold(x)) for x in (job.title, job.location)), "board": bool(found[0][2].employer), "openings": copies}
+        # Timestamps belong to individual sources. Keep them tied to each stable copy id.
+        row["timestamps"] = [
+            {"id": _id(c, j), "source": base_name(c), "posted": j.posted, "board_posted": j.board_posted,
+             "updated": j.updated, "indexed": j.indexed, "first_seen": j.first_seen or s, "baseline": not s}
+            for s, c, j in found
+        ]
         if at := max((sent.pop((c, j.id), "") for _, c, j in found), default=""):
             row["alerted"] = at
         if best:
@@ -178,6 +185,7 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
     """The page, and its continuations when it is too long for one file (at most `most` files).
     `best`: which full-time jobs are worth an alert; they stand first in each part. `over_limit`: those
     the day's limit kept from alerting."""
+    from .watcher import _date, _german_time
     now = now or datetime.now(timezone.utc)
     rows = _fitting(rows, filters)
     rows = [(seen, company, replace(j, note=" (no alert: over the day's limit)" if (company, j.id) in over_limit else "")) for seen, company, j in rows]
@@ -185,7 +193,8 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
     what = "student" if search == "student" else "remote" if filters.remote_only else "full-time"
     lines = [f"# Open {what} jobs", "",
              f"{len(jobs)} open jobs that pass the filters, newest first. Written {now:%Y-%m-%d %H:%M} UTC, after every round. "
-             "A job disappears when its employer takes it down (on some job boards up to 14 days later).", ""]
+             "A job disappears when its employer takes it down (on some job boards up to 14 days later). "
+             "The date uses the earliest posting, board listing or first sighting. An edit does not reset it.", ""]
     if filters.remote_only:
         lines += ["Only fully remote jobs: full-time ones, and internships and other student jobs outside Germany. **Most remote jobs are only for people who live in the country they name**; those open to "
                   "people in Germany stand first in each part. Some come from Himalayas, Jobicy, Remote OK, Working Nomads and "
@@ -206,7 +215,7 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
             good = [best.matches(replace(j[2], location=j[2].location or j[2].title)) for j in part]
             groups = [(f"{title}: best fitting", [j for j, g in zip(part, good, strict=True) if g]), (f"{title}: others", [j for j, g in zip(part, good, strict=True) if not g])]
         for name, group in groups:
-            head = [f"## {name} ({len(group)})", "", "| Date | Kind | Job | Employer | Place |", "|---|---|---|---|---|"]
+            head = [f"## {name} ({len(group)})", "", "| Date | Kind | Job | Employer | Place | First seen (Berlin) |", "|---|---|---|---|---|---|"]
             if group and size <= MOST_BYTES:
                 lines += head
             for day, employer, job, copies in group:
@@ -218,7 +227,9 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
                 more = f" ({copies} openings)" if copies > 1 else ""
                 date = f"{day:%d.%m.%Y}" if day.year > 1 else ""
                 job_kind = _kind(job, search)
-                lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({_link(job)}){more}{job.note} | {_cell(employer)} | {_cell(short_places(job.location, 3))} |")
+                seen = _date(job.first_seen)
+                local = _german_time(seen).strftime("%d.%m.%Y %H:%M") if seen else ""
+                lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({_link(job)}){more}{job.note} | {_cell(employer)} | {_cell(short_places(job.location, 3))} | {local} |")
                 shown += 1
                 size += len(lines[-1].encode()) + 1
             if group and size <= MOST_BYTES:

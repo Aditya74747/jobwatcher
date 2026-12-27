@@ -6,7 +6,7 @@ import html
 import json
 import re
 import sqlite3
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -25,7 +25,14 @@ CREATE TABLE IF NOT EXISTS jobs (
     location    TEXT NOT NULL DEFAULT '',
     posted      TEXT NOT NULL DEFAULT '',
     first_seen  TEXT NOT NULL,
+    board_posted TEXT NOT NULL DEFAULT '',
+    updated      TEXT NOT NULL DEFAULT '',
+    indexed_at   TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (company, job_id)
+);
+CREATE TABLE IF NOT EXISTS snapshots (
+    company TEXT PRIMARY KEY,
+    version TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS jobs_by_id ON jobs (job_id);
 CREATE TABLE IF NOT EXISTS companies (
@@ -214,6 +221,15 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _queued(job: Job) -> str:
+    # The serialized job is part of the key. Old pending alerts lack the optional timestamps.
+    fields = asdict(job)
+    for key in ("first_seen", "board_posted", "updated", "indexed"):
+        if not fields[key]:
+            del fields[key]
+    return json.dumps(fields, sort_keys=True)
+
+
 class Store:
     def __init__(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -224,6 +240,10 @@ class Store:
         if "fingerprint" not in columns:
             with self.db:
                 self.db.execute("ALTER TABLE companies ADD COLUMN fingerprint TEXT")
+        columns = {row[1] for row in self.db.execute("PRAGMA table_info(jobs)")}
+        for column in ("board_posted", "updated", "indexed_at"):
+            if column not in columns:
+                self.db.execute(f"ALTER TABLE jobs ADD COLUMN {column} TEXT NOT NULL DEFAULT ''")
 
     def close(self) -> None:
         self.db.close()
@@ -244,6 +264,13 @@ class Store:
                 (company, _now(), fingerprint),
             )
 
+    def snapshots(self) -> dict[str, str]:
+        return dict(self.db.execute("SELECT company, version FROM snapshots"))
+
+    def save_snapshot(self, company: str, version: str) -> None:
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO snapshots VALUES (?, ?)", (company, version))
+
     def record(self, company: str, jobs: list[Job]) -> list[Job]:
         """Save jobs and return the ones not seen before."""
         new: list[Job] = []
@@ -251,19 +278,27 @@ class Store:
         with self.db:
             for job in jobs:
                 cur = self.db.execute(
-                    "INSERT OR IGNORE INTO jobs (company, job_id, title, url, location, posted, first_seen) "
-                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    (company, job.id, job.title, job.url, job.location, job.posted, now),
+                    "INSERT OR IGNORE INTO jobs (company, job_id, title, url, location, posted, first_seen, board_posted, updated, indexed_at) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (company, job.id, job.title, job.url, job.location, job.posted, now, job.board_posted, job.updated, job.indexed),
                 )
                 if cur.rowcount:
-                    new.append(job)
+                    new.append(replace(job, first_seen=now))
+                elif job.board_posted or job.updated:
+                    # A refresh cannot move the original publication or first sighting forward.
+                    self.db.execute(
+                        "UPDATE jobs SET board_posted=coalesce(nullif(?1,''),board_posted), "
+                        "updated=coalesce(nullif(?2,''),updated), posted=CASE WHEN posted='' THEN ?3 ELSE posted END "
+                        "WHERE company=?4 AND job_id=?5 AND ((?1!='' AND board_posted!=?1) OR "
+                        "(?2!='' AND updated!=?2) OR (posted='' AND ?3!=''))",
+                        (job.board_posted, job.updated, job.posted, company, job.id))
         return new
 
     def keep_unsent(self, company: str, unsent: list[tuple[str, Job]]) -> None:
         with self.db:
             for channel, job in unsent:
                 self.db.execute("INSERT OR IGNORE INTO unsent (channel, company, job, since) VALUES (?, ?, ?, ?)",
-                                (channel, company, json.dumps(asdict(job), sort_keys=True), _now()))
+                                (channel, company, _queued(job), _now()))
 
     def unsent(self) -> list[tuple[str, str, Job, str]]:
         """(channel, company, job, since) of every alert still to be sent, oldest first."""
@@ -273,7 +308,7 @@ class Store:
     def drop_unsent(self, channel: str, company: str, job: Job) -> None:
         with self.db:
             self.db.execute("DELETE FROM unsent WHERE channel = ? AND company = ? AND job = ?",
-                            (channel, company, json.dumps(asdict(job), sort_keys=True)))
+                            (channel, company, _queued(job)))
 
     def judge_again(self, company: str, job_ids: set[str], most: int) -> int:
         """Forget these new jobs, so the next check judges them again: they need their own page to be
@@ -391,10 +426,15 @@ class Store:
         """The job board whose alert already named this job of this employer, if any. The town must fit:
         the same title in another town is another opening."""
         employer, title, towns = name_key(job.employer or base_name(company)), same_job_key(html.unescape(job.title)), _cities(job.location)
-        for who, place, board in self.db.execute(
-            "SELECT employer, place, board FROM board_alerts WHERE title = ? AND search = ?", (title, search)):
+        for who, place, board, at in self.db.execute(
+            "SELECT employer, place, board, at FROM board_alerts WHERE title = ? AND search = ?", (title, search)):
             there = _cities(place)
-            if board != company and same_employer(who, employer) and (not towns or not there or towns & there):
+            # The index sometimes gives a repost a new id. Keep separate employers and towns distinct.
+            if board == company:
+                if (job.indexed and who == employer and _places(place) == _places(job.location)
+                        and datetime.now(timezone.utc) - datetime.fromisoformat(at) < timedelta(days=7)):
+                    return board
+            elif same_employer(who, employer) and (not towns or not there or towns & there):
                 return board
         return None
 
@@ -416,7 +456,7 @@ class Store:
 
     def recent(self, limit: int = 30, company: str | None = None) -> list[tuple[str, str, Job]]:
         """Most recently discovered jobs, as (first_seen, company, job)."""
-        sql = "SELECT first_seen, company, job_id, title, url, location, posted FROM jobs"
+        sql = "SELECT first_seen, company, job_id, title, url, location, posted, board_posted, updated, indexed_at FROM jobs"
         params: list[object] = []
         if company:
             sql += " WHERE company = ? COLLATE NOCASE"
@@ -424,8 +464,8 @@ class Store:
         sql += " ORDER BY first_seen DESC, rowid DESC LIMIT ?"
         params.append(limit)
         return [
-            (seen, comp, Job(id=jid, title=t, url=u, location=loc, posted=p))
-            for seen, comp, jid, t, u, loc, p in self.db.execute(sql, params)
+            (seen, comp, Job(jid, t, u, loc, p, board_posted=board, updated=updated, first_seen=seen, indexed=indexed))
+            for seen, comp, jid, t, u, loc, p, board, updated, indexed in self.db.execute(sql, params)
         ]
 
     def load_backoff(self) -> tuple[dict[str, int], dict[str, int]]:
@@ -505,7 +545,8 @@ class Store:
         rows = self.db.execute("SELECT o.company, j.job_id, j.title, j.url, j.location, j.posted FROM open_jobs o "
                                "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id "
                                "LEFT JOIN page_facts p ON p.company = o.company AND p.job_id = o.job_id "
-                               "WHERE o.wanted = 1 AND o.closed = '' AND p.job_id IS NULL AND j.url != '' AND (trim(j.location) = '' OR trim(j.posted) = '') "
+                               "WHERE o.wanted = 1 AND o.closed = '' AND p.job_id IS NULL AND j.url != '' AND j.indexed_at = '' "
+                               "AND (trim(j.location) = '' OR (trim(j.posted) = '' AND trim(j.board_posted) = '')) "
                                "GROUP BY o.company, j.job_id ORDER BY trim(j.location) != '', j.first_seen DESC, j.job_id LIMIT ?", (limit,))
         return [(company, Job(i, title, url, place, posted)) for company, i, title, url, place, posted in rows]
 
@@ -538,11 +579,14 @@ class Store:
         # is unknown, so first_seen is "".
         rows = self.db.execute("SELECT CASE WHEN abs(julianday(j.first_seen) - julianday(c.baselined_at)) < 0.002 THEN '' ELSE j.first_seen END, "
                                "j.company, j.job_id, j.title, j.url, CASE WHEN trim(j.location) = '' THEN coalesce(p.location, '') ELSE j.location END, "
-                               "CASE WHEN trim(j.posted) = '' THEN coalesce(p.posted, '') ELSE j.posted END, o.employer FROM open_jobs o "
+                              "CASE WHEN trim(j.posted) = '' THEN coalesce(p.posted, '') ELSE j.posted END, o.employer, "
+                              "j.board_posted, j.updated, j.first_seen, j.indexed_at FROM open_jobs o "
                                "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id LEFT JOIN companies c ON c.name = o.company "
                                "LEFT JOIN page_facts p ON p.company = o.company AND p.job_id = o.job_id "
                                "WHERE o.search = ? AND o.wanted = 1 AND o.closed = '' AND o.last_listed >= ?", (search, since))
-        return [(seen, company, Job(i, title, url, place, posted, employer=employer)) for seen, company, i, title, url, place, posted, employer in rows]
+        return [(seen, company, Job(i, title, url, place, posted, employer=employer, board_posted=board,
+                                   updated=updated, first_seen=first, indexed=indexed))
+                for seen, company, i, title, url, place, posted, employer, board, updated, first, indexed in rows]
 
     def note_alerts(self, company: str, jobs: list[Job], search: str, at: str = "") -> None:
         """Remember what went to the phone."""

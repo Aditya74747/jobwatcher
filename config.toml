@@ -23616,6 +23616,13 @@ name = "Helloprint"
 type = "recruitee"
 account = "helloprint"
 
+# Public GitHub snapshot. Only the publisher's Indeed Germany rows, never automated visits to Indeed.
+[[company]]
+name = "Indeed Germany (via Work in Germany)"
+type = "germany_index"
+careers_url = "https://github.com/ashishtiwari03/work-in-germany"
+only_field = true
+
 # A public GitHub list of European tech internships (its author's scraper updates it every few weeks).
 # Read as a file from GitHub; covers employers we can't read directly (Apple, Google, Meta, Amazon).
 [[company]]

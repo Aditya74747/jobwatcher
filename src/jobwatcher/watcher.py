@@ -57,6 +57,7 @@ class CheckResult:
     # Three results per source: failed (above), incomplete (why some of its jobs may be missing), complete.
     incomplete: dict[str, list[str]] = field(default_factory=dict)
     complete: int = 0
+    snapshots: dict[str, str] = field(default_factory=dict)
     # Where each source's new jobs went, by (company, full-time search?): listed = known + the counts here.
     went: dict[tuple[str, bool], Counter] = field(default_factory=dict)
     known: Counter = field(default_factory=Counter)        # jobs a source lists that were saved before
@@ -340,7 +341,7 @@ def note_open(store: Store, company: Company, jobs: list[Job], first_run: bool =
             drop = filters.dropped_by(j)
             if not drop:
                 fitting.append(j)
-            elif drop == "field" and j.url and company.type != "workday" and filters.needs_description(j):
+            elif drop == "field" and j.url and company.type not in ("workday", "germany_index") and filters.needs_description(j):
                 unclear.append(j)
         store.note_open(company.name, "fulltime" if fulltime else "student", listed, fitting, capped, unclear,
                         exact=not _rough_titles(company) and company.type not in UNTITLED_TYPES)
@@ -414,7 +415,7 @@ def judge_first_titles(store: Store, waiting: list[tuple[str, str, Job]], by_nam
 def read_missing_facts(store: Store, companies: list[Company], deadline: float | None, limit: int) -> int:
     """Place and date of open jobs whose list names none, from their own pages, for the page of open jobs. Never
     an alert. A few a round, at most two on one site; a page is asked once, whatever it says."""
-    known = {c.name for c in companies if c.type not in ("workday", "pagewatch")}      # Workday's pages are left alone
+    known = {c.name for c in companies if c.type not in ("workday", "pagewatch", "germany_index")}
     stop, asked, sites = time.monotonic() + FIRST_CHECK_PAGES_SECONDS, 0, Counter()
     store.forget_wrong_places(is_place)
     for name, job in store.facts_to_read(4000):
@@ -464,7 +465,7 @@ _API_HOSTS = {"greenhouse": "boards-api.greenhouse.io", "lever": "api.lever.co",
               "smartrecruiters": "api.smartrecruiters.com", "join": "join.com", "personio": "x.jobs.personio.de",
               "recruitee": "x.recruitee.com", "workable": "apply.workable.com",
               "arbeitsagentur": "rest.arbeitsagentur.de", "arbeitnow": "www.arbeitnow.com",
-              "eures": "europa.eu"}
+              "eures": "europa.eu", "germany_index": "raw.githubusercontent.com"}
 
 
 def company_lane(company: Company) -> tuple[str, float]:
@@ -682,15 +683,20 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         """Add the job to the market log; alerted jobs with no description get their page read once."""
         if not mlog.folder:
             return
-        if (describe and not job.category and job.url and market_pages[0] > 0 and company.type != "pagewatch"
+        if (describe and not job.category and job.url and market_pages[0] > 0 and company.type not in ("pagewatch", "germany_index")
                 and "myworkdayjobs.com" not in job.url):
             market_pages[0] -= 1
             job = _with_description(job)
         mlog.add(base_name(company.name), company.type, job, status, kind_of(job))
 
+    versions = store.snapshots()
+    previous = {c.name: versions[c.name] for c in companies if c.name in versions and store.is_baselined(c.name, c.fingerprint())}
+
     def fetch_in_time(c: Company) -> list[Job]:
         if deadline is not None and time.monotonic() > deadline:
             raise _TooLate()
+        if c.type == "germany_index" and c.name in previous:
+            return fetch_jobs(c, previous_snapshot=previous[c.name])
         return fetch_jobs(c)
 
     def best_only(company: Company, jobs: list[Job], search: FullTime, went: dict[str, str]) -> list[Job]:
@@ -736,7 +742,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         went.update((j.id, "old date") for j in old)
         described_ids = set()
         for j in new:
-            if j.url and filters.needs_description(j) and not is_old_posting(company, j):
+            if company.type != "germany_index" and j.url and filters.needs_description(j) and not is_old_posting(company, j):
                 if pages_left[0] <= 0:
                     unread.add(j.id)
                     continue
@@ -746,7 +752,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 if filters.matches(described):
                     log.info("Field found in the description: %s | %s", company.name, j.title)
                     matching.append(described)
-        matching = [_with_page_location(j) for j in matching]
+        if company.type != "germany_index":
+            matching = [_with_page_location(j) for j in matching]
         latest.update((j.id, j) for j in matching)
         matching = [j for j in matching if filters.location_ok(j.location) and filters.abroad_ok(j)]
         new_ids = {j.id for j in listed}
@@ -880,6 +887,12 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 checked_at += random.uniform(-1, 1) * min(every - cfg.interval_minutes, cfg.interval_minutes) * 60
             store.mark_checked(company.name, checked_at)
 
+            snapshot = getattr(jobs, "snapshot", "")
+            if snapshot:
+                status = "unchanged" if jobs.unchanged else f"{len(jobs)} recent listings"
+                result.snapshots[company.name] = f"{snapshot} ({status})"
+                if jobs.unchanged:
+                    continue
             fingerprint = company.fingerprint()
             seen_before = store.is_baselined(company.name)
             first_run = not store.is_baselined(company.name, fingerprint)
@@ -900,12 +913,14 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             if first_run:
                 store.mark_baselined(company.name, fingerprint)
                 result.baselined[company.name] = len(jobs)
-                if not cfg.notify_existing_on_first_run or seen_before:
+                if not cfg.notify_existing_on_first_run or seen_before or snapshot:
                     what = "settings changed" if seen_before else "first check"
                     log.info("%s: %s, %d jobs saved without alerts. Alerts start from the next new one.",
                              company.name, what, len(jobs))
                     if new:
                         result.went[(company.name, not company.student)] = Counter({what: len(new)})
+                    if snapshot:
+                        store.save_snapshot(company.name, snapshot)
                     continue
 
             if company.type == "pagewatch":
@@ -934,6 +949,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 passed |= ok
             # Never a job that passed one of the searches: it would be alerted twice.
             again = store.judge_again(company.name, unread - passed, PAGE_TRIES)
+            if snapshot and not again:
+                store.save_snapshot(company.name, snapshot)
             if again:
                 log.info("%s: the page of %d new job(s) could not be read; judged again next time", company.name, again)
             if not new:

@@ -26,7 +26,7 @@ FULLTIME_CONFIG = "fulltime.toml"
 # A site that must be asked for words gets a second, full-time search, saved under its own name.
 FULLTIME_SUFFIX = " [full-time]"
 SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
-                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "join",
+                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
                 "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch", "remoteboard")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
@@ -34,7 +34,7 @@ SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "w
 # request) is far lighter than one search per word (617 requests per round when it was searched).
 SEARCHABLE = ("deutschebahn", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
 # Boards listing many employers: the same title there is usually another employer's job.
-MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures"}
+MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures", "germany_index"}
 
 
 class ConfigError(Exception):
