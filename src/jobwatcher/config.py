@@ -513,8 +513,8 @@ class Config:
     notify_existing_on_first_run: bool
     request_gap_seconds: float
     max_parallel: int
-    # Owner's choice (2026-12-19): an employer's job dated at night (22:00-06:00 German time) or on a
-    # weekend is held back, except theses (watcher.off_hours).
+    # Owner's choice (2026-12-19): an employer's job dated at night (22:00-06:00 German time) is
+    # held back, except theses (watcher.off_hours). Weekends count like any day since 2026-12-27.
     skip_off_hours: bool
     retire: bool             # False: a company without matching jobs is still checked once a day, never dropped
     # Platform type -> minutes between checks, for heavy search-based platforms (default: every round)

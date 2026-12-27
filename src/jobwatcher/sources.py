@@ -1042,6 +1042,9 @@ def _factorial(url: str) -> list[Job]:
     page = get_text(url)
     cards = re.findall(r"<li\b([^>]*\bdata-job-postings-url=[^>]*)>(.*?)</li>", page, re.S)
     if not cards:
+        # The job section with its filters, but no town to choose and no vacancy link: nothing is open right now.
+        if re.search(r"""data-controller=['"]job-filters\b""", page) and not re.search(r"job-offer-item|/job_posting/|value=['\"]city:", page):
+            return []
         raise FetchError("No Factorial job cards")
     jobs = []
     for tag, card in cards:
@@ -1064,7 +1067,7 @@ def _needle(url: str) -> list[Job]:
     total = re.search(r"Open Positions \((\d+)\)", page.replace("<!-- -->", ""))
     path = re.escape(urlparse(url).path.rstrip("/"))
     cards = re.findall(rf'<a\b[^>]*href="{path}/([0-9a-f-]{{36}})"[^>]*>(.*?)</a>', page, re.S)
-    if not total or not cards or int(total[1]) != len({key for key, _ in cards}):
+    if not total or int(total[1]) != len({key for key, _ in cards}):   # "Open Positions (0)" without links: none open
         raise FetchError("Needle job links disagree with the advertised count")
     jobs = {}
     for key, card in cards:

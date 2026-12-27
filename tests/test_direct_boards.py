@@ -180,6 +180,16 @@ def test_factorial_title_and_location_outside_apply_button(boards, monkeypatch):
     job, = sources.fetch_jobs(boards["Futurail"])
     assert job.id == "1234" and job.title == "Data & AI Intern"
     assert "Munich" in job.location and "Remote" in job.location
+    empty = "<div data-controller='job-filters'><select><option value=''>All locations</option></select></div>"
+    for text, ok in ((empty, True), (empty.replace("job-filters", "x"), False), (empty + "<a href='/job_posting/x-1'>", False),
+                     (empty.replace("value=''", "value='city:munich'"), False)):   # no jobs, or a page that has changed
+        monkeypatch.setattr(sources, "get_text", lambda url, text=text: text)
+        if ok:
+            assert sources.fetch_jobs(boards["Futurail"]) == []
+        else:
+            with pytest.raises(FetchError):
+                sources.fetch_jobs(boards["Futurail"])
+    monkeypatch.setattr(sources, "get_text", lambda url: page)
     page = page.replace("futurail.", "other.")
     with pytest.raises(FetchError):
         sources.fetch_jobs(boards["Futurail"])
@@ -229,7 +239,9 @@ def test_needle_keeps_city_separate_from_hours_and_start_date(boards, monkeypatc
     job, = sources.fetch_jobs(board)
     assert (job.id, job.title, job.location, job.posted) == (key, "AI Engineering Intern", "Berlin", "")
     assert board.filters.matches(job)
-    for broken in (page.replace("globe", "calendar"), page.replace("/general-mind/", "/another/")):
+    monkeypatch.setattr(sources, "get_text", lambda url: "<h2>Open Positions (<!-- -->0<!-- -->)</h2>")
+    assert sources.fetch_jobs(board) == []                     # none open is no failure
+    for broken in (page.replace("globe", "calendar"), page.replace("/general-mind/", "/another/"), "<h2>Open Positions</h2>"):
         monkeypatch.setattr(sources, "get_text", lambda url, broken=broken: broken)
         with pytest.raises(FetchError):
             sources.fetch_jobs(board)

@@ -164,3 +164,21 @@ def test_a_word_excluded_later_counts_for_jobs_noted_before(world):
     old, new = (Filters(include=["*praktikum"], exclude=x, locations=["berlin"]) for x in ([], ["schulpraktik*"]))
     assert len(_fitting(rows, old)) == 2
     assert [r[2].id for r in _fitting(rows, new)] == ["2"]
+
+
+def test_a_town_glued_to_the_title_becomes_the_place(world):
+    """STIHL and TÜV Rheinland, 2026-12-27: titles read from the job's address."""
+    from jobwatcher.open_page import without_glued_town as tidy
+    assert tidy("Waiblingen Praktikum Data Analytics", "Waiblingen, BW, Germany", "start") == "Praktikum Data Analytics"
+    assert tidy("Studentische Aushilfe Data w m d Koeln", "Köln, Nordrhein-Westfalen, Deutschland", "end") == "Studentische Aushilfe Data (w/m/d)"
+    assert tidy("Virginia Beach Data Engineer", "Norfolk, VA, USA; Virginia Beach, VA, USA", "start") == "Data Engineer"
+    for title, place, where in (("Waiblingen Praktikum Data", "Germany", "start"), ("Praktikum Data Kiel", "Kiel, Germany", "start"),
+                                ("Berlin Praktikum", "Berlin", "start"), ("Praktikum Data", "", "end")):
+        assert tidy(title, place, where) == title                # not known, not at that end, or too little left
+    lists, store, round_ = world
+    lists["Muster AG"] = [J("1", "Werkstudent Data", "Germany"), J("2", "Werkstudent KI", "Berlin"), J("3", "Praktikum Data", "Germany")]
+    round_()
+    store.note_facts("Muster AG", "1", "Berlin, BE, Germany", "")
+    store.note_facts("Muster AG", "2", "Hamburg, HH, Germany", "")
+    store.note_facts("Muster AG", "3", "-, -, Germany", "")
+    assert {j.id: j.location for _, _, j in store.open_jobs()} == {"1": "Berlin, BE, Germany", "2": "Berlin", "3": "Germany"}

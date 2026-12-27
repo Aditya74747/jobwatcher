@@ -4,7 +4,7 @@ Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest f
 
 ## Needle boards on 27 December 2026
 
-The public [Kittl](https://jobs.needle.so/kittl) and [General Mind](https://jobs.needle.so/general-mind) lists yielded 3 and 14 unique links. Both totals agreed with the displayed counts and a sample job opened on each. Kittl's separate Leapsome page did not expose a list. General Mind had two matching AI internships in Berlin. Check hourly using `html` with `format = "needle"`. Use the globe icon to distinguish the city from the start date and keep the vacancy ID if the title changes.
+The public [Kittl](https://jobs.needle.so/kittl) and [General Mind](https://jobs.needle.so/general-mind) lists yielded 3 and 14 unique links. Both totals agreed with the displayed counts and a sample job opened on each. Kittl's separate Leapsome page did not expose a list. General Mind had two matching AI internships in Berlin. Check hourly using `html` with `format = "needle"`. Use the globe icon to distinguish the city from the start date and keep the vacancy ID if the title changes. No open jobs is a valid answer, not a failure (a failing board is checked less often): Needle says `Open Positions (0)`, Factorial keeps its filters but offers no town and no link.
 
 ## Thirteen boards and a GitHub tracker on 27 December 2026
 

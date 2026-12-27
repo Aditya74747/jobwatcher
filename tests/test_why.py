@@ -59,7 +59,7 @@ def test_rules_after_the_filters(cfg, store):
     assert "2 day(s) before (posted twice)" in answer(cfg, store, save(store, 2000004, "Werkstudent KI"))
     # The first copy itself is judged as of its own day, not by the copies that came later.
     assert "an alert should have gone out" in answer(cfg, store, "https://job-boards.greenhouse.io/acme/jobs/2000003")
-    assert "at night or on a weekend (Sat 23:10" in answer(cfg, store, save(store, 2000005, "Werkstudent Data X", posted="2026-12-19T22:10:00+00:00"))
+    assert "dated at night (Sat 23:10" in answer(cfg, store, save(store, 2000005, "Werkstudent Data X", posted="2026-12-19T22:10:00+00:00"))
     save(store, 2000006, "Werkstudent Digital", company="Beta", days=5)
     assert "Beta had listed the same job before" in answer(cfg, store, save(store, 2000006, "Werkstudent Digital"))
 

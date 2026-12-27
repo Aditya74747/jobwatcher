@@ -69,12 +69,12 @@ def test_every_new_job_is_counted_once_with_its_reason(world):
         J("2", "Senior Engineer"), J("3", "Werkstudent Data Security"), J("4", "Werkstudent Mechanical"), J("5", "Werkstudent Sales"),
         J("6", "Werkstudent Data", "Delhi, India"), J("7", "Werkstudent Data", "Paris"), J("far", "Werkstudent Data Far", ""),
         J("bad", "Werkstudent"), J("good", "Praktikum (m/w/d)"), J("down", "Praktikum"), J("old", "Werkstudent Data Old", posted=ago(60)),
-        J("sun", "Werkstudent Data Night", posted="2026-12-20T10:15:00+01:00"), J("shared-id", "Werkstudent Data Mesh"),
+        J("night", "Werkstudent Data Night", posted="2026-12-21T23:15:00+01:00"), J("shared-id", "Werkstudent Data Mesh"),
         J("twice", "Werkstudent Data Lake"), J("ok", "Werkstudent Data Science")]
     result = check_once(cfg, store, [], force_all=True)
     assert result.went[("Acme", False)] == Counter({
         "include": 1, "exclude": 1, "avoid": 1, "field": 2, "outside": 2, "abroad": 1, "page not read yet": 1, "old date": 1,
-        "night or weekend": 1, "on another site": 1, "posted twice": 1, "alerted": 2})
+        "night": 1, "on another site": 1, "posted twice": 1, "alerted": 2})
     assert result.known["Acme"] + result.went[("Acme", False)].total() == len(lists["Acme"])
     assert not result.lost and ("Other", False) not in result.went
     text = run_summary(result, 2)

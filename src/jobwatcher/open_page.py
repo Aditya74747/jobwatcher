@@ -44,6 +44,21 @@ def _without_town(title: str) -> str:
     return start if dash and countries_of(end) else title
 
 
+def without_glued_town(title: str, place: str, where: str) -> str:
+    """A title read from the job's address carries the town at its "start" or "end" (watcher.titles_from_links): "Waiblingen Praktikum
+    Data" in "Waiblingen, BW, Germany" is "Praktikum Data". Only a town that the job's own page names is taken off."""
+    words = title.split()
+    plain = lambda w: re.sub(r"[^a-z0-9]", "", fold(w.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")))   # noqa: E731
+    for town in (p.split(",")[0].split() for p in re.split(r"[;|]", place)):
+        n = len(town)
+        if not n or len(words) < n + 2:
+            continue
+        if [plain(w) for w in (words[:n] if where == "start" else words[-n:])] == [plain(w) for w in town]:
+            words = words[n:] if where == "start" else words[:-n]
+            break
+    return re.sub(r"\b([wmfd]) ([wmfd]) ([dx])$", r"(\1/\2/\3)", " ".join(words))
+
+
 def _different_towns(a: Job, b: Job) -> bool:
     """A historical index copy in one town must not age a new opening in another."""
     if not (a.indexed or b.indexed):

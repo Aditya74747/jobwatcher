@@ -252,6 +252,7 @@ def test_off_hours_postings_are_held_back_except_theses():
     def when(posted, title="Werkstudent Data"):
         return off_hours(Job("x", title, "u", posted=posted))
     assert when("2026-12-19T22:30:00+01:00") == "Sat 22:30"                 # Saturday night
+    assert when("2026-12-19T14:30:00+01:00") == when("2026-12-20T09:05:00+01:00") == ""   # a weekend's day alerts (owner, 2026-12-27)
     assert when("2026-12-16T02:15:00Z") == "Wed 03:15"                      # 02:15 UTC = 03:15 in winter
     assert when("2026-12-16T10:15:00Z") == ""                               # Wednesday morning
     assert when("2026-07-15T21:30:00Z") == "Wed 23:30"                      # summer time: UTC+2

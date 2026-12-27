@@ -681,8 +681,11 @@ FULLTIME_PAGES = 8   # files of about 2,200 jobs; 14,000 jobs passed the full-ti
 def cmd_open(args: argparse.Namespace) -> int:
     """Write the page of all open jobs that pass the filters, also those of a missed alert."""
     from . import market
-    from .open_page import data, pages
+    from .open_page import data, pages, without_glued_town
+    from .watcher import titles_from_links
     cfg = load(config_path(args.config))
+    glued = {c.name: where for c in cfg.companies if (where := titles_from_links(c))}
+    tidy = lambda company, j: replace(j, title=without_glued_town(j.title, j.location, glued[company])) if company in glued else j   # noqa: E731
     store = Store(Path(args.db) if args.db else cfg.database)
     if cfg.market_log and cfg.market_log.exists():
         store.alerts_from_log(lambda: market.read(cfg.market_log))
@@ -691,7 +694,7 @@ def cmd_open(args: argparse.Namespace) -> int:
             if not filters:
                 continue
             best = cfg.fulltime.alert if search == "fulltime" and not cfg.fulltime.page_only else None
-            rows = [(seen, company, replace(j, fulltime=search == "fulltime")) for seen, company, j in store.open_jobs(search)]
+            rows = [(seen, company, replace(tidy(company, j), fulltime=search == "fulltime")) for seen, company, j in store.open_jobs(search)]
             texts = pages(rows, filters, search, best=best, over_limit=store.over_limit(),
                           most=STUDENT_PAGES if search == "student" else FULLTIME_PAGES)
             for n, text in enumerate(texts, start=1):
@@ -704,7 +707,8 @@ def cmd_open(args: argparse.Namespace) -> int:
                     print(text)
             if args.json:
                 out = Path(args.json).with_stem(Path(args.json).stem + ("" if search == "student" else "-fulltime"))
-                out.write_text(data(rows, filters, search, best=best, alerts=store.alerts(search, ALERT_DAYS)), encoding="utf-8")
+                sent = [(at, gone, company, tidy(company, j)) for at, gone, company, j in store.alerts(search, ALERT_DAYS)]
+                out.write_text(data(rows, filters, search, best=best, alerts=sent), encoding="utf-8")
                 print(f"Wrote {out}")
     finally:
         store.close()

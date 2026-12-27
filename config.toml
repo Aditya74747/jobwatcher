@@ -6,7 +6,7 @@
 
 [settings]
 # Owner's choice (2026-12-19): an employer's job whose own system dates it at night (22:00-06:00
-# German time) or on a weekend is held back (listed in the run report), except theses. Only exact
+# German time) is held back (listed in the run report), except theses. Weekends count like any day (2026-12-27). Only exact
 # times count, never a date alone; job boards and social posts are exempt. false = alert them again.
 skip_off_hours = true
 # No company is ever dropped for having no matching job (owner, 2026-12-24): jobs abroad are only switched

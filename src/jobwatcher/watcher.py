@@ -201,6 +201,14 @@ def _rough_titles(company: Company) -> bool:
     return company.type not in MANUAL_LINK_TYPES and (company.type in PAGE_DETAIL_TYPES or company.options.get("page_details") is True)
 
 
+def titles_from_links(company: Company) -> str:
+    """Where the town stands in a title that was read from the job's address: "start" (SuccessFactors: "Waiblingen
+    Praktikum Data"), "end" (a sitemap read with (?P<title>...): "... Data Management w m d Koeln"), else ""."""
+    if company.type == "successfactors":
+        return "start"
+    return "end" if company.type == "html" and "(?P<title>" in str(company.options.get("link_pattern") or "") else ""
+
+
 def _with_page_details(job: Job, unread: set[str] | None = None) -> Job:
     try:
         found = page_posting(job.url)
@@ -292,8 +300,8 @@ def _german_midnight(now: datetime | None = None) -> datetime:
 
 
 def off_hours(job: Job) -> str:
-    """"Sat 23:10" when the employer's own system dates this job at night (22:00-06:00) or on a weekend
-    in German time, else "". Only an exact time counts: a date alone ("2026-12-15", or midnight UTC,
+    """"Sat 23:10" when the employer's own system dates this job at night (22:00-06:00) in German time,
+    else "". The day doesn't matter: jobs of a Saturday or Sunday alert (owner, 2026-12-27). Only an exact time counts: a date alone ("2026-12-15", or midnight UTC,
     as Phenom and Eightfold send, or SuccessFactors' batch time) says nothing about the hour.
     Theses are never held back."""
     text = (job.posted or "").strip()
@@ -305,7 +313,7 @@ def off_hours(job: Job) -> str:
     if when is None or (when.hour, when.minute, when.second) == (0, 0, 0):
         return ""
     local = _german_time(when)
-    if local.weekday() >= 5 or local.hour >= 22 or local.hour < 6:
+    if local.hour >= 22 or local.hour < 6:
         return local.strftime("%a %H:%M")
     return ""
 
@@ -778,11 +786,11 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             many = company.type in MANY_EMPLOYERS or company.options.get("many_employers")
             when = off_hours(j) if cfg.skip_off_hours and not many else ""
             if when:
-                # Owner's choice: a job dated at night or on a weekend is likely not a real new
+                # Owner's choice: a job dated at night is likely not a real new
                 # opening. Job boards' and social posts' times aren't the employer's, so they're exempt.
                 result.off_hours.setdefault(company.name, []).append((j, when))
-                went[j.id] = "night or weekend"
-                note(company, j, "held: dated at night or on a weekend")
+                went[j.id] = "night"
+                note(company, j, "held: dated at night")
                 log.info("OFF HOURS (dated %s, not alerted)  %s | %s", when, company.name, j.title)
                 continue
             first = store.seen_elsewhere(company.name, j) or store.same_requisition(

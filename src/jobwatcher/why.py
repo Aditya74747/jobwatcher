@@ -117,7 +117,7 @@ def _dropped(store: Store, c: Company, job: Job, filters: Filters, fulltime: boo
     many = c.type in MANY_EMPLOYERS or bool(c.options.get("many_employers"))
     when = off_hours(job) if skip_off_hours and not many else ""
     if when:
-        return f"it is dated at night or on a weekend ({when} German time; settings.skip_off_hours)"
+        return f"it is dated at night ({when} German time; settings.skip_off_hours)"
     first_seen = {co: s for co, s in store.db.execute("SELECT company, first_seen FROM jobs WHERE job_id = ?", (job.id,))}
     other = store.seen_elsewhere(c.name, job)
     if other and (_date(first_seen.get(other, "")) or seen) <= seen:

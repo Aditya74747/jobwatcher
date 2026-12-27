@@ -632,6 +632,10 @@ class Store:
             self.db.execute("UPDATE open_jobs SET wanted = CASE WHEN wanted <= ? THEN 0 ELSE wanted - 1 END "
                             "WHERE company = ? AND search = ? AND job_id = ?", (-most, company, search, job_id))
 
+    # The place from the job's own page when its list names none, or only the country of it ("Germany": "Waiblingen, BW, Germany").
+    _PLACE = ("CASE WHEN trim(j.location) = '' OR (coalesce(p.location, '') LIKE '%, ' || trim(j.location) AND p.location NOT LIKE '-%') "
+              "THEN coalesce(p.location, '') ELSE j.location END")
+
     def open_jobs(self, search: str = "student") -> list[tuple[str, str, Job]]:
         """(first_seen or "" if it was there before, company, job) of every open job that fits. One not listed for STALE_DAYS isn't shown:
         its board can't be read, so nobody knows."""
@@ -639,7 +643,7 @@ class Store:
         # A job saved by a company's first check (or the first after a settings change) was there before: its age
         # is unknown, so first_seen is "".
         rows = self.db.execute("SELECT CASE WHEN abs(julianday(j.first_seen) - julianday(c.baselined_at)) < 0.002 THEN '' ELSE j.first_seen END, "
-                               "j.company, j.job_id, j.title, j.url, CASE WHEN trim(j.location) = '' THEN coalesce(p.location, '') ELSE j.location END, "
+                               f"j.company, j.job_id, j.title, j.url, {self._PLACE}, "
                               "CASE WHEN trim(j.posted) = '' THEN coalesce(p.posted, '') ELSE j.posted END, o.employer, "
                               "j.board_posted, j.updated, j.first_seen, j.indexed_at, j.earlier_listing FROM open_jobs o "
                                "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id LEFT JOIN companies c ON c.name = o.company "
@@ -677,7 +681,7 @@ class Store:
         """(when, taken down?, company, job) of the phone alerts of the last days, newest first."""
         since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
         rows = self.db.execute("SELECT a.at, coalesce(o.closed, '') != '', a.company, a.job_id, j.title, j.url, "
-                               "CASE WHEN trim(j.location) = '' THEN coalesce(p.location, '') ELSE j.location END, j.posted, coalesce(o.employer, '') "
+                               f"{self._PLACE}, j.posted, coalesce(o.employer, '') "
                                "FROM alerts a JOIN jobs j ON j.company = a.company AND j.job_id = a.job_id "
                                "LEFT JOIN open_jobs o ON o.company = a.company AND o.job_id = a.job_id AND o.search = a.search "
                                "LEFT JOIN page_facts p ON p.company = a.company AND p.job_id = a.job_id "
