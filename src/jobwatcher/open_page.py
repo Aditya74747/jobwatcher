@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Collection
 
 from .alert_text import FIELDS, _REMOTE, _find, _university, freshness, kind_of, short_places
-from .config import Filters, base_name, countries_of, fold, says_remote
+from .config import Filters, base_name, countries_of, field_title, fold, says_remote
 from .models import Job
 from .store import _cities, name_key, same_employer, same_job_key, same_opening
 
@@ -139,8 +139,16 @@ def merged(rows: list[tuple[str, str, Job]]) -> list[tuple[datetime, str, Job, i
 def _fitting(rows: list[tuple[str, str, Job]], filters: Filters) -> list[tuple[str, str, Job]]:
     # The filters may have changed since a job was noted; without a place, the title may name one ("Mladá Boleslav Stáž").
     fits = lambda place, job: filters.location_ok(place) and filters.abroad_ok(replace(job, location=place))   # noqa: E731
-    # An unwanted word added later ("Schulpraktikum") counts for jobs noted before, too. Not for the remote list: its filters shut out student words.
-    unwanted = lambda job: filters.student is None and filters.dropped_by(job) == "exclude"   # noqa: E731
+    def unwanted(job: Job) -> bool:
+        # A saved job may have qualified by its page, which is not stored. Revisit field
+        # decisions only where a tagline or content SEO supplied misleading evidence.
+        title = fold(job.title)
+        changed = field_title(title) != title
+        if filters.student is not None and not changed:
+            return False
+        reason = filters.dropped_by(job)
+        return (filters.student is None and reason == "exclude") or (changed and reason in {"field", "avoid"})
+
     return [r for r in rows if fits(r[2].location or r[2].title, r[2]) and not unwanted(r[2])]
 
 
@@ -184,7 +192,7 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
                "title": _text(job.title), "employer": _text(employer), "place": _text(job.location), "url": _link(job),
                "day": f"{day:%Y-%m-%d}" if day.year > 1 else "", "seen": job.first_seen,
                "kind": _kind(job, search), "freshness": freshness(job, now), "observed_by": job.observed_by,
-               "field": [name for _, name in _find(FIELDS, fold(job.title))],
+               "field": [name for _, name in _find(FIELDS, field_title(fold(job.title)))],
                "remote": any(says_remote(_REMOTE, fold(x)) for x in (job.title, job.location)), "board": bool(found[0][2].employer), "openings": copies}
         # Timestamps belong to individual sources. Keep them tied to each stable copy id.
         row["timestamps"] = [

@@ -2,14 +2,14 @@
 
 Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest facts win; correct a line here instead of adding a second one.
 
-## Open review of dm and Noxtua matches
+## dm and Noxtua matches
 
-The [27 December 2026 board check](adding-employers.md#direct-boards-reviewed-on-27-december-2026) exposed three likely false positives on the open-job pages. The first check sent no alerts. The filters are unchanged.
+The [27 December 2026 board check](adding-employers.md#direct-boards-reviewed-on-27-december-2026) found two misleading field signals. Both searches now use `config.field_title` for field matching and labels. The original title, remote status, dates and job IDs stay intact.
 
-- **Students** — dm’s “Praktikant Glückskind Content Marketing SEO Social Media Marketing” appeared on the student page. Check which field term matched. Keep genuine IT roles and fortiss theses eligible.
-- **Full-time** — Noxtua’s “PR Manager” and “Rechtsreferendar” both included “Legal AI Tech Scale-up” in the title. Check whether the employer description alone triggered an AI match. Preserve technical jobs at the same employer.
+- dm’s content marketing internship matched only “SEO”. In content marketing, content management, content creator and social media titles, SEO alone no longer qualifies. Standalone SEO and roles naming other technical work still qualify.
+- Noxtua’s PR and legal jobs matched “AI” in the separate “Legal AI Tech Scale-up” segment. Ignore that company tagline between pipes or after the final pipe. Keep AI in role names such as “Legal AI Engineer”.
 
-Before changing either filter, reproduce these cases with the respective search settings and add positive and negative examples. Treat age separately. The dmTECH general application was over six years old, and both matching fortiss theses had unknown posting dates. First discovery alone cannot establish publication time.
+Saved pages recheck field decisions for affected titles only. A replay of the 20:12 UTC snapshot removed five student and two remote listings, keeping dmTECH IT and both fortiss theses. The first import had sent no alerts. Age is separate. The dmTECH general application was over six years old and the thesis dates were unknown.
 
 ## Matching (filters in `config.toml`)
 
@@ -35,7 +35,7 @@ Before changing either filter, reproduce these cases with the respective search 
 - **Agency search words** (`tags`) count as a field match only when neither title nor occupation is in `avoid`.
 - **All places count:** readers give every place of a job, so a German one that comes fourth is seen (until 2026-12-24 the first three); only the alert shortens the list (`alert_text.short_places`).
 - **Remote abroad:** a job elsewhere in Europe is kept only if it is really remote. "(no remote)", "kein Homeoffice", "Remote Sensing" and "Hybrid Remote - Madrid" don't count (`config._NOT_REMOTE`, `_HYBRID`). Ashby's `isRemote` is also true for hybrid jobs, so `workplaceType` decides; Lever's and Teamtailor's remote marks and all places of a job are read too.
-- **Real titles as a test** (2026-12-25): `tests/titles.tsv` holds 338 titles from the saved jobs, for both searches, each with the answer a person gives; `tests/test_titles.py` names the 4 that are still judged wrong. Add a title there when an alert was wrong or missing. Lessons: `*stage` matched "30 Urlaubstage"; an "HR Administrator" passed while `administrator*` was a strong word; "(Senior) Data Analyst" is open to both levels, so a level word in brackets doesn't count. MTU's titles carry the department, so `title_end` cuts them (not for the department IT).
+- **Real titles as a test** (2026-12-25): `tests/titles.tsv` holds 354 titles from the saved jobs, for both searches, each with the answer a person gives; `tests/test_titles.py` names the 4 that are still judged wrong. Add a title there when an alert was wrong or missing. Lessons: `*stage` matched "30 Urlaubstage"; an "HR Administrator" passed while `administrator*` was a strong word; "(Senior) Data Analyst" is open to both levels, so a level word in brackets doesn't count. MTU's titles carry the department, so `title_end` cuts them (not for the department IT).
 - **"Homeoffice möglich" is not remote** (2026-12-25): "möglich", "nach Absprache", "2 Tage" or "teilweise" beside home office leave the question open (`config.home_office_open`, `says_remote`). Such a job abroad is dropped, the alert says "home office possible, ask how many days", and the market log has the value "home office possible". "100% Homeoffice" and "remote" still count.
 - **"Researcher" names no field:** "Student Researcher" (Google) is judged by its category or its page, like "Internship".
 - **Exclude** covers school or apprenticeship programmes and English false friends ("early stage", "stage manager", "student recruiter").

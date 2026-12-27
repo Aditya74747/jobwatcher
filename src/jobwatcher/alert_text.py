@@ -18,7 +18,7 @@ import re
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-from .config import fold, home_office_open, says_remote
+from .config import field_title, fold, home_office_open, says_remote
 from .models import Job
 
 # (emoji, label, words), checked in order; a title can name two kinds ("Praktikum / Werkstudent").
@@ -158,7 +158,7 @@ def describe(company: str, job: Job, openings: int = 1, now: datetime | None = N
     lines = [re.sub(r"^\s*(copy of|kopie von)\s+", "", job.title, flags=re.I)]
     if department:
         lines.append(f"🏛 {_unit(department)}")
-    fields = _find(FIELDS, text + " " + fold(job.category))
+    fields = _find(FIELDS, field_title(text) + " " + fold(job.category))
     if fields:
         lines.append(" · ".join(f"{e} {label}" for e, label in fields))
     where = []

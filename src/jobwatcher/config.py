@@ -217,6 +217,19 @@ def _keyword_regex(keywords: tuple[str, ...]) -> re.Pattern[str] | None:
     return re.compile("|".join(parts), re.IGNORECASE) if parts else None
 
 
+_COMPANY_TAGLINE = re.compile(r"\|\s*(?:legal\s+)?ai(?:\s+tech)?\s+scale[\s‑–-]?up\s*(?=\||$)")
+_CONTENT_WORK = re.compile(r"\b(?:content[\s-]+(?:marketing|creator|management)|social[\s-]+media)\b")
+
+
+def field_title(text: str) -> str:
+    """Remove misleading field words from a folded title. Keep the original for display and remote checks."""
+    if "|" in text:
+        text = _COMPANY_TAGLINE.sub(" ", text)
+    if "seo" in text and _CONTENT_WORK.search(text):
+        text = re.sub(r"\bseo\b", " ", text)
+    return text
+
+
 def _is_generic(title: str, student_words: re.Pattern[str] | None) -> bool:
     """True for titles like "Werkstudent (m/w/d)" that name no field at all."""
     rest = re.sub(r"\([^)]*\)|\b[mwdfx]\s*/\s*[mwdfx](\s*/\s*[mwdfx])?\b", " ", title)
@@ -296,7 +309,7 @@ class Filters:
         "Werkstudent (m/w/d)" (occupations can be wrong, so only then)."""
         if not self._field:
             return False
-        title = fold(job.title)
+        title = field_title(fold(job.title))
         if self.own_name:
             title = re.sub(rf"(?<!\w){re.escape(fold(self.own_name))}(?!\w)", " ", title)
         if self._field.search(title) or (not strong_only and self._broad and self._broad.search(title)):
