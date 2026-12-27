@@ -141,7 +141,7 @@ def _fitting(rows: list[tuple[str, str, Job]], filters: Filters) -> list[tuple[s
     fits = lambda place, job: filters.location_ok(place) and filters.abroad_ok(replace(job, location=place))   # noqa: E731
     def unwanted(job: Job) -> bool:
         # A saved job may have qualified by its page, which is not stored. Revisit field
-        # decisions only where a tagline or content SEO supplied misleading evidence.
+        # decisions only where field_title identified misleading evidence.
         title = fold(job.title)
         changed = field_title(title) != title
         if filters.student is not None and not changed:

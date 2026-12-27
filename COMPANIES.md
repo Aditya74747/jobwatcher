@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-27 21:05 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-27 21:47 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -468,6 +468,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | ATP architekten ingenieure | smartrecruiters | [jobs.smartrecruiters.com/ATParchitekteningenieure](https://jobs.smartrecruiters.com/ATParchitekteningenieure) |  |
 | Atruvia | oracle | [fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateEx](https://fa-exxd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/de/sites/CX_3/jobs) |  |
 | ATS Scrapers (amazon) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |
+| ATS Scrapers (bite) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |
 | ATS Scrapers (breezy) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |
 | ATS Scrapers (coveto) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |
 | ATS Scrapers (onapply) | ats_index | [github.com/kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) |  |

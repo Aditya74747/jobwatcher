@@ -980,6 +980,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             if snapshot:
                 label = "active listings" if company.type == "tech_index" else "recent listings"
                 status = "unchanged" if jobs.unchanged else f"{len(jobs)} {label}"
+                if getattr(jobs, "coverage", ""):
+                    status += ", " + jobs.coverage
                 portals = company.options.get("portals", [])
                 if portals:
                     counts = Counter(j.id.partition(":")[0] for j in jobs)

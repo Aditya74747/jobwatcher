@@ -26,7 +26,8 @@ def test_careerkit_real_filters_silent_start_and_no_outbound_links(tmp_path, mon
     now = datetime.now(timezone.utc) - timedelta(minutes=3)
     stamp = now.isoformat()
     rows = [role(1, stamp)]
-    data = dict(generated_at=stamp, count=1, roles=rows)
+    data = dict(generated_at=stamp, count=1, roles=rows,
+                health=dict(sources=238, sources_failed=50, by_ats=dict(workday=dict(boards=36, failed=36))))
 
     def fake(url, **kwargs):
         assert url == indexes.DACH
@@ -41,7 +42,9 @@ def test_careerkit_real_filters_silent_start_and_no_outbound_links(tmp_path, mon
 
     first = check()
     assert first.baselined == {c.name: 1} and not first.alerted
-    assert "unchanged" in check().snapshots[c.name]
+    assert "50/238 sources failed including all Workday boards" in first.snapshots[c.name]
+    same = check().snapshots[c.name]
+    assert "unchanged" in same and "50/238 sources failed" in same
     rows.extend([role(2, stamp, "Working Student Data Science"),
                  role(3, stamp),  # changed ID
                  role(4, stamp, "Recruiting Intern"),
@@ -86,12 +89,12 @@ def test_level_dates_and_repeated_sections(monkeypatch):
     c = config.Company("test", "level_index", {}, config.Filters())
     now = datetime.now(timezone.utc)
     head = f"Last updated: <!--stamp-->{now:%b %d, %Y %H:%M UTC}<!--stamp-->. 1 roles listed."
-    row = (rf"| Example | Data Intern \| ML | Berlin, Germany | AI | | {now:%b %d} | "
+    row = (rf"| Example | Data Intern \| ML \[Data\_Ops\] | Berlin, Germany | AI | | {now:%b %d} | "
            "[Apply](https://jobsbylevel.com/jobs/example-123abc?utm_source=github) |")
     text = "\n".join([head, row, row])
     monkeypatch.setattr(http, "get_text", lambda *a, **kw: text)
     job, = sources.fetch_jobs(c)
-    assert job.title == "Data Intern | ML" and job.board_posted == now.date().isoformat()
+    assert job.title == "Data Intern | ML [Data_Ops]" and job.board_posted == now.date().isoformat()
     assert job.url == "https://jobsbylevel.com/jobs/example-123abc" and not job.posted
     assert indexes._level_day("Dec 31", now.date().replace(year=2027, month=1, day=1)) == "2026-12-31"
     for bad in [head, head + "\n" + row.replace(".com/", ".com.example/"), head.replace("1 roles", "2 roles") + "\n" + row]:
@@ -104,6 +107,25 @@ def parquet(rows):
     out = io.BytesIO()
     pq.write_table(pa.Table.from_pylist(rows), out)
     return out.getvalue()
+
+
+def test_bite_parquet_matches_direct_id_and_rejects_mismatches(monkeypatch, tmp_path):
+    now = datetime.now(timezone.utc)
+    key = "a" * 40
+    row = dict(global_id="bite:" + key, company="Example", title="Werkstudent IT", location="Berlin",
+               is_stale=False, country_iso="DE", is_remote=False, ats_type="bite", fetched_at=now.isoformat(),
+               application_deadline=None, posted_at=now.date().isoformat(), url="https://jobs.example.org/jobposting/" + key)
+    rows = [row, dict(row, global_id="bite:" + "b" * 40), dict(row, global_id="bite:abc", url="https://example.org/jobposting/abc")]
+    monkeypatch.setattr(http, "get_json", lambda *a, **k: dict(
+        generated_at=now.isoformat(), by_ats={"bite": {"rows": 3}}, stale_sources={}))
+    monkeypatch.setattr(indexes, "_ats_rows", lambda *a: iter(rows))
+    c = config.Company("BITE export", "ats_index", {"platform": "bite"}, config.Filters())
+    jobs = sources.fetch_jobs(c)
+    assert jobs.gaps and [j.id for j in jobs] == [key]
+    store = Store(tmp_path / "bite.db")
+    store.record("Direct", [Job(key, row["title"], row["url"])])
+    assert store.seen_elsewhere(c.name, jobs[0]) == "Direct"
+    store.close()
 
 
 def test_ats_verified_file_countries_age_and_cached_manifest(monkeypatch):

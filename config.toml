@@ -33200,3 +33200,10 @@ type = "ats_index"
 platform = "breezy"
 careers_url = "https://github.com/kalil0321/ats-scrapers"
 check_every_minutes = 180
+
+[[company]]
+name = "ATS Scrapers (bite)"
+type = "ats_index"
+platform = "bite"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 180

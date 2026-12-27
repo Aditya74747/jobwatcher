@@ -2,7 +2,7 @@
 
 Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest facts win; correct a line here instead of adding a second one.
 
-For Careerkit, Level and the five Stapply platform exports, see [published datasets](datasets.md).
+For Careerkit, Level and the six Stapply platform exports, see [published datasets](datasets.md).
 
 ## Public boards and repairs on 27 December 2026
 

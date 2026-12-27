@@ -40,6 +40,7 @@ class JobList(list):
         self.newest: list[tuple[str, set[str]]] = []
         self.left_out = 0
         self.snapshot = ""
+        self.coverage = ""
         self.unchanged = False
         self.history: list[Job] = []  # older index rows for comparison only
 
@@ -2716,6 +2717,7 @@ def published_index(c: Company, previous: str = "") -> list[Job]:
         snap = indexes.level(previous)
     note = _note()
     note.snapshot = snap.version
+    note.coverage = snap.coverage
     note.unchanged = previous == snap.version
     if note.unchanged:
         return []

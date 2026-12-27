@@ -227,6 +227,9 @@ def field_title(text: str) -> str:
         text = _COMPANY_TAGLINE.sub(" ", text)
     if "seo" in text and _CONTENT_WORK.search(text):
         text = re.sub(r"\bseo\b", " ", text)
+    if "digitalisierung" in text:
+        # HR process digitisation alone does not establish a technical role.
+        text = re.sub(r"\bhr[\s/-]+digitalisierung\b", "hr", text)
     return text
 
 

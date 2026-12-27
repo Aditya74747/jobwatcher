@@ -15,7 +15,7 @@ from .models import Job
 DACH = "https://raw.githubusercontent.com/heynish/werkstudent-praktikum-jobs/main/jobs.json"
 LEVEL = "https://raw.githubusercontent.com/finalburner/ai-jobs-list/main/README.md"
 STAPPLY = "https://storage.stapply.ai/jobs/v1/"
-PLATFORMS = {"amazon", "rexx", "coveto", "onapply", "breezy"}
+PLATFORMS = {"amazon", "rexx", "coveto", "onapply", "breezy", "bite"}
 MAX_FILE = 25_000_000
 
 
@@ -42,6 +42,7 @@ class Snapshot:
     jobs: list[Job] = field(default_factory=list)
     history: list[Job] = field(default_factory=list)
     invalid: int = 0
+    coverage: str = ""
 
     def __post_init__(self):
         if not -timedelta(minutes=5) <= self.now - self.stamp <= timedelta(hours=self.hours):
@@ -107,6 +108,15 @@ def careerkit(previous: str) -> Snapshot:
     if data.get("count") != len(rows):
         raise FetchError("Careerkit count mismatch")
     snap = Snapshot(_time(data.get("generated_at")), previous, 36)
+    health = data.get("health")
+    if isinstance(health, dict):
+        total, failed = health.get("sources"), health.get("sources_failed")
+        if isinstance(total, int) and isinstance(failed, int) and 0 < failed <= total:
+            snap.coverage = f"publisher reports {failed}/{total} sources failed"
+            systems = health.get("by_ats")
+            workday = systems.get("workday") if isinstance(systems, dict) else None
+            if isinstance(workday, dict) and workday.get("boards") and workday["boards"] == workday.get("failed"):
+                snap.coverage += " including all Workday boards"
     seen = set()
     for row in rows:
         if not isinstance(row, dict):
@@ -150,7 +160,8 @@ def level(previous: str) -> Snapshot:
     for line in page.splitlines():
         if not line.startswith("|") or "[Apply](" not in line:
             continue
-        cells = [v.strip().replace(r"\|", "|") for v in re.split(r"(?<!\\)\|", line)[1:-1]]
+        cells = [re.sub(r"\\([\\\x60*_{}\[\]<>|~])", r"\1", v.strip())
+                 for v in re.split(r"(?<!\\)\|", line)[1:-1]]
         if len(cells) != 7:
             raise FetchError("Invalid Level table row")
         company, title, location, _, _, posted, apply = cells
@@ -178,6 +189,9 @@ def _vacancy(platform: str, key: str, url: str) -> bool:
     if not re.fullmatch(r"https://[a-zA-Z0-9.-]+/[^\\\s<>|()?#]+", url):
         return False
     parts = urlsplit(url)
+    if platform == "bite":
+        return (bool(re.fullmatch(r"[a-f0-9]{40}", key)) and "." in parts.hostname
+                and parts.path.rstrip("/") == f"/jobposting/{key}")
     if platform == "rexx":
         host, _, ident = key.partition("/")
         return (host == parts.hostname and bool(re.fullmatch(r"[\w.-]+\.[a-z]{2,}", host))
@@ -285,7 +299,9 @@ def ats(company: Company, previous: str) -> Snapshot:
     if len(seen) != info.get("rows"):
         raise FetchError("ATS row count mismatch")
     for ident, row in vacancies.items():
-        snap.add(ident, row["url"], row, row["posted_at"], posting=True)
+        # Match the direct BITE reader's globally unique ID even when employer aliases differ.
+        key = ident.removeprefix("bite:") if platform == "bite" else ident
+        snap.add(key, row["url"], row, row["posted_at"], posting=True)
     if snap.invalid and not (snap.jobs or snap.history):
         raise FetchError("No readable ATS vacancies")
     return snap

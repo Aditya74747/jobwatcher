@@ -10,7 +10,7 @@ On 27 December, [26 boards](docs/notes/adding-employers.md#direct-boards-reviewe
 
 Indirect German listings from Indeed, LinkedIn and Glassdoor share one GitHub snapshot. StepStone, XING and Google Jobs still lack a verified free general feed. Public jobs from [Karriere.NRW](https://karriere.nrw/), Deutsche Bundesbank and Hamburg are checked separately. The portals below remain gaps.
 
-[Published datasets](docs/notes/datasets.md) add partial coverage of Amazon, rexx, coveto, onapply, Breezy, Careerkit and Level. A named employer below may appear in an index without direct monitoring. The rules for visiting its own site still apply.
+[Published datasets](docs/notes/datasets.md) add partial coverage of Amazon, rexx, coveto, onapply, Breezy, BITE, Careerkit and Level. A named employer below may appear in an index without direct monitoring. The rules for visiting its own site still apply.
 
 These options can help with gaps in coverage.
 
