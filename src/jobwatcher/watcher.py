@@ -764,6 +764,11 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                          ({j.id for j in listed if filters.matches(j)} | described_ids) - passed - unread - {j.id for j in old})
         fresh = []
         for j in matching:
+            if j.earlier_listing:
+                result.duplicates.setdefault(company.name, []).append((j, f"{j.employer} (listed {j.earlier_listing})"))
+                went[j.id] = "posted twice"
+                note(company, j, "held: posted twice")
+                continue
             many = company.type in MANY_EMPLOYERS or company.options.get("many_employers")
             when = off_hours(j) if cfg.skip_off_hours and not many else ""
             if when:
@@ -896,6 +901,8 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 result.snapshots[company.name] = f"{snapshot} ({status})"
                 if jobs.unchanged:
                     continue
+                store.mark_index_copies(company.name, jobs, jobs.history)
+                jobs.history.clear()
             fingerprint = company.fingerprint()
             seen_before = store.is_baselined(company.name)
             first_run = not store.is_baselined(company.name, fingerprint)

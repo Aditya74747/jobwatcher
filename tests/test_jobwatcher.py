@@ -1496,6 +1496,13 @@ def test_each_job_gets_its_own_notification_and_link():
     assert "6 openings" in ch.sent[2][1]
 
 
+def test_identical_board_titles_at_two_employers_get_separate_alerts():
+    ch = Pushes().channel
+    ch.send("Board", [Job(company, "Werkstudent IT", company, "Berlin", employer=company)
+                      for company in ("Alpha", "Beta")])
+    assert [url for _, _, url in ch.sent] == ["Alpha", "Beta"]
+
+
 def test_more_than_ten_jobs_still_list_every_link():
     ch = Pushes().channel
     jobs = [Job(str(i), f"Werkstudent {i}", f"https://j/{i}", "Berlin") for i in range(13)]
@@ -1514,7 +1521,7 @@ def test_ntfy_list_is_markdown_with_a_link_per_job(monkeypatch):
     n = notify.Ntfy({"topic": "t"})
     n.push_list("2 more", [Job("1", "Intern [AI]", "https://j/1", "Berlin"), Job("2", "Thesis", "https://j/2")])
     assert sent[0]["markdown"] is True
-    assert sent[0]["message"] == "- [Intern (AI)](https://j/1) (Berlin)\n- [Thesis](https://j/2)"
+    assert sent[0]["message"] == "- [Intern (AI)](https://j/1) (Berlin) · age unknown\n- [Thesis](https://j/2) · age unknown"
 
 
 def test_link_text_location_becomes_the_location():
@@ -1606,7 +1613,7 @@ def test_field_and_avoid_filters():
 
 def test_alert_line_names_the_employer():
     from jobwatcher.notify import _line
-    assert _line(Job("1", "Werkstudent IT", "u", "Berlin", employer="Acme GmbH")) == "Werkstudent IT – Acme GmbH (Berlin)"
+    assert _line(Job("1", "Werkstudent IT", "u", "Berlin", employer="Acme GmbH")) == "Werkstudent IT – Acme GmbH (Berlin) · age unknown"
 
 
 def test_add_many_skips_a_board_already_watched_under_another_name(tmp_path, monkeypatch):
@@ -1972,7 +1979,7 @@ def test_alerts_say_kind_field_place_and_freshness_at_a_glance():
     assert msg.splitlines() == [
         "Pflichtpraktikum Agile Softwareentwicklung & KI",
         "🤖 AI · 💻 Software",
-        "📍 Abstatt, Germany · 🕒 posted 2 h ago",
+        "📍 Abstatt, Germany · 🕒 posted 2 h ago (under 6 hours)",
         "⚠️ Mandatory internship: usually only if your degree requires one"]
     # A thesis inside an internship is a thesis; the Agency names the real employer.
     title, msg = describe("Jobbörse Arbeitsagentur", Job(

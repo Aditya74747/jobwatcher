@@ -107,6 +107,12 @@ It runs only while your PC is on and awake. Windows sleep pauses it, and it carr
 
 **The first check of a company is silent.** It saves the jobs already open and alerts only on jobs posted after that. To also get alerts for jobs already open, set `notify_existing_on_first_run = true`.
 
+#### Reading freshness and repeat listings
+
+Alerts and the student and full-time lists show **under 1 hour**, **under 6 hours**, **under 24 hours** or an older age. “Posted” refers to the source publication, “listed” to a job board and “first seen” to Job Watcher's discovery. A date without a reliable time stays at calendar-day precision. Edits and imports do not restart the clock.
+
+The Indeed Germany feed checks 60 days of history for matching employer, title and town under a different ID. A likely repeat stays available with its earlier listing date and gets no new alert. The first snapshot is always silent. Direct employers retain their own repost rules.
+
 #### Finding more companies
 
 ```powershell

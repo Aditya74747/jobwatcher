@@ -14,7 +14,7 @@ from email.message import EmailMessage
 from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
-from .alert_text import describe
+from .alert_text import describe, freshness
 from .config import ConfigError, resolve_secret
 from .http import post_json
 from .models import Job
@@ -28,7 +28,9 @@ MAX_SEPARATE = 10
 
 def _line(job: Job) -> str:
     text = f"{job.title} – {job.employer}" if job.employer else job.title
-    return f"{text} ({job.location})" if job.location else text
+    if job.location:
+        text += f" ({job.location})"
+    return f"{text} · {freshness(job)}"
 
 
 class NotSent(Exception):
@@ -55,9 +57,9 @@ class PushStyle(Notifier):
     """
 
     def send(self, company: str, jobs: list[Job]) -> None:
-        groups: dict[tuple[str, str], list[Job]] = {}
+        groups: dict[tuple[str, str, str], list[Job]] = {}
         for job in jobs:
-            groups.setdefault((job.title.strip().casefold(), job.location.strip().casefold()), []).append(job)
+            groups.setdefault((job.employer.strip().casefold(), job.title.strip().casefold(), job.location.strip().casefold()), []).append(job)
         ordered = list(groups.values())
         failed: list[Job] = []
         reason: Exception | None = None
@@ -168,7 +170,8 @@ class Ntfy(PushStyle):
     def push_list(self, title: str, jobs: list[Job]) -> None:
         def md(text: str) -> str:
             return text.replace("[", "(").replace("]", ")")
-        lines = [f"- [{md(j.title)}]({j.url})" + (f" ({md(j.location)})" if j.location else "") for j in jobs]
+        lines = [f"- [{md(j.title)}]({j.url})" + (f" – {md(j.employer)}" if j.employer else "")
+                 + (f" ({md(j.location)})" if j.location else "") + f" · {freshness(j)}" for j in jobs]
         headers = {"Authorization": f"Bearer {self.token}"} if self.token else None
         post_json(self.server, {"topic": self.topic, "title": title, "message": "\n".join(lines),
                                 "markdown": True, "priority": self.priority,
@@ -189,7 +192,7 @@ class Telegram(Notifier):
         lines = []
         for j in jobs:
             loc = f" ({html.escape(j.location)})" if j.location else ""
-            lines.append(f'• <a href="{html.escape(j.url, quote=True)}">{html.escape(j.title)}</a>{loc}')
+            lines.append(f'• <a href="{html.escape(j.url, quote=True)}">{html.escape(j.title)}</a>{loc} · {freshness(j)}')
         # Telegram messages are limited to 4096 characters.
         chunk = head
         for line in lines:
@@ -230,7 +233,7 @@ class Email(Notifier):
         msg.set_content("\n\n".join(f"{_line(j)}\n{j.url}" for j in jobs))
         items = "".join(
             f'<li><a href="{html.escape(j.url, quote=True)}">{html.escape(j.title)}</a>'
-            f'{" — " + html.escape(j.location) if j.location else ""}</li>'
+            f'{" — " + html.escape(j.location) if j.location else ""} · {freshness(j)}</li>'
             for j in jobs
         )
         msg.add_alternative(f"<p>New at <b>{html.escape(company)}</b>:</p><ul>{items}</ul>", subtype="html")

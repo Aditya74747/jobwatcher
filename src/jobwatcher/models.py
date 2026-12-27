@@ -24,3 +24,4 @@ class Job:
     updated: str = field(default="", compare=False)
     indexed: str = field(default="", compare=False)  # first seen by an upstream index
     first_seen: str = field(default="", compare=False)
+    earlier_listing: str = field(default="", compare=False)  # matching older board ID, never a new posting time

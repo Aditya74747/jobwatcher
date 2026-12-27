@@ -4,7 +4,7 @@ to many jobs in a row.
     Title:   🎓 Thesis · Bosch
     Message: Masterarbeit: KI-gestützte Bildverarbeitung
              🤖 AI · 💻 Software
-             📍 Renningen, Germany · 🕒 posted 2 h ago
+             📍 Renningen, Germany · 🕒 posted 2 h ago (under 6 hours)
              🗓 Start: Summer 2027
              ⚠️ Pflichtpraktikum: usually only if your degree requires an internship
 
@@ -80,8 +80,8 @@ def _find(table: list[tuple[str, str, str]], text: str) -> list[tuple[str, str]]
     return [(emoji, label) for emoji, label, words in table if re.search(rf"(?<!\w)({words})(?!\w)", text)]
 
 
-def _when(posted: str, now: datetime) -> str:
-    """'posted 3 h ago', 'posted today', 'posted 4 days ago'; '' if the source gives no date."""
+def _when(posted: str, now: datetime, detail: bool) -> str:
+    """Use hour ranges only for timestamps with a known time and time zone."""
     if not posted:
         return ""
     try:
@@ -91,24 +91,32 @@ def _when(posted: str, now: datetime) -> str:
             when = parsedate_to_datetime(posted)
         except (TypeError, ValueError, OverflowError):
             return ""
-    if when.tzinfo is None:
-        when = when.replace(tzinfo=timezone.utc)
-    if len(posted.strip()) <= 10 or when.time() == datetime.min.time() or re.search(r"\s2:0[0-2]:00 GMT$", posted):
+    if when.tzinfo is None or when.time() == datetime.min.time() or re.search(r"\s2:0[0-2]:00 GMT$", posted):
         days = (now.date() - when.date()).days
-        return "" if days < 0 else "posted today" if days == 0 else \
-            "posted yesterday" if days == 1 else f"posted {days} days ago"
+        return "" if days < 0 else "today (time unknown)" if days == 0 else \
+            "yesterday (time unknown)" if days == 1 else f"{days} days ago"
     seconds = (now - when).total_seconds()
     if seconds < 0:
         return ""
-    if seconds < 60:
-        return "posted just now"
-    if seconds < 3600:
-        return f"posted {int(seconds // 60)} min ago"
-    hours = seconds / 3600
-    if hours < 24:
-        return f"posted {int(hours)} h ago"
-    days = int(hours // 24)
-    return "posted yesterday" if days == 1 else f"posted {days} days ago"
+    if seconds >= 86400:
+        days = int(seconds // 86400)
+        return "24+ hours ago" if days == 1 else f"{days} days ago"
+    bucket = "under 1 hour" if seconds < 3600 else "under 6 hours" if seconds < 21600 else "under 24 hours"
+    if not detail:
+        return f"{bucket} ago"
+    elapsed = "just now" if seconds < 60 else f"{int(seconds // 60)} min ago" if seconds < 3600 else f"{int(seconds // 3600)} h ago"
+    return f"{elapsed} ({bucket})"
+
+
+def freshness(job: Job, now: datetime | None = None, *, detail: bool = False) -> str:
+    """Never use an edit or the index's batch timestamp to infer a publication time."""
+    now = now or datetime.now(timezone.utc)
+    if job.earlier_listing:
+        return f"also listed {job.earlier_listing}"
+    for label, stamp in (("posted", job.posted), ("listed", job.board_posted), ("first seen", job.first_seen)):
+        if age := _when(stamp, now, detail):
+            return f"{label} {age}"
+    return "age unknown"
 
 
 def kind_of(job: Job) -> str:
@@ -159,15 +167,8 @@ def describe(company: str, job: Job, openings: int = 1, now: datetime | None = N
         where.append("🏠 remote/hybrid")
     elif any(home_office_open(x) for x in spots):
         where.append("🏠 home office possible, ask how many days")
-    age = _when(job.posted, now)
-    if not age:
-        age = _when(job.board_posted, now).replace("posted", "listed")
-    if not age:
-        age = _when(job.first_seen, now).replace("posted", "first seen")
-    if age:
-        where.append(f"🕒 {age}")
-    if where:
-        lines.append(" · ".join(where))
+    where.append(f"🕒 {freshness(job, now, detail=True)}")
+    lines.append(" · ".join(where))
     timing = []
     # Show the words as the title writes them, unless folding changed its length (e.g. "ß").
     shown = job.title if len(job.title) == len(text) else text

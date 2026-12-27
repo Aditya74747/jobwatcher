@@ -46,6 +46,7 @@ def test_edits_and_copies_do_not_refresh_the_opening(monkeypatch):
     rows = [(j.first_seen, "Muster", j), (copy.first_seen, "Board", copy)]
     [out] = json.loads(open_page.data(rows, config.Filters(), now=now))["jobs"]
     assert out["day"] == "2026-12-01" and out["seen"] == j.first_seen
+    assert out["freshness"] == "first seen 26 days ago"
     assert out["timestamps"][0]["updated"] == j.updated and out["timestamps"][1]["board_posted"] == "2026-12-27"
     assert [t["id"] for t in out["timestamps"]] == out["ids"]
     assert "01.12.2026 11:00" in open_page.page(rows, config.Filters(), now=now)
@@ -53,6 +54,36 @@ def test_edits_and_copies_do_not_refresh_the_opening(monkeypatch):
     assert "listed today" in alert_text.describe("Board", copy, now=now)[1]
     assert "posted 17 min ago" in alert_text.describe("Muster", replace(j, posted="2026-12-27T10:43:00Z"), now=now)[1]
     assert "posted today" in alert_text.describe("Muster", replace(j, posted="2026-12-27T00:00:00Z"), now=now)[1]
+
+
+@pytest.mark.parametrize("seconds, expected", [
+    (0, "under 1 hour"), (3599, "under 1 hour"), (3600, "under 6 hours"), (21599, "under 6 hours"),
+    (21600, "under 24 hours"), (86399, "under 24 hours"), (86400, "24+ hours"),
+])
+def test_freshness_boundaries_in_both_lists_and_alerts(seconds, expected):
+    now = datetime(2026, 12, 27, 11, 0, tzinfo=timezone.utc)
+    stamp = (now - timedelta(seconds=seconds)).isoformat()
+    j = Job("1", "Software", "u", "Berlin", posted=stamp, updated=now.isoformat())
+    for search in ("student", "fulltime"):
+        job = replace(j, fulltime=search == "fulltime")
+        rows = [(now.isoformat(), "Muster", job)]
+        label = f"posted {expected} ago"
+        assert expected in alert_text.describe("Muster", job, now=now)[1]
+        assert label in open_page.page(rows, config.Filters(), search, now)
+        assert json.loads(open_page.data(rows, config.Filters(), search, now))["jobs"][0]["freshness"] == label
+
+
+def test_no_false_precision_for_batches_edits_unknown_dates_or_baselines():
+    now = datetime(2026, 12, 27, 11, 0, tzinfo=timezone.utc)
+    j = Job("1", "Software", "u", updated=now.isoformat(), indexed=now.isoformat())
+    assert alert_text.freshness(j, now) == "age unknown"
+    assert alert_text.freshness(replace(j, first_seen=now.isoformat()), now) == "first seen under 1 hour ago"
+    assert alert_text.freshness(replace(j, board_posted="2026-12-27"), now) == "listed today (time unknown)"
+    assert alert_text.freshness(replace(j, posted="2026-12-28"), now) == "age unknown"
+    for stamp in ("Sun, 27 Dec 2026 2:01:00 GMT", "2026-12-27T10:50:00", "2026-12-27T00:00:00Z"):
+        assert alert_text.freshness(replace(j, posted=stamp), now) == "posted today (time unknown)"
+    rows = [("", "Muster", j), (now.isoformat(), "Board", replace(j, employer="Muster", board_posted=now.isoformat()))]
+    assert json.loads(open_page.data(rows, config.Filters(), now=now))["jobs"][0]["freshness"] == "age unknown"
 
 
 def test_germany_snapshot_rounds(tmp_path, monkeypatch):
@@ -118,9 +149,66 @@ type = "germany_index"
     rows.append(dict(row, title="Werkstudent Data", url="https://de.indeed.com/viewjob?jk=eeeeeeeeeeeeeeee"))
     repeat = run()
     assert not repeat.alerted and repeat.duplicates["Board"]
+    assert not repeat.lost
     assert not report.verify_company(c, cfg.filters).problem
     assert report.quick_verify(c, store.recent(), {}).unchecked
     assert not store.pages_to_read(10)
+    store.close()
+
+
+def test_older_index_rows_and_changed_ids_are_not_new_vacancies(tmp_path, monkeypatch):
+    path = tmp_path / "config.toml"
+    path.write_text("""
+[filters]
+include = ["werkstudent", "working student"]
+[[company]]
+name = "Board"
+type = "germany_index"
+""", encoding="utf-8")
+    cfg = config.load(path)
+    now = datetime.now(timezone.utc)
+    old = (now - timedelta(days=12)).date().isoformat()
+    stamp = (now - timedelta(minutes=5)).strftime("%Y-%m-%d %H:%M UTC")
+
+    def row(n, **kwargs):
+        data = dict(source="jobspy_indeed", title="Werkstudent Software (m/w/d)", company="Muster GmbH",
+                    location="Hanover, NI", posted_at=now.date().isoformat(), first_seen=now.isoformat(),
+                    url=f"https://de.indeed.com/viewjob?jk={n:016x}")
+        return dict(data, **kwargs)
+
+    rows = [row(1, company="Baseline")]
+    def answer(url, **kw):
+        if url.endswith("stats.json"):
+            return {"total_jobs": len(rows), "last_updated": stamp}
+        return {"metadata": {"total": len(rows), "last_updated": stamp}, "jobs": rows}
+
+    monkeypatch.setattr(sources, "get_json", answer)
+    db = tmp_path / "history.db"
+    store = Store(db)
+    assert not watcher.check_once(cfg, store, [], force_all=True).alerted
+    store.close()
+    store = Store(db)
+    stamp = now.strftime("%Y-%m-%d %H:%M UTC")
+    rows[:] = [
+        row(2, posted_at=old, first_seen=(now - timedelta(days=12)).isoformat()),
+        row(3, company="Muster", title="Working Student Software", location="Hannover, Germany"),
+        row(4, company="Baseline"), row(5, company="Other"), row(6, location="Hamburg"),
+        row(7, title="Werkstudent Software II"), row(8, title="Werkstudent Software II"),
+        row(9, company="Expired", posted_at=(now - timedelta(days=65)).date().isoformat()), row(10, company="Expired"),
+    ]
+    result = watcher.check_once(cfg, store, [], force_all=True)
+    assert not result.lost and not result.failed
+    assert {int(j.id[7:], 16) for j in result.alerted["Board"]} == {5, 6, 7, 10}
+    assert {int(j.id[7:], 16) for j, _ in result.duplicates["Board"]} == {3, 4, 8}
+    assert store.counts()["Board"] == 8   # history rows aren't imported
+    store.close()
+    store = Store(db)
+    output = json.loads(open_page.data(store.open_jobs(), cfg.filters, now=now))["jobs"]
+    assert any(j["freshness"] == f"also listed {old}" and j["day"] == old for j in output)
+    hamburg = next(j for j in output if j["place"] == "Hamburg")
+    assert hamburg["freshness"] == "listed today (time unknown)"
+    double = next(j for j in output if j["title"].endswith("II"))
+    assert len(double["ids"]) == 2 and double["openings"] == 1
     store.close()
 
 

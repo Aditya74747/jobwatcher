@@ -272,11 +272,11 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
             for j, when in items:
                 lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {when} |")
     if getattr(result, "duplicates", None):
-        lines += ["", "### Same job listed twice (two sites, or posted again), alerted once", "",
+        lines += ["", "### Same job listed twice (two sites, or posted again), duplicate held back", "",
                   "| Company | Job | Already listed by |", "|---|---|---|"]
         for company, items in sorted(result.duplicates.items()):
             for j, first in items:
-                lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {first} |")
+                lines.append(f"| {company} | [{j.title.replace('|', '/')}]({j.url}) | {first.replace('|', '/')} |")
     if result.failed:
         lines += ["", "### Sites that failed (not checked; their jobs are unknown)", "", "| Company | Error |", "|---|---|"]
         in_a_row = getattr(result, "in_a_row", None) or {}

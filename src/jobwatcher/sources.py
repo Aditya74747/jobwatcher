@@ -39,6 +39,7 @@ class JobList(list):
         self.left_out = 0
         self.snapshot = ""
         self.unchanged = False
+        self.history: list[Job] = []  # older index rows for comparison only
 
 
 _noted = threading.local()   # the JobList of the check that runs in this thread
@@ -2255,6 +2256,7 @@ def germany_index(c: Company, previous: str = "") -> list[Job]:
             or meta.get("last_updated") != stats["last_updated"]):
         raise FetchError("Work in Germany count or timestamp disagrees with the snapshot")
     jobs = []
+    history = _note().history
     count = invalid = 0
     for row in rows:
         if not isinstance(row, dict):
@@ -2274,11 +2276,14 @@ def germany_index(c: Company, previous: str = "") -> list[Job]:
                 or indexed > now or day > now.date()):
             invalid += 1
             continue
-        # A re-indexed old job isn't new. The source only gives a calendar day for publication.
-        if (now.date() - day).days > 1 or now - indexed > timedelta(hours=24):
+        # Older listings are evidence of a repost even when we never alerted on them.
+        # Never put them into the list of open jobs or download their pages.
+        age = (now.date() - day).days
+        if age > 60:
             continue
-        jobs.append(Job(id="indeed:" + link[1], title=title, url=link[0], location=place,
-                        board_posted=day.isoformat(), employer=employer, indexed=indexed.isoformat()))
+        target = jobs if age <= 1 and now - indexed <= timedelta(hours=24) else history
+        target.append(Job(id="indeed:" + link[1], title=title, url=link[0], location=place,
+                          board_posted=day.isoformat(), employer=employer, indexed=indexed.isoformat()))
     if not count or invalid == count:
         raise FetchError("Work in Germany has no readable Indeed listings")
     if invalid:

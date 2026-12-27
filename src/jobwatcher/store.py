@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS jobs (
     board_posted TEXT NOT NULL DEFAULT '',
     updated      TEXT NOT NULL DEFAULT '',
     indexed_at   TEXT NOT NULL DEFAULT '',
+    earlier_listing TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (company, job_id)
 );
 CREATE TABLE IF NOT EXISTS snapshots (
@@ -211,6 +212,18 @@ def _places(location: str) -> frozenset[str]:
     return frozenset(k for k in (same_job_key(p) for p in re.split(r"[;|]", location or "")) if k)
 
 
+def _index_key(job: Job) -> tuple[str, str, str] | None:
+    """Keep title qualifiers and the whole town name. Partial employer or town matches are unsafe."""
+    employer = name_key(job.employer)
+    town = same_job_key(job.location.split(",")[0])
+    title = same_job_key(html.unescape(job.title))
+    if town in {"remote", "germany", "deutschland", "hybrid"}:
+        town = same_job_key(job.location)
+    if len(employer) < 3 or not title or not town:
+        return None
+    return employer, title, _CITY.get(town, town)
+
+
 # A board that suddenly lists half its jobs or fewer has often moved, or is read wrongly now. Small
 # boards halve all the time. After SHRUNK_DAYS the new number is taken as normal.
 SHRUNK_MIN_JOBS = 10
@@ -228,7 +241,7 @@ def _now() -> str:
 def _queued(job: Job) -> str:
     # The serialized job is part of the key. Old pending alerts lack the optional timestamps.
     fields = asdict(job)
-    for key in ("first_seen", "board_posted", "updated", "indexed"):
+    for key in ("first_seen", "board_posted", "updated", "indexed", "earlier_listing"):
         if not fields[key]:
             del fields[key]
     return json.dumps(fields, sort_keys=True)
@@ -245,7 +258,7 @@ class Store:
             with self.db:
                 self.db.execute("ALTER TABLE companies ADD COLUMN fingerprint TEXT")
         columns = {row[1] for row in self.db.execute("PRAGMA table_info(jobs)")}
-        for column in ("board_posted", "updated", "indexed_at"):
+        for column in ("board_posted", "updated", "indexed_at", "earlier_listing"):
             if column not in columns:
                 self.db.execute(f"ALTER TABLE jobs ADD COLUMN {column} TEXT NOT NULL DEFAULT ''")
 
@@ -275,6 +288,32 @@ class Store:
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO snapshots VALUES (?, ?)", (company, version))
 
+    def mark_index_copies(self, company: str, jobs: list[Job], history: list[Job]) -> None:
+        """Mark changed IDs using this snapshot, previous rounds (including baseline) and this batch."""
+        if not jobs:
+            return
+        since = (datetime.now(timezone.utc) - timedelta(days=60)).date().isoformat()
+        saved = self.db.execute(
+            "SELECT DISTINCT j.job_id, j.title, j.location, j.board_posted, o.employer FROM jobs j "
+            "JOIN open_jobs o USING(company, job_id) WHERE j.company = ? AND j.board_posted >= ? AND o.wanted = 1",
+            (company, since))
+        prior = [Job(i, title, "", place, employer=who, board_posted=day) for i, title, place, day, who in saved]
+        employers = {name_key(j.employer) for j in jobs}
+        earliest: dict[tuple[str, str, str], Job] = {}
+        for j in prior + history:
+            if name_key(j.employer) not in employers:
+                continue
+            key = _index_key(j)
+            if key and (key not in earliest or j.board_posted < earliest[key].board_posted):
+                earliest[key] = j
+        # Pick one representative even if two brand-new IDs arrived together.
+        for n, j in sorted(enumerate(jobs), key=lambda pair: (pair[1].board_posted, pair[1].indexed, pair[1].id)):
+            key = _index_key(j)
+            if key:
+                previous = earliest.setdefault(key, j)
+                if previous.id != j.id:
+                    jobs[n] = replace(j, earlier_listing=min(previous.board_posted, j.board_posted))
+
     def record(self, company: str, jobs: list[Job]) -> list[Job]:
         """Save jobs and return the ones not seen before."""
         new: list[Job] = []
@@ -282,13 +321,17 @@ class Store:
         with self.db:
             for job in jobs:
                 cur = self.db.execute(
-                    "INSERT OR IGNORE INTO jobs (company, job_id, title, url, location, posted, first_seen, board_posted, updated, indexed_at) "
-                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    (company, job.id, job.title, job.url, job.location, job.posted, now, job.board_posted, job.updated, job.indexed),
+                    "INSERT OR IGNORE INTO jobs (company, job_id, title, url, location, posted, first_seen, board_posted, updated, indexed_at, earlier_listing) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (company, job.id, job.title, job.url, job.location, job.posted, now, job.board_posted, job.updated, job.indexed, job.earlier_listing),
                 )
                 if cur.rowcount:
                     new.append(replace(job, first_seen=now))
                 elif job.board_posted or job.updated:
+                    if job.earlier_listing:
+                        self.db.execute("UPDATE jobs SET earlier_listing=? WHERE company=? AND job_id=? "
+                                        "AND (earlier_listing='' OR earlier_listing>?)",
+                                        (job.earlier_listing, company, job.id, job.earlier_listing))
                     # A refresh cannot move the original publication or first sighting forward.
                     self.db.execute(
                         "UPDATE jobs SET board_posted=coalesce(nullif(?1,''),board_posted), "
@@ -412,6 +455,10 @@ class Store:
         for other, t, place in rows:
             if base_name(other) == base_name(company) or not same_opening(t, place, job):
                 continue
+            if job.indexed:
+                here, there = _cities(job.location), _cities(place)
+                if here and there and here.isdisjoint(there):
+                    continue
             if wanted is None or wanted(Job("", t, "", place)):
                 return other
         return None
@@ -432,11 +479,12 @@ class Store:
         employer, title, towns = name_key(job.employer or base_name(company)), same_job_key(html.unescape(job.title)), _cities(job.location)
         for who, place, board, at in self.db.execute(
             "SELECT employer, place, board, at FROM board_alerts WHERE title = ? AND search = ?", (title, search)):
+            if datetime.now(timezone.utc) - datetime.fromisoformat(at) >= timedelta(days=60):
+                continue
             there = _cities(place)
             # The index sometimes gives a repost a new id. Keep separate employers and towns distinct.
             if board == company:
-                if (job.indexed and who == employer and _places(place) == _places(job.location)
-                        and datetime.now(timezone.utc) - datetime.fromisoformat(at) < timedelta(days=7)):
+                if job.indexed and who == employer and _places(place) == _places(job.location):
                     return board
             elif same_employer(who, employer) and (not towns or not there or towns & there):
                 return board
@@ -593,13 +641,13 @@ class Store:
         rows = self.db.execute("SELECT CASE WHEN abs(julianday(j.first_seen) - julianday(c.baselined_at)) < 0.002 THEN '' ELSE j.first_seen END, "
                                "j.company, j.job_id, j.title, j.url, CASE WHEN trim(j.location) = '' THEN coalesce(p.location, '') ELSE j.location END, "
                               "CASE WHEN trim(j.posted) = '' THEN coalesce(p.posted, '') ELSE j.posted END, o.employer, "
-                              "j.board_posted, j.updated, j.first_seen, j.indexed_at FROM open_jobs o "
+                              "j.board_posted, j.updated, j.first_seen, j.indexed_at, j.earlier_listing FROM open_jobs o "
                                "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id LEFT JOIN companies c ON c.name = o.company "
                                "LEFT JOIN page_facts p ON p.company = o.company AND p.job_id = o.job_id "
                                "WHERE o.search = ? AND o.wanted = 1 AND o.closed = '' AND o.last_listed >= ?", (search, since))
         return [(seen, company, Job(i, title, url, place, posted, employer=employer, board_posted=board,
-                                   updated=updated, first_seen=first, indexed=indexed))
-                for seen, company, i, title, url, place, posted, employer, board, updated, first, indexed in rows]
+                                   updated=updated, first_seen=first, indexed=indexed, earlier_listing=earlier))
+                for seen, company, i, title, url, place, posted, employer, board, updated, first, indexed, earlier in rows]
 
     def note_alerts(self, company: str, jobs: list[Job], search: str, at: str = "") -> None:
         """Remember what went to the phone."""

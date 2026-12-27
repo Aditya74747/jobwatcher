@@ -4,6 +4,8 @@ Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest f
 
 ## Politeness rules (learned the hard way: keep them)
 
+- **Indeed Germany changed IDs** (2026-12-27). Before recording a changed snapshot, `Store.mark_index_copies` compares the latest candidates with older valid rows in that file, saved matches including silent baselines, and other IDs arriving together. Use 60 calendar days, an exact normalized employer, title and town, including Hanover/Hannover. IT Nunweiler listed two roles on December 15 and again on December 27 under different IDs. An earlier match holds back the alert for either search and counts as “posted twice”. Keep the job visible with its earlier date and the latest link. Historical rows alone never enter the open list. The 7–29 day rule below still applies to direct employers. No extra network requests.
+
 - **Per-site gap** is at least 2 s (`request_gap_seconds`). Wait for the response before starting another request in that lane. Identify as jobwatcher. Check the destination and its lane again before every redirect. Never pass private headers across hosts.
 - **Manual links only** for Indeed, XING, StepStone, Glassdoor and Remotive. The shared HTTP client rejects these domains and their subdomains, including redirects. The German Indeed index comes from GitHub and cannot redirect off its data host.
 - **Shared lanes:** all Workday sites share one lane at 15 s, because Workday rate-limits per client across tenants. Personio and Recruitee subdomains also share a lane each.

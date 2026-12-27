@@ -10,10 +10,10 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from typing import Collection
 
-from .alert_text import FIELDS, _REMOTE, _find, _university, kind_of, short_places
+from .alert_text import FIELDS, _REMOTE, _find, _university, freshness, kind_of, short_places
 from .config import Filters, base_name, countries_of, fold, says_remote
 from .models import Job
-from .store import name_key, same_employer, same_job_key, same_opening
+from .store import _cities, name_key, same_employer, same_job_key, same_opening
 
 MOST_BYTES = 470_000   # GitHub shows Markdown files up to 512 KB
 _TRACKING = re.compile(r"(?<=[?&])(utm_\w+|feedId)=[^&#]*&?")
@@ -30,7 +30,7 @@ def _cell(text: str) -> str:
 def _day(job: Job, seen: str) -> datetime:
     """When the job went up: the site's own date, else when it was first seen."""
     from .watcher import _date
-    found = [d for d in (_date(job.posted), _date(job.board_posted), _date(seen)) if d is not None]
+    found = [d for d in (_date(job.posted), _date(job.board_posted), _date(seen), _date(job.earlier_listing)) if d is not None]
     return min(found) if found else datetime.min.replace(tzinfo=timezone.utc)
 
 
@@ -44,6 +44,14 @@ def _without_town(title: str) -> str:
     return start if dash and countries_of(end) else title
 
 
+def _different_towns(a: Job, b: Job) -> bool:
+    """A historical index copy in one town must not age a new opening in another."""
+    if not (a.indexed or b.indexed):
+        return False
+    here, there = _cities(a.location), _cities(b.location)
+    return bool(here and there and here.isdisjoint(there))
+
+
 def _openings(rows: list[tuple[str, str, Job]]) -> list[list[tuple[str, str, Job]]]:
     """The jobs that are one opening: the same title of one employer in several towns, or also on a job board."""
     groups: dict[str, list[tuple[str, list]]] = {}
@@ -52,7 +60,7 @@ def _openings(rows: list[tuple[str, str, Job]]) -> list[list[tuple[str, str, Job
         who = name_key(job.employer or base_name(company))
         same = groups.setdefault(same_job_key(_without_town(job.title) if job.fulltime else job.title), [])
         for key, found in same:
-            if key == who or same_employer(key, who):
+            if (key == who or same_employer(key, who)) and not _different_towns(job, found[0][2]):
                 found.append((seen, company, job))
                 break
         else:
@@ -80,17 +88,25 @@ def _joined(openings: list[tuple[str, list]]) -> list[list[tuple[str, str, Job]]
 
 
 def _same(a: Job, b: Job) -> bool:
-    return same_opening(a.title, a.location, b) or same_opening(b.title, b.location, a)
+    return not _different_towns(a, b) and (same_opening(a.title, a.location, b) or same_opening(b.title, b.location, a))
 
 
 def _line(found: list[tuple[str, str, Job]]) -> tuple[datetime, str, Job, int]:
+    from .watcher import _date
     _, company, job = found[0]
+    if job.indexed:
+        # A previous ID can expire. Keep all IDs for saved marks, but link to the latest listing.
+        job = max((j for _, _, j in found if j.indexed), key=lambda j: (j.board_posted, j.indexed))
     places = dict.fromkeys(p.strip() for _, _, j in found for p in j.location.split(";") if p.strip())
-    shown = replace(job, location="; ".join(places), first_seen=min(s for s, _, _ in found),
-                    note=next((j.note for _, _, j in found if j.note), ""))
     # A later board copy must not put an old opening back at the front. A baseline copy
     # without any publication date cannot establish that the opening is fresh either.
-    return min(_day(j, s) for s, _, j in found), _who(company, job), shown, len(found)
+    day, oldest = min(((_day(j, s), j) for s, _, j in found), key=lambda x: x[0])
+    shown = replace(job, location="; ".join(places), first_seen=min(s for s, _, _ in found),
+                    posted=oldest.posted if _date(oldest.posted) == day else "",
+                    board_posted=oldest.board_posted if _date(oldest.board_posted) == day else "",
+                    earlier_listing=oldest.earlier_listing if _date(oldest.earlier_listing) == day else "",
+                    note=next((j.note for _, _, j in found if j.note), ""))
+    return day, _who(company, job), shown, max(1, sum(not j.earlier_listing for _, _, j in found))
 
 
 def _newest_first(x: tuple[datetime, str, Job, int]) -> tuple:
@@ -141,6 +157,7 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
     unknown), seen (first seen here, "" if it was there before), kind, field, remote, board (found on a job board),
     openings; full-time jobs also say whether they are worth an alert (best). A job that went to the phone says when
     (alerted). `alerts` (Store.alerts) that are no open job any more stand in a list of their own, "alerts_gone"."""
+    now = now or datetime.now(timezone.utc)
     out = []
     sent = {(company, j.id): at for at, _, company, j in alerts}
     for found in sorted(_openings(_fitting(rows, filters)), key=lambda f: _newest_first(_line(f))):
@@ -148,13 +165,14 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
         row = {"ids": [_id(c, j) for _, c, j in found],
                "title": _text(job.title), "employer": _text(employer), "place": _text(job.location), "url": _link(job),
                "day": f"{day:%Y-%m-%d}" if day.year > 1 else "", "seen": job.first_seen,
-               "kind": _kind(job, search),
+               "kind": _kind(job, search), "freshness": freshness(job, now),
                "field": [name for _, name in _find(FIELDS, fold(job.title))],
                "remote": any(says_remote(_REMOTE, fold(x)) for x in (job.title, job.location)), "board": bool(found[0][2].employer), "openings": copies}
         # Timestamps belong to individual sources. Keep them tied to each stable copy id.
         row["timestamps"] = [
             {"id": _id(c, j), "source": base_name(c), "posted": j.posted, "board_posted": j.board_posted,
-             "updated": j.updated, "indexed": j.indexed, "first_seen": j.first_seen or s, "baseline": not s}
+             "updated": j.updated, "indexed": j.indexed, "first_seen": j.first_seen or s, "baseline": not s,
+             "earlier_listing": j.earlier_listing}
             for s, c, j in found
         ]
         if at := max((sent.pop((c, j.id), "") for _, c, j in found), default=""):
@@ -168,7 +186,7 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
     gone = [{"ids": [_id(company, job)], "title": _text(job.title), "employer": _text(job.employer or base_name(company)), "place": _text(job.location),
              "url": _link(job), "alerted": at, "gone": closed, "kind": _kind(job, search), "field": [name for _, name in _find(FIELDS, fold(job.title))]}
             for at, closed, company, job in alerts if (company, job.id) in sent]
-    head = {"search": search, "written": f"{now or datetime.now(timezone.utc):%Y-%m-%dT%H:%MZ}", "count": len(out), "alerts_gone": gone}
+    head = {"search": search, "written": f"{now:%Y-%m-%dT%H:%MZ}", "count": len(out), "alerts_gone": gone}
     # One job per line, so git stores only the lines that changed.
     return json.dumps(head)[:-1] + ', "jobs": [\n' + ",\n".join(json.dumps(r, ensure_ascii=False) for r in out) + "\n]}\n"
 
@@ -215,7 +233,7 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
             good = [best.matches(replace(j[2], location=j[2].location or j[2].title)) for j in part]
             groups = [(f"{title}: best fitting", [j for j, g in zip(part, good, strict=True) if g]), (f"{title}: others", [j for j, g in zip(part, good, strict=True) if not g])]
         for name, group in groups:
-            head = [f"## {name} ({len(group)})", "", "| Date | Kind | Job | Employer | Place | First seen (Berlin) |", "|---|---|---|---|---|---|"]
+            head = [f"## {name} ({len(group)})", "", "| Date | Kind | Job | Employer | Place | Freshness | First seen (Berlin) |", "|---|---|---|---|---|---|---|"]
             if group and size <= MOST_BYTES:
                 lines += head
             for day, employer, job, copies in group:
@@ -229,7 +247,7 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
                 job_kind = _kind(job, search)
                 seen = _date(job.first_seen)
                 local = _german_time(seen).strftime("%d.%m.%Y %H:%M") if seen else ""
-                lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({_link(job)}){more}{job.note} | {_cell(employer)} | {_cell(short_places(job.location, 3))} | {local} |")
+                lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({_link(job)}){more}{job.note} | {_cell(employer)} | {_cell(short_places(job.location, 3))} | {freshness(job, now)} | {local} |")
                 shown += 1
                 size += len(lines[-1].encode()) + 1
             if group and size <= MOST_BYTES:
