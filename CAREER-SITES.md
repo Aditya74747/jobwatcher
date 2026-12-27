@@ -24,7 +24,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Deutsche Bahn | https://db.jobs/ | opens | |
 | Liebherr | https://www.liebherr.com/de-de/karriere/studierende-3364244 | opens | The watcher reads only the first 10 German search results. Check older vacancies here. |
 | Freudenberg | https://jobs.freudenberg.com/freudenberg/ | blocks bots | |
-| STIHL | https://career.stihl.com | | |
 | Jungheinrich | https://www.jungheinrich.com/karriere | | The German Onlyfy board is monitored hourly, up to 20 postings. Check here for other divisions. |
 | Trumpf | https://www.trumpf.com/de_DE/karriere/ | blocks bots | |
 | Dräger | https://www.draeger.com/de_de/Careers | blocks bots | |
@@ -34,7 +33,6 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 | Otto Group | https://www.ottogroup.com/de/karriere | opens | |
 | Puma | https://about.puma.com/en/careers/job-openings | opens | |
 | Bertelsmann / RTL | https://createyourowncareer.com/students | | |
-| 1&1 | https://www.1und1.net/karriere | | |
 
 ## Big international companies: Germany-filtered pages
 
@@ -50,7 +48,7 @@ These build their job lists with JavaScript, block automated visits, or use a sy
 |---|---|---|---|
 | Fraunhofer | watched automatically | | See COMPANIES.md |
 | FZI Forschungszentrum Informatik | https://karriere.fzi.de/Jobs/1?lang=ger | first page watched | Look beyond the first ten posts for older thesis and HiWi openings in Karlsruhe. |
-| DFKI | https://jobs.dfki.de/ausschreibungen.html | check manually | The page offers a Job-Alarm for saved criteria. |
+| DFKI | https://jobs.dfki.de/ausschreibungen.html | check manually | Augmented Vision is watched separately. Check the central board manually. |
 | fortiss München | https://www.fortiss.org/karriere/stellenangebote | partly watched | Job Watcher reads student links labelled in their URLs. Check other sections manually. |
 | Universität Duisburg-Essen | https://www.uni-due.de/stellenmarkt/werkstudenten.shtml | RSS watched | SHK and WHK postings can link directly to PDFs. |
 

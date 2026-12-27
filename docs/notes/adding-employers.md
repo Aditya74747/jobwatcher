@@ -2,6 +2,24 @@
 
 Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest facts win; correct a line here instead of adding a second one.
 
+## Ten more technology boards on 27 December 2026
+
+Both searches share the boards below. Their first check saves existing jobs without sending alerts. The public lists yielded 1,638 entries after the exclusions below. This includes international and nontechnical jobs. Counts describe the checks on this date. Keep the existing location, field and remote filters.
+
+| Board | Read | Scope and checks |
+|---|---:|---|
+| ASML Berlin | 40 | Workday allows `/ASMLBERLIN/`. The sitemap matched 40 Berlin URLs. The sample returned a short redirect stub, so its detail fields remain unverified. Leave restricted ASML sites alone. |
+| STIHL | 137 | All 137 IDs from the SuccessFactors sitemap. The sample had structured job data. |
+| FORVIA HELLA | 462 | The HELLA Cornerstone board reported 462. All five pages were read with the ten-second gap. `max_pages = 6` allows growth beyond the usual 300 jobs. This is separate from the FORVIA corporate site. |
+| United Internet including 1&1 | 79 | The HTML reader requires all 103 distinct cards before filtering. The 24 IONOS SE IDs matched the existing Greenhouse board. Retain the 12 GMX group listings with numeric IDs, subsidiary names and all cities. The other 67 IDs start with `sf-`. |
+| Aiven | 49 | All card IDs matched its structured list and sitemap count. Use the job number in the path regardless of query parameters. Two cards listed Germany. |
+| TÜV Rheinland | 552 | All 20 visible results were missing from the 532 sitemap IDs. Merge the two lists by ID, favouring the visible title and location. Keep both numeric and c-prefixed IDs. The public search showed 551, so report the mismatch and treat coverage as partial. Never access the disallowed API. |
+| DFKI Augmented Vision | 1 | Department only. The independent job sitemap had a research internship and two translations of a social media post with an expired deadline. Skip those translations. Read `Forschungspraktikanten` as `Praktikanten` for the student filter. Never follow the central board’s insecure redirects. |
+| Nscale and Backbase | 174 and 41 | Greenhouse lists, each checked against its own count and a job page. Both had European locations outside Germany. |
+| Bending Spoons | 103 | Read the public page’s job list. Exclude events, inactive posts and registrations of interest (8 of 111 entries). Office eligibility alone does not establish fully remote work. |
+
+The Volkswagen Group sitemap already included nine Audi URLs. DESY is one of the centres in the existing Helmholtz export. Neither proves full coverage. PayPal returned 429 on its Workday sitemap, so the shared lane stopped and Dell was left untested. See [remaining gaps](../../NOT-WATCHED.md) and [reader tests](../../tests/test_direct_boards.py).
+
 ## Direct boards reviewed on 27 December 2026
 
 [NOT-WATCHED.md](../../NOT-WATCHED.md) yielded [26 new boards](https://github.com/Aditya74747/jobwatcher/commit/7d297ad704ac2f4792b2b798ea78d277e499572d). Both searches share each list. The settings and addresses are also in [companies-germany.txt](../../companies-germany.txt).
@@ -15,7 +33,7 @@ The 15-minute schedule starts a round. The new HTML and Recruitee boards normall
 - [dm](https://www.dm-jobs.de/sitemap/jobs.xml) listed 4,273 URLs twice, 22 more than the homepage count of 4,251. The sitemap can lag, so this is not a verified count of active jobs. Excluding 1,753 `schuelerpraktikum-` URLs leaves 2,520, including dmTECH. [CANCOM](https://karriere.cancom.de/jobs-sitemap.xml) listed 157 jobs plus its index page. Both use the HTML reader's `(?P<id>...)` for the stable vacancy number and `(?P<title>...)` for a rough title. With `page_details = true`, new candidates get their exact title, place and posting date from the job page when available. Never use sitemap modification times as posting times.
 - [fortiss](https://www.fortiss.org/karriere/stellenangebote) had five thesis links. The label sits outside the anchor. The HTML reader restores it from the `(?P<kind>...)` part of the URL when missing from the text. This covers student links with those prefixes only.
 
-Keep the [direct board tests](../../tests/test_direct_boards.py) passing when changing the HTML reader. DFKI and German Bionic remain on the manual list for the reasons recorded in [NOT-WATCHED.md](../../NOT-WATCHED.md).
+German Bionic and DFKI’s central board remain on the manual list for the reasons recorded in [NOT-WATCHED.md](../../NOT-WATCHED.md).
 
 ## How to add companies
 
@@ -60,7 +78,7 @@ Keep the [direct board tests](../../tests/test_direct_boards.py) passing when ch
     - **fediscience.org** (the German Mastodon server for researchers): its hashtag feeds (masterarbeit, masterthesis, abschlussarbeit, bachelorarbeit, hiwi, studentischehilfskraft, werkstudent) carry thesis topics and HiWi jobs from institutes (GWDG, LMU library, a UAV-swarm master's thesis on day one). People also post about their own thesis there, so social sources set **`offer_words = true`**: a post must also use offer wording (suchen, bieten, ausgeschrieben, Bewerbung, looking for, we offer, apply, position…; `sources._OFFER`). The same post on two servers alerts once (long titles, `Store.listed_by_employer`). scholar.social forbids reading.
     - **Chair thesis pages** (`type = "pagewatch"`, "University chair thesis topics (CS, data, AI)"): 37 pages of open topics at CS/data/AI chairs (TUM DAML, ISDO, BPM, AIR, LIS, LDV; Würzburg Data Science; KIT DBIS and IAI; Bamberg xAI, MII and ISDL; LMU Statistics/ML and Media Informatics; Münster AI Systems; Tübingen; Ulm; TUHH; FAU pattern recognition; Hamburg HCDS; Oldenburg; Trier; Bonn; TU Darmstadt business informatics; Saarland; BTU; Chemnitz; Regensburg; FernUni Hagen), every 6 hours. Freiburg's ML group offers topics only to its own students, so it is left out; security chairs are left out (owner's choice). Chairs post topics as text with a contact, not as job links, so each text block of the page's main content (`sources.page_blocks`: list items, table rows, headings, paragraphs; no menus, headers or footers) is a "job" titled "Thesis topic: …" and linking to the page. The first check saves all silently; a page with more than `PAGEWATCH_MAX_NEW` = 10 new blocks at once was redesigned and is saved without alerts. `only_field = false` there (tech chairs). TUM's Thesis Management app refused us (403) and TUM's old "Schwarzes Brett" feed now redirects to the portal's home page.
     - **Not possible:** Reddit (robots.txt `Disallow: /` for all), Bluesky (its public search answers 403), Lemmy's feddit.org (no job community).
-    - **Email alerts:** sites we can't read (DFKI, Amazon, Meta, Microsoft, service.bund.de, Interamt, Stellenwerk…) offer email job alerts; [EMAIL-ALERTS.md](../../EMAIL-ALERTS.md) explains forwarding them from Gmail to ntfy's email address. Never write the topic into the repository.
+    - **Email alerts:** sites we can't read (DFKI’s central board, Amazon, Meta, Microsoft, service.bund.de, Interamt, Stellenwerk…) offer email job alerts; [EMAIL-ALERTS.md](../../EMAIL-ALERTS.md) explains forwarding them from Gmail to ntfy's email address. Never write the topic into the repository.
 12. **Big commercial job boards** (StepStone, Glassdoor): their terms forbid automated reading, so don't scrape them, not even for company names.
 9d. **Deel job boards** (`jobs.deel.com/NAME`, e.g. Klarna): `type = "deel"`, `url = "https://jobs.deel.com/NAME"`. The page carries every open job as JSON (`jobPostings`, in Next.js flight data); job links are `/NAME/job-details/<id>/overview`. robots.txt disallows only `/api/`. `detect` recognises Deel links (also `/job-boards/NAME`).
 12b. **Big employers checked on 2026-12-16** (owner's request: find free ways to their jobs):
@@ -70,7 +88,7 @@ Keep the [direct board tests](../../tests/test_direct_boards.py) passing when ch
     - **Netflix** answers only Eightfold's older `/api/apply/v2/jobs` (allowed) and has few EU jobs, none for students: not added.
     - **Klarna:** Deel board (above). **Siemens Energy** (career site `jobs.omterra.com`, Avature): its student folder `SearchJobsStudents`, 20 per page, read as `html` with the page offsets in `search` (23 tech student jobs on day one). Its RSS feed lists the oldest 20 only, so it isn't used.
     - **CHECK24:** its own site, student level only (`career_levels=studentin`), as `html` (16 tech student jobs on day one).
-    - **ING** (Radancy TalentBrew): robots.txt disallows `/search-jobs/` and there is no sitemap, so it's left out. **Puma**'s jobs come from Workday (address not found yet). **ASML** loads jobs by script from an address not yet found.
+    - **ING** uses Workday. Its Radancy search is disallowed. Puma’s Workday address remains unconfirmed. The ASML Berlin board covers that site only.
     - The "Amazon" Personio board was another company (3 London jobs) and was removed.
 12c. **Deutsche Bahn** has its own reader (`type = "deutschebahn"`, since 2026-12-24): the generic link reader took the whole card as the title and found no place. A page with a count but no cards is an error, not "no jobs".
 12d. **Finding employers with career-ops' map** (2026-12-24): the public search server of the open-source project [career-ops](https://github.com/career-ops-hq/career-ops) knows about 60,000 job boards (its registry is CC BY 4.0: name it as the source). Use it now and then to find employers we don't watch, never as a source checked every round: its catalogue is rebuilt about once a day, and an employer's own board is faster. At most about 20 requests a time, one after the other, and stop at the first refusal. `scripts/find_employers.py` does all of this and writes a list for `add-many` (`--fulltime` judges by the full-time filters); its catalogue lags about a day. On 2026-12-24 it gave 239 employers with student tech jobs in Germany that we did not watch. `boards-germany-candidates.tsv` keeps 8,038 more German-looking boards, unchecked, for the full-time search.

@@ -32903,3 +32903,72 @@ type = "html"
 url = "https://www.fortiss.org/karriere/stellenangebote"
 link_pattern = '^https://www\.fortiss\.org/karriere/(?P<kind>masterarbeit|bachelorarbeit|abschlussarbeit|praktikum|werkstudent)-[^/]+/?$'
 location = "München, Germany"
+
+# Technology employers and research boards, 2026-12-27.
+[[company]]
+name = "ASML Berlin"
+type = "workday"
+url = "https://asml.wd3.myworkdayjobs.com/ASMLBERLIN"
+
+[[company]]
+name = "STIHL"
+type = "successfactors"
+url = "https://jobs.stihl.com"
+
+[[company]]
+name = "FORVIA HELLA"
+type = "cornerstone"
+url = "https://hella.csod.com/ux/ats/careersite/3"
+max_pages = 6
+
+[[company]]
+name = "Nscale"
+type = "greenhouse"
+board = "nscaleoperationsukltd"
+careers_url = "https://job-boards.eu.greenhouse.io/nscaleoperationsukltd"
+
+[[company]]
+name = "Backbase"
+type = "greenhouse"
+board = "workatbackbase"
+
+[[company]]
+name = "United Internet"
+type = "html"
+url = "https://www.united-internet.de/jobs-karriere/stellenangebote/"
+format = "united_internet"
+page_details = true
+
+[[company]]
+name = "Aiven"
+type = "html"
+url = "https://aiven.io/careers/job"
+link_pattern = '^https://careers\.aiven\.io/openings/(?P<id>\d+)/?(?:\?.*)?$'
+title_class = "font-heading-"
+place_class = "font-body-"
+page_details = true
+
+[[company]]
+name = "TÜV Rheinland"
+type = "html"
+url = "https://jobs.tuv.com/sitemap.xml"
+careers_url = "https://jobs.tuv.com/de"
+format = "tuv_rheinland"
+link_pattern = '^https://jobs\.tuv\.com/[a-zA-Z-]+/job/(?P<title>[^/]+)/(?P<id>c?\d+)/?$'
+page_details = true
+check_every_minutes = 30
+
+[[company]]
+name = "DFKI Augmented Vision"
+type = "html"
+url = "https://av.dfki.de/wp-sitemap-posts-av_job-1.xml"
+careers_url = "https://av.dfki.de/jobs/"
+link_pattern = '^https://av\.dfki\.de/jobs/(?:forschungs(?=praktikant))?(?P<title>(?![^/]*scientific-dissemination[^/]*social-media)[^/]+)/?$'
+location = "Kaiserslautern, Germany"
+check_every_minutes = 60
+
+[[company]]
+name = "Bending Spoons"
+type = "embedded"
+url = "https://opportunities.bendingspoons.com/"
+json_type = "bending_spoons"

@@ -260,3 +260,15 @@ Noxtua | noxtua | personio | feed=page | domain=jobs.personio.com
 CANCOM | https://karriere.cancom.de/jobs-sitemap.xml | html | careers_url=https://karriere.cancom.de/jobs/ | link_pattern=^https://karriere\.cancom\.de/jobs/(?P<title>[^/]+)-[a-z]{2}-j(?P<id>\d+)/$ | page_details=true
 dm-drogerie markt | https://www.dm-jobs.de/sitemap/jobs.xml | html | careers_url=https://www.dm-jobs.de/ | link_pattern=^https://www\.dm-jobs\.de/job/(?P<title>(?!schuelerpraktikum-)[^/]+)/(?P<id>\d+)/$ | location=Germany | page_details=true
 fortiss München | https://www.fortiss.org/karriere/stellenangebote | html | link_pattern=^https://www\.fortiss\.org/karriere/(?P<kind>masterarbeit|bachelorarbeit|abschlussarbeit|praktikum|werkstudent)-[^/]+/?$ | location=München, Germany
+
+# Technology employers and research boards, 2026-12-27.
+ASML Berlin | https://asml.wd3.myworkdayjobs.com/ASMLBERLIN | workday
+STIHL | https://jobs.stihl.com | successfactors
+FORVIA HELLA | https://hella.csod.com/ux/ats/careersite/3 | cornerstone | max_pages=6
+Nscale | nscaleoperationsukltd | greenhouse | careers_url=https://job-boards.eu.greenhouse.io/nscaleoperationsukltd
+Backbase | workatbackbase | greenhouse
+United Internet | https://www.united-internet.de/jobs-karriere/stellenangebote/ | html | format=united_internet | page_details=true
+Aiven | https://aiven.io/careers/job | html | link_pattern=^https://careers\.aiven\.io/openings/(?P<id>\d+)/?(?:\?.*)?$ | title_class=font-heading- | place_class=font-body- | page_details=true
+TÜV Rheinland | https://jobs.tuv.com/sitemap.xml | html | careers_url=https://jobs.tuv.com/de | format=tuv_rheinland | link_pattern=^https://jobs\.tuv\.com/[a-zA-Z-]+/job/(?P<title>[^/]+)/(?P<id>c?\d+)/?$ | page_details=true | check_every_minutes=30
+DFKI Augmented Vision | https://av.dfki.de/wp-sitemap-posts-av_job-1.xml | html | careers_url=https://av.dfki.de/jobs/ | link_pattern=^https://av\.dfki\.de/jobs/(?:forschungs(?=praktikant))?(?P<title>(?![^/]*scientific-dissemination[^/]*social-media)[^/]+)/?$ | location=Kaiserslautern, Germany | check_every_minutes=60
+Bending Spoons | https://opportunities.bendingspoons.com/ | embedded | json_type=bending_spoons

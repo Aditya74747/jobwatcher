@@ -1011,6 +1011,32 @@ def _place(value: object) -> str:
     return str(value or "")
 
 
+def _bending_spoons(url: str) -> list[Job]:
+    """The public Next.js list includes events and advance registrations alongside open jobs."""
+    data = re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>', get_text(url), re.S)
+    if not data:
+        raise FetchError("Missing Bending Spoons page data")
+    try:
+        props = json.loads(data[1])["props"]["pageProps"]
+    except (ValueError, KeyError, TypeError) as error:
+        raise FetchError("Invalid Bending Spoons page data") from error
+    jobs = []
+    for row in _rows(props, "list", "Bending Spoons"):
+        title = (row.get("jobTitle") or "").strip()
+        if not title or not row.get("status") or not isinstance(row.get("isEvent"), bool):
+            raise FetchError("Incomplete Bending Spoons listing")
+        if row["status"] != "active" or row["isEvent"] or title.lower().startswith("registration of interest"):
+            continue
+        key = str(row.get("id") or "")
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+", key):
+            raise FetchError("Missing or invalid Bending Spoons position ID")
+        places = [office["title"] for office in _rows(row, "officeLocations", "Bending Spoons")]
+        # A country's eligibility flag alone does not mean a position is fully remote.
+        jobs.append(Job(id=key, title=title, url=urljoin(url, f"positions/{key}"),
+                        location="; ".join(dict.fromkeys(places))))
+    return jobs
+
+
 def embedded(c: Company) -> list[Job]:
     """A page that carries its job list as JSON. {search} in the URL is replaced by each search
     term; `page_param` (e.g. "page") is added to step through result pages until one is empty.
@@ -1018,6 +1044,8 @@ def embedded(c: Company) -> list[Job]:
     the field with the job's id, and `link` builds its address from the fields ("https://x/{slug}-{id}.html"), for
     lists that give none."""
     template = c.require("url")
+    if c.options.get("json_type") == "bending_spoons":
+        return _bending_spoons(template)
     if c.options.get("json_type") == "Joboffer":
         # Plone lists its public vacancies as direct children. Other "items" lists
         # contain navigation links. The effective date can be a 1969 placeholder.
@@ -1668,11 +1696,62 @@ def _no_result_page(page: str) -> str:
     return "" if re.search(r"<a\s|<loc>|<urlset", page, re.IGNORECASE) else "it has no links at all"
 
 
+def _united_internet(url: str, page: str) -> list[Job]:
+    """All brands share a list. Validate the whole page before excluding the IONOS board."""
+    total = re.search(r"Es wurden\s+(\d+)\s+Ergebnisse gefunden", page)
+    if not total:
+        raise FetchError("United Internet did not report its result count")
+    cards = re.findall(
+        r'<a\b[^>]*href="(/jobs-karriere/stellenangebot/((?:sf-)?\d+)-[^"/]+/)"[^>]*>(.*?)</a>',
+        page, re.S | re.I,
+    )
+    if len({key for _, key, _ in cards}) != int(total[1]):
+        raise FetchError(f"United Internet expected {total[1]} distinct job cards, found {len(cards)} links")
+    jobs = []
+    for path, key, card in cards:
+        # The title occurs twice (mobile and desktop). Locations can name several cities.
+        title = re.search(r'<div class="joboffer-title[^"]*">(.*?)</div>', card, re.S)
+        company = re.search(r'fa-building"></i>(.*?)</div>', card, re.S)
+        place = re.search(r'fa-map-marker-alt"></i>(.*?)</div>', card, re.S)
+        if not title or not company or not place or not all(_plain(m[1]) for m in (title, company, place)):
+            raise FetchError(f"Incomplete United Internet job card {key}")
+        employer = _plain(company[1])
+        if employer != "IONOS SE":
+            jobs.append(Job(id=key, title=_plain(title[1]), url=urljoin(url, path),
+                            location=_plain(place[1]), employer=employer))
+    return jobs
+
+
+def _tuv_rheinland(c: Company) -> list[Job]:
+    """The visible first page can be newer than the sitemap. Both use the same vacancy IDs."""
+    front = c.require("careers_url")
+    pattern = c.require("link_pattern")
+    page = get_text(front)
+    recent = html_links(front, page, pattern, title_class=r"\btext-primary\b", place_class=r"^lg:hidden$")
+    total = re.search(r"Mehr laden\s*\((\d+) von (\d+)\)", page)
+    if not recent or (total and len(recent) != int(total[1])):
+        raise FetchError("TÜV Rheinland search page is missing job cards")
+    sitemap = c.require("url")
+    listed = html_links(sitemap, get_text(sitemap), pattern)
+    if not listed:
+        raise FetchError("TÜV Rheinland sitemap has no vacancies")
+    jobs = {j.id: replace(j, location=j.location.rstrip(" |")) for j in recent}
+    for job in listed:
+        jobs.setdefault(job.id, job)
+    if total and len(jobs) != int(total[2]):
+        _gap(f"TÜV Rheinland lists {total[2]} results, found {len(jobs)} IDs on the first page and sitemap")
+    return list(jobs.values())
+
+
 def html(c: Company) -> list[Job]:
     """Read job links from a page. A {search} in the URL is replaced by each search term in turn,
     e.g. https://jobs.example.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc
     The page can also be a sitemap; then `link_pattern` names the job's title in the address (?P<title>...)."""
     template = c.require("url")
+    if c.options.get("format") == "united_internet":
+        return _united_internet(template, get_text(template))
+    if c.options.get("format") == "tuv_rheinland":
+        return _tuv_rheinland(c)
     pattern = c.options.get("link_pattern")
     if "{search}" in template:
         terms = c.options.get("search") or []

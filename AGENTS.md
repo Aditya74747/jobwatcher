@@ -12,7 +12,7 @@
 
 **Where things stand (2026-12-27):** the student search runs every 15 minutes and sends phone alerts. The full-time search only collects fully remote jobs and shows them on a page; **its phone alerts are off and stay off** until the owner says so (its ntfy topic, a repository secret, isn't set). Its jobs stay visible. From January 2027 it becomes a full second search. German Indeed listings come from a public list on GitHub (`germany_index`), never from Indeed itself.
 
-On 27 December GitHub checked all [26 newly added employer boards](docs/notes/adding-employers.md#direct-boards-reviewed-on-27-december-2026) without alerting on existing listings. Before adding another board, compare vacancy IDs with the current configuration. The [dm and Noxtua filter review](docs/notes/matching.md#open-review-of-dm-and-noxtua-matches) is still open.
+On 27 December GitHub checked all [26 newly added employer boards](docs/notes/adding-employers.md#direct-boards-reviewed-on-27-december-2026) without alerting on existing listings. A [second group of ten boards](docs/notes/adding-employers.md#ten-more-technology-boards-on-27-december-2026) includes ASML Berlin, HELLA, STIHL and 1&1. Compare vacancy IDs before adding another board. The [dm and Noxtua filter review](docs/notes/matching.md#open-review-of-dm-and-noxtua-matches) is still open.
 
 ## What this project is for
 
