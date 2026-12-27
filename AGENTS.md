@@ -1,6 +1,16 @@
 # AGENTS.md: context for AI agents working on jobwatcher
 
-Read this before changing anything. It is the short part, loaded into every session; the details are in [docs/notes/](docs/notes/). **Read the file for your task before you change something** (table below), and only that one.
+**For every AI assistant** (Claude, Codex, Gemini, Copilot, Cursor or a chatbot): this file is the one source, `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` only point here. Read it before changing anything. It is the short part; the details are in [docs/notes/](docs/notes/). **Read the file for your task before you change something** (table below), and only that one.
+
+## Start here
+
+1. `git status` and `git pull --rebase`. **Another assistant may be working in this same folder:** changes you didn't make are not yours. Don't edit, stage, stash, commit or undo them. If there are any, pull only when they are committed.
+2. Read "What this project is for", "What must never go wrong" and the one note for your task.
+3. Look at what runs now, without a login: `git fetch origin state`, then `git show origin/state:README.md` (report of the last round), `origin/state:OPEN.md` (open jobs), `origin/state:HEALTH.md` (daily check).
+4. Make the change, add a test, write the new fact into its note, run `bash scripts/check.sh`.
+5. Commit and push only when the owner asked for it, as described in "Working here". Tell them plainly what you did, what you checked and what is still open.
+
+**Where things stand (2026-12-27):** the student search runs every 15 minutes and sends phone alerts. The full-time search only collects fully remote jobs and shows them on a page; **its phone alerts are off and stay off** until the owner says so (its ntfy topic, a repository secret, isn't set). Its jobs stay visible. From January 2027 it becomes a full second search. German Indeed listings come from a public list on GitHub (`germany_index`), never from Indeed itself.
 
 ## What this project is for
 
@@ -43,9 +53,9 @@ Two goals rank above everything else:
 
 | File | What it does |
 |---|---|
-| `cli.py` | All commands: `init add add-many remove detect discover owners unwatched verify companies-md check watch list export status why market test-notify` |
+| `cli.py` | All commands: `init add add-many remove prune detect discover owners unwatched verify companies-md check watch list export status open why robots market test-notify` |
 | `config.py` | Loads `config.toml` and `fulltime.toml` (`add_fulltime`); `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
-| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, bite, hibob, cornerstone, softgarden, dvinci, onlyfy, beesite, jibe, deel, oracle, dynatrace, bsh, html |
+| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, bite, hibob, cornerstone, softgarden, dvinci, onlyfy, beesite, jibe, deel, oracle, dynatrace, bsh, successfactors, concludis, umantis, deutschebahn, xmljobs, markdown, pagewatch, remoteboard, hn_hiring, germany_index, html |
 | `detect.py` | Works out the platform from a careers URL or page |
 | `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
 | `report.py` | `verify_company` (jobs load, jobs in Europe, a job link opens), run summary Markdown, `COMPANIES.md` |
@@ -53,13 +63,13 @@ Two goals rank above everything else:
 | `store.py` | SQLite: `jobs`, `companies` (with settings fingerprint), `backoff` |
 | `http.py` | All network access: rate-limit lanes, retries, Retry-After, pause on long 429, request stats |
 | `why.py` | `jobwatcher why LINK --db state.db --log FOLDER`: why a job found by hand got no alert (not watched, resting, which filter, repost/copy/night rule, silent first check, newer than the last check). Uses `Filters.why_not`, which `matches` uses too, and the market log when given; opens only the job's own page. The database: `git show origin/state:jobwatcher.db.gz \| gunzip > state.db` |
-| `open_page.py` | The page of all open jobs that pass the filters (`jobwatcher open --out OPEN.md`), newest first, written after every round to `OPEN.md` on the `state` branch, so a missed alert is no missed job. One line per opening (several towns, or a copy on a job board). A long list goes on in `OPEN-2.md`; `open-jobs.json` is the same list for programs. With the full-time search on, also `OPEN-FULLTIME.md` (and `-2`, `-3`...) |
+| `open_page.py` | The page of all open jobs that pass the filters (`jobwatcher open --out OPEN.md`), newest first, written after every round to `OPEN.md` on the `state` branch, so a missed alert is no missed job. One line per opening (several towns, or a copy on a job board). A long list goes on in `OPEN-2.md`; `open-jobs.json` is the same list for programs; the owner's private Apply Assistant reads it (and `open-jobs-fulltime.json`), so add fields but never rename or drop one. With the full-time search on, also `OPEN-FULLTIME.md` (and `-2`, `-3`...) |
 | `robots.py` | `jobwatcher robots`: does every site's robots.txt allow the addresses our readers ask for (found without contacting the site, `http.requests_of`), and does it ask for a longer pause? One request per site, three subdomains per platform |
 | `alert_text.py` | What each alert says, made to be read in two seconds by someone applying in a sprint: title `<kind emoji> <kind> · <employer>` (🎓 Thesis, 🔬 HiWi, 🧪 Internship, 💼 Werkstudent, 📌 other), then the job title, field (🤖 AI · 📊 Data · 💻 Software), 📍 place · 🏠 remote · 🕒 age, 🗓 start · ⏳ duration, 👥 openings, ⚠️ mandatory internship, ↻ recent repost. No "New job" wording (owner's choice) |
 | `market.py` | The job-market log: one JSON line per new matching job (also held-back ones), with technologies, role family, level, country, remote, German asked for, salary and up to 1,200 characters of description; `jobwatcher market` writes the summary MARKET.md |
 | `notify.py` | Desktop pop-up (skipped on CI/servers), ntfy, Telegram, email. One notification per job with its own link; identical openings combined; past 10 jobs, one more notification lists the rest with a link each |
 
-Tests: `uv run pytest` (about 480 tests, no network, 30 s). Word lists are compiled once and shared (`_keyword_regex`): loading the config took 44 s before 2026-12-24, now 0.2 s. Lint: `uvx ruff check src tests --select F,E9,B` must pass.
+Tests: `bash scripts/check.sh` (about 600 tests in three groups side by side, no network, and ruff). Word lists are compiled once and shared (`_keyword_regex`): loading the config took 44 s before 2026-12-24, now 0.2 s.
 
 ## Data files
 
@@ -89,8 +99,9 @@ Tests: `uv run pytest` (about 480 tests, no network, 30 s). Word lists are compi
 
 ## Working here
 
-- **Tests:** `uv run pytest` (about 480, no network) and `uvx ruff check src tests scripts --select F,E9,B`. After editing filters also look at `tests/titles.tsv` and `tests/test_titles.py`. On Windows run the test files in three groups side by side.
-- **Before a push:** all tests green, then search the staged files for the ntfy topic and the owner's addresses (see Privacy).
+- **Tests:** `bash scripts/check.sh` must end with "ALL GREEN" (on Windows in Git Bash). By hand: `uv run pytest`, and `uvx ruff check src tests scripts --select F,E9,B`. After editing filters also look at `tests/titles.tsv` and `tests/test_titles.py`.
+- **Commit by name:** `git add` a new file by its name, then `git commit -m "what and why" -- FILE FILE`. Never `git add -A`, `git add -u` or `git commit -a`: they take another assistant's unfinished work along. Never force-push `main` and never touch the `state` branch.
+- **Before a push:** all tests green, then search the staged files for the ntfy topic and the owner's addresses (see Privacy). On the owner's PC `bash ~/.claude/skills/jobwatcher/scripts/private-check.sh` does the search and must say "privacy ok".
 - **After a push:** look at the next run's report on the `state` branch (refusals, "failed", "lost without a reason").
 
 ## Keeping these notes good

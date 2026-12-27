@@ -15,6 +15,8 @@ This copy is set up for **student jobs in Germany and the rest of Europe**: Werk
 - [CAREER-SITES.md](CAREER-SITES.md) lists career sites to check by hand, because they can't be read automatically. Edit it freely.
 - [company-names-germany.txt](company-names-germany.txt) is the list of employers that `discover` searches for. [companies-germany.txt](companies-germany.txt) holds the boards added by hand.
 
+**Working on it with an AI assistant** (Claude Code, Codex, Gemini, Copilot…): open this folder in it. Everything it needs to know is in [AGENTS.md](AGENTS.md); a chatbot that can't open files gets that file pasted in.
+
 ## How it reads career pages
 
 Most companies host their careers page on a hiring platform, and that platform also publishes the same jobs as data. jobwatcher reads that data, which is faster and more reliable than scraping the page, and it sees a job as soon as the job is published.
