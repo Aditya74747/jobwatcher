@@ -860,6 +860,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             except (_TooLate, http.RoundOver):
                 result.deferred.append(company.name)   # not marked checked: first in line next round
                 continue
+            except http.SitePaused:
+                result.skipped.append(company.name)    # no attempt, so don't penalize this employer again
+                continue
             except Exception as e:  # noqa: BLE001 - one broken site must not stop the rest
                 # Count the attempt too, so a failing heavy site is still tried only every N minutes.
                 store.mark_checked(company.name, time.time())

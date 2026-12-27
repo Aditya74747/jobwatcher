@@ -140,6 +140,6 @@ def test_bad_snapshot_never_means_empty(monkeypatch):
 
 @pytest.mark.parametrize("host", ["de.indeed.com", "www.stepstone.de", "xing.com"])
 def test_board_links_are_manual_only(monkeypatch, host):
-    monkeypatch.setattr(http.urllib.request, "urlopen", lambda *a, **kw: pytest.fail("unexpected network request"))
+    monkeypatch.setattr(http, "_open", lambda *a, **kw: pytest.fail("unexpected network request"))
     with pytest.raises(http.FetchError, match="Manual job link"):
         http.request("https://" + host + "/test")

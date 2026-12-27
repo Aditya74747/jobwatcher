@@ -102,7 +102,7 @@ def test_a_long_pause_asked_by_a_busy_server_is_not_slept_through(monkeypatch):
     def busy(req, timeout):
         raise urllib.error.HTTPError(req.full_url, 503, "Busy", {"Retry-After": "3600"}, io.BytesIO(b""))
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
-    monkeypatch.setattr(http.urllib.request, "urlopen", busy)
+    monkeypatch.setattr(http, "_open", busy)
     monkeypatch.setattr(http.time, "sleep", lambda s: pytest.fail("slept"))
     with pytest.raises(FetchError, match="wait 60 min"):
         http.get_json("https://busy.example/api")

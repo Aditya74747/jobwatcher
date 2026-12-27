@@ -110,7 +110,7 @@ def test_final_address_is_only_known_for_the_last_request(monkeypatch):
 
         def geturl(self):
             return "https://a.example/list"
-    monkeypatch.setattr(http.urllib.request, "urlopen", lambda *a, **kw: Answer())
+    monkeypatch.setattr(http, "_open", lambda *a, **kw: Answer())
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
     http.get_text("https://a.example/1")
     assert http.final_url("https://a.example/1") == "https://a.example/list" and http.final_url("https://a.example/2") == "https://a.example/2"

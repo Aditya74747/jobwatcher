@@ -106,7 +106,7 @@ def test_successfactors_sites_share_one_lane_and_stop_after_three_timeouts(monke
     def no_answer(req, **kw):
         asked.append(req.full_url)
         raise urllib.error.URLError(TimeoutError("timed out"))
-    monkeypatch.setattr(http.urllib.request, "urlopen", no_answer)
+    monkeypatch.setattr(http, "_open", no_answer)
     monkeypatch.setattr(http.time, "sleep", lambda s: None)
     http.reset_stats()
     try:

@@ -29,7 +29,7 @@ def test_rate_limited_site_is_left_alone_for_the_run(monkeypatch):
         raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {"Retry-After": "2"}, None)
     slept = []
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
-    monkeypatch.setattr(http.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(http, "_open", fake_urlopen)
     monkeypatch.setattr(http.time, "sleep", slept.append)
     http.reset_stats()
     with pytest.raises(http.FetchError, match="not contacting x again in this run"):
@@ -47,7 +47,7 @@ def test_queued_request_stops_if_another_tenant_is_rate_limited(monkeypatch):
     monkeypatch.setattr(http, "MIN_GAP", 5.0)
     monkeypatch.setattr(http, "_last_request", {"oracle": http.time.monotonic()})
     monkeypatch.setattr(http.time, "sleep", lambda seconds: http._pause_lane("a.fa.oraclecloud.com", 3600))
-    monkeypatch.setattr(http.urllib.request, "urlopen", lambda *a, **kw: pytest.fail("sent while paused"))
+    monkeypatch.setattr(http, "_open", lambda *a, **kw: pytest.fail("sent while paused"))
     with pytest.raises(http.FetchError, match="oracle asked for a pause"):
         http.request("https://b.fa.oraclecloud.com/jobs")
 
@@ -64,7 +64,7 @@ def test_busy_server_is_retried(monkeypatch):
             raise urllib.error.HTTPError(req.full_url, 503, "Busy", {}, None)
         return io.BytesIO(b'{"ok": true}')
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
-    monkeypatch.setattr(http.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(http, "_open", fake_urlopen)
     monkeypatch.setattr(http.time, "sleep", lambda s: None)
     assert http.get_json("https://y/api") == {"ok": True} and len(calls) == 2
 
@@ -228,7 +228,7 @@ def test_oversized_responses_are_not_read(monkeypatch):
         def __exit__(self, *a): return False
         def read(self, n=-1): return b"x" * (n if n > 0 else 10)
     monkeypatch.setattr(http, "MAX_RESPONSE_BYTES", 100)
-    monkeypatch.setattr(http.urllib.request, "urlopen", lambda req, timeout, **kw: Resp())
+    monkeypatch.setattr(http, "_open", lambda req, timeout, **kw: Resp())
     monkeypatch.setattr(http, "_last_request", {})
     with pytest.raises(http.FetchError, match="larger than"):
         http.request("https://big.example/feed")
@@ -485,7 +485,7 @@ def test_checks_running_past_the_round_stop_and_wait_for_the_next(tmp_path, monk
         with pytest.raises(http.RoundOver):
             http.request("https://example.invalid/jobs")
         sent = []
-        monkeypatch.setattr(http.urllib.request, "urlopen", lambda *a, **k: sent.append(1) or (_ for _ in ()).throw(OSError("x")))
+        monkeypatch.setattr(http, "_open", lambda *a, **k: sent.append(1) or (_ for _ in ()).throw(OSError("x")))
         http.exempt_this_thread()                       # job-page lookups are never cut off
         with pytest.raises(http.FetchError) as err:
             http.request("https://example.invalid/page")
@@ -1114,7 +1114,7 @@ def test_dropped_connection_becomes_fetch_error(monkeypatch):
         calls.append(1)
         raise ConnectionResetError(10054, "forcibly closed")
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
-    monkeypatch.setattr(http.urllib.request, "urlopen", reset)
+    monkeypatch.setattr(http, "_open", reset)
     monkeypatch.setattr(http.time, "sleep", lambda s: None)
     with pytest.raises(http.FetchError, match="Connection to https://x failed: ConnectionResetError"):
         http.request("https://x")
@@ -1131,7 +1131,7 @@ def test_dropped_connection_retry_can_succeed(monkeypatch):
             raise http.http.client.RemoteDisconnected("closed")
         return io.BytesIO(b"fine")
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
-    monkeypatch.setattr(http.urllib.request, "urlopen", flaky)
+    monkeypatch.setattr(http, "_open", flaky)
     monkeypatch.setattr(http.time, "sleep", lambda s: None)
     assert http.request("https://x") == b"fine"
 
@@ -1207,7 +1207,7 @@ def test_request_stats_count_per_site_and_refusals(monkeypatch):
         if "blocked" in req.full_url:
             raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
         return io.BytesIO(b"{}")
-    monkeypatch.setattr(http.urllib.request, "urlopen", fake)
+    monkeypatch.setattr(http, "_open", fake)
     http.get_json("https://a.myworkdayjobs.com/x"); http.get_json("https://b.myworkdayjobs.com/x")
     with pytest.raises(http.FetchError):
         http.get_json("https://blocked.example/x")
@@ -1226,7 +1226,7 @@ def test_site_asking_for_long_pause_is_left_alone(monkeypatch):
         calls.append(req.full_url)
         raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {"Retry-After": "83853"}, None)
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
-    monkeypatch.setattr(http.urllib.request, "urlopen", limited)
+    monkeypatch.setattr(http, "_open", limited)
     slept = []
     monkeypatch.setattr(http.time, "sleep", slept.append)
     http.reset_stats()
@@ -1541,7 +1541,7 @@ def test_workday_lane_stops_after_first_refusal(monkeypatch):
         raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {}, None)
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
     monkeypatch.setattr(http, "SHARED_LANES", {".myworkdayjobs.com": ("workday", 0.0)})
-    monkeypatch.setattr(http.urllib.request, "urlopen", refuse)
+    monkeypatch.setattr(http, "_open", refuse)
     monkeypatch.setattr(http.time, "sleep", lambda s: None)
     http.reset_stats()
     with pytest.raises(http.FetchError):

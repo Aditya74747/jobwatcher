@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import http.client
 import json
+import math
 import re
 import ssl
 import threading
@@ -12,6 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
+from email.utils import parsedate_to_datetime
 from typing import Any
 
 try:
@@ -23,10 +25,8 @@ try:
 except ImportError:  # pragma: no cover
     pass
 
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0 Safari/537.36 jobwatcher/0.1"
-)
+USER_AGENT = "jobwatcher/0.1"
+_MANUAL = re.compile(r"(?:^|\.)(?:indeed|stepstone|xing|glassdoor|remotive)\.(?:[a-z]{2,}|(?:com|co)\.[a-z]{2})$")
 TIMEOUT = 30
 MAX_RESPONSE_BYTES = 25_000_000   # d.vinci files reach 7 MB; anything past this is not one company's jobs
 
@@ -108,6 +108,10 @@ class RoundOver(FetchError):
     """The round's time is up: this check stops and the company goes first next round."""
 
 
+class SitePaused(FetchError):
+    """No connection was made. A prior refusal already started a pause."""
+
+
 _answered = threading.local()   # the last answer in this thread: (address asked for, address it came from)
 
 
@@ -132,6 +136,29 @@ def requests_of(read: Callable[[], Any]) -> list[str]:
     return urls
 
 
+def _host(url: str) -> str:
+    try:
+        parts = urllib.parse.urlsplit(url)
+        if (parts.scheme not in ("http", "https") or not parts.hostname or parts.username is not None
+                or re.search(r"[%\\\s]", parts.netloc) or parts.port == 0):
+            raise FetchError("Expected an HTTP(S) link without credentials or encoded host")
+        return parts.hostname.encode("idna").decode("ascii").lower().rstrip(".")
+    except ValueError as exc:
+        raise FetchError("Invalid host in HTTP link") from exc
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Return redirects to the caller as HTTPError. No second connection inside urllib."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _open(req: urllib.request.Request, timeout: float):
+    context = _context_for(_host(req.full_url))
+    handlers = [urllib.request.HTTPSHandler(context=context)] if context else []
+    return urllib.request.build_opener(_NoRedirect, *handlers).open(req, timeout=timeout)
+
+
 def request(
     url: str,
     *,
@@ -143,10 +170,37 @@ def request(
     if getattr(_only_note, "urls", None) is not None:
         _only_note.urls.append(url)
         raise FetchError(f"not sent: {url}")
-    # Links from external indexes are for applicants only, including in 'why' and health checks.
-    host = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
-    if any(host == board or host.endswith("." + board) for board in ("indeed.com", "indeed.de", "stepstone.de", "xing.com")):
-        raise FetchError(f"Manual job link on {host}: no automated visits")
+    original = url
+    visited = set()
+    while True:
+        host = _host(url)
+        if _MANUAL.search(host):
+            raise FetchError(f"Manual job link on {host}: no automated visits")
+        if url in visited or len(visited) >= 6:
+            raise FetchError(f"Repeated or excessive redirects from {original}")
+        visited.add(url)
+        # Hold the lane until we know if the site refused. Release before following redirects.
+        with _registry_lock:
+            lock = _host_locks.setdefault(_lane(host)[0], threading.Lock())
+        with lock:
+            answer = _one_hop(url, host, payload, headers, timeout, max_bytes)
+        if isinstance(answer, tuple):
+            data, final = answer
+            _answered.urls = (original, final)
+            return data
+        target = urllib.parse.urljoin(url, answer.replace(" ", "%20"))
+        if urllib.parse.urlsplit(url).netloc.lower() != urllib.parse.urlsplit(target).netloc.lower():
+            if host == "raw.githubusercontent.com":
+                raise FetchError("Refusing to follow a GitHub data link to a different host")
+            headers = None   # never pass a token or site-specific headers to another host
+        if url.lower().startswith("https:") and not target.lower().startswith("https:"):
+            raise FetchError(f"Refusing an insecure redirect from {host}")
+        url, payload = target, None
+
+
+def _one_hop(url: str, host: str, payload: Any, headers: dict[str, str] | None,
+             timeout: float, max_bytes: int | None) -> tuple[bytes, str] | str:
+    """Return (response bytes, final URL) or a redirect location while holding the site's lock."""
     max_bytes = MAX_RESPONSE_BYTES if max_bytes is None else max_bytes
     hdrs = {
         "User-Agent": USER_AGENT,
@@ -160,12 +214,11 @@ def request(
         body = json.dumps(payload).encode("utf-8")
         hdrs.setdefault("Content-Type", "application/json")
     for attempt in range(len(RETRY_DELAYS) + 1):
-        host = urllib.parse.urlparse(url).netloc
         lane = _lane(host)[0]
         with _stats_lock:
             paused = max(_paused_until.get(lane, 0.0), _paused_until.get(host, 0.0)) > time.monotonic()
         if paused:
-            raise FetchError(f"{lane} asked for a pause earlier in this run; not contacting it ({url})")
+            raise SitePaused(f"{lane} asked for a pause earlier; not contacting it ({url})")
         _wait_turn(host)
         if (_round_deadline[0] is not None and time.monotonic() > _round_deadline[0]
                 and not getattr(_exempt, "on", False)):
@@ -173,8 +226,7 @@ def request(
         _count(host)
         req = urllib.request.Request(url, data=body, headers=hdrs)
         try:
-            ctx = _context_for(host)
-            with urllib.request.urlopen(req, timeout=timeout, **({"context": ctx} if ctx else {})) as resp:
+            with _open(req, timeout=timeout) as resp:
                 data = resp.read(max_bytes + 1)
             if len(data) > max_bytes:
                 # One board answered with 90 MB and broke off halfway (Emplyfy, 2026-12-18): a job list
@@ -191,27 +243,47 @@ def request(
                 _count(host, refused=200)
                 _pause_lane(host, 3600, host_only=host in _own_addresses)
                 raise FetchError(f"Refused with {why} instead of {url}: not contacting {host if host in _own_addresses else lane} again in this run")
-            _answered.urls = (url, final)
-            return data
+            return data, final
         except urllib.error.HTTPError as e:
             _timeouts.pop(lane, None)
+            wait = _retry_after(e)
+            with e:
+                # A challenge may be served as a temporary error. Check before considering a retry.
+                try:
+                    page = e.read(_CHECK_PAGE_BYTES) if e.code in (502, 503, 504) else b""
+                except (OSError, http.client.HTTPException) as exc:
+                    _pause_lane(host, max(wait or 0, 3600))
+                    raise FetchError(f"Unreadable HTTP {e.code} from {host}: not retrying") from exc
+            if e.code not in (403, 429) and refusal_in(page, headers=e.headers):
+                _count(host, refused=e.code)
+                _pause_lane(host, max(wait or 0, 3600), host_only=host in _own_addresses)
+                raise FetchError(f"Refused with a bot check from {host}: not retrying") from e
+            if e.code in (301, 302, 303, 307, 308) and e.headers and e.headers.get("Location"):
+                target = e.headers["Location"]
+                if refusal_in(b"", url, urllib.parse.urljoin(url, target), e.headers):
+                    _count(host, refused=200)
+                    _pause_lane(host, max(wait or 0, 3600), host_only=host in _own_addresses)
+                    raise FetchError(f"Refused with a bot-check redirect from {host}: not following it") from e
+                if wait:
+                    _pause_lane(host, wait)
+                    raise FetchError(f"Redirect from {host} requests a pause: not following it") from e
+                if payload is not None and e.code in (307, 308):
+                    raise FetchError(f"Refusing to resend a POST on redirect from {host}") from e
+                return target
             if e.code in (403, 429):
                 _count(host, refused=e.code)
-            wait = _retry_after(e)
-            if e.code == 429:
-                # "Too many requests": retrying only adds load. Leave this site alone for the rest of
-                # the run (every company on it), and let the backoff decide when to try again.
-                _pause_lane(host, max(wait or 0, 3600))
+                own = e.code == 403 and host in _own_addresses
+                _pause_lane(host, max(wait or 0, 3600), host_only=own)
                 asked = f" (the site asks for a pause of {wait / 3600:.1f} h)" if wait and wait > MAX_RETRY_WAIT else ""
-                raise FetchError(f"HTTP 429 from {url}{asked}: not contacting {_lane(host)[0]} again in this run") from e
+                raise FetchError(f"HTTP {e.code} from {url}{asked}: not contacting {host if own else lane} again in this run") from e
+            if wait and wait > MAX_RETRY_WAIT:
+                _pause_lane(host, wait)
+                raise FetchError(f"HTTP {e.code} from {url} (the site asks to wait {wait / 60:.0f} min)") from e
             # Busy (temporary server trouble): wait a little and try again.
             if e.code in (502, 503, 504) and attempt < len(RETRY_DELAYS):
-                if wait and wait > MAX_RETRY_WAIT:   # "come back in an hour" must not hold a worker for an hour
-                    raise FetchError(f"HTTP {e.code} from {url} (the site asks to wait {wait / 60:.0f} min)") from e
                 time.sleep(wait or RETRY_DELAYS[attempt])
                 continue
-            hint = " (the site is limiting requests; a longer interval may help)" if e.code == 429 else ""
-            raise FetchError(f"HTTP {e.code} from {url}{hint}") from e
+            raise FetchError(f"HTTP {e.code} from {url}") from e
         except urllib.error.URLError as e:
             if isinstance(e.reason, TimeoutError):
                 _note_timeout(host)
@@ -360,19 +432,15 @@ def _count(host: str, refused: int | None = None) -> None:
 
 
 def _wait_turn(host: str) -> None:
+    """The caller holds the lane until the response and any refusal have been handled."""
     lane, gap = _lane(host)
-    with _registry_lock:
-        lock = _host_locks.setdefault(lane, threading.Lock())
-    with lock:  # held while waiting, so requests in one lane go strictly one after another
-        wait = _last_request.get(lane, 0.0) + gap - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        # A previous request can receive a 429 while other workers wait in this lane.
-        # Recheck before granting a turn, without advancing the clock for skipped requests.
-        with _stats_lock:
-            if _paused_until.get(lane, 0.0) > time.monotonic():
-                raise FetchError(f"{lane} asked for a pause earlier in this run; not contacting {host}")
-        _last_request[lane] = time.monotonic()
+    wait = _last_request.get(lane, 0.0) + gap - time.monotonic()
+    if wait > 0:
+        time.sleep(wait)
+    with _stats_lock:
+        if max(_paused_until.get(lane, 0.0), _paused_until.get(host, 0.0)) > time.monotonic():
+            raise SitePaused(f"{lane} asked for a pause earlier; not contacting {host}")
+    _last_request[lane] = time.monotonic()
 
 
 MAX_RETRY_WAIT = 60.0   # longer requested pauses are honoured by not asking again in this run
@@ -381,20 +449,27 @@ _paused_until: dict[str, float] = {}
 
 def _retry_after(e: urllib.error.HTTPError) -> float | None:
     value = e.headers.get("Retry-After") if e.headers else None
-    try:
-        return max(1.0, float(value)) if value else None
-    except ValueError:
+    if not value:
         return None
+    try:
+        wait = float(value)
+    except ValueError:
+        try:
+            wait = parsedate_to_datetime(value).timestamp() - time.time()
+        except (ValueError, TypeError, OverflowError, OSError):
+            return None
+    return max(1.0, wait) if math.isfinite(wait) else None
 
 
 def _pause_lane(host: str, seconds: float, host_only: bool = False) -> None:
     with _stats_lock:
-        _paused_until[host if host_only else _lane(host)[0]] = time.monotonic() + seconds
+        key = host if host_only else _lane(host)[0]
+        _paused_until[key] = max(_paused_until.get(key, 0), time.monotonic() + seconds)
 
 
 def is_paused(url: str) -> bool:
-    """True if this address's site asked for a pause in this run: a request would not be sent."""
-    host = urllib.parse.urlparse(url).netloc
+    """True while an earlier refusal prevents a request to this site."""
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
     with _stats_lock:
         return max(_paused_until.get(_lane(host)[0], 0.0), _paused_until.get(host, 0.0)) > time.monotonic()
 
@@ -403,6 +478,21 @@ def paused_sites() -> list[str]:
     now = time.monotonic()
     with _stats_lock:
         return sorted(lane for lane, until in _paused_until.items() if until > now)
+
+
+def pause_deadlines() -> dict[str, float]:
+    """Only site names and UTC deadlines cross process boundaries. Never include a URL or token."""
+    with _stats_lock:
+        now, wall = time.monotonic(), time.time()
+        return {key: wall + (until - now) for key, until in _paused_until.items() if until > now}
+
+
+def restore_pauses(deadlines: dict[str, float]) -> None:
+    with _stats_lock:
+        now, wall = time.monotonic(), time.time()
+        for key, until in deadlines.items():
+            if until > wall:
+                _paused_until[key] = max(_paused_until.get(key, 0), now + (until - wall))
 
 
 def get_json(url: str, **kw: Any) -> Any:

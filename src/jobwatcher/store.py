@@ -117,6 +117,10 @@ CREATE TABLE IF NOT EXISTS backoff (
     failures  INTEGER NOT NULL,
     wait      INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS site_pauses (
+    site TEXT PRIMARY KEY,
+    until REAL NOT NULL
+);
 """
 
 
@@ -467,6 +471,15 @@ class Store:
             (seen, comp, Job(jid, t, u, loc, p, board_posted=board, updated=updated, first_seen=seen, indexed=indexed))
             for seen, comp, jid, t, u, loc, p, board, updated, indexed in self.db.execute(sql, params)
         ]
+
+    def load_pauses(self) -> dict[str, float]:
+        return dict(self.db.execute("SELECT site, until FROM site_pauses"))
+
+    def save_pauses(self, deadlines: dict[str, float]) -> None:
+        with self.db:
+            self.db.execute("DELETE FROM site_pauses WHERE until <= ?", (datetime.now(timezone.utc).timestamp(),))
+            self.db.executemany("INSERT INTO site_pauses VALUES (?, ?) ON CONFLICT(site) DO UPDATE "
+                                "SET until = max(until, excluded.until)", deadlines.items())
 
     def load_backoff(self) -> tuple[dict[str, int], dict[str, int]]:
         rows = self.db.execute("SELECT name, failures, wait FROM backoff").fetchall()

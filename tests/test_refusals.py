@@ -1,8 +1,15 @@
 """Refusals that look like normal pages (bot check, "sorry" page, HTTP 200): a refusal, never "0 jobs" (2026-12-25)."""
 
+import io
+import time
+import urllib.error
+import urllib.response
+from email.message import Message
+from email.utils import formatdate
+
 import pytest
 
-from jobwatcher import http, sources
+from jobwatcher import cli, http, sources
 from jobwatcher.config import Company, Filters
 from jobwatcher.http import FetchError, refusal_in
 from jobwatcher.models import Job
@@ -75,14 +82,114 @@ def web(monkeypatch):
 
     def urlopen(req, timeout, **kw):
         sent.append(req.full_url)
+        if isinstance(pages.get(req.full_url), Exception):
+            raise pages[req.full_url]
         return Answer(req.full_url, pages.get(req.full_url, "<html><a href='/x'>x</a></html>"))
-    monkeypatch.setattr(http.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(http, "_open", urlopen)
     monkeypatch.setattr(http, "MIN_GAP", 0.0)
     monkeypatch.setattr(http, "SHARED_LANES", {".platform.example": ("platform", None)})
     monkeypatch.setattr(http, "_own_addresses", set())
     http.reset_stats()
     yield pages, sent
     http.reset_stats()
+
+
+@pytest.mark.parametrize("host", ["de.Indeed.com.:443", "indeed.de", "uk.indeed.co.uk", "www.xing.com",
+                                  "jobs.stepstone.de", "stepstone.com", "glassdoor.com", "remotive.com"])
+def test_manual_sites_cannot_be_fetched_even_through_redirects(web, host):
+    pages, sent = web
+    start, link = "https://a.example/start", f"https://{host}/jobs"
+    pages[start] = urllib.error.HTTPError(start, 302, "", {"Location": link}, None)
+    for url in (link, start):
+        with pytest.raises(FetchError, match="no automated visits"):
+            http.get_text(url)
+    assert sent == [start]
+
+
+def test_urllib_cannot_follow_a_redirect_before_the_guard(monkeypatch):
+    # Exercise the actual opener, replacing the transport before it can open any socket.
+    def redirect(handler, req):
+        assert req.get_header("User-agent").startswith("jobwatcher/")
+        headers = Message()
+        headers["Location"] = "https://de.indeed.com/job"
+        response = urllib.response.addinfourl(io.BytesIO(), headers, req.full_url, 302)
+        response.msg = "Found"
+        return response
+
+    monkeypatch.setattr(urllib.request, "getproxies", lambda: {})
+    monkeypatch.setattr(urllib.request.HTTPHandler, "http_open", redirect)
+    monkeypatch.setattr(urllib.request.HTTPSHandler, "https_open", lambda *a: pytest.fail("unguarded visit"))
+    with pytest.raises(FetchError, match="no automated visits"):
+        http.get_text("http://origin.example/jobs")
+
+
+def test_each_redirect_uses_the_destination_lane_and_drops_private_headers(web, monkeypatch):
+    first, last = "https://origin.example/a", "https://b.platform.example/jobs"
+    seen = []
+
+    def transport(req, timeout):
+        seen.append((req.full_url, req.get_header("Authorization")))
+        if req.full_url == first:
+            raise urllib.error.HTTPError(first, 301, "", {"Location": last}, None)
+        return Answer(last, "data")
+
+    monkeypatch.setattr(http, "_open", transport)
+    assert http.get_text(first, headers={"Authorization": "example"}) == "data"
+    assert http.final_url(first) == last
+    assert seen == [(first, "example"), (last, None)]
+    assert http.stats()[0] == {"origin.example": 1, "platform": 1}
+
+
+@pytest.mark.parametrize("code, headers", [(302, {"Location": "/captcha/"}), (503, {"cf-mitigated": "challenge"}),
+                                           (403, {}), (429, {})])
+def test_refusal_prevents_further_requests_in_shared_lane(web, code, headers):
+    pages, sent = web
+    url = "https://a.platform.example/jobs"
+    pages[url] = urllib.error.HTTPError(url, code, "", headers, None)
+    with pytest.raises(FetchError):
+        http.get_text(url)
+    with pytest.raises(http.SitePaused):
+        http.get_text("https://b.platform.example/jobs")
+    assert sent == [url]
+    assert http.get_text("https://unrelated.example/jobs")
+
+
+def test_github_snapshot_never_redirects_to_another_site(web):
+    pages, sent = web
+    url = "https://raw.githubusercontent.com/example/data"
+    pages[url] = urllib.error.HTTPError(url, 302, "", {"Location": "https://other.example/"}, None)
+    with pytest.raises(FetchError, match="different host"):
+        http.get_text(url)
+    assert sent == [url]
+
+
+def test_busy_response_with_challenge_is_never_retried(web):
+    pages, sent = web
+    url = "https://a.example/jobs"
+    pages[url] = urllib.error.HTTPError(url, 503, "", {}, io.BytesIO(CLOUDFLARE.encode()))
+    with pytest.raises(FetchError, match="bot check"):
+        http.get_text(url)
+    assert http.is_paused(url) and sent == [url]
+
+
+def test_retry_after_survives_the_next_runner_and_expires(web, tmp_path):
+    pages, sent = web
+    url = "https://a.platform.example/jobs"
+    deadline = int(time.time()) + 7200
+    pages[url] = urllib.error.HTTPError(url, 429, "", {"Retry-After": formatdate(deadline, usegmt=True)}, None)
+    db = tmp_path / "round.db"
+    with pytest.raises(FetchError), cli._with_site_pauses(Store(db)):
+        http.get_text(url)
+    http.reset_stats()
+    with cli._with_site_pauses(Store(db)) as store:
+        store.save_pauses({"platform": time.time() + 30})  # can't shorten a longer pause
+        assert store.load_pauses() == {"platform": pytest.approx(deadline, abs=1, rel=0)}
+        with pytest.raises(http.SitePaused):
+            http.get_text("https://b.platform.example/jobs")
+    assert sent == [url]
+    http.reset_stats()
+    http.restore_pauses({"platform": time.time() - 1})
+    assert http.get_text("https://b.platform.example/jobs")
 
 
 def test_a_bot_check_stops_the_site_for_the_run_and_is_reported(web):

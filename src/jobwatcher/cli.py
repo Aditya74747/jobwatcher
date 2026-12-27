@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import time
+from contextlib import closing, contextmanager
 from dataclasses import replace
 from datetime import datetime
 from importlib import resources
@@ -390,6 +391,17 @@ def cmd_owners(args: argparse.Namespace) -> int:
     return 0
 
 
+@contextmanager
+def _with_site_pauses(store: Store):
+    """Keep the scheduled check and daily verification on the same refusal deadlines."""
+    with closing(store):
+        http.restore_pauses(store.load_pauses())
+        try:
+            yield store
+        finally:
+            store.save_pauses(http.pause_deadlines())
+
+
 def cmd_companies_md(args: argparse.Namespace) -> int:
     """Write COMPANIES.md: every watched company with its careers link (and live counts with --verify)."""
     from concurrent.futures import ThreadPoolExecutor
@@ -403,21 +415,18 @@ def cmd_companies_md(args: argparse.Namespace) -> int:
         if args.quick:
             # Use the jobs saved by the last check; report companies whose last check failed.
             from .report import quick_verify
-            store = Store(cfg.database)
-            try:   # read everything first: the database must not be shared between threads
+            with _with_site_pauses(Store(cfg.database)) as store:
+                # Only the main thread uses the store.
                 problems = {name: f"last checks failed ({n}x in a row)"
                             for name, n in store.load_backoff()[0].items()}
                 saved = {c.name: store.recent(3, c.name) for c in enabled}
-            finally:
-                store.close()
-            import time
-            deadline = time.monotonic() + args.minutes * 60 if args.minutes else None
-            if deadline:   # a random order, so over several days every company gets its turn
-                import random
-                enabled = random.sample(enabled, len(enabled))
-            with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
-                verified = {v.name: v for v in pool.map(
-                    lambda c: quick_verify(c, saved[c.name], problems, deadline), enabled)}
+                deadline = time.monotonic() + args.minutes * 60 if args.minutes else None
+                if deadline:   # a random order, so over several days every company gets its turn
+                    import random
+                    enabled = random.sample(enabled, len(enabled))
+                with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
+                    verified = {v.name: v for v in pool.map(
+                        lambda c: quick_verify(c, saved[c.name], problems, deadline), enabled)}
         else:
             with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
                 verified = {v.name: v for v in pool.map(lambda c: verify_company(c, germany), enabled)}
@@ -518,13 +527,11 @@ def _limit_types(cfg, args: argparse.Namespace) -> None:
 def cmd_check(args: argparse.Namespace) -> int:
     cfg = load(config_path(args.config))
     _limit_types(cfg, args)
-    store, notifiers = Store(cfg.database), notify.build(cfg.notify)
+    notifiers = notify.build(cfg.notify)
     fulltime = notify.build(cfg.fulltime.notify) if cfg.fulltime else []
-    try:
+    with _with_site_pauses(Store(cfg.database)) as store:
         result = check_once(cfg, store, notifiers, Backoff(store), force_all=args.all, fulltime_notifiers=fulltime)
         result.unsent = len(store.unsent())
-    finally:
-        store.close()
     total = sum(len(v) for found in (result.alerted, result.fulltime) for v in found.values())
     log.info("Done: %d new matching job(s), %d site error(s).", total, len(result.failed))
     enabled = len([c for c in cfg.companies if c.enabled])
@@ -566,12 +573,11 @@ def cmd_watch(args: argparse.Namespace) -> int:
     if not notifiers:
         log.warning("No alert channel is enabled in %s; new jobs will only be printed here.", cfg.path)
     try:
-        watch(cfg, store, notifiers, args.interval or cfg.interval_minutes,
-              notify.build(cfg.fulltime.notify) if cfg.fulltime else [])
+        with _with_site_pauses(store):
+            watch(cfg, store, notifiers, args.interval or cfg.interval_minutes,
+                  notify.build(cfg.fulltime.notify) if cfg.fulltime else [])
     except KeyboardInterrupt:
         log.info("Stopped.")
-    finally:
-        store.close()
     return 0
 
 

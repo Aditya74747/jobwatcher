@@ -16,12 +16,12 @@ import json
 import re
 import sys
 import time
-import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 from jobwatcher.config import FULLTIME_CONFIG, add_fulltime, load  # noqa: E402
+from jobwatcher.http import post_json  # noqa: E402
 from jobwatcher.models import Job  # noqa: E402
 from jobwatcher.store import name_key  # noqa: E402
 
@@ -37,13 +37,10 @@ LINE = {"join": "{board} | join", "successfactors": "{url} | successfactors", "t
 
 
 def search(args: dict, number: int) -> dict:
-    body = json.dumps({"jsonrpc": "2.0", "id": number, "method": "tools/call",
-                       "params": {"name": "search_postings", "arguments": args}}).encode()
-    req = urllib.request.Request(SERVER, body, {
-        "Content-Type": "application/json", "Accept": "application/json", "MCP-Protocol-Version": "2025-06-18",
-        "User-Agent": "jobwatcher/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as f:
-        result = json.load(f)["result"]
+    body = {"jsonrpc": "2.0", "id": number, "method": "tools/call",
+            "params": {"name": "search_postings", "arguments": args}}
+    result = post_json(SERVER, body, headers={"Accept": "application/json", "MCP-Protocol-Version": "2025-06-18"},
+                       timeout=60)["result"]
     return result.get("structuredContent") or json.loads(result["content"][0]["text"])
 
 
