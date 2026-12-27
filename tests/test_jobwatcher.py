@@ -2248,3 +2248,11 @@ def test_each_site_gets_a_time_budget_per_round():
     assert len(later) == 130
     agency = Company("BA", "arbeitsagentur", {"search": [f"w{i}" for i in range(400)]}, Filters())
     assert [c.name for c in within_budget([agency], {}, {}, budget=540)[0]] == ["BA"]   # never starved
+
+
+def test_the_real_config_alerts_jobs_dated_at_night():
+    """The owner's word (2026-12-27): no job is held back for the hour or the day it is dated."""
+    from pathlib import Path
+
+    from jobwatcher.config import load
+    assert load(Path(__file__).parents[1] / "config.toml").skip_off_hours is False

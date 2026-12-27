@@ -5,10 +5,9 @@
 # Add many:        uv run jobwatcher add-many companies.txt
 
 [settings]
-# Owner's choice (2026-12-19): an employer's job whose own system dates it at night (22:00-06:00
-# German time) is held back (listed in the run report), except theses. Weekends count like any day (2026-12-27). Only exact
-# times count, never a date alone; job boards and social posts are exempt. false = alert them again.
-skip_off_hours = true
+# Jobs are alerted whatever hour or day they are dated (owner, 2026-12-27). true = hold back an employer's
+# job dated 22:00-06:00 German time, except theses, and list it in the run report (his rule from 19 to 27 December).
+skip_off_hours = false
 # No company is ever dropped for having no matching job (owner, 2026-12-24): jobs abroad are only switched
 # off, and from January 2027 the same companies are searched for full-time roles. Without a match a
 # company is checked once a day.
