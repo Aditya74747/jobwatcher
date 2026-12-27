@@ -85,7 +85,7 @@ def _when(posted: str, now: datetime, detail: bool) -> str:
     if not posted:
         return ""
     try:
-        when = datetime.fromisoformat(posted.replace("Z", "+00:00"))
+        when = datetime.fromisoformat(posted.replace("Z", "+00:00").replace(" UTC", "+00:00"))
     except ValueError:
         try:
             when = parsedate_to_datetime(posted)
@@ -116,6 +116,8 @@ def freshness(job: Job, now: datetime | None = None, *, detail: bool = False) ->
     for label, stamp in (("posted", job.posted), ("listed", job.board_posted), ("first seen", job.first_seen)):
         if age := _when(stamp, now, detail):
             return f"{label} {age}"
+    if job.observed_by:
+        return f"already listed by {job.observed_by[:10]} (posting date unknown)"
     return "age unknown"
 
 

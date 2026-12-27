@@ -26,7 +26,7 @@ except ImportError:  # pragma: no cover
     pass
 
 USER_AGENT = "jobwatcher/0.1"
-_MANUAL = re.compile(r"(?:^|\.)(?:indeed|stepstone|xing|glassdoor|remotive)\.(?:[a-z]{2,}|(?:com|co)\.[a-z]{2})$")
+_MANUAL = re.compile(r"(?:^|\.)(?:indeed|linkedin|stepstone|xing|glassdoor|remotive)\.(?:[a-z]{2,}|(?:com|co)\.[a-z]{2})$")
 TIMEOUT = 30
 MAX_RESPONSE_BYTES = 25_000_000   # d.vinci files reach 7 MB; anything past this is not one company's jobs
 
@@ -188,6 +188,10 @@ def request(
             data, final = answer
             _answered.urls = (original, final)
             return data
+        # http.client decodes Location as Latin-1. Preserve raw UTF-8 bytes in paths
+        # like München without double-encoding existing percent escapes.
+        if not answer.isascii():
+            answer = urllib.parse.quote_from_bytes(answer.encode("latin-1"), safe="/:?#[]@!$&'()*+,;=%")
         target = urllib.parse.urljoin(url, answer.replace(" ", "%20"))
         if urllib.parse.urlsplit(url).netloc.lower() != urllib.parse.urlsplit(target).netloc.lower():
             if host == "raw.githubusercontent.com":

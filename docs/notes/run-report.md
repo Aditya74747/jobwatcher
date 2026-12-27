@@ -4,6 +4,7 @@ Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest f
 
 ## Complete, incomplete, failed: what the run report checks (2026-12-25)
 
+- **Priority checks** (27 December 2026). See how many priority boards were due and deferred. The minutes shown are since the last usable response, including incomplete lists and unchanged snapshots. Missing entries have no recorded success since tracking began. Resting boards are split between site pauses and company cooldowns.
 - **Three results per source:** failed (no usable answer), incomplete (with the reason) or complete. A reader notes what it noticed with `_gap(reason)`, `_newest(ids)` and `_left_out()` in `sources.py`; `fetch_jobs` returns them on its list (`JobList`), `watcher.list_gaps` judges them. Use them in a new reader wherever it stops at a page limit or skips an entry.
 - **Lists that show only their newest jobs** are complete as long as they reach down to a job we know. If all of them are new, there may be more below: incomplete. A cap alone is no gap.
 - **Without titles or places:** more than half the jobs without a title is always named. Without a place it is named on the first check, later only if the saved jobs have places (the site has changed): 56 boards never name places in their lists.

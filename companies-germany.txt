@@ -289,3 +289,10 @@ Framer | https://www.framer.com/careers/ | html | link_pattern=^https://www\.fra
 ManoMano | https://careers.manomano.jobs/jobs | html | link_pattern=^https://careers\.manomano\.jobs/(?:[A-Za-z-]+/)?jobs/(?P<id>\d+)-[^/]+/?$ | place_class=^text-md mt-4$ | page_details=true | check_every_minutes=30
 Kittl | https://jobs.needle.so/kittl | html | format=needle | check_every_minutes=60
 General Mind | https://jobs.needle.so/general-mind | html | format=needle | check_every_minutes=60
+
+# Public service and universities, 2026-12-27
+Universität Siegen | https://jobs.uni-siegen.de | successfactors | default_place=Siegen, Germany
+Universität Bonn | https://www.uni-bonn.de/de/universitaet/arbeiten-an-der-uni/stellenangebote/stellenangebote | html | link_pattern=^https://www\.uni-bonn\.de/de/universitaet/arbeiten-an-der-uni/stellenangebote/stellenausschreibungen/[^/?#]+/?$ | location=Bonn, Germany | check_every_minutes=60
+Deutsche Bundesbank | https://jobportal.bundesbank.de | public_jobs | check_every_minutes=60
+Stadt Hamburg | https://stellen.hamburg.de | public_jobs | check_every_minutes=60
+Karriere.NRW | https://api.karriere.nrw/v1.0/opennrw/suche | nrw | search=Werkstudent;Hilfskraft;Praktikum;Abschlussarbeit;Data Science;Softwareentwickler;Künstliche Intelligenz | max_pages=24 | careers_url=https://karriere.nrw/ | check_every_minutes=120 | only_field=true

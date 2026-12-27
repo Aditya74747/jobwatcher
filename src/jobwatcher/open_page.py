@@ -116,7 +116,10 @@ def _line(found: list[tuple[str, str, Job]]) -> tuple[datetime, str, Job, int]:
     # A later board copy must not put an old opening back at the front. A baseline copy
     # without any publication date cannot establish that the opening is fresh either.
     day, oldest = min(((_day(j, s), j) for s, _, j in found), key=lambda x: x[0])
+    # Evidence that an undated opening was already present, never a sorting or posting date.
+    observed = min((j.first_seen for s, _, j in found if not s and j.first_seen), default="")
     shown = replace(job, location="; ".join(places), first_seen=min(s for s, _, _ in found),
+                    observed_by=observed if day.year == 1 else "",
                     posted=oldest.posted if _date(oldest.posted) == day else "",
                     board_posted=oldest.board_posted if _date(oldest.board_posted) == day else "",
                     earlier_listing=oldest.earlier_listing if _date(oldest.earlier_listing) == day else "",
@@ -180,7 +183,7 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
         row = {"ids": [_id(c, j) for _, c, j in found],
                "title": _text(job.title), "employer": _text(employer), "place": _text(job.location), "url": _link(job),
                "day": f"{day:%Y-%m-%d}" if day.year > 1 else "", "seen": job.first_seen,
-               "kind": _kind(job, search), "freshness": freshness(job, now),
+               "kind": _kind(job, search), "freshness": freshness(job, now), "observed_by": job.observed_by,
                "field": [name for _, name in _find(FIELDS, fold(job.title))],
                "remote": any(says_remote(_REMOTE, fold(x)) for x in (job.title, job.location)), "board": bool(found[0][2].employer), "openings": copies}
         # Timestamps belong to individual sources. Keep them tied to each stable copy id.

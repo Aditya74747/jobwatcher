@@ -10,7 +10,7 @@
 4. Make the change, add a test, write the new fact into its note, run `bash scripts/check.sh`.
 5. Commit and push only when the owner asked for it, as described in "Working here". Tell them plainly what you did, what you checked and what is still open.
 
-**Where things stand (2026-12-27):** the student search runs every 15 minutes and sends phone alerts. The full-time search only collects fully remote jobs and shows them on a page; **its phone alerts are off and stay off** until the owner says so (its ntfy topic, a repository secret, isn't set). Its jobs stay visible. From January 2027 it becomes a full second search. German Indeed listings come from a public list on GitHub (`germany_index`), never from Indeed itself. The European internship tracker (`tech_index`) covers selected Amazon, IBM, Meta and Microsoft roles. All GitHub lists use manual links only, including in diagnostics.
+**Where things stand (2026-12-27):** the student search runs every 15 minutes and sends phone alerts. The full-time search only collects fully remote jobs and shows them on a page; **its phone alerts are off and stay off** until the owner says so (its ntfy topic, a repository secret, isn't set). Its jobs stay visible. From January 2027 it becomes a full second search. German Indeed, LinkedIn and Glassdoor listings share a public GitHub index (`germany_index`). The historical board name stays for stable IDs. The European internship tracker (`tech_index`) covers selected Amazon, IBM, Meta and Microsoft roles. All GitHub lists use manual links only, including in diagnostics.
 
 On 27 December GitHub checked all [26 newly added employer boards](docs/notes/adding-employers.md#direct-boards-reviewed-on-27-december-2026) without alerting on existing listings. A [second group of ten boards](docs/notes/adding-employers.md#ten-more-technology-boards-on-27-december-2026) includes ASML Berlin, HELLA, STIHL and 1&1. Compare vacancy IDs before adding another board. The [dm and Noxtua filter review](docs/notes/matching.md#open-review-of-dm-and-noxtua-matches) is still open.
 
@@ -33,7 +33,7 @@ Two goals rank above everything else:
 | filters, words, fields, places, wrong or missing alerts | [matching.md](docs/notes/matching.md) |
 | requests, 403/429, duplicates, reposts, night postings, "companies earn their place" | [politeness.md](docs/notes/politeness.md) |
 | the GitHub workflow, the `state` branch, Workday, triggers | [running.md](docs/notes/running.md) |
-| rounds too slow, budgets, daily health check | [speed.md](docs/notes/speed.md) |
+| priority employers, rounds too slow, budgets, daily health check | [speed.md](docs/notes/speed.md) |
 | failed / incomplete sources, the report, "lost without a reason" | [run-report.md](docs/notes/run-report.md) |
 | OPEN.md, `open-jobs.json`, places and dates of open jobs, shrunken boards | [open-jobs.md](docs/notes/open-jobs.md) |
 | `fulltime.toml`, remote jobs, January 2027 | [full-time.md](docs/notes/full-time.md) |
@@ -57,7 +57,7 @@ Two goals rank above everything else:
 |---|---|
 | `cli.py` | All commands: `init add add-many remove prune detect discover owners unwatched verify companies-md check watch list export status open why robots market test-notify` |
 | `config.py` | Loads `config.toml` and `fulltime.toml` (`add_fulltime`); `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
-| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, bite, hibob, cornerstone, softgarden, dvinci, onlyfy, beesite, jibe, deel, oracle, dynatrace, bsh, successfactors, concludis, umantis, deutschebahn, xmljobs, markdown, pagewatch, remoteboard, hn_hiring, germany_index, tech_index, html |
+| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, bite, hibob, cornerstone, softgarden, dvinci, onlyfy, beesite, jibe, deel, oracle, dynatrace, bsh, successfactors, concludis, umantis, deutschebahn, xmljobs, markdown, pagewatch, remoteboard, hn_hiring, germany_index, tech_index, public_jobs, nrw, html |
 | `detect.py` | Works out the platform from a careers URL or page |
 | `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
 | `report.py` | `verify_company` (jobs load, jobs in Europe, a job link opens), run summary Markdown, `COMPANIES.md` |

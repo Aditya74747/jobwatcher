@@ -43,6 +43,9 @@ class CheckResult:
     in_a_row: dict[str, int] = field(default_factory=dict)    # how many checks of a failed company failed in a row
     baselined: dict[str, int] = field(default_factory=dict)
     skipped: list[str] = field(default_factory=list)
+    site_paused: list[str] = field(default_factory=list)
+    priority_due: list[str] = field(default_factory=list)
+    priority_times: dict[str, int] = field(default_factory=dict)
     not_due: list[str] = field(default_factory=list)   # heavy platforms waiting for their next slot
     reposts: dict[str, list[tuple[Job, int]]] = field(default_factory=dict)  # dropped: (job, days since first copy)
     off_hours: dict[str, list[tuple[Job, str]]] = field(default_factory=dict)  # held back: (job, "Sat 23:10")
@@ -191,7 +194,7 @@ def _with_description(job: Job, unread: set[str] | None = None) -> Job:
 PAGE_DETAIL_TYPES = {"workday", "successfactors", "concludis"}   # and companies with `page_details = true` (BWI)
 # Sources whose list names no title at all (BITE: only numbers). Every new job's page is opened once, before any
 # filter; those of a company's first check during the rounds after it, for the page of open jobs.
-UNTITLED_TYPES = {"bite"}
+UNTITLED_TYPES = {"bite", "public_jobs"}
 TITLE_PAGES_PER_RUN = 40
 FIRST_CHECK_TITLES_PER_RUN = 120
 PAGEWATCH_MAX_NEW = 10   # more new text blocks on one watched page at once means the page was redesigned
@@ -199,6 +202,11 @@ PAGEWATCH_MAX_NEW = 10   # more new text blocks on one watched page at once mean
 
 def _rough_titles(company: Company) -> bool:
     return company.type not in MANUAL_LINK_TYPES and (company.type in PAGE_DETAIL_TYPES or company.options.get("page_details") is True)
+
+
+def _needs_place(company: Company) -> bool:
+    """Worldwide sitemaps give a title but no country. Resolve before showing or alerting."""
+    return company.options.get("format") == "vacancy_sitemap"
 
 
 def titles_from_links(company: Company) -> str:
@@ -263,7 +271,7 @@ def _date(text: str) -> datetime | None:
     if not text:
         return None
     try:
-        when = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        when = datetime.fromisoformat(text.replace("Z", "+00:00").replace(" UTC", "+00:00"))
     except ValueError:
         try:
             when = parsedate_to_datetime(text)
@@ -324,7 +332,7 @@ def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> b
         # Date-only tracker entries may alert today or yesterday, never on a late import.
         day = (now or datetime.now(timezone.utc)).date()
         return any((day - datetime.fromisoformat(d).date()).days > 1 for d in (job.posted, job.indexed) if d)
-    if company.type not in CAPPED_TYPES and company.type != "join":
+    if company.type not in CAPPED_TYPES and company.type != "join" and not _needs_place(company):
         return False
     # JOIN gives the day an ad was written. Some employers there switch years-old ads off and on again (27 of one
     # company's in a week): as old as a repost that isn't alerted, but younger drafts may still be new.
@@ -345,11 +353,17 @@ def note_open(store: Store, company: Company, jobs: list[Job], first_run: bool =
         jobs = [j for j in jobs if j.title.strip()]
     elif _rough_titles(company):   # the link's title and place are rough: take those of the job's page
         saved = store.saved_places(company.name)
-        jobs = [replace(j, title=saved.get(j.id, (j.title,))[0], location=saved.get(j.id, ("", ""))[1] or j.location or j.title) for j in jobs]
+        jobs = [replace(j, title=saved.get(j.id, (j.title,))[0],
+                        location=saved.get(j.id, ("", ""))[1] or j.location or ("" if _needs_place(company) else j.title))
+                for j in jobs]
     capped = company.type in CAPPED_TYPES or company.type in MANY_EMPLOYERS or bool(company.options.get("many_employers"))
     for fulltime, filters in company.judges():
         fitting, unclear = [], list(untitled)
         for j in jobs:
+            if _needs_place(company) and not j.location:
+                if first_run and filters.student_candidate(j):
+                    unclear.append(j)
+                continue
             drop = filters.dropped_by(j)
             if not drop:
                 fitting.append(j)
@@ -366,12 +380,23 @@ def read_first_check_pages(store: Store, companies: list[Company], deadline: flo
     by_name = {c.name: c for c in companies}
     stop = time.monotonic() + FIRST_CHECK_PAGES_SECONDS
     asked = 0
+    sites = Counter()
     for name, search, job in store.pages_to_read(FIRST_CHECK_PAGES_PER_RUN):
         filters = next((f for full, f in by_name[name].judges() if full == (search == "fulltime")), None) if name in by_name else None
         if filters is None:
             continue
         if time.monotonic() > (stop if deadline is None else min(stop, deadline)):
             break
+        if _needs_place(by_name[name]) and not job.location:
+            if sites[name] >= FACT_PAGES_PER_SITE or http.is_paused(job.url):
+                continue
+            asked += 1
+            sites[name] += 1
+            job = _with_page_details(job)
+            if not job.location:
+                store.page_unread(name, search, job.id, PAGE_TRIES)
+                continue
+            store.refine(name, job)
         fits = filters.matches(job)      # the word lists may have changed since
         if not fits and by_name[name].type not in MANUAL_LINK_TYPES and filters.needs_description(job):
             if http.is_paused(job.url):
@@ -392,6 +417,7 @@ def read_first_titles(waiting: list[tuple[str, str, Job]], by_name: dict[str, Co
     time then, and after the checks there would be none (the first round with 270 BITE employers left 4,312 of them).
     Only reads; judge_first_titles saves. By (company, job id): the job as its page names it, and if a page is still missing."""
     read: dict[tuple[str, str], tuple[Job, bool]] = {}
+    per_site = Counter()
     for name, _search, job in waiting:
         if name not in by_name or by_name[name].type in MANUAL_LINK_TYPES:
             continue
@@ -399,6 +425,9 @@ def read_first_titles(waiting: list[tuple[str, str, Job]], by_name: dict[str, Co
             continue
         if deadline is not None and time.monotonic() > deadline:
             break
+        if by_name[name].type == "public_jobs" and per_site[name] >= 5:
+            continue
+        per_site[name] += 1
         unread: set[str] = set()
         found = _with_page_details(job, unread)
         if not unread and any(f.needs_description(found) for _, f in by_name[name].judges()):
@@ -492,6 +521,10 @@ def check_cost(company: Company) -> int:
     """About how many requests one check of this company sends."""
     from .sources import _search_terms
     t, o = company.type, company.options
+    if t == "nrw":
+        return int(o.get("max_pages", 40))
+    if t == "html" and o.get("format") == "kromberg":
+        return 3
     if t == "smartrecruiters":
         return 2
     if t == "join":
@@ -503,6 +536,8 @@ def check_cost(company: Company) -> int:
         return 1   # its sitemap; a new matching job's page is opened separately
     if t == "phenom":
         return terms
+    if o.get("format") == "vacancy_sitemap" and str(o.get("url")).endswith("sitemap_index.xml"):
+        return 9
     if t == "cornerstone":
         return 4
     if t == "arbeitsagentur":
@@ -528,9 +563,9 @@ class _TooLate(Exception):
 
 
 def within_budget(companies: list[Company], groups: dict[str, str], last: dict[str, float],
-                  budget: float = LANE_BUDGET_SECONDS) -> tuple[list[Company], list[Company]]:
-    """Split due companies into (check now, next round): per lane, active companies first, then the
-    longest waiting, until the lane's request time reaches `budget`. Each lane checks at least one."""
+                  budget: float = LANE_BUDGET_SECONDS, priority: frozenset[str] = frozenset()
+                  ) -> tuple[list[Company], list[Company]]:
+    """Prefer priority and active boards. Give long-waiting boards a turn on busy sites."""
     lanes: dict[str, list[Company]] = {}
     gaps: dict[str, float] = {}
     for c in companies:
@@ -539,7 +574,19 @@ def within_budget(companies: list[Company], groups: dict[str, str], last: dict[s
         gaps[lane] = gap
     now, later = [], []
     for lane, members in lanes.items():
-        members.sort(key=lambda c: (groups.get(c.name) != "active", last.get(c.name, 0.0)))
+        members.sort(key=lambda c: last.get(c.name, 0.0))
+        # A saturated queue of active boards used to starve trial boards for hours.
+        # Reserve up to one sixth of a busy site's time for the oldest checks.
+        reserved = set()
+        remaining = budget / 6
+        for c in members:
+            cost = check_cost(c) * gaps[lane]
+            if cost > remaining:
+                break
+            reserved.add(c.name)
+            remaining -= cost
+        members.sort(key=lambda c: (c.name not in reserved, base_name(c.name) not in priority,
+                                    groups.get(c.name) != "active"))
         used = 0.0
         for c in members:
             cost = check_cost(c) * gaps[lane]
@@ -646,15 +693,19 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
         last = store.last_checked()
         now = time.time()
         due = [c for c in companies if is_due(c, cfg, last.get(c.name), now, groups[c.name] == "quiet")]
-        result.not_due = [c.name for c in companies if c not in due]
-        companies, later = within_budget(due, groups, last)
+        due_names = {c.name for c in due}
+        result.not_due = [c.name for c in companies if c.name not in due_names]
+        result.priority_due = [c.name for c in due if base_name(c.name) in cfg.priority_companies]
+        companies, later = within_budget(due, groups, last, priority=cfg.priority_companies)
         result.deferred = [c.name for c in later]
     if not companies:
         return result
 
-    last_seen = store.last_checked()
+    last_seen = store.last_checked() if force_all else last
     # Shuffle so no site is always first in line; fetch in parallel, save and alert one at a time.
     random.shuffle(companies)
+    companies.sort(key=lambda c: (base_name(c.name) not in cfg.priority_companies,
+                                  check_cost(c) if base_name(c.name) in cfg.priority_companies else 0))
     deadline = None if force_all else time.monotonic() + cfg.interval_minutes * 60 * ROUND_LIMIT_SHARE
     # Checks already running when the time is up may send requests for this much longer; then they stop.
     http.set_round_deadline(None if deadline is None else deadline + ROUND_GRACE_SECONDS)
@@ -746,6 +797,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             # The link gives only a rough title and place, so every new job that may match is judged
             # by its own page, not only those that pass the filters already.
             new = [_with_page_details(j, unread) for j in listed if filters.student_candidate(j)]
+            if _needs_place(company):
+                unread.update(j.id for j in new if not j.location)
+                new = [j for j in new if j.location]
             for j in new:
                 store.refine(company.name, j)
             latest.update((j.id, j) for j in new)
@@ -880,6 +934,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 result.deferred.append(company.name)   # not marked checked: first in line next round
                 continue
             except http.SitePaused:
+                result.site_paused.append(company.name)
                 result.skipped.append(company.name)    # no attempt, so don't penalize this employer again
                 continue
             except Exception as e:  # noqa: BLE001 - one broken site must not stop the rest
@@ -907,12 +962,16 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 # Later: up to a round earlier or later, so companies that were all checked in the same
                 # round (e.g. when their interval was raised) drift apart and share the rounds evenly.
                 checked_at += random.uniform(-1, 1) * min(every - cfg.interval_minutes, cfg.interval_minutes) * 60
-            store.mark_checked(company.name, checked_at)
+            store.mark_checked(company.name, checked_at, success_at=time.time())
 
             snapshot = getattr(jobs, "snapshot", "")
             if snapshot:
                 label = "active listings" if company.type == "tech_index" else "recent listings"
                 status = "unchanged" if jobs.unchanged else f"{len(jobs)} {label}"
+                portals = company.options.get("portals", [])
+                if portals:
+                    counts = Counter(j.id.partition(":")[0] for j in jobs)
+                    status += ", " + ", ".join(p if jobs.unchanged else f"{p} {counts[p]}" for p in portals)
                 result.snapshots[company.name] = f"{snapshot} ({status})"
                 if jobs.unchanged:
                     continue
@@ -991,6 +1050,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
     result.late_pages = (read, read_missing_facts(store, everyone, late, max(5, FACT_PAGES_PER_RUN - read)))
     watched = {c.name for c in cfg.companies}
     result.shrunken = [row for row in store.shrunken() if base_name(row[0]) in watched]
+    now = time.time()
+    result.priority_times = {n: max(0, int((now - stamp) / 60)) for n, stamp in store.last_success().items()
+                             if base_name(n) in cfg.priority_companies and base_name(n) in watched}
     return result
 
 

@@ -1,6 +1,6 @@
 # Companies watched by jobwatcher
 
-Generated from `config.toml` on 2026-12-27 12:22 UTC by `jobwatcher companies-md`. Do not edit by hand:
+Generated from `config.toml` on 2026-12-27 19:24 UTC by `jobwatcher companies-md`. Do not edit by hand:
 change `config.toml` (or run `jobwatcher add` / `add-many` / `remove`) and generate it again.
 Career sites that are not watched automatically are listed in [CAREER-SITES.md](CAREER-SITES.md).
 
@@ -833,7 +833,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Brooks Running | lever | [jobs.lever.co/brooksrunning](https://jobs.lever.co/brooksrunning) |  |
 | Brose | html | [www.brose.com/de-de/jobs-studenten-automotive/](https://www.brose.com/de-de/jobs-studenten-automotive/) |  |
 | BrowserStack | workday | [browserstack.wd3.myworkdayjobs.com/External](https://browserstack.wd3.myworkdayjobs.com/External) |  |
-| BRP | phenom | [careers.brp.com/global/en/search-results?keywords=Werkstuden](https://careers.brp.com/global/en/search-results?keywords=Werkstudent) |  |
+| BRP | html | [careers.brp.com/global/en](https://careers.brp.com/global/en) |  |
 | BRUNATA-METRONA | successfactors | [jobs-hamburg.brunata-metrona.de/search/?q=Werkstudent](https://jobs-hamburg.brunata-metrona.de/search/?q=Werkstudent) |  |
 | BRUNNER + CO | personio | [brunner.jobs.personio.de](https://brunner.jobs.personio.de) |  |
 | Brunswick Group | greenhouse | [job-boards.greenhouse.io/brunswickgroup](https://job-boards.greenhouse.io/brunswickgroup) |  |
@@ -1365,6 +1365,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Deutsche Bahn | deutschebahn |  |  |
 | Deutsche Bank | workday | [db.wd3.myworkdayjobs.com/DBWebsite](https://db.wd3.myworkdayjobs.com/DBWebsite) |  |
 | Deutsche Beteiligungs AG | hibob | [dbag.careers.hibob.com](https://dbag.careers.hibob.com) |  |
+| Deutsche Bundesbank | public_jobs | [jobportal.bundesbank.de](https://jobportal.bundesbank.de) |  |
 | Deutsche Börse | successfactors | [career.deutsche-boerse.com/search/?q=Werkstudent](https://career.deutsche-boerse.com/search/?q=Werkstudent) |  |
 | Deutsche Extrakt Kaffee GmbH | recruitee | [deutscheextraktkaffeegmbh.recruitee.com](https://deutscheextraktkaffeegmbh.recruitee.com) |  |
 | Deutsche Gesetzliche Unfallversicherung e.V. | bite | [karriere.dguv.de](https://karriere.dguv.de) |  |
@@ -2155,7 +2156,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | GitGuardian | rss | [gitguardian.teamtailor.com/jobs.rss](https://gitguardian.teamtailor.com/jobs.rss) |  |
 | GitLab | greenhouse | [job-boards.greenhouse.io/gitlab](https://job-boards.greenhouse.io/gitlab) |  |
 | gitti GmbH | personio | [gitti.jobs.personio.de](https://gitti.jobs.personio.de) |  |
-| Givaudan | phenom | [careers.givaudan.com/global/de/search-results?keywords=Werks](https://careers.givaudan.com/global/de/search-results?keywords=Werkstudent) |  |
+| Givaudan | html | [careers.givaudan.com/global/de](https://careers.givaudan.com/global/de) |  |
 | GKM Gesellschaft für Therapieforschung mbH | bite | [karriere.gkm-therapieforschung.de](https://karriere.gkm-therapieforschung.de) |  |
 | GKV-Spitzenverband | bite | [karriere.dvka.de](https://karriere.dvka.de) |  |
 | Gladia | ashby | [jobs.ashbyhq.com/gladia](https://jobs.ashbyhq.com/gladia) |  |
@@ -2497,7 +2498,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Hoya Lens Deutschland GmbH | bite | [jobs.hoya.de](https://jobs.hoya.de) |  |
 | HoYoverse | ashby | [jobs.ashbyhq.com/hoyoverse](https://jobs.ashbyhq.com/hoyoverse) |  |
 | HP Inc. | workday | [hp.wd5.myworkdayjobs.com/ExternalCareerSite](https://hp.wd5.myworkdayjobs.com/ExternalCareerSite) |  |
-| HPE | phenom | [careers.hpe.com/ca/fr/search-results?keywords=Werkstudent](https://careers.hpe.com/ca/fr/search-results?keywords=Werkstudent) |  |
+| HPE | html | [careers.hpe.com/ca/fr](https://careers.hpe.com/ca/fr) |  |
 | HpH Institut für Pathologie und Hämatopathologie Hamburg | personio | [mvz-hph.jobs.personio.de](https://mvz-hph.jobs.personio.de) |  |
 | HPP Architekten GmbH | bite | [jobs.hpp.com](https://jobs.hpp.com) |  |
 | HQ Capital | personio | [hq-capital-deutschland-gmbh.jobs.personio.de](https://hq-capital-deutschland-gmbh.jobs.personio.de) |  |
@@ -2888,6 +2889,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | KARL STORZ | successfactors | [career.karlstorz.com/search/?q=Werkstudent](https://career.karlstorz.com/search/?q=Werkstudent) |  |
 | Karriere bei Champignon-Hofmeister Familienunternehmen | successfactors | [jobs.karriere-bei-champignon.de/search/?q=Werkstudent](https://jobs.karriere-bei-champignon.de/search/?q=Werkstudent) |  |
 | Karriere Tutor | personio | [karrieretutor-de.jobs.personio.de](https://karrieretutor-de.jobs.personio.de) |  |
+| Karriere.NRW | nrw | [karriere.nrw/](https://karriere.nrw/) |  |
 | Karriereweg GmbH | join | [join.com/companies/karriereweg](https://join.com/companies/karriereweg) |  |
 | Karsten International | recruitee | [karsteninternational.recruitee.com](https://karsteninternational.recruitee.com) |  |
 | Kasa | greenhouse | [job-boards.greenhouse.io/kasa](https://job-boards.greenhouse.io/kasa) |  |
@@ -4744,7 +4746,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | sera Gruppe | join | [join.com/companies/sera-web](https://join.com/companies/sera-web) |  |
 | Sereact | ashby | [jobs.ashbyhq.com/sereact](https://jobs.ashbyhq.com/sereact) |  |
 | SERVICE CONCEPT | softgarden | [samsic.career.softgarden.de](https://samsic.career.softgarden.de) |  |
-| ServiceNow | html | [careers.servicenow.com/jobs/?orderby=0&pagesize=50&page=Werk](https://careers.servicenow.com/jobs/?orderby=0&pagesize=50&page=Werkstudent&radius=100&country=Germany&country=Austria&country=Switzerland&country=France&country=Belgium&country=Netherlands&country=Denmark&country=Sweden&country=Norway&country=Poland&country=Ireland&country=Italy&country=Spain&country=Slovenia) |  |
+| ServiceNow | html | [careers.servicenow.com/jobs/](https://careers.servicenow.com/jobs/) |  |
 | Serviceplan Group | softgarden | [serviceplan.softgarden.io/de/vacancies](https://serviceplan.softgarden.io/de/vacancies) |  |
 | ServiceRocket | lever | [jobs.lever.co/servicerocket](https://jobs.lever.co/servicerocket) |  |
 | SERVIEW GmbH | personio | [serview-gmbh.jobs.personio.com](https://serview-gmbh.jobs.personio.com) |  |
@@ -4979,6 +4981,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Stadt Duisburg | bite | [karriere.duisburg.de](https://karriere.duisburg.de) |  |
 | Stadt Gütersloh | bite | [jobs.guetersloh.de](https://jobs.guetersloh.de) |  |
 | Stadt Hagen | bite | [karriere.hagen.de](https://karriere.hagen.de) |  |
+| Stadt Hamburg | public_jobs | [stellen.hamburg.de](https://stellen.hamburg.de) |  |
 | Stadt Hamm | bite | [karriere.hamm.de](https://karriere.hamm.de) |  |
 | Stadt Hanau | softgarden | [hanau.softgarden.io/de/vacancies](https://hanau.softgarden.io/de/vacancies) |  |
 | Stadt Krefeld | bite | [karriere.krefeld.de](https://karriere.krefeld.de) |  |
@@ -5496,6 +5499,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Universe | ashby | [jobs.ashbyhq.com/universe](https://jobs.ashbyhq.com/universe) |  |
 | University chair thesis topics (CS, data, AI) | pagewatch | [www.informatik.uni-wuerzburg.de/datascience/theses/open-topi](https://www.informatik.uni-wuerzburg.de/datascience/theses/open-topics/) |  |
 | University of Southern Denmark | oracle | [fa-eosd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateEx](https://fa-eosd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/da/sites/CX_1001/jobs) |  |
+| Universität Bonn | html | [www.uni-bonn.de/de/universitaet/arbeiten-an-der-uni/stellena](https://www.uni-bonn.de/de/universitaet/arbeiten-an-der-uni/stellenangebote/stellenangebote) |  |
 | Universität Duisburg-Essen | rss | [www.uni-due.de/stellenmarkt/werkstudenten.shtml](https://www.uni-due.de/stellenmarkt/werkstudenten.shtml) |  |
 | Universität Erfurt | bite | [jobs.uni-erfurt.de](https://jobs.uni-erfurt.de) |  |
 | Universität Greifswald | bite | [stellen.angebote.uni-greifswald.de](https://stellen.angebote.uni-greifswald.de) |  |
@@ -5510,6 +5514,7 @@ Career sites that are not watched automatically are listed in [CAREER-SITES.md](
 | Universität Passau | bite | [bewerbung.uni-passau.de](https://bewerbung.uni-passau.de) |  |
 | Universität Regensburg | bite | [karriere.uni-regensburg.de](https://karriere.uni-regensburg.de) |  |
 | Universität Rostock | bite | [jobs.uni-rostock.de](https://jobs.uni-rostock.de) |  |
+| Universität Siegen | successfactors | [jobs.uni-siegen.de/search/?q=Werkstudent](https://jobs.uni-siegen.de/search/?q=Werkstudent) |  |
 | Universität Tübingen | rss | [www.uni-tuebingen.de/universitaet/karriere/freie-stellen/](https://www.uni-tuebingen.de/universitaet/karriere/freie-stellen/) |  |
 | Universität Ulm | bite | [stellenangebote.uni-ulm.de](https://stellenangebote.uni-ulm.de) |  |
 | Universität Wien | successfactors | [jobs.univie.ac.at/search/?q=Werkstudent](https://jobs.univie.ac.at/search/?q=Werkstudent) |  |

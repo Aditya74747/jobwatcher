@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from jobwatcher import alert_text, sources
-from jobwatcher.config import Company, load
+from jobwatcher.config import Company, Filters, load
 from jobwatcher.http import FetchError
 from jobwatcher.models import Job
 from jobwatcher.watcher import _rough_titles
@@ -123,7 +123,7 @@ def servicenow_card(number: int, title: str, *places: str) -> str:
             f'<ul><li><span class="job-locations">{where}</span></li></ul></div>')
 
 
-def test_servicenow_takes_the_places_beside_each_link(watched, monkeypatch):
+def test_html_takes_the_places_beside_each_link(monkeypatch):
     pages = {"1": '<span class="job-location-item">Filter: Paris</span><a href="/teams/">Teams</a>'
                   + servicenow_card(1, "Intern AI", "Munich", "Berlin", "Munich") + servicenow_card(2, "Data Engineer"),
              "2": servicenow_card(3, "Consultant", "D&#xFC;sseldorf")}
@@ -133,7 +133,10 @@ def test_servicenow_takes_the_places_beside_each_link(watched, monkeypatch):
         asked.append(url.split("&page=")[1].split("&")[0])
         return pages.get(asked[-1], "<html>No jobs</html>")
     monkeypatch.setattr(sources, "get_text", fake)
-    assert [(j.title, j.location) for j in sources.fetch_jobs(watched["ServiceNow"])] == [
+    board = Company("Sample", "html", {"url": "https://example.org/jobs/?k=x&page={search}",
+                    "search": ["1", "2", "3", "4"], "place_class": "job-location-item",
+                    "link_pattern": r"/jobs/jbr\d+/"}, Filters())
+    assert [(j.title, j.location) for j in sources.fetch_jobs(board)] == [
         ("Intern AI", "Munich; Berlin"), ("Data Engineer", ""), ("Consultant", "Düsseldorf")]   # not the next card's place
     assert asked == ["1", "2", "3", "4"]
 

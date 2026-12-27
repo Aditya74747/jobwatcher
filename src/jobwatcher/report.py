@@ -54,7 +54,7 @@ _SEARCHED_PLATFORMS = ("smartrecruiters", "rss", "phenom", "eightfold", "workday
 
 
 def _board_answers_without_jobs(company: Company) -> bool:
-    if company.type == "bite" or company.type in SNAPSHOT_TYPES:
+    if company.type in ("bite", "public_jobs", "nrw") or company.type in SNAPSHOT_TYPES:
         return True
     if company.type not in _SEARCHED_PLATFORMS or not company.options.get("search"):
         return False
@@ -68,7 +68,7 @@ def _board_answers_without_jobs(company: Company) -> bool:
 def no_start_page(company: Company) -> bool:
     """Some softgarden boards (AIXTRON) have a job feed and job pages, but answer 404 at their start page:
     the employer shows the jobs on its own site. A job link that opens is proof enough there. So do some BITE addresses."""
-    return company.type == "bite" or company.type == "softgarden" and _host(str(company.options.get("url", ""))).endswith(".career.softgarden.de")
+    return company.type in ("bite", "public_jobs") or company.type == "softgarden" and _host(str(company.options.get("url", ""))).endswith(".career.softgarden.de")
 
 
 def verify_company(company: Company, germany: Filters, open_link: bool = True,
@@ -302,6 +302,19 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
             lines.append(f"\n... and {len(shrunken) - SHRUNKEN_SHOWN} more")
     if result.skipped:
         lines += ["", f"Resting this round: {', '.join(sorted(result.skipped))}"]
+        paused = getattr(result, "site_paused", [])
+        if paused:
+            lines += ["", f"Of these, {len(paused)} waited for a site pause and "
+                      f"{len(result.skipped) - len(paused)} for a company cooldown."]
+    if due := getattr(result, "priority_due", []):
+        waiting = sorted(set(due).intersection(result.deferred))
+        lines += ["", f"Priority boards due this round: {len(due)}. Deferred: {len(waiting)}."
+                  + (" " + ", ".join(waiting) if waiting else "")]
+    if times := getattr(result, "priority_times", {}):
+        lines += ["", "<details><summary>Priority boards · minutes since last successful response</summary>", "",
+                  "| Board | Minutes |", "|---|---:|"]
+        lines.extend(f"| {n} | {age} |" for n, age in sorted(times.items(), key=lambda row: -row[1]))
+        lines += ["", "</details>"]
     if getattr(result, "retired", None):
         lines += ["", f"Retired, not checked (no matching student job in 60 days; `jobwatcher prune` removes them): "
                       f"{', '.join(result.retired)}"]

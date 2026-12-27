@@ -91,7 +91,7 @@ def _preview(company: Company) -> list[Job]:
     return jobs
 
 
-_SETTING_FOR_TYPE = {"greenhouse": "board", "lever": "site", "ashby": "board", "smartrecruiters": "company",
+_SETTING_FOR_TYPE = {"public_jobs": "url", "nrw": "url", "greenhouse": "board", "lever": "site", "ashby": "board", "smartrecruiters": "company",
                      "oracle": "url", "dynatrace": "url", "bsh": "url", "deutschebahn": "search", "successfactors": "url", "bite": "url", "hibob": "url", "cornerstone": "url", "concludis": "url", "umantis": "url", "markdown": "url", "tech_index": "careers_url", "germany_index": "careers_url", "xmljobs": "url", "hn_hiring": "max_pages", "pagewatch": "url", "remoteboard": "site",
                      "workable": "account", "workday": "url", "personio": "account", "recruitee": "account",
                      "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "arbeitnow": "max_pages", "join": "company",

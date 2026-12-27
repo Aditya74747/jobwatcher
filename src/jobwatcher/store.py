@@ -45,6 +45,10 @@ CREATE TABLE IF NOT EXISTS checked (
     name  TEXT PRIMARY KEY,
     at    REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS last_success (
+    name  TEXT PRIMARY KEY,
+    at    REAL NOT NULL
+);
 CREATE TABLE IF NOT EXISTS useful (
     name        TEXT PRIMARY KEY,
     last_match  TEXT NOT NULL      -- last time this company listed a job that passed its filters
@@ -241,7 +245,7 @@ def _now() -> str:
 def _queued(job: Job) -> str:
     # The serialized job is part of the key. Old pending alerts lack the optional timestamps.
     fields = asdict(job)
-    for key in ("first_seen", "board_posted", "updated", "indexed", "earlier_listing"):
+    for key in ("first_seen", "board_posted", "updated", "indexed", "earlier_listing", "observed_by"):
         if not fields[key]:
             del fields[key]
     return json.dumps(fields, sort_keys=True)
@@ -327,14 +331,15 @@ class Store:
                 )
                 if cur.rowcount:
                     new.append(replace(job, first_seen=now))
-                elif job.board_posted or job.updated:
+                elif job.board_posted or job.updated or job.posted:
                     if job.earlier_listing:
                         self.db.execute("UPDATE jobs SET earlier_listing=? WHERE company=? AND job_id=? "
                                         "AND (earlier_listing='' OR earlier_listing>?)",
                                         (job.earlier_listing, company, job.id, job.earlier_listing))
                     # A refresh cannot move the original publication or first sighting forward.
                     self.db.execute(
-                        "UPDATE jobs SET board_posted=coalesce(nullif(?1,''),board_posted), "
+                        "UPDATE jobs SET board_posted=CASE WHEN board_posted='' OR (?1!='' AND ?1<board_posted) "
+                        "THEN ?1 ELSE board_posted END, "
                         "updated=coalesce(nullif(?2,''),updated), posted=CASE WHEN posted='' THEN ?3 ELSE posted END "
                         "WHERE company=?4 AND job_id=?5 AND ((?1!='' AND board_posted!=?1) OR "
                         "(?2!='' AND updated!=?2) OR (posted='' AND ?3!=''))",
@@ -730,9 +735,15 @@ class Store:
     def last_checked(self) -> dict[str, float]:
         return dict(self.db.execute("SELECT name, at FROM checked"))
 
-    def mark_checked(self, name: str, at: float) -> None:
+    def last_success(self) -> dict[str, float]:
+        """Real response times, independent of the random scheduling offset and failed attempts."""
+        return dict(self.db.execute("SELECT name, at FROM last_success"))
+
+    def mark_checked(self, name: str, at: float, *, success_at: float | None = None) -> None:
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO checked (name, at) VALUES (?, ?)", (name, at))
+            if success_at is not None:
+                self.db.execute("INSERT OR REPLACE INTO last_success (name, at) VALUES (?, ?)", (name, success_at))
 
     def watched_since(self) -> dict[str, str]:
         """When each company was first checked with its current settings (ISO time)."""

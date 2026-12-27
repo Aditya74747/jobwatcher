@@ -23,6 +23,7 @@ from xml.etree import ElementTree
 from .config import US_STATES, Company, ConfigError, fold
 from .http import FetchError, final_url, get_json, get_text, post_json, request
 from .models import Job
+from .public_jobs import public_jobs
 
 MAX_PAGES = 50  # safety cap on pagination
 
@@ -442,7 +443,8 @@ def personio_page(base: str) -> list[Job]:
 
 def recruitee(c: Company) -> list[Job]:
     account = c.require("account")
-    data = get_json(f"https://{quote(account)}.recruitee.com/api/offers/")
+    url = f"https://{quote(account)}.recruitee.com/api/offers/"
+    data = get_json(url, max_bytes=40_000_000) if c.options.get("large_feed") is True else get_json(url)
     jobs = []
     for j in _rows(data, "offers", "Recruitee"):
         if j.get("status") not in (None, "published"):
@@ -706,6 +708,13 @@ def leads_elsewhere(url: str, final: str) -> bool:
     if final == url:
         return False
     old, new = urlparse(url), urlparse(final)
+    # SuccessFactors redirects a numeric sitemap ID to a different localized ID.
+    # Accept only the exact same employer and decoded vacancy slug.
+    sf = _SF_JOB.fullmatch(old.path)
+    localized = re.fullmatch(r"/job/([^/]+)/[0-9]+-[a-z]{2}_[A-Z]{2}/?", new.path)
+    if (sf and localized and old.netloc == new.netloc and old.scheme == new.scheme
+            and unquote(sf[1]) == unquote(localized[1])):
+        return False
     if _NO_JOB_ADDRESS.search(unquote(new.path)) and not _NO_JOB_ADDRESS.search(unquote(old.path)) and not new.query:
         return True
     if re.search(r"/(?:log-?in|sign-?in|anmeld\w*|error\w*)(?:[/.]|$)", new.path, re.IGNORECASE) and old.path != new.path:
@@ -750,7 +759,19 @@ def page_posting(url: str) -> dict:
         return {"title": html_lib.unescape(str(item.get("title") or "")).strip(),
                 "location": posting_location(item),
                 "posted": str(item.get("datePosted") or "")}
-    return _sf_posting(url, page)
+    return _detail_fields(url, page)
+
+
+def _detail_fields(url: str, page: str) -> dict:
+    if urlparse(url).hostname != "careers.servicenow.com":
+        return _sf_posting(url, page)
+    title = re.search(r'<h1 class="hero-heading"[^>]*>(.*?)</h1>', page, re.S)
+    if not title:
+        return {}
+    places = re.findall(r'<span class="job-location-item">(.*?)</span>', page, re.S)
+    date = re.search(r'#calendar-clock"[^>]*></use></svg>\s*<time datetime="(\d{4}-\d{2}-\d{2})"', page)
+    return {"title": _plain(title[1]), "location": "; ".join(dict.fromkeys(_plain(p) for p in places)),
+            "posted": date[1] if date else ""}
 
 
 # --- Eightfold (Infineon, Deutsche Telekom, Vodafone, ...) ------------------
@@ -805,8 +826,9 @@ def phenom(c: Company) -> list[Job]:
     jobs: list[Job] = []
     for term in _search_terms(c):
         offset, first, total = 0, 0, 0
+        seen_ids = set()
         for page in range(25):
-            if page >= 15 and total > 250:   # so many hits for a word are mostly loose ones, the best come first
+            if page >= 15 and total > 250:
                 _gap(f"page limit reached: {offset} of {total} hits read{f' for {term!r}' if term else ''}")
                 break
             # Never add the page's own "s=1": with it these sites drop the word and list every job (all 50 until 2026-12-25).
@@ -816,11 +838,15 @@ def phenom(c: Company) -> list[Job]:
             if total > 2 * first + 10:
                 _gap(f"the site forgot the word {term!r} on a later page: {total} hits instead of {first}")
                 break
+            if page and offset < first and (not found or all(str(j.get("jobId") or j.get("reqId")) in seen_ids for j in found)):
+                _gap(f"no further unique results for {term!r} after {len(seen_ids)} of {first}")
+                break
             for j in found:
                 job_id = str(j.get("jobId") or j.get("reqId") or "")
                 if not job_id:
                     _left_out()
                     continue
+                seen_ids.add(job_id)
                 jobs.append(Job(
                     id=job_id,
                     title=(j.get("title") or "").strip(),
@@ -1607,13 +1633,13 @@ def posting_location(item: dict) -> str:
 def page_location(url: str) -> str:
     """Where a job is, read from its own page: schema.org JobPosting data, else a "Location:" label."""
     page, item = _job_page(url)
-    return _location_on(page, item, "" if item else _sf_posting(url, page).get("location", ""))
+    return _location_on(page, item, "" if item else _detail_fields(url, page).get("location", ""))
 
 
 def page_facts(url: str) -> tuple[str, str]:
     """(place, posting date) of a job from its own page, in one request; "" for what it doesn't say."""
     page, item = _job_page(url)
-    rough = {} if item else _sf_posting(url, page)
+    rough = {} if item else _detail_fields(url, page)
     return _location_on(page, item, rough.get("location", "")), str((item or {}).get("datePosted") or "") or rough.get("posted", "")
 
 
@@ -1820,6 +1846,66 @@ def _united_internet(url: str, page: str) -> list[Job]:
     return jobs
 
 
+def _schindler(address: str, text: str, pattern: str) -> list[Job]:
+    # Each row links to the same job twice (desktop and mobile). The city follows
+    # the second link. Associate it with the row, not with the preceding anchor.
+    jobs = []
+    for row in re.findall(r'<tr class="data-row"[^>]*>(.*?)</tr>', text, re.S):
+        found = html_links(address, row, pattern)
+        place = re.search(r'<span class="jobLocation">(.*?)</span>', row, re.S)
+        posted = re.search(r'<span class="jobDate">(.*?)</span>', row, re.S)
+        if len(found) != 1 or not place:
+            raise FetchError("Incomplete Schindler job row")
+        try:
+            day = datetime.strptime(_plain(posted[1]), "%b %d, %Y").date().isoformat() if posted else ""
+        except ValueError:
+            day = ""
+        city = re.sub(r", DE$", ", Germany", _plain(place[1]))
+        jobs.append(replace(found[0], location=city, posted=day))
+    if len(jobs) != len(html_links(address, text, pattern)):
+        raise FetchError("Schindler row count disagrees with job links")
+    return jobs
+
+
+def _vacancy_sitemap(c: Company) -> list[Job]:
+    """The public sitemap contains every vacancy, even when search repeats page one."""
+    root = c.require("url")
+    pattern = re.compile(c.require("link_pattern"))
+    jobs = {}
+
+    def read(address: str) -> ElementTree.Element:
+        try:
+            return ElementTree.fromstring(get_text(address))
+        except ElementTree.ParseError as exc:
+            raise FetchError("Malformed vacancy sitemap") from exc
+
+    index = read(root)
+    maps = [index]
+    if index.tag.rsplit("}", 1)[-1] == "sitemapindex":
+        urls = [(e.findtext("{*}loc") or "").strip() for e in index.findall("{*}sitemap")]
+        prefix = re.escape(root.rsplit("/", 1)[0])
+        if not 1 <= len(urls) <= 8 or any(not re.fullmatch(prefix + r"/sitemap[0-9]+\.xml", u) for u in urls):
+            raise FetchError("Unexpected sitemap index links")
+        maps = [read(u) for u in dict.fromkeys(urls)]
+    for sitemap in maps:
+        if sitemap.tag.rsplit("}", 1)[-1] != "urlset":
+            raise FetchError("No vacancy list in sitemap")
+        for entry in sitemap.findall("{*}url"):
+            url = (entry.findtext("{*}loc") or "").strip()
+            if not url:
+                raise FetchError("Missing address in sitemap")
+            found = pattern.fullmatch(url)
+            if not found:
+                if re.search(r"/(?:job/|jobs/jbr)[^/]+", url):
+                    raise FetchError("Unexpected job address in sitemap")
+                continue
+            title = " ".join(re.sub("[-_]", " ", unquote(found["title"])).split())
+            jobs.setdefault(found["id"], Job(id=found["id"], title=title, url=url))
+    if not jobs:
+        raise FetchError("No job links in vacancy sitemap")
+    return list(jobs.values())
+
+
 def _tuv_rheinland(c: Company) -> list[Job]:
     """The visible first page can be newer than the sitemap. Both use the same vacancy IDs."""
     front = c.require("careers_url")
@@ -1846,6 +1932,8 @@ def html(c: Company) -> list[Job]:
     e.g. https://jobs.example.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc
     The page can also be a sitemap; then `link_pattern` names the job's title in the address (?P<title>...)."""
     template = c.require("url")
+    if c.options.get("format") == "vacancy_sitemap":
+        return _vacancy_sitemap(c)
     if c.options.get("format") == "united_internet":
         return _united_internet(template, get_text(template))
     if c.options.get("format") == "tuv_rheinland":
@@ -1880,9 +1968,12 @@ def html(c: Company) -> list[Job]:
                 if page and "HTTP 404" in str(e):   # past the last page (Diehl)
                     break
                 raise
-            found = html_links(address, text, pattern, str(c.options.get("title_class") or ""),
-                               str(c.options.get("place_class") or ""), c.options.get("place_before") is True,
-                               str(c.options.get("text_attribute") or "class"))
+            if c.options.get("format") == "schindler":
+                found = _schindler(address, text, c.require("link_pattern"))
+            else:
+                found = html_links(address, text, pattern, str(c.options.get("title_class") or ""),
+                                   str(c.options.get("place_class") or ""), c.options.get("place_before") is True,
+                                   str(c.options.get("text_attribute") or "class"))
             if c.options.get("count_pattern"):
                 total = re.search(c.require("count_pattern"), text)
                 if not total or len(found) != int(total[1]):
@@ -2490,6 +2581,11 @@ def tech_index(c: Company, previous: str = "") -> list[Job]:
 
 _GERMANY_DATA = "https://raw.githubusercontent.com/ashishtiwari03/work-in-germany/main/data/"
 _INDEED_JOB = re.compile(r"https://de\.indeed\.com/viewjob\?jk=([a-f0-9]{16})")
+_GERMANY_LINKS = {
+    "indeed": _INDEED_JOB,
+    "linkedin": re.compile(r"https://www\.linkedin\.com/jobs/view/([0-9]+)"),
+    "glassdoor": re.compile(r"https://www\.glassdoor\.de/job-listing/j\?jl=([0-9]+)"),
+}
 
 
 def germany_index(c: Company, previous: str = "") -> list[Job]:
@@ -2520,24 +2616,31 @@ def germany_index(c: Company, previous: str = "") -> list[Job]:
         raise FetchError("Work in Germany count or timestamp disagrees with the snapshot")
     jobs = []
     history = _note().history
-    count = invalid = 0
+    portals = set(c.options.get("portals", ["indeed"]))
+    if not portals or not portals.issubset(_GERMANY_LINKS):
+        raise FetchError("Unknown Work in Germany portal")
+    counts = dict.fromkeys(portals, 0)
+    invalid = dict.fromkeys(portals, 0)
     for row in rows:
         if not isinstance(row, dict):
             raise FetchError("Work in Germany has an invalid job record")
-        if row.get("source") != "jobspy_indeed":
+        source = str(row.get("source") or "")
+        portal = source.removeprefix("jobspy_")
+        if not source.startswith("jobspy_") or portal not in portals:
             continue
-        count += 1
-        link = _INDEED_JOB.fullmatch(str(row.get("url") or ""))
-        title, employer, place = (" ".join(str(row.get(k) or "").split()) for k in ("title", "company", "location"))
+        counts[portal] += 1
+        link = _GERMANY_LINKS[portal].fullmatch(str(row.get("url") or ""))
+        title, employer, place = (" ".join(row[k].split()) if isinstance(row.get(k), str) else ""
+                                  for k in ("title", "company", "location"))
         try:
             day = datetime.strptime(row["posted_at"], "%Y-%m-%d").date()
             indexed = datetime.fromisoformat(row["first_seen"])
         except (KeyError, ValueError, TypeError, OverflowError):
-            invalid += 1
+            invalid[portal] += 1
             continue
         if (not link or not title or not employer or not place or not indexed.tzinfo
                 or indexed > now or day > now.date()):
-            invalid += 1
+            invalid[portal] += 1
             continue
         # Older listings are evidence of a repost even when we never alerted on them.
         # Never put them into the list of open jobs or download their pages.
@@ -2545,17 +2648,67 @@ def germany_index(c: Company, previous: str = "") -> list[Job]:
         if age > 60:
             continue
         target = jobs if age <= 1 and now - indexed <= timedelta(hours=24) else history
-        target.append(Job(id="indeed:" + link[1], title=title, url=link[0], location=place,
+        target.append(Job(id=portal + ":" + link[1], title=title, url=link[0], location=place,
                           board_posted=day.isoformat(), employer=employer, indexed=indexed.isoformat()))
-    if not count or invalid == count:
-        raise FetchError("Work in Germany has no readable Indeed listings")
-    if invalid:
-        _gap(f"{invalid} of {count} Indeed rows had invalid dates, fields or links")
+    for portal in sorted(portals):
+        if invalid[portal] == counts[portal]:
+            raise FetchError(f"Work in Germany has no readable {portal} listings")
+        if invalid[portal]:
+            _gap(f"{invalid[portal]} of {counts[portal]} {portal} rows had invalid dates, fields or links")
     _note().snapshot = version
     return sorted(jobs, key=lambda j: (j.board_posted, j.indexed), reverse=True)
 
 
+def nrw(c: Company) -> list[Job]:
+    """Published NRW open data. One set of keyword searches serves both job lists."""
+    root = c.require("url")
+    jobs = {}
+    remaining = int(c.options.get("max_pages", 40))
+    for term in _search_terms(c):
+        seen = set()
+        page = 1
+        while True:
+            if remaining <= 0:
+                raise FetchError("Karriere.NRW search exceeds its page budget")
+            remaining -= 1
+            reply = get_json(root + "?" + urlencode({"text": term, "page": page}))
+            items = _rows(reply, "items", "Karriere.NRW")
+            total, pages = reply.get("count"), reply.get("pages")
+            if not isinstance(total, int) or not isinstance(pages, int) or total < 0 or pages < 0:
+                raise FetchError("Karriere.NRW did not report result counts")
+            if page == 1:
+                count, end = total, pages
+            if (total, pages) != (count, end) or (not items and count):
+                raise FetchError("Karriere.NRW results changed during pagination")
+            for row in items:
+                key = row.get("uuid")
+                if not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", str(key)):
+                    raise FetchError("Invalid Karriere.NRW vacancy identifier")
+                if key in seen:
+                    raise FetchError("Karriere.NRW repeated a vacancy on another page")
+                seen.add(key)
+                title = (row.get("title") or "").strip()
+                employer = (row.get("authority") or row.get("contracting_authority") or "").strip()
+                try:
+                    date = datetime.strptime(row["published"], "%Y-%m-%d").date()
+                except (KeyError, ValueError, TypeError) as error:
+                    raise FetchError("Missing Karriere.NRW publication day") from error
+                if not employer or not title:
+                    raise FetchError("Incomplete Karriere.NRW vacancy")
+                jobs[key] = Job(id=key, title=title, employer=employer, posted=date.isoformat(),
+                                location=_join(row.get("location"), "Nordrhein-Westfalen, Germany"),
+                                url=f"https://karriere.nrw/stellenausschreibung/{key}")
+            if page >= end:
+                if len(seen) != count:
+                    raise FetchError(f"Karriere.NRW returned {len(seen)} of {count} vacancies for {term!r}")
+                break
+            page += 1
+    return list(jobs.values())
+
+
 READERS = {
+    "public_jobs": public_jobs,
+    "nrw": nrw,
     "germany_index": germany_index,
     "tech_index": tech_index,
     "remoteboard": remoteboard,

@@ -113,7 +113,9 @@ It runs only while your PC is on and awake. Windows sleep pauses it, and it carr
 
 Alerts and the student and full-time lists show **under 1 hour**, **under 6 hours**, **under 24 hours** or an older age. “Posted” refers to the source publication, “listed” to a job board and “first seen” to Job Watcher's discovery. A date without a reliable time stays at calendar-day precision. Edits and imports do not restart the clock.
 
-The Indeed Germany feed checks 60 days of history for matching employer, title and town under a different ID. A likely repeat stays available with its earlier listing date and gets no new alert. The first snapshot is always silent. Direct employers retain their own repost rules.
+The [Work in Germany index](https://github.com/ashishtiwari03/work-in-germany) includes selected Indeed, LinkedIn and Glassdoor listings. Job Watcher checks GitHub on each due round. The publisher refreshes less often, so these feeds can lag by hours. The old Indeed Germany source name preserves saved job IDs. Links are for manual use. The index checks 60 days of history for matching employer, title and town across portals. Repeats keep the earlier date without another alert. An undated first-check job shows when it was already listed. That date never makes it a fresh posting.
+
+`settings.priority_companies` starts selected employers early when due. Time limits, site pauses and longer intervals still apply. See the [round report](https://github.com/Aditya74747/jobwatcher/blob/state/README.md) for time since the last successful response.
 
 #### Finding more companies
 

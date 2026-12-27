@@ -25,7 +25,7 @@ DEFAULT_CONFIG = "config.toml"
 FULLTIME_CONFIG = "fulltime.toml"
 # A site that must be asked for words gets a second, full-time search, saved under its own name.
 FULLTIME_SUFFIX = " [full-time]"
-SOURCE_TYPES = ("greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
+SOURCE_TYPES = ("public_jobs", "nrw", "greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "tech_index", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
                 "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch", "remoteboard")
@@ -36,7 +36,7 @@ SEARCHABLE = ("deutschebahn", "html", "eightfold", "phenom", "rss", "embedded", 
 # Boards listing many employers: the same title there is usually another employer's job.
 SNAPSHOT_TYPES = {"germany_index", "tech_index"}
 MANUAL_LINK_TYPES = SNAPSHOT_TYPES | {"markdown"}
-MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures"} | SNAPSHOT_TYPES
+MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures", "nrw"} | SNAPSHOT_TYPES
 
 
 class ConfigError(Exception):
@@ -529,6 +529,7 @@ class Config:
     watcher: str = "student"
     fulltime: FullTime | None = None   # None: switched off
     fulltime_problem: str = ""         # why it is off although it should be on
+    priority_companies: frozenset[str] = frozenset()
 
 
 def resolve_secret(value: Any) -> Any:
@@ -787,6 +788,7 @@ def load(path: Path) -> Config:
         skip_off_hours=bool(settings.get("skip_off_hours", False)),
         retire=bool(settings.get("retire", True)),
         check_every={str(k): float(v) for k, v in (settings.get("check_every_minutes") or {}).items()},
+        priority_companies=frozenset(_str_list(settings.get("priority_companies"), "settings.priority_companies")),
         search_terms=search_terms,
         filters=global_filters,
         notify=data.get("notify", {}),

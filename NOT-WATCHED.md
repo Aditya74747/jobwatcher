@@ -8,6 +8,8 @@ On 27 December, [26 boards](docs/notes/adding-employers.md#direct-boards-reviewe
 
 [Thirteen additional boards](docs/notes/adding-employers.md#thirteen-boards-and-a-github-tracker-on-27-december-2026) are now active. Encavis lists some Asset Ocean jobs. TravelPerk is already tracked as Perk. The [European internship tracker](https://github.com/Emjumaev/FAANG-2027-Internships-Tracker-Europe) supplies some Amazon, IBM, Meta and Microsoft roles indirectly. Their direct sites remain off.
 
+Indirect German listings from Indeed, LinkedIn and Glassdoor share one GitHub snapshot. StepStone, XING and Google Jobs still lack a verified free general feed. Public jobs from [Karriere.NRW](https://karriere.nrw/), Deutsche Bundesbank and Hamburg are checked separately. The portals below remain gaps.
+
 These options can help with gaps in coverage.
 
 - **The companies' own job alerts.** For [Google Careers](https://support.google.com/googlecareers/answer/6095419?hl=en), sign in, search for internships by location, and add an alert at the bottom of the results. Daily is the fastest option. [Microsoft Careers](https://careers.microsoft.com/v2/global/en/transparency.html) also supports alerts through a signed-in profile. For employers using Workday, check each employer's own candidate account for an alert option. These subscriptions run separately from jobwatcher.
@@ -101,7 +103,7 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | University | Notes |
 |---|---|
 | [DFKI](https://jobs.dfki.de/ausschreibungen.html) | The Augmented Vision department is watched separately. The central public search returned 18 of 18 jobs on 27 December. The sample vacancy redirected from HTTPS to HTTP. Job Watcher stopped before following it. |
-| Bonn, Saarland, Göttingen, Paderborn, Würzburg, KIT | They list jobs by script or send students to Stellenwerk, which refuses automated visits |
+| Saarland, Göttingen, Paderborn, Würzburg, KIT | Bonn’s central vacancies and Universität Siegen’s jobs are now watched. These remaining sites list jobs by script or send students to Stellenwerk, which refuses automated visits |
 | HWR Berlin, UdK Berlin, TH Brandenburg, HTWK Leipzig, EAH Jena, Dresden-concept | Their Stellenticket feeds kept answering 429. EAH Jena’s own BITE board is now watched |
 | HU Berlin | Its feed isn't valid XML |
 | TUM legacy portal | The old portal required a login. The public [TUM Jobportal](https://jobs.tum.de/stellen) is now covered through its German RSS feed. |
@@ -116,7 +118,7 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | service.bund.de (BSI, BND and other federal employers) | https://www.service.bund.de | robots.txt disallows its job pages |
 | academics.de (ZEIT, science jobs) | https://www.academics.de | Commercial job board, left alone like StepStone |
 | University job pages using Stellenwerk (TU Darmstadt, Uni Hamburg, Duisburg-Essen) | https://www.stellenwerk.de | Stellenwerk answers 403 |
-| Other university job pages (Freiburg, Heidelberg, Bayreuth, Siegen…) | their own sites | No feed on their job pages; several load jobs by script |
+| Other university job pages (Freiburg, Heidelberg, Bayreuth…) | their own sites | No feed on their job pages; several load jobs by script |
 
 ## 6. Top employers and scale-ups from web lists, not watched yet (2026-12-17)
 

@@ -12,7 +12,15 @@ skip_off_hours = false
 # off, and from January 2027 the same companies are searched for full-time roles. Without a match a
 # company is checked once a day.
 retire = false
-# Minutes between rounds. Each round checks every company once.
+# Due priority boards start early. Cooldowns, site limits and minimum intervals still apply.
+priority_companies = [
+  "Google", "Apple", "SAP", "Siemens", "Bosch", "Infineon", "Airbus", "BMW Group",
+  "Volkswagen Group", "Mercedes-Benz", "Porsche", "Fraunhofer", "Deutsche Telekom",
+  "Zalando", "DeepL", "Hugging Face", "Celonis", "N26", "Trade Republic", "Delivery Hero",
+  "ServiceNow", "CHECK24", "Personio", "Indeed Germany (via Work in Germany)",
+  "European tech internships (Emjumaev on GitHub)"
+]
+# Minutes between rounds. Shared sites have a per-round request budget.
 interval_minutes = 15
 database = "jobwatcher.db"
 # Job-market log: every new matching job (also those held back) as one JSON line, with its
@@ -2070,13 +2078,13 @@ url = "https://jobs.uniper.energy"
 
 [[company]]
 name = "ServiceNow"
-# Its SmartRecruiters board lists 1 job since it moved; its own site has all (127 in the EU, Norway and Switzerland on 2026-12-25).
-# robots.txt allows everything. {search} is the page's number; it gives 50 jobs a page at most.
+# Search started repeating the first 20 global results. The official sitemap lists every vacancy.
 type = "html"
-url = "https://careers.servicenow.com/jobs/?orderby=0&pagesize=50&page={search}&radius=100&country=Germany&country=Austria&country=Switzerland&country=France&country=Belgium&country=Netherlands&country=Denmark&country=Sweden&country=Norway&country=Poland&country=Ireland&country=Italy&country=Spain&country=Slovenia"
-search = ["1", "2", "3", "4"]
-link_pattern = "/jobs/jbr\\d+/"
-place_class = "job-location-item"
+format = "vacancy_sitemap"
+url = "https://careers.servicenow.com/sitemap.xml"
+careers_url = "https://careers.servicenow.com/jobs/"
+link_pattern = '^https://careers\.servicenow\.com/jobs/(?P<id>jbr\d+)/(?P<title>[^/?#]+)/?$'
+page_details = true
 check_every_minutes = 60
 
 [[company]]
@@ -4476,6 +4484,7 @@ url = "https://careers.novonordisk.com"
 [[company]]
 name = "Schindler"
 type = "html"   # robots.txt forbids the feed under /services/
+format = "schindler"
 url = "https://job.schindler.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
 link_pattern = "/job/[^/]+/\\d+"
 search = ["Werkstudent", "Working Student", "Praktikum", "Praktikant", "Abschlussarbeit", "Masterarbeit", "Diplomarbeit", "Stage", "Stagiaire", "Tirocinio", "Prácticas"]
@@ -12326,6 +12335,8 @@ board = "unitedmedia"
 name = "Esallia"
 type = "recruitee"
 account = "esallia"
+large_feed = true
+check_every_minutes = 360
 
 [[company]]
 name = "KWS Infra"
@@ -15436,8 +15447,13 @@ url = "https://careers.catalent.com/de/de"
 
 [[company]]
 name = "BRP"
-type = "phenom"
-url = "https://careers.brp.com/global/en"
+type = "html"
+format = "vacancy_sitemap"
+url = "https://careers.brp.com/global/en/sitemap.xml"
+careers_url = "https://careers.brp.com/global/en"
+link_pattern = '^https://careers\.brp\.com/global/en/job/(?P<id>\d+)/(?P<title>[^/?#]+)/?$'
+page_details = true
+check_every_minutes = 30
 
 [[company]]
 name = "Corning"
@@ -15451,8 +15467,13 @@ url = "https://careers.akzonobel.com/de/de"
 
 [[company]]
 name = "Givaudan"
-type = "phenom"
-url = "https://careers.givaudan.com/global/de"
+type = "html"
+format = "vacancy_sitemap"
+url = "https://careers.givaudan.com/global/de/sitemap.xml"
+careers_url = "https://careers.givaudan.com/global/de"
+link_pattern = '^https://careers\.givaudan\.com/global/de/job/GIVGIVGB(?P<id>\d+)EXTERNALDEGLOBAL/(?P<title>[^/?#]+)/?$'
+page_details = true
+check_every_minutes = 30
 
 [[company]]
 name = "Zimmer Biomet"
@@ -15546,8 +15567,13 @@ url = "https://jobs.ecolab.com/global/en"
 
 [[company]]
 name = "HPE"
-type = "phenom"
-url = "https://careers.hpe.com/ca/fr"
+type = "html"
+format = "vacancy_sitemap"
+url = "https://careers.hpe.com/ca/fr/sitemap_index.xml"
+careers_url = "https://careers.hpe.com/ca/fr"
+link_pattern = '^https://careers\.hpe\.com/ca/fr/job/(?P<id>\d+)/(?P<title>[^/?#]+)/?$'
+page_details = true
+check_every_minutes = 60
 
 [[company]]
 name = "1KOMMA5˚"
@@ -23615,10 +23641,12 @@ name = "Helloprint"
 type = "recruitee"
 account = "helloprint"
 
-# Public GitHub snapshot. Only the publisher's Indeed Germany rows, never automated visits to Indeed.
+# Keep the original name so saved job IDs, duplicate history and Apply Assistant marks survive.
+# All three portals share one GitHub download. Their links are for applicants only.
 [[company]]
 name = "Indeed Germany (via Work in Germany)"
 type = "germany_index"
+portals = ["indeed", "linkedin", "glassdoor"]
 careers_url = "https://github.com/ashishtiwari03/work-in-germany"
 only_field = true
 
@@ -33088,3 +33116,39 @@ type = "html"
 url = "https://jobs.needle.so/general-mind"
 format = "needle"
 check_every_minutes = 60
+
+[[company]]
+name = "Universität Siegen"
+type = "successfactors"
+url = "https://jobs.uni-siegen.de"
+default_place = "Siegen, Germany"
+
+[[company]]
+name = "Universität Bonn"
+type = "html"
+url = "https://www.uni-bonn.de/de/universitaet/arbeiten-an-der-uni/stellenangebote/stellenangebote"
+link_pattern = "^https://www\\.uni-bonn\\.de/de/universitaet/arbeiten-an-der-uni/stellenangebote/stellenausschreibungen/[^/?#]+/?$"
+location = "Bonn, Germany"
+check_every_minutes = 60
+
+[[company]]
+name = "Deutsche Bundesbank"
+type = "public_jobs"
+url = "https://jobportal.bundesbank.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Stadt Hamburg"
+type = "public_jobs"
+url = "https://stellen.hamburg.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Karriere.NRW"
+type = "nrw"
+url = "https://api.karriere.nrw/v1.0/opennrw/suche"
+search = ["Werkstudent","Hilfskraft","Praktikum","Abschlussarbeit","Data Science","Softwareentwickler","Künstliche Intelligenz"]
+max_pages = 24
+careers_url = "https://karriere.nrw/"
+check_every_minutes = 120
+only_field = true
