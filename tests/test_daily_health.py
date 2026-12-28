@@ -97,3 +97,26 @@ def test_smartrecruiters_cost_tiebreak_respects_age_and_priority(monkeypatch):
     result.deferred = ["0", "5"]
     result.deferred_lanes = {"shared": (2, 70, 1)}
     assert "| shared | 2 | 70 | 1 |" in report.run_summary(result, 8)
+
+
+def test_long_interval_does_not_penalize_an_already_due_board(tmp_path, monkeypatch):
+    from dataclasses import replace
+    import time
+
+    cfg = config.load(Path("config.toml"))
+    boards = [config.Company("Slow", "personio", {"check_every_minutes": 240}, cfg.filters),
+              config.Company("Fast", "personio", {"check_every_minutes": 30}, cfg.filters)]
+    cfg = replace(cfg, companies=boards, market_log=None)
+    with closing(Store(tmp_path / "jobs.db")) as store:
+        now = time.time()
+        store.mark_checked("Slow", now - 250 * 60, success_at=now - 250 * 60)
+        store.mark_checked("Fast", now - 50 * 60, success_at=now - 50 * 60)
+        captured = {}
+
+        def inspect_due(due, groups, last, **kwargs):
+            captured.update(kwargs["overdue"])
+            return [], due
+
+        monkeypatch.setattr(watcher, "within_budget", inspect_due)
+        watcher.check_once(cfg, store, [])
+        assert captured["Slow"] > captured["Fast"]

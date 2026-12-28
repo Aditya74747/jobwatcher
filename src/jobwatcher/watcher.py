@@ -729,8 +729,10 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
         result.not_due = [c.name for c in companies if c.name not in due_names]
         result.priority_due = [c.name for c in due if base_name(c.name) in cfg.priority_companies]
         success = store.last_success()
+        # Eligibility already accounts for individual intervals. Subtracting them
+        # again here would keep infrequently checked boards at the back of the queue.
         overdue = {c.name: now - success.get(c.name, last.get(c.name, 0.0))
-                   - 60 * check_every_minutes(c, cfg, groups[c.name] == "quiet") for c in due}
+                   - 60 * cfg.interval_minutes for c in due}
         companies, later = within_budget(due, groups, last, priority=cfg.priority_companies,
                                          sizes=store.listed_sizes(), overdue=overdue)
         result.deferred = [c.name for c in later]
