@@ -151,6 +151,8 @@ def quick_verify(company: Company, saved: list, problems: dict[str, str],
             ok, v.link_note = check_link(job.url)
             v.link = job.url
             if ok:
+                if v.link_note != "opens":
+                    v.unchecked = v.link_note
                 break
             tried.append(job.url)
         else:
@@ -163,6 +165,8 @@ def quick_verify(company: Company, saved: list, problems: dict[str, str],
         page_ok, page_note = check_link(page)
         if not page_ok:
             v.problem = f"careers page does not open: {page_note} ({page})"
+        elif page_note != "opens":
+            v.unchecked = page_note
     return v
 
 
@@ -322,6 +326,11 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
                       f"{', '.join(result.retired)}"]
     if getattr(result, "deferred", None):
         lines += ["", f"Waiting for the next round (each site gets at most 9 minutes per round, and no new check starts after 10½ minutes): {len(result.deferred)} companies"]
+    if lanes := getattr(result, "deferred_lanes", {}):
+        lines += ["", "| Waiting by site | Boards | Longest since success (min) | No recorded success |",
+                  "|---|---:|---:|---:|"]
+        for lane, (count, oldest, unknown) in sorted(lanes.items(), key=lambda row: -row[1][0]):
+            lines.append(f"| {lane} | {count} | {oldest if count > unknown else '—'} | {unknown} |")
     if getattr(result, "not_due", None):
         lines += ["", f"Checked less often (heavy sites), not due this round: {len(result.not_due)} companies"]
     lines += went_table(result)
@@ -388,7 +397,8 @@ def careers_link(company: Company) -> str:
     return url.replace("{search}", "Werkstudent")
 
 
-def companies_markdown(companies: list[Company], verified: dict[str, Verified] | None = None) -> str:
+def companies_markdown(companies: list[Company], verified: dict[str, Verified] | None = None,
+                       *, quick: bool = False) -> str:
     """COMPANIES.md: every watched company with a link to its careers page."""
     when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
@@ -406,6 +416,10 @@ def companies_markdown(companies: list[Company], verified: dict[str, Verified] |
         summary = f"**{ok} of {len(verified)} companies OK"
         summary += f"; {students} student jobs in Europe open at check time.**" if counted else \
             " (links checked; job counts are in the run reports).**"
+        if quick:
+            skipped = sum(bool(v.unchecked) for v in verified.values())
+            summary = (f"**Daily health for {len(verified)} companies. {len(verified) - ok} problems, "
+                       f"{skipped} skipped or inconclusive link checks.** See regular run reports for job counts.")
         lines += [summary, "",
                   "| Company | Platform | Careers page | Jobs listed | In Europe | Student jobs now | Check |",
                   "|---|---|---|---:|---:|---:|---|"]
@@ -421,6 +435,11 @@ def companies_markdown(companies: list[Company], verified: dict[str, Verified] |
                 continue
             check = ("PROBLEM: " + v.problem.replace("|", "/")[:120] if not v.ok
                      else f"OK ({v.unchecked})" if v.unchecked else "OK")
+            if quick and v.ok and v.unchecked:
+                check = f"Unchecked ({v.unchecked})"
+            if quick:
+                lines.append(f"| {c.name} | {c.type} | {page} | | | | {check} |")
+                continue
             lines.append(f"| {c.name} | {c.type} | {page} | {v.jobs} | {v.in_germany} | {v.matching} | {check} |")
         else:
             lines.append(f"| {c.name} | {c.type} | {page} | {'yes' if not c.enabled else ''} |")

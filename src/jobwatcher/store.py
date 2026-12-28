@@ -512,12 +512,13 @@ class Store:
             found.append((posted, seen))
         return found
 
-    def recent(self, limit: int = 30, company: str | None = None) -> list[tuple[str, str, Job]]:
+    def recent(self, limit: int = 30, company: str | None = None, *, exact: bool = False) -> list[tuple[str, str, Job]]:
         """Most recently discovered jobs, as (first_seen, company, job)."""
         sql = "SELECT first_seen, company, job_id, title, url, location, posted, board_posted, updated, indexed_at FROM jobs"
         params: list[object] = []
         if company:
-            sql += " WHERE company = ? COLLATE NOCASE"
+            # Configured names match the primary key. NOCASE scans the entire index per board.
+            sql += " WHERE company = ?" if exact else " WHERE company = ? COLLATE NOCASE"
             params.append(company)
         sql += " ORDER BY first_seen DESC, rowid DESC LIMIT ?"
         params.append(limit)
@@ -556,7 +557,7 @@ class Store:
             lost_at = row[2] if row[0] < row[1] else since
             if lost_at >= self._shrunk_since():
                 before, since = row[1], lost_at
-                shown = jobs[:3] or [j for _, _, j in self.recent(3, name)]
+                shown = jobs[:3] or [j for _, _, j in self.recent(3, name, exact=True)]
                 sample = "; ".join(f"{j.title} ({j.location})" if j.location else j.title for j in shown)
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO listed (name, jobs, before, since, sample) VALUES (?, ?, ?, ?, ?)",
@@ -767,6 +768,9 @@ class Store:
                 "SELECT company, job_id, title, url, location, posted, first_seen FROM jobs"):
             out.setdefault(comp, []).append((seen, Job(id=jid, title=t, url=u, location=loc, posted=p)))
         return out
+
+    def listed_sizes(self) -> dict[str, int]:
+        return dict(self.db.execute("SELECT name, jobs FROM listed"))
 
     def counts(self) -> dict[str, int]:
         return dict(self.db.execute("SELECT company, COUNT(*) FROM jobs GROUP BY company"))

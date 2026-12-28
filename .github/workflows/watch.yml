@@ -67,6 +67,7 @@ jobs:
           fi
           saved=$(python3 -c "import sqlite3; print(sqlite3.connect('jobwatcher.db').execute('select count(*) from jobs').fetchone()[0])")
           git show FETCH_HEAD:health-date.txt > health-date.txt 2>/dev/null || rm -f health-date.txt
+          git show FETCH_HEAD:health-attempt.txt > health-attempt.txt 2>/dev/null || rm -f health-attempt.txt
           git show FETCH_HEAD:HEALTH.md > HEALTH.md 2>/dev/null || rm -f HEALTH.md
           # The job-market log: one gzip file per day (market.py).
           mkdir -p market
@@ -92,26 +93,14 @@ jobs:
           uv run --frozen jobwatcher market --out MARKET.md || echo "::warning::The market summary failed."
           uv run --frozen jobwatcher open --out OPEN.md --json open-jobs.json || echo "::warning::The page of open jobs failed."
 
-      # Once a day: check every company end to end (jobs load, jobs in Europe, a job link and the
-      # careers page open) and keep the result as HEALTH.md on the state branch, so a link that
-      # breaks (a company moved its job site) is noticed within a day.
-      # It must never make a run fail or run long: the date is written first (a slow check is not
-      # repeated every run), and it stops opening links after 3 minutes (random order: over a few
-      # days every company is reached), so this run still ends before the next one starts.
+      # Sample saved links once per UTC day. A failed attempt leaves the previous report intact.
       - name: Daily health check of every company
         if: always() && env.PAUSED != '1' && env.STATE_OK == '1'
         timeout-minutes: 6
+        continue-on-error: true
         env:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
-        run: |
-          today=$(date -u +%F)
-          if [ "$(cat health-date.txt 2>/dev/null)" = "$today" ]; then
-            echo "Health check already done today."; exit 0
-          fi
-          echo "$today" > health-date.txt
-          # Light: opens the newest saved job link and the careers page of each company (no re-download).
-          timeout 5m uv run --frozen jobwatcher companies-md --verify --quick --minutes 3 --out HEALTH.md || true
-          head -n 8 HEALTH.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: python3 scripts/daily_health.py
 
       # Saved compressed (81 MB of SQLite is 20 MB gzipped; GitHub refuses files over 100 MB), and never
       # when the database shrank to less than half of what was loaded: that would be a lost history.
@@ -133,7 +122,7 @@ jobs:
             echo "::warning::The saved state is $(( size / 1000000 )) MB compressed; GitHub refuses files over 100 MB."
           fi
           if [ -f last-run.md ]; then cp last-run.md "$dir/README.md"; fi   # the report shows on the branch page
-          for f in HEALTH.md health-date.txt MARKET.md OPEN*.md open-jobs*.json; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
+          for f in HEALTH.md health-date.txt health-attempt.txt MARKET.md OPEN*.md open-jobs*.json; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
           if [ -d market ]; then cp -r market "$dir/"; fi
           # One commit with no parent, replaced each run, so the branch never grows. It is built in this
           # checkout, which already holds the last saved state: the push then uploads only the files

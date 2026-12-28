@@ -420,18 +420,22 @@ def cmd_companies_md(args: argparse.Namespace) -> int:
                 # Only the main thread uses the store.
                 problems = {name: f"last checks failed ({n}x in a row)"
                             for name, n in store.load_backoff()[0].items()}
-                saved = {c.name: store.recent(3, c.name) for c in enabled}
+                saved = {c.name: store.recent(3, c.name, exact=True) for c in enabled}
                 deadline = time.monotonic() + args.minutes * 60 if args.minutes else None
                 if deadline:   # a random order, so over several days every company gets its turn
                     import random
                     enabled = random.sample(enabled, len(enabled))
-                with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
-                    verified = {v.name: v for v in pool.map(
-                        lambda c: quick_verify(c, saved[c.name], problems, deadline), enabled)}
+                http.set_round_deadline(deadline)
+                try:
+                    with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
+                        verified = {v.name: v for v in pool.map(
+                            lambda c: quick_verify(c, saved[c.name], problems, deadline), enabled)}
+                finally:
+                    http.set_round_deadline(None)
         else:
             with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
                 verified = {v.name: v for v in pool.map(lambda c: verify_company(c, germany), enabled)}
-    Path(args.out).write_text(companies_markdown(cfg.companies, verified), encoding="utf-8")
+    Path(args.out).write_text(companies_markdown(cfg.companies, verified, quick=args.quick), encoding="utf-8")
     print(f"Wrote {args.out} ({len(cfg.companies)} companies)")
     if verified:
         bad = [v.name for v in verified.values() if not v.ok]

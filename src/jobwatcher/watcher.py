@@ -52,6 +52,7 @@ class CheckResult:
     groups: dict[str, int] = field(default_factory=dict)   # trial / active / quiet / retired: companies in each
     retired: list[str] = field(default_factory=list)       # not checked any more (see `group`)
     deferred: list[str] = field(default_factory=list)      # due, but over their site's time budget: next round
+    deferred_lanes: dict[str, tuple[int, int, int]] = field(default_factory=dict)
     duplicates: dict[str, list[tuple[Job, str]]] = field(default_factory=dict)  # (job, company that listed it first)
     shrunken: list[tuple[str, int, int, str, str]] = field(default_factory=list)  # boards that lost half their jobs (Store.shrunken)
     title_pages: int = 0      # pages of jobs saved without a title, read during the round
@@ -527,9 +528,9 @@ def company_lane(company: Company) -> tuple[str, float]:
     return http.lane_of(host)
 
 
-def check_cost(company: Company) -> int:
+def check_cost(company: Company, listed: int | None = None) -> int:
     """About how many requests one check of this company sends."""
-    from .sources import _search_terms
+    from .sources import SMARTRECRUITERS_PAGES, _as_list, _search_terms
     t, o = company.type, company.options
     if t == "ats_index":
         return 2
@@ -538,7 +539,12 @@ def check_cost(company: Company) -> int:
     if t == "html" and o.get("format") == "kromberg":
         return 3
     if t == "smartrecruiters":
-        return 2
+        searches = len(_as_list(o.get("country"))) * len(_search_terms(company))
+        cap = int(o.get("max_pages") or SMARTRECRUITERS_PAGES)
+        if listed is None or searches != 1:
+            return searches * min(2, cap)
+        # The reader asks for 100 postings per page, including a first request for empty boards.
+        return max(1, min(cap, (listed + 99) // 100))
     if t == "join":
         return 1 if o.get("company_id") else 2
     terms = max(1, len([x for x in _search_terms(company) if x]))
@@ -575,7 +581,8 @@ class _TooLate(Exception):
 
 
 def within_budget(companies: list[Company], groups: dict[str, str], last: dict[str, float],
-                  budget: float = LANE_BUDGET_SECONDS, priority: frozenset[str] = frozenset()
+                  budget: float = LANE_BUDGET_SECONDS, priority: frozenset[str] = frozenset(),
+                  sizes: dict[str, int] | None = None, overdue: dict[str, float] | None = None
                   ) -> tuple[list[Company], list[Company]]:
     """Prefer priority and active boards. Give long-waiting boards a turn on busy sites."""
     lanes: dict[str, list[Company]] = {}
@@ -584,24 +591,37 @@ def within_budget(companies: list[Company], groups: dict[str, str], last: dict[s
         lane, gap = company_lane(c)
         lanes.setdefault(lane, []).append(c)
         gaps[lane] = gap
+    costs = {c.name: check_cost(c, sizes.get(c.name) if sizes else None) for c in companies}
     now, later = [], []
     for lane, members in lanes.items():
-        members.sort(key=lambda c: last.get(c.name, 0.0))
-        # A saturated queue of active boards used to starve trial boards for hours.
-        # Reserve up to one sixth of a busy site's time for the oldest checks.
+        def wait_seconds(c: Company) -> float:
+            return overdue[c.name] if overdue is not None else -last.get(c.name, 0.0)
+
+        members.sort(key=wait_seconds, reverse=True)
+        # Give badly overdue checks up to a third of the lane, leaving two thirds for
+        # priority and active boards. Keep the usual sixth when the backlog clears.
         reserved = set()
-        remaining = budget / 6
+        remaining = budget / 3
         for c in members:
-            cost = check_cost(c) * gaps[lane]
-            if cost > remaining:
+            cost = costs[c.name] * gaps[lane]
+            extra = overdue is not None and wait_seconds(c) >= 3600 and c.name in last
+            if cost > remaining or (not extra and remaining - cost < budget / 6):
                 break
             reserved.add(c.name)
             remaining -= cost
-        members.sort(key=lambda c: (c.name not in reserved, base_name(c.name) not in priority,
-                                    groups.get(c.name) != "active"))
+        def order(c: Company, reserved=reserved, wait_seconds=wait_seconds):
+            # Fit more small boards among similarly overdue SmartRecruiters checks.
+            # Never let cost displace a reserved or priority board.
+            cheap = (c.type == "smartrecruiters" and overdue is not None
+                     and c.name not in reserved and base_name(c.name) not in priority)
+            return (c.name not in reserved, base_name(c.name) not in priority,
+                    groups.get(c.name) != "active", -(wait_seconds(c) // 1800) if cheap else 0,
+                    costs[c.name] if cheap else 0)
+
+        members.sort(key=order)
         used = 0.0
         for c in members:
-            cost = check_cost(c) * gaps[lane]
+            cost = costs[c.name] * gaps[lane]
             if used and used + cost > budget:
                 later.append(c)
             else:
@@ -708,7 +728,11 @@ def check_once(cfg: Config, store: Store, notifiers: list[Notifier],
         due_names = {c.name for c in due}
         result.not_due = [c.name for c in companies if c.name not in due_names]
         result.priority_due = [c.name for c in due if base_name(c.name) in cfg.priority_companies]
-        companies, later = within_budget(due, groups, last, priority=cfg.priority_companies)
+        success = store.last_success()
+        overdue = {c.name: now - success.get(c.name, last.get(c.name, 0.0))
+                   - 60 * check_every_minutes(c, cfg, groups[c.name] == "quiet") for c in due}
+        companies, later = within_budget(due, groups, last, priority=cfg.priority_companies,
+                                         sizes=store.listed_sizes(), overdue=overdue)
         result.deferred = [c.name for c in later]
     if not companies:
         return result
@@ -1065,7 +1089,15 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
     watched = {c.name for c in cfg.companies}
     result.shrunken = [row for row in store.shrunken() if base_name(row[0]) in watched]
     now = time.time()
-    result.priority_times = {n: max(0, int((now - stamp) / 60)) for n, stamp in store.last_success().items()
+    success = store.last_success()
+    waiting = set(result.deferred)
+    for c in everyone:
+        if c.name in waiting:
+            lane = company_lane(c)[0]
+            count, oldest, unknown = result.deferred_lanes.get(lane, (0, 0, 0))
+            age = int((now - success.get(c.name, now)) / 60)
+            result.deferred_lanes[lane] = count + 1, max(oldest, age), unknown + int(c.name not in success)
+    result.priority_times = {n: max(0, int((now - stamp) / 60)) for n, stamp in success.items()
                              if base_name(n) in cfg.priority_companies and base_name(n) in watched}
     return result
 
