@@ -4,6 +4,8 @@ Part of the notes for AI agents; start at [AGENTS.md](../../AGENTS.md). Newest f
 
 For Careerkit, Level and the six Stapply platform exports, see [published datasets](datasets.md).
 
+**Breezy** (28 Dec 2026). Use the employer portal as url. Critical Software listed the same 16 IDs on its board and /json. Keep remote-location country limits. Hybrid can have is_remote set.
+
 ## Public boards and repairs on 27 December 2026
 
 [Karriere.NRW open data](https://karriere.nrw/karriere.nrw-opendata-api.pdf) now returns count/pages/items. Seven searches yielded 107 distinct IDs in 16 pages. Reject repeated pages or count changes. Bundesbank (40) and Hamburg (109) publish jobad IDs. Read titles gradually as for BITE. Bonn central HTML (25) and Siegen (22) cover university jobs only. These feeds supplement public and academic sources independently of Interamt, Stellenwerk and academics.de.
@@ -52,7 +54,6 @@ The 15-minute schedule starts a round. The new HTML and Recruitee boards normall
 
 - The 12 Recruitee lists, six d.vinci lists, Merz Pharma on softgarden and four Personio pages yielded 291 entries. Each count matched the public list and a sample vacancy opened on each board. Noxtua uses `jobs.personio.com`. Eye-Able, coconet and DWI use `jobs.personio.de`. All four have `feed = "page"` because XML was unavailable. Wacom Europe and share had only general applications.
 - Flix was already watched. All 166 IDs in its sitemap matched Greenhouse. Merz Pharma had no IDs or links in common with Merz Therapeutics, nor did Intersnack Deutschland with Intersnack Group or Intersnack IT.
-- On 28 December BWI and CANCOM returned HTTP 403 and EDEKA IT disconnected after earlier lists of 298, 157 and 32 jobs respectively. Respect the site pauses and recheck via the scheduled workflow.
 - [dm](https://www.dm-jobs.de/sitemap/jobs.xml) listed 4,273 URLs twice, 22 more than the homepage count of 4,251. The sitemap can lag, so this is not a verified count of active jobs. Excluding 1,753 `schuelerpraktikum-` URLs leaves 2,520, including dmTECH. [CANCOM](https://karriere.cancom.de/jobs-sitemap.xml) listed 157 jobs plus its index page. Both use the HTML reader's `(?P<id>...)` for the stable vacancy number and `(?P<title>...)` for a rough title. With `page_details = true`, new candidates get their exact title, place and posting date from the job page when available. Never use sitemap modification times as posting times.
 - [fortiss](https://www.fortiss.org/karriere/stellenangebote) had five thesis links. The label sits outside the anchor. The HTML reader restores it from the `(?P<kind>...)` part of the URL when missing from the text. This covers student links with those prefixes only.
 

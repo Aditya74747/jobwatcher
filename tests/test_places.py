@@ -81,6 +81,8 @@ def test_recruitee_reads_every_place_and_remote(cfg, monkeypatch):
     ("<p>für unseren Standort in Föhren . Die Position</p>", "Föhren"), ("<p>Der Arbeitsort befindet sich in Luzern in unmittelbarer Nähe zum See.</p>", "Luzern"),
     ("<p>an über 100 Standorten fokussieren wir uns auf die Branchen Tech</p>", ""), ("<p>Ein Standort in zentraler Lage</p>", ""), ("<p>Central location near the Ostbahnhof station</p>", ""),
     ("<p>work location, as well as degree type and education</p>", ""), ("<p>Standort der Stelle: </p><p>Luxemburg</p>", "Luxemburg"), ("<p>Location: Carmel, IN, US, 46032</p>", "Carmel, IN, US, 46032"),
+    ("<li>Standorte</li><li>Energiemanagement</li><p>Standort</p><p>Mannheim</p>", "Mannheim"), ("<b>Location:</b><i>Teams</i>", ""),
+    ("<b>Standort:</b><i>Mein EY</i><b>Ort</b>", ""), ("<b>Lieu :</b><i>Réinitialiser</i>", ""), ("<b>Standort:</b><i>Bad Homburg</i>", "Bad Homburg"),
     ("<h4>Standorte</h4><a>Augsburg</a><a>Berlin</a>", ""), ("<p>Standort Frankfurt am Main</p>", "Frankfurt am Main"), ("<p>Location</p><p>Only a 2-minute walk from the station</p>", ""),
 ])
 def test_a_sentence_or_a_menu_is_no_place(monkeypatch, html, want):
@@ -95,10 +97,11 @@ def test_the_address_of_the_job_comes_before_a_sentence():
     assert sources._location_on("<p>Standort: Rastatt</p>", {}, "Meppen, Germany") == "Rastatt"
 
 
-def test_wrong_places_are_forgotten_once(tmp_path):
+@pytest.mark.parametrize("before", [1, 2])
+def test_wrong_places_are_forgotten_once(tmp_path, before):
     store = Store(tmp_path / "x.db")
-    store.db.execute("PRAGMA user_version = 1")
-    for i, place in enumerate(["und Divisionen", "Köln", "", "Berlin, Germany"]):
+    store.db.execute(f"PRAGMA user_version = {before}")
+    for i, place in enumerate(["Energiemanagement", "Köln", "", "Berlin, Germany"]):
         store.note_facts("A", str(i), place, "")
     assert (store.forget_wrong_places(sources.is_place), store.forget_wrong_places(sources.is_place)) == (1, 0)
     assert [r[0] for r in store.db.execute("SELECT job_id FROM page_facts ORDER BY 1")] == ["1", "2", "3"]

@@ -58,7 +58,7 @@ Two goals rank above everything else:
 |---|---|
 | `cli.py` | All commands: `init add add-many remove prune detect discover owners unwatched verify companies-md check watch list export status open why robots market test-notify` |
 | `config.py` | Loads `config.toml` and `fulltime.toml` (`add_fulltime`); `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
-| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, bite, hibob, cornerstone, softgarden, dvinci, onlyfy, beesite, jibe, deel, oracle, dynatrace, bsh, successfactors, concludis, umantis, deutschebahn, xmljobs, markdown, pagewatch, remoteboard, hn_hiring, germany_index, tech_index, careerkit, level_index, ats_index, public_jobs, nrw, html |
+| `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, breezy, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, bite, hibob, cornerstone, softgarden, dvinci, onlyfy, beesite, jibe, deel, oracle, dynatrace, bsh, successfactors, concludis, umantis, deutschebahn, xmljobs, markdown, pagewatch, remoteboard, hn_hiring, germany_index, tech_index, careerkit, level_index, ats_index, public_jobs, nrw, html |
 | `detect.py` | Works out the platform from a careers URL or page |
 | `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
 | `report.py` | `verify_company` (jobs load, jobs in Europe, a job link opens), run summary Markdown, `COMPANIES.md` |

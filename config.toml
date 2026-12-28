@@ -33195,6 +33195,11 @@ careers_url = "https://github.com/kalil0321/ats-scrapers"
 check_every_minutes = 180
 
 [[company]]
+name = "Critical Software"
+type = "breezy"
+url = "https://critical-software.breezy.hr"
+
+[[company]]
 name = "ATS Scrapers (breezy)"
 type = "ats_index"
 platform = "breezy"

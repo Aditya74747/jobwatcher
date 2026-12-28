@@ -41,6 +41,7 @@ _PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
     ("workable", "account", re.compile(r"apply\.workable\.com/([A-Za-z0-9_-]+)")),
     ("smartrecruiters", "company", re.compile(r"(?:careers|jobs)\.smartrecruiters\.com/([A-Za-z0-9_-]+)")),
     ("personio", "account", re.compile(r"([a-z0-9][a-z0-9-]*)\.jobs\.personio\.(de|com)")),
+    ("breezy", "url", re.compile(r"https://([a-z0-9][a-z0-9-]*\.breezy\.hr)(?=[/?#\"'\s<>]|$)")),
     ("recruitee", "account", re.compile(r"([a-z0-9][a-z0-9-]*)\.recruitee\.com")),
     ("join", "company", re.compile(r"join\.com/companies/([a-z0-9][a-z0-9-]*)")),
     ("softgarden", "url", re.compile(r"(?:https?://)?([a-z0-9][a-z0-9-]*\.(?:softgarden\.io|career\.softgarden\.de))")),
@@ -82,7 +83,7 @@ def _scan(text: str) -> list[Detected]:
                 if value in ("job-boards", "_next", "api"):
                     continue
                 value = f"https://jobs.deel.com/{value}"
-            elif kind in ("softgarden", "dvinci", "onlyfy", "rss", "hibob", "concludis", "umantis"):   # the setting is the site's address
+            elif kind in ("breezy", "softgarden", "dvinci", "onlyfy", "rss", "hibob", "concludis", "umantis"):   # the setting is the site's address
                 if value.split(".")[0] in _PLATFORM_HOSTS:
                     continue
                 value = f"https://{value}" + ("/jobs.rss" if kind == "rss" else "")
@@ -154,7 +155,9 @@ def _detect_platform_page(url: str, page: str) -> Detected | None:
 
 
 def suggest_name(url: str, detected: Detected | None) -> str:
-    if detected and detected.type != "workday":
+    if detected and detected.type == "breezy":
+        base = urlparse(detected.value).hostname.split(".")[0]
+    elif detected and detected.type != "workday":
         base = detected.value
     else:
         host = urlparse(url).netloc.lower()

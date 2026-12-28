@@ -26,7 +26,7 @@ FULLTIME_CONFIG = "fulltime.toml"
 # A site that must be asked for words gets a second, full-time search, saved under its own name.
 FULLTIME_SUFFIX = " [full-time]"
 SOURCE_TYPES = ("careerkit", "level_index", "ats_index", "public_jobs", "nrw", "greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
-                "personio", "recruitee", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "tech_index", "join",
+                "personio", "recruitee", "breezy", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "tech_index", "join",
                 "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
                 "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch", "remoteboard")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".

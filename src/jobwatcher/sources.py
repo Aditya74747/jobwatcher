@@ -21,6 +21,7 @@ from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 from xml.etree import ElementTree
 
 from . import indexes
+from .breezy import breezy
 from .config import US_STATES, Company, ConfigError, fold
 from .http import FetchError, final_url, get_json, get_text, post_json, request
 from .models import Job
@@ -1574,6 +1575,9 @@ _BEFORE_PLACE = re.compile(r"(?:(?:ist|is|are|sind|befindet sich|located|in|at)\
 _SENTENCE = re.compile(r"\b(?:wir|uns|unser\w*|sie|ihre?[mnrs]?|du|dich|dir|deine?\w*|join|submit|apply|only|we|our|us|you|your|the|this|that|as|for|fur|eine?[mnrs]?|mit|with|sich|ist|is|"
                        r"sind|are|werden|wird|will|bieten|haben|has|have|und idealerweise|und im|sowie|zum|zur|ab)\b")
 _NO_TOWN = re.compile(r"(?:search|nach|unterstutzung|about|prepare|afficher|a propos|carriere|gekommen|req id|job id)\b")
+# A menu entry or a field's name that stood next to "Standorte" (EDEKA IT "Energiemanagement", Apple "Teams", EY "Gehalt", 2026-12-28).
+_MENU_WORDS = re.compile(r"(?:teams?|products?|produkte?|studierende|schuler\w*|\w*management|gehalt|salary|typ|type|state|tout|reinitialiser|"
+                         r"mein \w+|.*\bfaqs?|contact forms?|kontaktformular\w*|(?:messen|engagement|events?) (?:&|und|and) \w+)")
 _SMALL_WORDS = re.compile(r"(?:nahe|an|am|im|in|der|den|dem|die|bei|ob|vor|auf|und|and|oder|or|de|del|della|di|da|do|la|le|les|sur|sous|en|et|upon|on|near|of|"
                           r"remote|hybrid|home|office|homeoffice|deutschlandweit|bundesweit|europaweit|v\.?\s?d\.?|a\.?\s?[dm]\.?)")
 
@@ -1593,13 +1597,13 @@ def _as_place(text: str, labelled: bool) -> str:
     while words and words[-1][:1].islower() and not re.match(r"remote|hybrid|\w+weit$|homeoffice|office", words[-1]):
         words.pop()                                      # "Mönchengladbach und"
     text = " ".join(words).strip(" -,:./")
-    if text and not (text[0].isupper() or text[0].isdigit() or re.match(r"remote|\w+weit\b", text)) or _NO_TOWN.match(fold(text)):
+    if text and not (text[0].isupper() or text[0].isdigit() or re.match(r"remote|\w+weit\b", text)) or _NO_TOWN.match(fold(text)) or _MENU_WORDS.fullmatch(fold(text)):
         return ""
     return text
 
 
 def is_place(text: str) -> bool:
-    """Not a sentence or a menu that was taken for a place before 2026-12-26."""
+    """Not a sentence or a menu that was taken for a place before 2026-12-28."""
     return _as_place(text, True) == text.strip(" -,:./")
 
 
@@ -2758,6 +2762,7 @@ READERS = {
     "workday": workday,
     "personio": personio,
     "recruitee": recruitee,
+    "breezy": breezy,
     "eightfold": eightfold,
     "phenom": phenom,
     "rss": rss,

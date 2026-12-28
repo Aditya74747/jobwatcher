@@ -326,6 +326,7 @@ SHARED_LANES = {
     ".myworkdayjobs.com": ("workday", 15.0),   # Cloudflare refused 12 a minute (2026-12-17)
     ".jobs.personio.de": ("personio", None),
     ".jobs.personio.com": ("personio", None),
+    ".breezy.hr": ("breezy", None),
     ".recruitee.com": ("recruitee", None),
     ".softgarden.io": ("softgarden", None),
     ".career.softgarden.de": ("softgarden", None),
