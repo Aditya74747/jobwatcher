@@ -349,6 +349,20 @@ def test_html_custom_pattern():
     assert [j.title for j in jobs] == ["Role"]
 
 
+def test_html_asks_for_the_page_not_its_data(monkeypatch):
+    """KIT, DKFZ, Krones and Köln answer with JSON when JSON is preferred: no links, "no job links found" (2026-12-29)."""
+    asked = []
+
+    def answer(url, headers=None, **kw):
+        asked.append((headers or {}).get("Accept", ""))
+        return '<a href="/de/jobs/12/role">Werkstudent IT</a>' if asked[-1].startswith("text/html") else '[{"id": 12}]'
+
+    monkeypatch.setattr(sources, "get_text", answer)
+    company = Company(name="X", type="html", options={"url": "https://x.example/de/jobs", "link_pattern": r"/jobs/\d+/"}, filters=Filters())
+    assert [j.title for j in sources.html(company)] == ["Werkstudent IT"]
+    assert len(asked) == 1
+
+
 # --- platform detection ------------------------------------------------------------
 
 @pytest.mark.parametrize("url, expected", [
@@ -798,7 +812,7 @@ def test_deel(monkeypatch):
     data = {"jobPostings": [{"id": "18d2f158", "jobId": "b06d", "title": "Working Student Data", "createdAt": "2026-12-01T10:00:00Z",
                              "job": {"jobLocations": [{"location": {"name": "Stockholm", "country": {"name": "Sweden"}}}]}}]}
     flight = _j.dumps(_j.dumps(data))   # Next.js flight data: the JSON sits escaped inside a string
-    monkeypatch.setattr(sources, "get_text", lambda url: f"<script>self.__next_f.push([1,{flight}])</script>")
+    monkeypatch.setattr(sources, "get_text", lambda url, headers=None: f"<script>self.__next_f.push([1,{flight}])</script>")
     jobs = sources.fetch_jobs(company("deel", url="https://jobs.deel.com/klarna"))
     assert [(j.id, j.location) for j in jobs] == [("18d2f158", "Stockholm, Sweden")]
     assert jobs[0].url == "https://jobs.deel.com/klarna/job-details/18d2f158/overview"
@@ -808,7 +822,7 @@ def test_deel(monkeypatch):
 def test_html_job_cards_are_cut_to_their_title(monkeypatch):
     page = ('<a href="/de/jobs/it/ref1-werkstudent?career_levels=studentin">Werkstudent (m/w/d) Data Steuer '
             'Teilen Steuer Dortmund Was Du mitbringst: Python</a>')
-    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    monkeypatch.setattr(sources, "get_text", lambda url, headers=None: page)
     jobs = sources.fetch_jobs(company("html", url="https://jobs.check24.de/de/jobs/?career_levels=studentin",
                                       link_pattern=r"/de/jobs/[^/?]+/[^/?]+\?career_levels",
                                       title_end=r"\s+Teilen\b", location="Germany"))
@@ -819,7 +833,7 @@ def test_html_title_from_the_part_of_the_card_with_that_class(monkeypatch):
     page = ('<a href="/jobs/1"><div><p class="over">Entwicklung</p><p class="text-body1">AI <b>Transformation</b><br> '
             'Specialist</p><div class="text-body1"><div>Praktikum</div> Damme</div><span>Direkteinstieg</span></div></a>'
             '<a href="/jobs/2"><p>Werkstudent Data</p></a>')
-    monkeypatch.setattr(sources, "get_text", lambda url: page)
+    monkeypatch.setattr(sources, "get_text", lambda url, headers=None: page)
     jobs = sources.fetch_jobs(company("html", url="https://x.example/jobs", link_pattern=r"/jobs/\d+", title_class="text-body1"))
     assert [j.title for j in jobs] == ["AI Transformation Specialist Praktikum Damme", "Werkstudent Data"]
     jobs = sources.fetch_jobs(company("html", url="https://x.example/jobs", link_pattern=r"/jobs/\d+"))
@@ -831,7 +845,7 @@ def test_phenom(monkeypatch):
         import json as _j
         return ('<script>phApp.ddo = {"eagerLoadRefineSearch":' +
                 _j.dumps({"status": 200, "totalHits": total, "data": {"jobs": jobs}}) + ', "other": 1};</script>')
-    def fake(url):
+    def fake(url, headers=None):
         if "from=" not in url:
             return page([{"jobId": f"A{i}", "title": "Praktikum", "location": "Bonn, Germany"} for i in range(10)], 11)
         return page([{"jobId": "A10", "title": "Werkstudent", "city": "Köln", "country": "Germany"}], 11)
@@ -844,7 +858,7 @@ def test_phenom(monkeypatch):
 
 def test_html_search_template(monkeypatch):
     fetched = []
-    def fake(url):
+    def fake(url, headers=None):
         fetched.append(url)
         n = len(fetched)
         return f'<a href="/job/Berlin-Werkstudent-{n}/10{n}/">Werkstudent {n}</a>'
@@ -880,7 +894,7 @@ def test_detect_eightfold_and_phenom_pages(monkeypatch):
         "https://careers.beta.com/": '<script>phApp.x=1</script><a href="/global/en/job/1">x</a>'
                                      '<a href="https://careers.beta.com/global/en/c/it">y</a>',
     }
-    monkeypatch.setattr(detect, "get_text", lambda url: pages[url])
+    monkeypatch.setattr(detect, "get_text", lambda url, headers=None: pages[url])
     assert detect.detect("https://jobs.acme.com/").options() == {
         "url": "https://jobs.acme.com", "domain": "acme.com", "location": "Germany"}
     assert detect.detect("https://careers.beta.com/").options() == {"url": "https://careers.beta.com/global/en"}

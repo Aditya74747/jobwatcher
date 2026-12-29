@@ -217,7 +217,14 @@ The feed listed German openings. Each sample job pointed to a different host. Th
 - **Job system without a reader here:** Broadpin and Titanom (Workable), Analysys Mason (Pinpoint).
 - **Board empty when checked:** AI for Hamburg, Lülf+ Premergency, bitaggregat, Glorya, dieBauingenieure, coma, Himbeer Media, JawBuddy, Langlauf Security Automation (JOIN); Digital Beat (Recruitee); Earlybird (Ashby).
 - **Other:** SW Digital Tax (Recruitee board gone, 404); ATLAS (Ashby, no jobs in Europe).
-- **Booking.com** (watched until now, still in `config.toml`): its job site `jobs.booking.com` no longer exists (48 failed checks in a row); the new one, `careers.booking.com`, answers 403, so check it by hand.
+- **Booking.com** (switched off in `config.toml` on 29 December 2026): its job site `jobs.booking.com` no longer exists (48 failed checks in a row); the new one, `careers.booking.com`, answers 403, so check it by hand.
+
+### Boards that stopped answering, 29 December 2026
+
+- **Refuse automated visits:** [Henkel](https://www.henkel.de/karriere) (a bot check since 21 December; switched off), [Coursera](https://careers.coursera.com) (bot check), Livestorm (its jobs are on Welcome to the Jungle, 403), [Nuitée](https://www.nuitee.com/careers) (429). Look by hand, or use the employer's own email alerts.
+- **Board closed, no new one found:** Golden Pet Brands, Montu, Omnicom Health, ONESTOPTRANSFORMATION. Their old boards are tried once a day.
+- **Job system without a reader here:** Rhythm Pharmaceuticals (JazzHR).
+- **Too large for what it holds:** TSMG on Lever, over 4,500 jobs for drivers and test persons in more than 25 MB; switched off.
 
 ### Employers named in job-alert mails, 25 December 2026
 

@@ -1969,7 +1969,8 @@ def html(c: Company) -> list[Job]:
         for page in range(int(c.options.get("max_pages") or 10) if param else 1):
             address = f"{url}{'&' if '?' in url else '?'}{param}={page * size if first is None else int(first) + page}" if page else url
             try:
-                text = get_text(address)
+                # The page, not its data: KIT, DKFZ, Krones and Köln answered with JSON from 23 December 2026 on.
+                text = get_text(address, headers=_HTML)
             except FetchError as e:
                 if page and "HTTP 404" in str(e):   # past the last page (Diehl)
                     break

@@ -25,7 +25,7 @@ DB_CARD = """<a href="/de-de/Suche/Werkstudent-in-IT-14120106?jobId=647825&amp;x
 
 def test_deutsche_bahn(monkeypatch):
     pages = {"Werkstudent": f'<div data-count="1">{DB_CARD}</div>', "Thesis": '<div data-count="0"></div>'}
-    monkeypatch.setattr(sources, "get_text", lambda url, **kw: next(p for t, p in pages.items() if f"query={t}" in url))
+    monkeypatch.setattr(sources, "get_text", lambda url, headers=None, **kw: next(p for t, p in pages.items() if f"query={t}" in url))
     jobs = sources.deutschebahn(company("deutschebahn", search=["Werkstudent", "Thesis"]))
     assert [(j.id, j.title, j.location) for j in jobs] == [
         ("647825", "Werkstudent:in IT / Anwendungsentwicklung", "Berlin, Deutschland")]
@@ -115,7 +115,7 @@ def test_personio_board_with_its_feed_switched_off(monkeypatch):
             'München</span><span class="page_jobMetaText__5y">Teilzeit</span></a></li>')
     pages = {"https://acme.jobs.personio.de/": card.format(11, "Werkstudent:in App &amp; Data") + card.format(12, "Koch")}
     monkeypatch.setattr(sources, "request", no_feed)
-    monkeypatch.setattr(sources, "get_text", lambda url, **kw: pages[url])
+    monkeypatch.setattr(sources, "get_text", lambda url, headers=None, **kw: pages[url])
     expected = [Job("11", "Werkstudent:in App & Data", "https://acme.jobs.personio.de/job/11", "Berlin, München"),
                 Job("12", "Koch", "https://acme.jobs.personio.de/job/12", "Berlin, München")]
     assert sources.personio(company("personio", account="acme")) == expected
@@ -157,7 +157,7 @@ def test_real_config_knows_newer_names_for_software_work(monkeypatch):
 
 def test_html_list_in_pages(monkeypatch):
     asked = []
-    def page(url):
+    def page(url, headers=None):
         asked.append(url)
         start = int(url.split("offset=")[1]) if "offset=" in url else 0
         return "".join(f'<a href="/job/{i}">Werkstudent {i}</a>' for i in range(start, min(start + 6, 14)))
@@ -167,7 +167,7 @@ def test_html_list_in_pages(monkeypatch):
     assert asked == ["https://x.example/list/Werkstudent", "https://x.example/list/Werkstudent?offset=6",
                      "https://x.example/list/Werkstudent?offset=12"]
     asked.clear()   # a site that ignores the offset sends the first page again: stop
-    monkeypatch.setattr(sources, "get_text", lambda url: asked.append(url) or page("https://x.example/list"))
+    monkeypatch.setattr(sources, "get_text", lambda url, headers=None: asked.append(url) or page("https://x.example/list"))
     assert len(sources.html(c)) == 6
 
 
@@ -194,6 +194,6 @@ def test_every_place_reaches_the_filter_and_the_alert_shortens_them(monkeypatch)
 def test_deel_remote_jobs_say_so(monkeypatch):
     item = {"id": "x1", "title": "Intern", "job": {"workArrangementEnum": "REMOTE", "jobLocations": [
         {"location": {"name": "Madrid", "country": {"name": "Spain"}}}]}}
-    monkeypatch.setattr(sources, "get_text", lambda url: "")
+    monkeypatch.setattr(sources, "get_text", lambda url, headers=None: "")
     monkeypatch.setattr(sources, "embedded_jobs", lambda *a, **k: [item])
     assert sources.deel(company("deel", url="https://jobs.deel.com/a"))[0].location == "Madrid, Spain; Remote"

@@ -615,8 +615,8 @@ board = "helsing"
 
 [[company]]
 name = "Hive"
-type = "greenhouse"
-board = "hive"
+type = "ashby"   # moved from Greenhouse in December 2026
+board = "hive.app"
 
 [[company]]
 name = "Trivago"
@@ -2996,6 +2996,7 @@ search = ["internship", "intern", "working student", "werkstudent", "praktikum",
 # Booking.com's own career site (iCIMS Jibe): newest 50 jobs; robots.txt asks for 5 s between requests.
 [[company]]
 name = "Booking.com"
+enabled = false   # its old job site is gone, the new one answers 403 (see NOT-WATCHED.md)
 type = "jibe"
 url = "https://jobs.booking.com/booking/jobs"
 
@@ -3261,8 +3262,13 @@ board = "bloomwell"
 
 [[company]]
 name = "ee technik"
-type = "recruitee"
-account = "eetechnik"
+# Its Recruitee feed has pictures inside the texts (54 MB); the site's own sitemap names the same 27 jobs. All are in Norderstedt, Hamburg or both.
+type = "html"
+url = "https://karriere.eetechnik.de/sitemap.xml"
+careers_url = "https://karriere.eetechnik.de/"
+link_pattern = '^https://karriere\.eetechnik\.de/o/(?P<title>[^/?#]+)$'
+location = "Norderstedt / Hamburg, Germany"
+check_every_minutes = 60
 
 [[company]]
 name = "HUBER"
@@ -3638,6 +3644,7 @@ check_every_minutes = 60
 
 [[company]]
 name = "Henkel"
+enabled = false   # answers with a bot check since 21 December 2026 (see NOT-WATCHED.md)
 type = "embedded"
 url = "https://www.henkel.de/ajax/collection/de/2165240-2165240/queryresults/asJson?startIndex={search}&loadCount=20"
 json_key = "results"
@@ -8768,8 +8775,10 @@ account = "optics11"
 
 [[company]]
 name = "PandaDoc"
-type = "greenhouse"
-board = "pandadoc"
+type = "html"   # its Greenhouse board closed in December 2026
+url = "https://www.pandadoc.com/careers/"
+link_pattern = '/careers/[a-z0-9-]+-(?:eu|us)/$'
+page_details = true
 
 [[company]]
 name = "Unfuture"
@@ -9452,8 +9461,12 @@ account = "atania"
 
 [[company]]
 name = "Ivy Partners"
-type = "recruitee"
-account = "ivypartners"
+type = "html"   # left Recruitee in December 2026
+url = "https://www.ivy.partners/career-page/?lang=en"
+link_pattern = 'gh_jid=(?P<id>\d+)'
+title_class = "ivpgx-title"
+place_class = "ivpgx-loc"
+count_pattern = '(\d+) open roles'
 
 [[company]]
 name = "Jiliti"
@@ -13490,6 +13503,7 @@ site = "wepclinical"
 
 [[company]]
 name = "TSMG"
+enabled = false   # over 4,500 jobs for drivers and test persons, a list of more than 25 MB
 type = "lever"
 site = "tsmg"
 
@@ -14390,7 +14404,7 @@ site = "cscgeneration-2"
 
 [[company]]
 name = "Defense Unicorns"
-type = "greenhouse"
+type = "ashby"   # moved from Greenhouse in December 2026
 board = "defenseunicorns"
 
 [[company]]
@@ -20601,6 +20615,8 @@ account = "doo"
 name = "Dpg Media"
 type = "recruitee"
 account = "dpgmedia"
+large_feed = true   # 30 MB: pictures inside the texts
+check_every_minutes = 360
 
 [[company]]
 name = "Duvo"
