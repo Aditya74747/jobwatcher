@@ -117,6 +117,7 @@ The Ashby API returned 401 on the robots file during research. These employer li
 | Source | Link | Why not watched |
 |---|---|---|
 | Interamt (public sector: federal, state and city employers) | https://www.interamt.de | No feed found; its search pages redirect |
+| karriere.bund.de (all federal employers) | https://karriere.bund.de/arbeiten-bei-uns/stellenangebote-bei-uns | robots.txt allows it, but its job list has been switched off ("können gerade leider nicht angezeigt werden", checked twice on 2026-12-31). The owner wants it added as soon as it is back |
 | service.bund.de (BSI, BND and other federal employers) | https://www.service.bund.de | robots.txt disallows its job pages |
 | academics.de (ZEIT, science jobs) | https://www.academics.de | Commercial job board, left alone like StepStone |
 | University job pages using Stellenwerk (TU Darmstadt, Uni Hamburg, Duisburg-Essen) | https://www.stellenwerk.de | Stellenwerk answers 403 |

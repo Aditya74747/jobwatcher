@@ -102,7 +102,8 @@ exclude = [
   # not "apprentissage*": "apprentissage automatique" is French for machine learning
   # the same under other names: taster and one-year school internships, and internships in a trade that is learned by an
   # apprenticeship. In the full-time search "Fachinformatiker" is an ordinary job (fulltime.toml, exclude_less).
-  "schnupper*", "ba stud*", "berufsakademie*", "*schulerpraktik*", "jahrespraktik*", "fos", "fachoberschul*", "fachabitur*", "fachhochschulreife*",
+  "schnupper*", "ba stud*", "berufsakademie*", "kooperation bachelorstudi*", "kooperation masterstudi*",
+  "berufsbegleitende:r stud*", "berufsbegleitender stud*", "berufsbegleitendes stud*", "*schulerpraktik*", "jahrespraktik*", "fos", "fachoberschul*", "fachabitur*", "fachhochschulreife*",
   "fsj", "bfd", "freiwilliges soziales jahr", "bundesfreiwilligendienst*", "einstiegsqualifizierung*",
   "fachinformatik*", "informatikkauf*", "it system kauf*", "it systemkauf*", "systemelektronik*",
   # English phrases where "stage" or "student" is not about a student job
