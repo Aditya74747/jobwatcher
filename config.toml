@@ -33233,3 +33233,83 @@ check_every_minutes = 180
 name = "cflox GmbH"
 type = "personio"
 account = "cflox-gmbh"
+
+[[company]]
+name = "DGL GmbH & Co. KG"
+type = "softgarden"
+url = "https://d-gl.softgarden.io"
+
+[[company]]
+name = "Universitätsklinikum Augsburg"
+type = "softgarden"
+url = "https://uk-augsburg.softgarden.io"
+
+[[company]]
+name = "Budenheim"
+type = "dvinci"
+url = "https://budenheim.dvinci-hr.com"
+careers_url = "https://budenheim.dvinci-hr.com/de/jobs"
+
+[[company]]
+name = "Losberger De Boer"
+type = "dvinci"
+url = "https://losberger.dvinci.de"
+careers_url = "https://losberger.dvinci.de/de/jobs"
+
+[[company]]
+name = "Bochumer Verein Verkehrstechnik"
+type = "dvinci"
+url = "https://karriere.bvv-group.com"
+careers_url = "https://karriere.bvv-group.com/de/jobs"
+
+[[company]]
+name = "Marquardt Group"
+type = "cornerstone"
+url = "https://marquardt-group.csod.com/ux/ats/careersite/5"
+max_pages = "6"
+
+[[company]]
+name = "CHAPTERS Group"
+type = "join"
+company = "chaptersgroupcom"
+
+[[company]]
+name = "WKV Wasserkraft Volk"
+type = "join"
+company = "wkv-ag"
+
+[[company]]
+name = "U-ROB"
+type = "join"
+company = "u-robcom"
+
+[[company]]
+name = "nu estate"
+type = "join"
+company = "nuestatede"
+
+[[company]]
+name = "FELSEN Steuerberatung"
+type = "personio"
+account = "felsstb"
+
+[[company]]
+name = "IGZ"
+type = "personio"
+account = "igz"
+
+[[company]]
+name = "Sensmore"
+type = "ashby"
+board = "sensmore"
+
+[[company]]
+name = "Trench Group"
+type = "cornerstone"
+url = "https://trench.csod.com/ux/ats/careersite/1"
+max_pages = "6"
+
+[[company]]
+name = "Blue Incite"
+type = "join"
+company = "blueincite"
