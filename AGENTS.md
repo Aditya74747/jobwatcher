@@ -29,6 +29,7 @@ Two goals rank above everything else:
 
 | Task | Read first |
 |---|---|
+| daily employer discovery, review queue, candidate feeds | [discovery.md](docs/notes/discovery.md) |
 | add, fix or judge an employer, a job system, a reader | [adding-employers.md](docs/notes/adding-employers.md): long; search it for the system's name |
 | Published datasets, source dates, manual links and Stapply | [datasets.md](docs/notes/datasets.md) |
 | filters, words, fields, places, wrong or missing alerts | [matching.md](docs/notes/matching.md) |

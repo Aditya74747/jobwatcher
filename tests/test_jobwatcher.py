@@ -447,6 +447,19 @@ def test_first_check_is_silent_then_alerts_on_new(tmp_path, monkeypatch):
     store.close()
 
 
+def test_approved_discovery_starts_silently(tmp_path, monkeypatch):
+    from jobwatcher.cli import _append_company
+    path = write_config(tmp_path)
+    cfg = load(path)
+    store = Store(cfg.database)
+    rec = Recorder()
+    monkeypatch.setattr("jobwatcher.watcher.fetch_jobs", lambda c: [Job("1", "Engineer", "u1")])
+    check_once(cfg, store, [rec])
+    assert _append_company(path, "New", "greenhouse", {"board": "new"})
+    assert check_once(load(path), store, [rec]).baselined == {"New": 1}
+    assert not rec.sent
+
+
 def test_notify_existing_on_first_run(tmp_path, monkeypatch):
     cfg = load(write_config(tmp_path, "notify_existing_on_first_run = true"))
     store = Store(cfg.database)

@@ -13,6 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
+from contextlib import contextmanager
 from email.utils import parsedate_to_datetime
 from typing import Any
 
@@ -159,6 +160,20 @@ def _open(req: urllib.request.Request, timeout: float):
     return urllib.request.build_opener(_NoRedirect, *handlers).open(req, timeout=timeout)
 
 
+_guard = threading.local()
+
+
+@contextmanager
+def request_guard(check: Callable[[str], None]):
+    """Optional per-thread policy for a bounded scan. Includes redirects and retries."""
+    previous = getattr(_guard, "check", None)
+    _guard.check = check
+    try:
+        yield
+    finally:
+        _guard.check = previous
+
+
 def request(
     url: str,
     *,
@@ -227,6 +242,8 @@ def _one_hop(url: str, host: str, payload: Any, headers: dict[str, str] | None,
         if (_round_deadline[0] is not None and time.monotonic() > _round_deadline[0]
                 and not getattr(_exempt, "on", False)):
             raise RoundOver(f"round time is up; {url} is left for the next round")
+        if check := getattr(_guard, "check", None):
+            check(url)
         _count(host)
         req = urllib.request.Request(url, data=body, headers=hdrs)
         try:
