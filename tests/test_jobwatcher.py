@@ -1075,7 +1075,7 @@ STUDENT_TITLES = [
     "Ferialpraktikum Technik", "Diplomarbeit: Batteriealterung", "Semesterarbeit Robotik",
     "Studentische Hilfskraft (HiWi)", "Masterthesis AI", "Bachelor Thesis", "Working Student Sales",
     "Summer Intern 2027", "Internship – Finance", "Stage de fin d'études - Data",
-    "Stagiaire Contrôle de gestion (H/F)", "Alternance - Chargé de projet", "Job étudiant", "Tirocinio Marketing",
+    "Stagiaire Contrôle de gestion (H/F)", "Stage / Alternance - Data", "Stage apprentissage automatique", "Job étudiant", "Tirocinio Marketing",
     "Stagista Ufficio Acquisti", "Tesi di laurea in ingegneria", "Prácticas en Finanzas", "Becario/a IT",
     "Estágio em Engenharia", "Afstudeerstage Data Science", "Stagiair Marketing", "Stażysta ds. finansów",
     "Praktyki letnie", "Exjobb: Machine Learning", "Examensarbete inom AI", "Studentermedhjælper til IT",
@@ -1086,7 +1086,7 @@ NOT_STUDENT_TITLES = [
     "International Sales Manager", "Internal Auditor", "Duales Studium BWL", "Ausbildung Industriekaufmann",
     "Schülerpraktikum", "Early Stage Investor", "Stage Manager", "Student Recruitment Manager",
     "Senior Data Engineer", "Lehrling Elektrotechnik", "Apprentice Engineer", "Clinical Stage Lead",
-    "Dualer Student Informatik", "Specialist Finance",
+    "Dualer Student Informatik", "Specialist Finance", "Alternance - Chargé de projet", "Apprenti développeur (H/F)",
 ]
 EUROPE = ["München, Bayern", "Regensburg, BY, DE", "Oberhausen, NRW, DE", "Berlin, DEU", "Wien, Österreich", "Zürich, Switzerland",
           "Genève", "Amsterdam, Netherlands", "Paris, France", "Milano, Italia", "Madrid, Spain", "Kraków, Polska",

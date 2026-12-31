@@ -69,7 +69,8 @@ include = [
   "placement student*", "industrial placement*", "placement year", "year in industry",
   "summer analyst*", "summer associate*", "graduate intern*",
   # French (France, Belgium, Switzerland, Luxembourg)
-  "stage", "stages", "stagiaire*", "alternance*", "alternant*", "etudiant*", "fin d etudes", "pfe",
+  # not "alternance": in France that is an apprenticeship contract ("Stage / Alternance" still counts as a stage)
+  "stage", "stages", "stagiaire*", "etudiant*", "fin d etudes", "pfe",
   # Italian
   "tirocini*", "tirocinant*", "stagista*", "tesi",
   # Spanish / Portuguese
@@ -93,7 +94,14 @@ include = [
 exclude = [
   # school-level and apprenticeship programmes, not for university students
   "schuler*", "pupil*", "school internship*", "schulpraktik*", "fachoberschulpraktik*", "high school*", "retraining*", "umschul*", "duales studium", "dual*", "dhbw*", "dh studium", "vertiefter praxis", "praxisintegrier*", "kombistudium*",
-  "ausbildung*", "lehrausbildung*", "auszubildend*", "azubi*", "lehrling*", "apprentice*",
+  "ausbildung*", "lehrausbildung*", "berufsausbildung*", "auszubildend*", "azubi*", "lehrling*", "lehrstelle*",
+  "apprentice*", "apprenti", "apprentis", "apprentie", "apprenties", "contrat d apprentissage", "en apprentissage", "apprendist*",
+  # not "apprentissage*": "apprentissage automatique" is French for machine learning
+  # the same under other names: taster and one-year school internships, and internships in a trade that is learned by an
+  # apprenticeship. In the full-time search "Fachinformatiker" is an ordinary job (fulltime.toml, exclude_less).
+  "schnupper*", "*schulerpraktik*", "jahrespraktik*", "fos", "fachoberschul*", "fachabitur*", "fachhochschulreife*",
+  "fsj", "bfd", "freiwilliges soziales jahr", "bundesfreiwilligendienst*", "einstiegsqualifizierung*",
+  "fachinformatik*", "informatikkauf*", "it system kauf*", "it systemkauf*", "systemelektronik*",
   # English phrases where "stage" or "student" is not about a student job
   "early stage*", "late stage*", "growth stage*", "seed stage*", "clinical stage*", "multi stage*",
   "stage manager*", "stage gate*", "student recruit*", "student success*",
