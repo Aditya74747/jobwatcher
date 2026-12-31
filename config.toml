@@ -33228,3 +33228,8 @@ type = "ats_index"
 platform = "bite"
 careers_url = "https://github.com/kalil0321/ats-scrapers"
 check_every_minutes = 180
+
+[[company]]
+name = "cflox GmbH"
+type = "personio"
+account = "cflox-gmbh"

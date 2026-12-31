@@ -25,6 +25,7 @@ Read [AGENTS.md](../../AGENTS.md) first. The review queue is independent of aler
 - A robots.txt answered with 400, 401, 404 or 410 means no rules, as in `jobwatcher robots` (Ashby answers 401). In NOT-WATCHED.md, "**Name:** reason" excludes that employer and "**Reason:** Name, Name" the listed ones.
 - A checkpoint before network requests and after each employer limits interrupted scans to one daily attempt. The workflow can regenerate both reports offline from the last complete checkpoint. An unfinished name stays eligible for a later day.
 - The 30 December manual trial checked four registry leads in nine requests. Bela Living, cflox and IndieKidz matched by title and city. The time limit interrupted Shopwise. Nothing was added. Trial results are temporary.
+- The first run on GitHub (31 December, 61 requests, no refusal) found the same three and Shopwise in 20 employers. Only cflox (Personio, 6 jobs, 1 student job) was added; the others are outside the wanted fields or unpaid. Many rounds leave under 150 spare seconds, so the daily run may start hours after midnight UTC.
 
 ## Source backlog
 
