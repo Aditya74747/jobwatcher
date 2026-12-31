@@ -8,6 +8,9 @@
 # Jobs are alerted whatever hour or day they are dated (owner, 2026-12-27). true = hold back an employer's
 # job dated 22:00-06:00 German time, except theses, and list it in the run report (his rule from 19 to 27 December).
 skip_off_hours = false
+# New jobs of other fields whose ad accepts a comparable degree (open_degree below) go to the phone too, if they came after
+# this moment, so the ones open before don't flood it (owner, 2026-12-31). "" = only on the page of open jobs.
+degree_alerts_since = "2026-12-31T17:15:00+00:00"
 # No company is ever dropped for having no matching job (owner, 2026-12-24): jobs abroad are only switched
 # off, and from January 2027 the same companies are searched for full-time roles. Without a match a
 # company is checked once a day.
@@ -99,7 +102,7 @@ exclude = [
   # not "apprentissage*": "apprentissage automatique" is French for machine learning
   # the same under other names: taster and one-year school internships, and internships in a trade that is learned by an
   # apprenticeship. In the full-time search "Fachinformatiker" is an ordinary job (fulltime.toml, exclude_less).
-  "schnupper*", "*schulerpraktik*", "jahrespraktik*", "fos", "fachoberschul*", "fachabitur*", "fachhochschulreife*",
+  "schnupper*", "ba stud*", "berufsakademie*", "*schulerpraktik*", "jahrespraktik*", "fos", "fachoberschul*", "fachabitur*", "fachhochschulreife*",
   "fsj", "bfd", "freiwilliges soziales jahr", "bundesfreiwilligendienst*", "einstiegsqualifizierung*",
   "fachinformatik*", "informatikkauf*", "it system kauf*", "it systemkauf*", "systemelektronik*",
   # English phrases where "stage" or "student" is not about a student job
@@ -132,6 +135,9 @@ avoid = [
 # every sector: a non-tech job counts when its title mentions AI or data. Set false (here or for one
 # company) to get all student jobs.
 only_field = true
+# A job of any other field is shown too when its own ad accepts a comparable degree ("BWL oder ein vergleichbarer
+# Studiengang", owner's choice, 2026-12-31): on a page of their own and as an alert. `exclude` and `avoid` still hold.
+open_degree = true
 # Wanted fields: technology, software, AI and data.
 field = [
   "software*", "*software*", "developer*", "entwickler", "entwicklerin*", "softwareentwickl*",

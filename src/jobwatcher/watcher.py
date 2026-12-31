@@ -5,20 +5,23 @@ from __future__ import annotations
 import logging
 import random
 import re
+import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from itertools import zip_longest
 from urllib.parse import urlsplit
 
 from . import http, market
 from .alert_text import is_junior, kind_of
 from .config import MANUAL_LINK_TYPES, MANY_EMPLOYERS, SNAPSHOT_TYPES, Company, Config, Filters, FullTime, base_name, fold
+from .degree import quote, worth_reading
 from .models import Job
 from .notify import Notifier, send_all
-from .sources import fetch_jobs, is_place, page_description, page_facts, page_location, page_posting
+from .sources import fetch_jobs, is_place, page_degree, page_description, page_facts, page_location, page_posting
 from .store import Store
 
 log = logging.getLogger(__name__)
@@ -57,6 +60,7 @@ class CheckResult:
     shrunken: list[tuple[str, int, int, str, str]] = field(default_factory=list)  # boards that lost half their jobs (Store.shrunken)
     title_pages: int = 0      # pages of jobs saved without a title, read during the round
     late_pages: tuple[int, int] = (0, 0)      # pages read after the checks: for generic titles, for a missing place or date
+    degree_pages: tuple[int, int] = (0, 0)    # ads of other fields read, and how many accept a comparable degree
     unsent: int = 0                                        # alerts still to be sent (tried again next round)
     # Three results per source: failed (above), incomplete (why some of its jobs may be missing), complete.
     incomplete: dict[str, list[str]] = field(default_factory=dict)
@@ -169,6 +173,13 @@ FIRST_CHECK_PAGES_SECONDS = 60
 # These two steps come after all checks and have their own time. A round uses its whole 10½ minutes since we watch 5,000
 # employers: until 2026-12-25 they only got what was left of it, so they never ran.
 LATE_PAGES_SECONDS = 45
+# Ads of other fields, read once for "or a comparable degree" while the round's checks run (degree.py): about 200 new ones a
+# day. Few on one site, so its checks hardly wait.
+DEGREE_PAGES_PER_RUN = 150
+DEGREE_PAGES_PER_SITE = 8
+DEGREE_READERS = 6
+# Their pages show nothing without a script, or aren't one job's page, or must be left alone.
+NO_AD_PAGE = {"workday", "pagewatch", "hn_hiring", "workable", "oracle", "cornerstone", "nrw", "remoteboard", "arbeitnow"} | set(MANUAL_LINK_TYPES)
 FACT_PAGES_PER_RUN = 20   # both kinds of pages together; about 1,900 a day
 FACT_PAGES_PER_SITE = 2
 
@@ -367,6 +378,8 @@ def note_open(store: Store, company: Company, jobs: list[Job], first_run: bool =
                         location=saved.get(j.id, ("", ""))[1] or j.location or ("" if _needs_place(company) else j.title))
                 for j in jobs]
     capped = company.type in CAPPED_TYPES or company.type in MANY_EMPLOYERS or bool(company.options.get("many_employers"))
+    said = store.degrees(company.name)
+    jobs = [replace(j, degree=said[j.id]) if said.get(j.id) else j for j in jobs]
     for fulltime, filters in company.judges():
         fitting, unclear = [], list(untitled)
         for j in jobs:
@@ -379,8 +392,92 @@ def note_open(store: Store, company: Company, jobs: list[Job], first_run: bool =
                 fitting.append(j)
             elif drop == "field" and j.url and company.type != "workday" and company.type not in MANUAL_LINK_TYPES and filters.needs_description(j):
                 unclear.append(j)
-        store.note_open(company.name, "fulltime" if fulltime else "student", listed, fitting, capped, unclear,
+        search = "fulltime" if fulltime else "student"
+        store.note_open(company.name, search, listed, fitting, capped, unclear,
                         exact=not _rough_titles(company) and company.type not in UNTITLED_TYPES)
+        if filters.open_degree:
+            # Jobs of other fields: their ad says whether they accept a comparable degree.
+            other = [j for j in jobs if j.id not in said and (j.location or not _needs_place(company)) and filters.needs_degree(j) and worth_reading(j.title)]
+            quoted = [replace(j, degree=quote(j.ad)) for j in other if j.ad]
+            store.note_degrees(company.name, search, quoted, [j for j in other if not j.ad and j.url and company.type not in NO_AD_PAGE])
+            if any(j.degree for j in quoted):
+                store.mark_useful(company.name)
+
+
+def read_degree_pages(waiting: list[tuple[str, Job]], by_name: dict[str, Company], deadline: float | None,
+                      stop: threading.Event) -> tuple[dict[tuple[str, str], str | None], set[str]]:
+    """The ads of open jobs of other fields: do they accept a comparable degree? Read while the round's checks run, and
+    no longer. Only reads; _save_degrees saves. By (company, job id): the ad's words, "" if it doesn't, None if the page
+    can't be read; and the sites that refused."""
+    sites: dict[str, list[tuple[str, Job]]] = {}
+    for name, job in waiting:
+        if name not in by_name or by_name[name].type in NO_AD_PAGE:
+            continue
+        mine = sites.setdefault(_site(job), [])
+        if len(mine) < DEGREE_PAGES_PER_SITE:
+            mine.append((name, job))
+    # One after another over the sites, so that many get a turn before the round's limit is reached.
+    chosen = [x for row in zip_longest(*sites.values()) for x in row if x][:DEGREE_PAGES_PER_RUN]
+    turns: dict[str, list[tuple[str, Job]]] = {}
+    for name, job in chosen:
+        turns.setdefault(_site(job), []).append((name, job))
+    read: dict[tuple[str, str], str | None] = {}
+    refused: set[str] = set()
+
+    def one_site(site: str) -> None:
+        for name, job in turns[site]:
+            if stop.is_set() or http.is_paused(job.url) or (deadline is not None and time.monotonic() > deadline):
+                return
+            try:
+                read[name, job.id] = page_degree(job.url)
+            except (http.RoundOver, http.SitePaused):
+                return
+            except Exception as e:  # noqa: BLE001 - one page that can't be read is no reason to stop
+                log.debug("%s: ad of %s not read: %s", name, job.id, e)
+                gone = re.match(r"HTTP (404|410)\b", str(e))
+                read[name, job.id] = "" if gone else None
+                if not gone:       # a site in trouble, or one that refuses: enough for this round
+                    if http.is_paused(job.url):
+                        refused.add(site)
+                    return
+
+    with ThreadPoolExecutor(max_workers=DEGREE_READERS) as pool:
+        for done in [pool.submit(one_site, s) for s in turns]:
+            done.result()
+    return read, refused
+
+
+def _site(job: Job) -> str:
+    return http.lane_of((urlsplit(job.url).hostname or "").lower())[0]
+
+
+def _save_degrees(store: Store, waiting: list[tuple[str, Job]], read: dict[tuple[str, str], str | None], refused: set[str]) -> int:
+    """How many of the ads read accept a comparable degree. A refusal counts as a try for every waiting job of that site,
+    so a site that always refuses is soon left alone."""
+    for name, job in waiting:
+        if (name, job.id) in read or _site(job) in refused:
+            said = read.get((name, job.id))
+            store.degree_read(name, job.id, said, PAGE_TRIES)
+            if said:
+                store.mark_useful(name)
+    return sum(bool(x) for x in read.values())
+
+
+# An ad that could only be read days later is no news any more.
+DEGREE_ALERT_DAYS = 3
+
+
+def _new_by_degree(store: Store, waiting: list[tuple[str, Job]], read: dict[tuple[str, str], str | None], since: str,
+                   now: datetime | None = None) -> dict[str, list[Job]]:
+    """The jobs whose ad was read now and accepts a comparable degree, and that are really new: not open before `since`
+    (settings.degree_alerts_since) or before their company's first check. By company."""
+    oldest = (now or datetime.now(timezone.utc)) - timedelta(days=DEGREE_ALERT_DAYS)
+    start, watched, found = _date(since), store.watched_since(), {}
+    for name, job in waiting:
+        said, came, first_check = read.get((name, job.id)), _date(job.first_seen), _date(watched.get(name, ""))
+        if said and start and came and came >= max(start, oldest) and (first_check is None or abs(came - first_check) > timedelta(minutes=3)):
+            found.setdefault(name, []).append(replace(job, degree=said))
+    return found
 
 
 def read_first_check_pages(store: Store, companies: list[Company], deadline: float | None) -> int:
@@ -498,11 +595,11 @@ DUPLICATE_DAYS = 7
 
 
 def repost_age_days(store: Store, company: Company, job: Job, skip_ids: set[str],
-                    now: datetime | None = None) -> int | None:
-    """Days since the first copy of this job went up, if it is a repost; None if it is not."""
+                    now: datetime | None = None, before: str = "") -> int | None:
+    """Days since the first copy of this job went up, if it is a repost; None if it is not. `before` as in Store.seen_elsewhere."""
     if company.type in MANY_EMPLOYERS or company.options.get("many_employers"):
         return None
-    dates = [d for posted, seen in store.earlier_copies(company.name, job, skip_ids)
+    dates = [d for posted, seen in store.earlier_copies(company.name, job, skip_ids, before)
              for d in (_date(posted), _date(seen)) if d is not None]
     if not dates:
         return None
@@ -824,9 +921,10 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             result.over_limit.setdefault(base_name(company.name), []).extend(over)
         return best
 
-    def judge(company: Company, new: list[Job], filters: Filters, fulltime: bool) -> tuple[set[str], set[str]]:
+    def judge(company: Company, new: list[Job], filters: Filters, fulltime: bool, late: bool = False) -> tuple[set[str], set[str]]:
         """Alert the new jobs that pass one search's filters (student, or full-time). Returns the ids of
-        the jobs whose page could not be read, and of those that passed the filters all the same."""
+        the jobs whose page could not be read, and of those that passed the filters all the same.
+        `late`: jobs of an earlier round, whose ad has been read only now (their first_seen says when they came)."""
         listed = new
         unread: set[str] = set()
         went: dict[str, str] = {}                 # job id -> where it went; every new job must be in it at the end
@@ -885,8 +983,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 note(company, j, "held: dated at night")
                 log.info("OFF HOURS (dated %s, not alerted)  %s | %s", when, company.name, j.title)
                 continue
-            first = store.seen_elsewhere(company.name, j) or store.same_requisition(
-                company.name, j, new_ids, wanted=lambda saved: filters.location_ok(saved.location) and filters.abroad_ok(saved))
+            came = j.first_seen if late else ""
+            first = store.seen_elsewhere(company.name, j, came) or store.same_requisition(
+                company.name, j, new_ids, before=came or "9999", wanted=lambda saved: filters.location_ok(saved.location) and filters.abroad_ok(saved))
             if not first and (company.type in MANY_EMPLOYERS or company.options.get("many_employers")):
                 first = store.listed_by_employer(company.name, j, wanted=lambda saved: filters.location_ok(saved.location) and filters.abroad_ok(saved))
             first = first or store.alerted_by_board(company.name, j, "fulltime" if fulltime else "student")
@@ -896,7 +995,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                 note(company, j, "held: same job on another watched site")
                 log.info("SAME JOB (already listed by %s, not alerted)  %s | %s", first, company.name, j.title)
                 continue
-            age = repost_age_days(store, company, j, new_ids)
+            age = repost_age_days(store, company, j, new_ids, before=came)
             if age is not None and age < DUPLICATE_DAYS:
                 result.duplicates.setdefault(company.name, []).append((j, f"{company.name} ({age} d earlier)"))
                 went[j.id] = "posted twice"
@@ -948,7 +1047,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         skipped = len(listed) - len(matching)
         shown = base_name(company.name)
         if matching:
-            (result.fulltime if fulltime else result.alerted)[shown] = matching
+            (result.fulltime if fulltime else result.alerted).setdefault(shown, []).extend(matching)
             for j in matching:
                 log.info("%s  %s | %s | %s | %s", "NEW FULL-TIME" if fulltime else "NEW", shown, j.title, j.location or "-", j.url)
             store.note_alerts(company.name, matching, "fulltime" if fulltime else "student")
@@ -963,9 +1062,12 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         by_name = {c.name: c for c in cfg.companies + (cfg.fulltime.searches if cfg.fulltime else [])}
         untitled = store.pages_to_read(FIRST_CHECK_TITLES_PER_RUN, untitled=True)
         titles = pool.submit(read_first_titles, untitled, by_name, deadline) if untitled else None
+        degrees = store.degrees_to_read(4000)
+        ads_stop, ads_pool = threading.Event(), ThreadPoolExecutor(max_workers=1)
+        ads = ads_pool.submit(read_degree_pages, degrees, by_name, deadline, ads_stop) if degrees else None
         futures = {pool.submit(fetch_in_time, c): c for c in companies}
         for fut in as_completed(futures):
-            company = futures[fut]
+            company = futures.pop(fut)      # so that the ads its list carried don't stay in memory
             try:
                 jobs = fut.result()
             except (_TooLate, http.RoundOver):
@@ -1067,6 +1169,9 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
                     result.went[(company.name, not company.student)] = Counter({"page not read yet": len(unread)})
                 if any(company.wants(j) for j in new):
                     store.mark_useful(company.name)
+            if cfg.degree_alerts_since and new:      # the lists that carry the ads: note_open has just read them
+                said = store.degrees(company.name)
+                new = [replace(j, degree=said[j.id]) if said.get(j.id) else j for j in new]
             for fulltime, filters in company.judges():
                 missing, ok = judge(company, [replace(j, fulltime=True) for j in new] if fulltime else new, filters, fulltime)
                 unread |= missing
@@ -1083,6 +1188,14 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
             read_now = titles.result()
             judge_first_titles(store, untitled, by_name, read_now)
             result.title_pages = len(read_now)
+        ads_stop.set()
+        if ads:
+            read_ads, refused = ads.result()
+            result.degree_pages = (len(read_ads), _save_degrees(store, degrees, read_ads, refused))
+            for name, jobs in _new_by_degree(store, degrees, read_ads, cfg.degree_alerts_since).items():
+                for fulltime, filters in by_name[name].judges():
+                    judge(by_name[name], [replace(j, fulltime=fulltime) for j in jobs], filters, fulltime, late=True)
+        ads_pool.shutdown()
     everyone = cfg.companies + (cfg.fulltime.searches if cfg.fulltime else [])
     late = time.monotonic() + LATE_PAGES_SECONDS
     http.set_round_deadline(None if deadline is None else late + 15)

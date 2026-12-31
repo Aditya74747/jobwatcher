@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import html
 import re
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from urllib.parse import unquote, urlsplit
 
@@ -104,7 +105,12 @@ def _dropped(store: Store, c: Company, job: Job, filters: Filters, fulltime: boo
         if c.type == "tech_index":
             return "the posting or its first listing in the internship tracker was older than yesterday"
         return f"its board shows only its newest jobs, and this one was dated more than {OLD_JOB_DAYS} days back when it was found"
+    said = store.degrees(c.name).get(job.id)
+    if said:
+        job = replace(job, degree=said)
     why = filters.why_not(job)
+    if why and filters.needs_degree(job):
+        return why + ("; its ad accepts no comparable degree either" if said == "" else "; its ad has not been read for a comparable degree")
     if why and open_page and c.type not in MANUAL_LINK_TYPES and filters.needs_description(job):
         try:
             text = page_description(job.url)

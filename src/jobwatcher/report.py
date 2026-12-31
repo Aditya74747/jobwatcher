@@ -296,6 +296,9 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
             lines.append(f"\n... and {len(incomplete) - INCOMPLETE_SHOWN} more")
     titles, facts = getattr(result, "late_pages", None) or (0, 0)
     lines += ["", f"Jobs' own pages read after the checks: {titles} for a generic title, {facts} for a missing place or date"]
+    ads, open_to_all = getattr(result, "degree_pages", None) or (0, 0)
+    if ads:
+        lines += ["", f"Ads of other fields read during the checks: {ads}, of which {open_to_all} accept a comparable degree"]
     if named := getattr(result, "title_pages", 0):
         lines += ["", f"Pages read for jobs whose list gives no title (first checks): {named}"]
     shrunken = getattr(result, "shrunken", None) or []

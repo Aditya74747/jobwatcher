@@ -23,6 +23,8 @@ from xml.etree import ElementTree
 from . import indexes
 from .breezy import breezy
 from .config import US_STATES, Company, ConfigError, fold
+from .degree import plain
+from .degree import quote as degree_quote
 from .http import FetchError, final_url, get_json, get_text, post_json, request
 from .models import Job
 from .public_jobs import public_jobs
@@ -151,6 +153,7 @@ def lever(c: Company) -> list[Job]:
             location=_join("; ".join(cats.get("allLocations") or []) or cats.get("location"),
                            "Remote" if j.get("workplaceType") == "remote" else ""),
             posted=posted,
+            ad=" ".join([str(j.get("description") or ""), *(str((x or {}).get("content") or "") for x in j.get("lists") or [])]),
         ))
     return jobs
 
@@ -176,6 +179,7 @@ def ashby(c: Company) -> list[Job]:
             url=j.get("jobUrl") or j.get("applyUrl") or "",
             location=loc,
             posted=j.get("publishedAt") or "",
+            ad=j.get("descriptionPlain") or j.get("descriptionHtml") or "",
         ))
     return jobs
 
@@ -204,6 +208,7 @@ def hibob(c: Company) -> list[Job]:
             location="; ".join(dict.fromkeys(x for x in [*places, "Remote" if remote and "remote" not in site.lower() else ""] if x)),
             posted=str(j.get("publishedAt") or ""),
             category=_PRIVACY.sub(" ", text)[:3000],
+            ad=text,
         ))
     return jobs
 
@@ -419,6 +424,7 @@ def personio(c: Company) -> list[Job]:
             url=f"{base}/job/{job_id}",
             location=_join(*dict.fromkeys(o for o in offices if o)),
             posted=text(pos, "createdAt"),
+            ad=" ".join(x.text or "" for x in pos.findall("jobDescriptions/jobDescription/value")),
         ))
     return jobs
 
@@ -468,6 +474,7 @@ def recruitee(c: Company) -> list[Job]:
             url=j.get("careers_url") or f"https://{account}.recruitee.com/o/{j.get('slug', '')}",
             location=location,
             posted=j.get("published_at") or "",
+            ad=f"{j.get('description') or ''} {j.get('requirements') or ''}".strip(),
         ))
     return jobs
 
@@ -1547,6 +1554,7 @@ def arbeitnow(c: Company) -> list[Job]:
                 board_posted=datetime.fromtimestamp(created, tz=timezone.utc).isoformat()
                 if isinstance(created, (int, float)) else "",
                 employer=str(j.get("company_name") or "").strip(),
+                ad=str(j.get("description") or ""),
             ))
         if not (data.get("links") or {}).get("next"):
             break
@@ -1694,6 +1702,17 @@ def page_description(url: str) -> str:
         text = m.group(1) if m else ""
     text = html_lib.unescape(re.sub(r"<[^>]+>", " ", html_lib.unescape(text)))
     return re.sub(r"\s+", " ", _PRIVACY.sub(" ", text)).strip()[:3000]
+
+
+def page_degree(url: str) -> str:
+    """The words with which the ad on a job's own page accepts a comparable degree (degree.quote), "" if it doesn't."""
+    page, item = _job_page(url)
+    text = " ".join(str(item.get(k) or "") for k in ("description", "qualifications", "responsibilities", "skills", "educationRequirements", "experienceRequirements"))
+    if len(plain(text)) < 400:     # no data about the job, or only a summary: what the page shows
+        text = re.sub(r"<(script|style|nav|header|footer)\b.*?</\1>", " ", page, flags=re.S | re.I)
+        if len(plain(text)) < 400:     # the text waits in a script
+            text = page
+    return degree_quote(text)
 
 
 # --- Any other page: collect links that look like job postings ------------
@@ -2433,7 +2452,7 @@ def _himalayas(c: Company) -> list[Job]:
                 ids.append(link)
                 found.setdefault(link, Job(
                     id=link, title=str(j.get("title") or "").strip(), url=link, location=_live_in(_as_list(j.get("locationRestrictions"))),
-                    posted=_epoch(j.get("pubDate")), employer=str(j.get("companyName") or "").strip()))
+                    posted=_epoch(j.get("pubDate")), employer=str(j.get("companyName") or "").strip(), ad=str(j.get("description") or "")))
             cursor = str(data.get("nextCursor") or "")
             if not rows or ("cursor" in form and not cursor):
                 break
@@ -2450,7 +2469,8 @@ def _jobicy(c: Company) -> list[Job]:
     data = get_json("https://jobicy.com/api/jobs?count=100")
     jobs = [Job(id=str(j.get("id")), title=html_lib.unescape(str(j.get("jobTitle") or "")).strip(), url=str(j.get("url") or ""),
                 location=_live_in([p.strip() for p in str(j.get("jobGeo") or "").split(",")]),
-                posted=str(j.get("pubDate") or ""), employer=html_lib.unescape(str(j.get("companyName") or "")).strip())
+                posted=str(j.get("pubDate") or ""), employer=html_lib.unescape(str(j.get("companyName") or "")).strip(),
+                ad=str(j.get("jobDescription") or ""))
             for j in _rows(data, "jobs", "Jobicy")]
     _newest([j.id for j in jobs])
     return jobs
@@ -2463,7 +2483,7 @@ def _remoteok(c: Company) -> list[Job]:
         raise FetchError("Remote OK sent no job list")
     jobs = [Job(id=str(j["id"]), title=_repaired(j.get("position")), url=str(j.get("url") or ""),
                 location=_live_in([re.sub(r"\s+Only$", "", _repaired(j.get("location")))]),
-                posted=str(j.get("date") or ""), employer=_repaired(j.get("company")))
+                posted=str(j.get("date") or ""), employer=_repaired(j.get("company")), ad=_repaired(j.get("description")))
             for j in rows if isinstance(j, dict) and j.get("id") and j.get("position")]
     _newest([j.id for j in jobs])
     return jobs
@@ -2484,7 +2504,7 @@ def _workingnomads(c: Company) -> list[Job]:
         raise FetchError("Working Nomads sent no job list")
     return [Job(id=str(j["url"]), title=str(j.get("title") or "").strip(), url=str(j["url"]),
                 location=_live_in([str(j.get("location") or "").strip()]), posted=str(j.get("pub_date") or ""),
-                employer=str(j.get("company_name") or "").strip()) for j in rows if j.get("url")]
+                employer=str(j.get("company_name") or "").strip(), ad=str(j.get("description") or "")) for j in rows if j.get("url")]
 
 
 def _weworkremotely(c: Company) -> list[Job]:
@@ -2497,7 +2517,8 @@ def _weworkremotely(c: Company) -> list[Job]:
         region = re.sub(r"\s+Only$", "", (item.findtext("region") or "").strip())
         jobs.append(Job(id=link, title=(title if colon else employer).strip(), url=link,
                         location=_live_in([re.sub(r"(?i)^anywhere in the world$", "", region)]),
-                        posted=item.findtext("pubDate") or "", employer=employer if colon else ""))
+                        posted=item.findtext("pubDate") or "", employer=employer if colon else "",
+                        ad=item.findtext("description") or ""))
     if not jobs:
         raise FetchError("We Work Remotely sent no jobs")
     return jobs

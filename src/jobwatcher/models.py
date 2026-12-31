@@ -25,4 +25,6 @@ class Job:
     indexed: str = field(default="", compare=False)  # first seen by an upstream index
     first_seen: str = field(default="", compare=False)
     observed_by: str = field(default="", compare=False)  # open lists only, undated first-check jobs
+    ad: str = field(default="", compare=False, repr=False)   # the whole ad, where the list carries it; never saved
+    degree: str = field(default="", compare=False)   # the ad's words that accept a comparable degree (degree.py), open lists only
     earlier_listing: str = field(default="", compare=False)  # matching older board ID, never a new posting time

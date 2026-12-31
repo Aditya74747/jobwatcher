@@ -51,7 +51,7 @@ Two goals rank above everything else:
 - **Two searches, one project:** every reader, employer and idea must serve the full-time search too. Its jobs never go to the student topic and never into the student list. Countries and companies are switched off, never removed.
 - **Nothing runs on the owner's PC:** no scheduled tasks, no background jobs. Everything runs on GitHub Actions.
 - **The state branch is never overwritten by accident:** see running.md before touching the workflow. A file named `PAUSED` in the root stops all runs.
-- **What the owner wants alerted:** student jobs (Werkstudent, internship, thesis, HiWi) in tech, software, AI and data in Germany, abroad only if fully remote. No cybersecurity, no HR. PhD positions only in the full-time search.
+- **What the owner wants alerted:** student jobs (Werkstudent, internship, thesis, HiWi) in tech, software, AI and data in Germany, abroad only if fully remote; since 2026-12-31 also other fields whose ad accepts "a comparable degree" (`degree.py`). No cybersecurity, no HR. PhD positions only in the full-time search.
 
 ## Code map (`src/jobwatcher/`)
 
@@ -60,6 +60,7 @@ Two goals rank above everything else:
 | `cli.py` | All commands: `init add add-many remove prune detect discover owners unwatched verify companies-md check watch list export status open why robots market test-notify` |
 | `config.py` | Loads `config.toml` and `fulltime.toml` (`add_fulltime`); `Filters` (include/exclude/locations); `fold()` strips accents; `keyword_regex()`; `Company.fingerprint()` |
 | `sources.py` | One reader per platform: greenhouse, lever, ashby, personio, recruitee, breezy, workable, smartrecruiters, workday, eightfold, phenom, rss, embedded, arbeitsagentur, arbeitnow, eures, join, bite, hibob, cornerstone, softgarden, dvinci, onlyfy, beesite, jibe, deel, oracle, dynatrace, bsh, successfactors, concludis, umantis, deutschebahn, xmljobs, markdown, pagewatch, remoteboard, hn_hiring, germany_index, tech_index, careerkit, level_index, ats_index, public_jobs, nrw, html |
+| `degree.py` | Does an ad of another field accept "a comparable degree"? Gives its words ([matching.md](docs/notes/matching.md)) |
 | `detect.py` | Works out the platform from a careers URL or page |
 | `discover.py` | Tries company names on 6 platforms and keeps boards with jobs in Europe |
 | `report.py` | `verify_company` (jobs load, jobs in Europe, a job link opens), run summary Markdown, `COMPANIES.md` |

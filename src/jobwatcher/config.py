@@ -288,6 +288,9 @@ class Filters:
     field: list[str] = field(default_factory=list)
     # When true, a job must mention a `field` word (used for job boards of all employers).
     only_field: bool = False
+    # With only_field: a job of another field counts too when its own ad accepts a comparable degree
+    # (Job.degree, see degree.py). It goes onto the page of open jobs, never to the phone.
+    open_degree: bool = False
     # The company's own name is not a field word: "SAP iXp Intern - Marketing" at SAP is marketing.
     own_name: str = ""
 
@@ -354,6 +357,11 @@ class Filters:
         folded = fold(text)
         return [text[m.start():m.end()] if len(text) == len(folded) else m.group(0)
                 for m in self._locations.finditer(folded)] if self._locations else []
+
+    def needs_degree(self, job: Job) -> bool:
+        """Only its field speaks against this job: its ad may accept a comparable degree, so it is worth reading."""
+        return self.open_degree and self.only_field and not job.degree and self.dropped_by(job) == "field" \
+            and self.matches(replace(job, degree="?"))
 
     def needs_description(self, job: Job) -> bool:
         """True for a job that fails only because its title names no field ("Werkstudent (m/w/d)",
@@ -424,6 +432,11 @@ class Filters:
             return False
         return not any(_HYBRID.search(x) for x in texts) and any(says_remote(self._remote, x) for x in texts)
 
+    def _from_germany(self, job: Job) -> bool:
+        """False for a remote job that is only for people living elsewhere: of other fields those are too many."""
+        live = self.live_in(job) if self.remote_only else []
+        return not live or bool({"Germany", "Europe", "Worldwide"} & set(live))
+
     def live_in(self, job: Job) -> list[str]:
         """Where one may live for this remote job: the countries and regions (`areas`) that its place names, or else its
         title ("Remote - US": USA). "Elsewhere" if it names only others, empty if it doesn't say."""
@@ -460,7 +473,7 @@ class Filters:
             return "level", "its title names a senior level (filters.level)"
         if self._avoid and (word := self._avoid.search(title)) and not self.in_field(job, strong_only=True):
             return "avoid", f'"{word[0]}" in its title is an unwanted field, and no strong tech word outweighs it (filters.avoid, filters.field)'
-        if self.only_field and not self.in_field(job):
+        if self.only_field and not self.in_field(job) and not (self.open_degree and job.degree and self._from_germany(job)):
             return "field", "its title names no software, AI, data or tech word (filters.field, filters.broad)"
         if not self.location_ok(job.location):
             return "outside", f'its place "{job.location}" is outside Europe (filters.outside)'
@@ -546,6 +559,9 @@ class Config:
     fulltime: FullTime | None = None   # None: switched off
     fulltime_problem: str = ""         # why it is off although it should be on
     priority_companies: frozenset[str] = frozenset()
+    # Jobs of other fields that accept a comparable degree (Filters.open_degree) go to the phone if they came after this
+    # moment (ISO time); "": never, they are only on the page.
+    degree_alerts_since: str = ""
 
 
 def resolve_secret(value: Any) -> Any:
@@ -584,6 +600,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         field=_str_list(table["field"], f"{where}.field") if "field" in table else fallback.field,
         broad=_str_list(table["broad"], f"{where}.broad") if "broad" in table else fallback.broad,
         only_field=bool(table["only_field"]) if "only_field" in table else fallback.only_field,
+        open_degree=bool(table["open_degree"]) if "open_degree" in table else fallback.open_degree,
         home=_str_list(table["home"], f"{where}.home") if "home" in table else fallback.home,
         abroad=_str_list(table["abroad"], f"{where}.abroad") if "abroad" in table else fallback.abroad,
         remote=_str_list(table["remote"], f"{where}.remote") if "remote" in table else fallback.remote,
@@ -611,7 +628,8 @@ def _fulltime_filters(table: dict[str, Any], student: Filters, places: list[str]
         known = set(lists["locations"])
         lists["locations"] += [w for w in places if w not in known]
     lists["home"], lists["abroad"] = _at_home(lists["home"], lists["abroad"], places)
-    return Filters(**lists, only_field=bool(table.get("only_field", student.only_field)))
+    return Filters(**lists, only_field=bool(table.get("only_field", student.only_field)),
+                   open_degree=bool(table.get("open_degree", student.open_degree)))
 
 
 def _remote_only(table: dict[str, Any], filters: Filters, student: Filters) -> Filters:
@@ -802,6 +820,7 @@ def load(path: Path) -> Config:
         request_gap_seconds=max(0.5, float(settings.get("request_gap_seconds", 2))),
         max_parallel=min(32, max(1, int(settings.get("max_parallel", 24)))),
         skip_off_hours=bool(settings.get("skip_off_hours", False)),
+        degree_alerts_since=str(settings.get("degree_alerts_since") or ""),
         retire=bool(settings.get("retire", True)),
         check_every={str(k): float(v) for k, v in (settings.get("check_every_minutes") or {}).items()},
         priority_companies=frozenset(_str_list(settings.get("priority_companies"), "settings.priority_companies")),

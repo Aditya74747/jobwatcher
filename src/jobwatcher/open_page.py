@@ -106,6 +106,11 @@ def _same(a: Job, b: Job) -> bool:
     return not _different_towns(a, b) and (same_opening(a.title, a.location, b) or same_opening(b.title, b.location, a))
 
 
+def _by_degree(found: list[tuple[str, str, Job]]) -> str:
+    """The ad's words, if this opening is here only because it accepts a comparable degree: no copy of it is of a wanted field."""
+    return found[0][2].degree if all(j.degree for _, _, j in found) else ""
+
+
 def _line(found: list[tuple[str, str, Job]]) -> tuple[datetime, str, Job, int]:
     from .watcher import _date
     _, company, job = found[0]
@@ -123,7 +128,7 @@ def _line(found: list[tuple[str, str, Job]]) -> tuple[datetime, str, Job, int]:
                     posted=oldest.posted if _date(oldest.posted) == day else "",
                     board_posted=oldest.board_posted if _date(oldest.board_posted) == day else "",
                     earlier_listing=oldest.earlier_listing if _date(oldest.earlier_listing) == day else "",
-                    note=next((j.note for _, _, j in found if j.note), ""))
+                    note=next((j.note for _, _, j in found if j.note), ""), degree=_by_degree(found))
     return day, _who(company, job), shown, max(1, sum(not j.earlier_listing for _, _, j in found))
 
 
@@ -142,6 +147,8 @@ def _fitting(rows: list[tuple[str, str, Job]], filters: Filters) -> list[tuple[s
     def unwanted(job: Job) -> bool:
         # A saved job may have qualified by its page, which is not stored. Revisit field
         # decisions only where field_title identified misleading evidence.
+        if job.degree:      # everything that judged it is known
+            return filters.dropped_by(job) not in (None, "", "outside", "abroad")
         title = fold(job.title)
         changed = field_title(title) != title
         if filters.student is not None and not changed:
@@ -181,7 +188,7 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
     """The same jobs for a program (the Apply Assistant's job page), without a limit on their number. Per job: ids (every
     copy, so a mark set on one stays when another becomes the link), title, employer, place, url, day (posted, "" if
     unknown), seen (first seen here, "" if it was there before), kind, field, remote, board (found on a job board),
-    openings; full-time jobs also say whether they are worth an alert (best). A job that went to the phone says when
+    openings; one of another field quotes how its ad accepts a comparable degree (degree); full-time jobs also say whether they are worth an alert (best). A job that went to the phone says when
     (alerted). `alerts` (Store.alerts) that are no open job any more stand in a list of their own, "alerts_gone"."""
     now = now or datetime.now(timezone.utc)
     out = []
@@ -203,8 +210,11 @@ def data(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
         ]
         if at := max((sent.pop((c, j.id), "") for _, c, j in found), default=""):
             row["alerted"] = at
+        # Another field, but the ad accepts a comparable degree: its words. Never one of the best.
+        if job.degree:
+            row["degree"] = _text(job.degree)
         if best:
-            row["best"] = best.matches(replace(job, location=job.location or job.title))
+            row["best"] = not job.degree and best.matches(replace(job, location=job.location or job.title))
         if filters.remote_only:      # where one may live for it ([]: it doesn't say), and whether that includes Germany (None: it doesn't say)
             row["live"] = _live_in(filters, found)
             row["from_germany"] = _from_germany(row["live"])
@@ -225,15 +235,16 @@ def page(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stud
 
 
 def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "student", now: datetime | None = None,
-          best: Filters | None = None, over_limit: Collection[tuple[str, str]] = (), most: int = 1) -> list[str]:
+          best: Filters | None = None, over_limit: Collection[tuple[str, str]] = (), most: int = 1, degree: bool = False) -> list[str]:
     """The page, and its continuations when it is too long for one file (at most `most` files).
     `best`: which full-time jobs are worth an alert; they stand first in each part. `over_limit`: those
-    the day's limit kept from alerting."""
+    the day's limit kept from alerting. `degree`: the page of the jobs of other fields whose ads accept a comparable degree;
+    the normal page leaves them out."""
     from .watcher import _date, _german_time
     now = now or datetime.now(timezone.utc)
     rows = _fitting(rows, filters)
     rows = [(seen, company, replace(j, note=" (no alert: over the day's limit)" if (company, j.id) in over_limit else "")) for seen, company, j in rows]
-    jobs = merged(rows)
+    jobs = [x for x in merged(rows) if bool(x[2].degree) is degree]
     what = "student" if search == "student" else "remote" if filters.remote_only else "full-time"
     lines = [f"# Open {what} jobs", "",
              f"{len(jobs)} open jobs that pass the filters, newest first. Written {now:%Y-%m-%d %H:%M} UTC, after every round. "
@@ -243,6 +254,9 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
         lines += ["Only fully remote jobs: full-time ones, and internships and other student jobs outside Germany. **Most remote jobs are only for people who live in the country they name**; those open to "
                   "people in Germany stand first in each part. Some come from Himalayas, Jobicy, Remote OK, Working Nomads and "
                   "We Work Remotely; their links lead there.", ""]
+    if degree:
+        lines[0] += " of other fields that accept a comparable degree"
+        lines[2:2] = ["Not software, AI or data, but the ad itself takes other subjects too; its words stand under the title.", ""]
     if best:
         lines += ["Only the best fitting jobs are alerted ([alert] in fulltime.toml); they stand first in each part. The others get no alert.", ""]
     out, left, shown, size = [], jobs, 0, 0
@@ -273,7 +287,8 @@ def pages(rows: list[tuple[str, str, Job]], filters: Filters, search: str = "stu
                 job_kind = _kind(job, search)
                 seen = _date(job.first_seen)
                 local = _german_time(seen).strftime("%d.%m.%Y %H:%M") if seen else ""
-                lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({_link(job)}){more}{job.note} | {_cell(employer)} | {_cell(short_places(job.location, 3))} | {freshness(job, now)} | {local} |")
+                said = f"<br>*{_cell(job.degree)[:220]}*" if degree else ""
+                lines.append(f"| {date} | {job_kind} | [{_cell(job.title)}]({_link(job)}){more}{job.note}{said} | {_cell(employer)} | {_cell(short_places(job.location, 3))} | {freshness(job, now)} | {local} |")
                 shown += 1
                 size += len(lines[-1].encode()) + 1
             if group and size <= MOST_BYTES:

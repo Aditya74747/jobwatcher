@@ -680,6 +680,7 @@ def cmd_market(args: argparse.Namespace) -> int:
 
 STUDENT_PAGES = 4    # one file holds about 2,200 jobs and was full on 2026-12-25
 ALERT_DAYS = 60      # phone alerts of that many days stand in open-jobs.json
+DEGREE_PAGES = 3
 FULLTIME_PAGES = 8   # files of about 2,200 jobs; 14,000 jobs passed the full-time filters on 2026-12-25
 
 
@@ -702,9 +703,13 @@ def cmd_open(args: argparse.Namespace) -> int:
             rows = [(seen, company, replace(tidy(company, j), fulltime=search == "fulltime")) for seen, company, j in store.open_jobs(search)]
             texts = pages(rows, filters, search, best=best, over_limit=store.over_limit(),
                           most=STUDENT_PAGES if search == "student" else FULLTIME_PAGES)
-            for n, text in enumerate(texts, start=1):
+            files = [("", text) for text in texts]
+            if filters.open_degree:
+                files += [("-ANY-DEGREE", text) for text in pages(rows, filters, search, most=DEGREE_PAGES, degree=True)]
+            for i, (part, text) in enumerate(files):
                 if args.out:
-                    name = Path(args.out).stem + ("" if search == "student" else "-FULLTIME") + (f"-{n}" if n > 1 else "")
+                    n = sum(p == part for p, _ in files[:i + 1])
+                    name = Path(args.out).stem + ("" if search == "student" else "-FULLTIME") + part + (f"-{n}" if n > 1 else "")
                     out = Path(args.out).with_stem(name)
                     out.write_text(text, encoding="utf-8")
                     print(f"Wrote {out}")

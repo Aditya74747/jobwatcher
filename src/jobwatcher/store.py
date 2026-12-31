@@ -94,10 +94,16 @@ CREATE TABLE IF NOT EXISTS open_jobs (
     job_id       TEXT NOT NULL,
     search       TEXT NOT NULL,    -- student or full-time
     employer     TEXT NOT NULL,    -- named by a job board
-    wanted       INTEGER NOT NULL, -- 0: its own page showed that it doesn't fit; below 0: its page must still be read (-2: tried once)
+    wanted       INTEGER NOT NULL, -- 0: its own page showed that it doesn't fit; below 0: its page must still be read (-2: tried once); -100 and below: its ad must be read for the degrees it accepts
     last_listed  TEXT NOT NULL,
     closed       TEXT NOT NULL,    -- when it was found gone; '' while it is open
     PRIMARY KEY (company, search, job_id)
+);
+CREATE TABLE IF NOT EXISTS degrees (
+    company  TEXT NOT NULL,        -- open jobs of other fields whose ad was read once for "or a comparable degree" (degree.py)
+    job_id   TEXT NOT NULL,
+    said     TEXT NOT NULL,        -- the ad's own words; '' if it doesn't accept one
+    PRIMARY KEY (company, job_id)
 );
 CREATE TABLE IF NOT EXISTS fulltime_alerts (
     company  TEXT NOT NULL,        -- full-time jobs worth an alert, to keep to the day's limit
@@ -236,6 +242,8 @@ SHRUNK_DAYS = 7
 OPEN_CAPPED_DAYS = 14
 STALE_DAYS = 14
 KEEP_CLOSED_DAYS = 400
+# open_jobs.wanted of a job of another field whose ad must still be read (degree.py); -101: tried once.
+ASK_DEGREE = -100
 
 
 def _now() -> str:
@@ -244,8 +252,9 @@ def _now() -> str:
 
 def _queued(job: Job) -> str:
     # The serialized job is part of the key. Old pending alerts lack the optional timestamps.
-    fields = asdict(job)
-    for key in ("first_seen", "board_posted", "updated", "indexed", "earlier_listing", "observed_by"):
+    fields = asdict(replace(job, ad=""))
+    del fields["ad"]
+    for key in ("first_seen", "board_posted", "updated", "indexed", "earlier_listing", "observed_by", "degree"):
         if not fields[key]:
             del fields[key]
     return json.dumps(fields, sort_keys=True)
@@ -387,16 +396,19 @@ class Store:
             self.db.execute("UPDATE jobs SET title = ?, location = ?, posted = CASE WHEN ? = '' THEN posted ELSE ? END "
                             "WHERE company = ? AND job_id = ?", (job.title, job.location, job.posted, job.posted, company, job.id))
 
-    def seen_elsewhere(self, company: str, job: Job) -> str | None:
-        """Another watched company that already listed this very job (same id and title), if any.
+    def seen_elsewhere(self, company: str, job: Job, before: str = "") -> str | None:
+        """Another watched company that already listed this very job (same id and title), if any. `before`: when this one was
+        first seen, if it is judged later than that: of two copies only the later one is held back, never both.
         Two entries can read the same board (SAP's own site and its SmartRecruiters board), and group
         sites share jobs (Meyer Werft, Hörmann); the job should alert only once."""
         if len(job.id) < 6:   # short ids ("12") are only unique within one board
             return None
         title = same_job_key(job.title)
-        for other, t in self.db.execute(
-            "SELECT company, title FROM jobs WHERE job_id = ? AND company != ?", (job.id, company)
+        for other, t, seen in self.db.execute(
+            "SELECT company, title, first_seen FROM jobs WHERE job_id = ? AND company != ?", (job.id, company)
         ):
+            if before and (seen, other) > (before, company):
+                continue
             # A company's normal and full-time searches find the same jobs; neither one's copy counts.
             if same_job_key(t) == title and base_name(other) != base_name(company):
                 return other
@@ -496,7 +508,7 @@ class Store:
                 return board
         return None
 
-    def earlier_copies(self, company: str, job: Job, skip_ids: set[str]) -> list[tuple[str, str]]:
+    def earlier_copies(self, company: str, job: Job, skip_ids: set[str], before: str = "") -> list[tuple[str, str]]:
         """Earlier jobs of this company with the same title (and place, when both name one),
         as (posted, first_seen). A job posted again under a new id shows up here."""
         title, place = same_job_key(job.title), _places(job.location)
@@ -504,7 +516,7 @@ class Store:
         for jid, t, loc, posted, seen in self.db.execute(
             "SELECT job_id, title, location, posted, first_seen FROM jobs WHERE company = ?", (company,)
         ):
-            if jid in skip_ids or same_job_key(t) != title:
+            if jid in skip_ids or (before and (seen, jid) > (before, job.id)) or same_job_key(t) != title:
                 continue
             other = _places(loc)
             if place and other and other != place:
@@ -588,6 +600,42 @@ class Store:
             self.db.execute("DELETE FROM page_facts WHERE company = ? AND job_id IN (SELECT job_id FROM open_jobs WHERE company = ? AND closed != '')", (company, company))
             self.db.execute("DELETE FROM open_jobs WHERE company = ? AND closed != '' AND closed < ?",
                             (company, (today - timedelta(days=KEEP_CLOSED_DAYS)).isoformat(timespec="seconds")))
+            # Kept as long as the job itself: listed again, it must still be known as one of another field.
+            self.db.execute("DELETE FROM degrees WHERE company = ? AND job_id NOT IN (SELECT job_id FROM open_jobs WHERE company = ?)", (company, company))
+
+    def degrees(self, company: str) -> dict[str, str]:
+        """What the ads of this company's open jobs of other fields said about comparable degrees."""
+        return dict(self.db.execute("SELECT job_id, said FROM degrees WHERE company = ?", (company,)))
+
+    def note_degrees(self, company: str, search: str, read: list[Job], unread: list[Job]) -> None:
+        """Jobs of other fields: those whose list carried the ad (`degree` says what was found), and those whose ad must be read first."""
+        now = _now()
+        with self.db:
+            self.db.executemany("INSERT OR REPLACE INTO degrees VALUES (?, ?, ?)", [(company, j.id, j.degree) for j in read])
+            self.db.executemany("INSERT INTO open_jobs VALUES (?, ?, ?, ?, 1, ?, '') ON CONFLICT DO UPDATE SET wanted = 1 WHERE wanted <= 0",
+                                [(company, j.id, search, j.employer, now) for j in read if j.degree])
+            # A title without a field ("Praktikum") whose page named none either (0) may still accept any degree.
+            self.db.executemany(f"INSERT INTO open_jobs VALUES (?, ?, ?, ?, {ASK_DEGREE}, ?, '') ON CONFLICT DO UPDATE SET wanted = {ASK_DEGREE} WHERE wanted = 0",
+                                [(company, j.id, search, j.employer, now) for j in unread])
+
+    def degrees_to_read(self, limit: int) -> list[tuple[str, Job]]:
+        """Open jobs of other fields whose ad nobody has read yet, the newest first."""
+        since = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(timespec="seconds")
+        rows = self.db.execute("SELECT o.company, j.job_id, j.title, j.url, j.location, j.posted, max(o.employer), j.first_seen FROM open_jobs o "
+                               "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id "
+                               "WHERE o.wanted <= ? AND o.closed = '' AND o.last_listed >= ? "
+                               "GROUP BY o.company, j.job_id ORDER BY max(o.wanted) DESC, j.first_seen DESC, j.job_id LIMIT ?", (ASK_DEGREE, since, limit))
+        return [(company, Job(i, title, url, place, posted, employer=employer, first_seen=seen)) for company, i, title, url, place, posted, employer, seen in rows]
+
+    def degree_read(self, company: str, job_id: str, said: str | None, most: int) -> None:
+        """The ad's words ("" if it accepts no comparable degree). None: not readable now, tried `most` times in all."""
+        with self.db:
+            if said is None:
+                self.db.execute("UPDATE open_jobs SET wanted = wanted - 1 WHERE company = ? AND job_id = ? AND wanted <= ?", (company, job_id, ASK_DEGREE))
+                if not self.db.execute("SELECT 1 FROM open_jobs WHERE company = ? AND job_id = ? AND wanted <= ?", (company, job_id, ASK_DEGREE - most)).fetchone():
+                    return
+            self.db.execute("INSERT OR REPLACE INTO degrees VALUES (?, ?, ?)", (company, job_id, said or ""))
+            self.db.execute("UPDATE open_jobs SET wanted = ? WHERE company = ? AND job_id = ? AND wanted <= ?", (int(bool(said)), company, job_id, ASK_DEGREE))
 
     def judged(self, company: str, search: str, passed: dict[str, str], failed: set[str]) -> None:
         """What a new job's own page or description decided: `passed` maps ids to employers."""
@@ -604,7 +652,7 @@ class Store:
         since = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(timespec="seconds")
         rows = self.db.execute("SELECT o.company, o.search, j.job_id, j.title, j.url, j.location, j.posted FROM open_jobs o "
                                "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id "
-                               "WHERE o.wanted < 0 AND o.closed = '' AND o.last_listed >= ? AND (trim(j.title) = '') = ? ORDER BY o.wanted DESC, o.last_listed DESC LIMIT ?",
+                               f"WHERE o.wanted < 0 AND o.wanted > {ASK_DEGREE} AND o.closed = '' AND o.last_listed >= ? AND (trim(j.title) = '') = ? ORDER BY o.wanted DESC, o.last_listed DESC LIMIT ?",
                                (since, untitled, limit))
         return [(company, search, Job(i, title, url, place, posted)) for company, search, i, title, url, place, posted in rows]
 
@@ -652,13 +700,14 @@ class Store:
         rows = self.db.execute("SELECT CASE WHEN abs(julianday(j.first_seen) - julianday(c.baselined_at)) < 0.002 THEN '' ELSE j.first_seen END, "
                                f"j.company, j.job_id, j.title, j.url, {self._PLACE}, "
                               "CASE WHEN trim(j.posted) = '' THEN coalesce(p.posted, '') ELSE j.posted END, o.employer, "
-                              "j.board_posted, j.updated, j.first_seen, j.indexed_at, j.earlier_listing FROM open_jobs o "
+                              "j.board_posted, j.updated, j.first_seen, j.indexed_at, j.earlier_listing, coalesce(d.said, '') FROM open_jobs o "
                                "JOIN jobs j ON j.company = o.company AND j.job_id = o.job_id LEFT JOIN companies c ON c.name = o.company "
                                "LEFT JOIN page_facts p ON p.company = o.company AND p.job_id = o.job_id "
+                               "LEFT JOIN degrees d ON d.company = o.company AND d.job_id = o.job_id "
                                "WHERE o.search = ? AND o.wanted = 1 AND o.closed = '' AND o.last_listed >= ?", (search, since))
         return [(seen, company, Job(i, title, url, place, posted, employer=employer, board_posted=board,
-                                   updated=updated, first_seen=first, indexed=indexed, earlier_listing=earlier))
-                for seen, company, i, title, url, place, posted, employer, board, updated, first, indexed, earlier in rows]
+                                   updated=updated, first_seen=first, indexed=indexed, earlier_listing=earlier, degree=said))
+                for seen, company, i, title, url, place, posted, employer, board, updated, first, indexed, earlier, said in rows]
 
     def note_alerts(self, company: str, jobs: list[Job], search: str, at: str = "") -> None:
         """Remember what went to the phone."""

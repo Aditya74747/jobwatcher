@@ -161,6 +161,8 @@ def describe(company: str, job: Job, openings: int = 1, now: datetime | None = N
     fields = _find(FIELDS, field_title(text) + " " + fold(job.category))
     if fields:
         lines.append(" · ".join(f"{e} {label}" for e, label in fields))
+    elif job.degree:
+        lines.append(f"🧩 Other field, open to: {job.degree if len(job.degree) <= 170 else '…' + job.degree[-170:].partition(' ')[2]}")
     where = []
     if job.location:
         where.append(f"📍 {short_places(job.location)}")
