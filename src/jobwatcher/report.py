@@ -372,7 +372,7 @@ def careers_link(company: Company) -> str:
     if t == "personio":
         return f"https://{o['account']}.{o.get('domain') or 'jobs.personio.de'}"
     if t == "recruitee":
-        return f"https://{o['account']}.recruitee.com"
+        return str(o.get("url") or f"https://{o['account']}.recruitee.com")
     if t == "workable":
         return f"https://apply.workable.com/{o['account']}"
     if t == "smartrecruiters":

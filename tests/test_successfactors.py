@@ -32,6 +32,20 @@ def test_sitemap(monkeypatch):
     assert [j.id for j in sources.fetch_jobs(company(path="/HPI/"))] == ["13"]    # one brand of a shared site
 
 
+FEED = """<?xml version="1.0" encoding="UTF-8" ?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Jobs at X</title>
+<item><title>Trainee (HR &amp; Admin) (Pune, MH, IN, 411001)</title><description><![CDATA[a <title>no</title> <item> text]]></description>
+<link>https://jobs.x.de/job/Pune-Trainee-MH-411001/21/</link><g:id>21</g:id><g:location>Pune, MH, IN, 411001</g:location></item>
+<item><title>Signaling Manager (Toronto, ON, CA)</title><description>b</description><link>https://jobs.x.de/HPI/job/Toronto/22/</link><g:id>22</g:id><g:location>Toronto, ON, CA</g:location></item>
+<item><title>Commercial Manager</title><description>c</description><link>https://jobs.x.de/job/M/23/</link><g:id>23</g:id></item></channel></rss>"""
+
+
+def test_a_job_feed_at_the_sitemaps_address(monkeypatch):
+    monkeypatch.setattr(sources, "get_text", lambda url, **kw: FEED)
+    assert [(j.id, j.title, j.location) for j in sources.fetch_jobs(company())] == [
+        ("21", "Trainee (HR & Admin)", "Pune, India"), ("22", "Signaling Manager", "Toronto, CA"), ("23", "Commercial Manager", "")]
+    assert [j.id for j in sources.fetch_jobs(company(path="/HPI/"))] == ["22"]
+
+
 def test_a_site_without_a_sitemap_is_an_error(monkeypatch):
     monkeypatch.setattr(sources, "get_text", lambda url, **kw: "<html>moved</html>")
     with pytest.raises(FetchError, match="No sitemap"):

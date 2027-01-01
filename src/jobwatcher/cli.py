@@ -118,7 +118,7 @@ def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, s
 
 def board_key(kind: str, options: dict) -> tuple[str, str]:
     """Identifies a job board regardless of the company name it is listed under."""
-    value = options.get(_SETTING_FOR_TYPE.get(kind, "url"), "")
+    value = options.get(_SETTING_FOR_TYPE.get(kind, "url")) or options.get("url") or ""
     if isinstance(value, list):
         value = ",".join(value)
     return kind, str(value).strip().rstrip("/").lower()

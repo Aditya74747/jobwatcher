@@ -190,9 +190,8 @@ Still unverified after the 27 December review are [Foodji](https://foodji.recrui
 
 ### Employer RSS checks, 16 December 2026
 
-- The site rules ruled out the RSS check at [Jenoptik](https://careers.jenoptik.com/), [SICK](https://jobs.sick.com/), [LEW Gruppe](https://jobs.lew.de/), [SIGNAL IDUNA](https://jobs.signal-iduna.de/), [SMA Solar Technology](https://sma.jobs/), [Clariant](https://careers.clariant.com/), [Körber](https://jobs.koerber.com/), [DEUTZ AG](https://career.deutz.com/), [Provinzial](https://karriere.provinzial.com/). Only the robots files were read. Do not enable these feeds.
+- The old RSS addresses of SuccessFactors sites lie under `/services/`, which their robots.txt forbids. Since 24 December the allowed `/sitemap.xml` is read instead, so Jenoptik, SICK, SIGNAL IDUNA, SMA, Clariant, Körber, DEUTZ, Provinzial, KARL STORZ, EDAG, DKMS, Ferrero, Pirelli and Thomas Group are watched (1 January 2027). [LEW Gruppe](https://jobs.lew.de/) had 16 jobs, none for students.
 - [WITRON](https://jobs.witron.com/) returned HTTP 403 for its RSS feed. The batch stopped immediately without a retry.
-- These employer sites remain unverified after the stop at WITRON. [KARL STORZ](https://career.karlstorz.com/), [EDAG](https://careers.edag.com/), [DKMS](https://jobs.dkms.de/), [Ferrero](https://jobs.ferrero.com/), [Pirelli](https://jobs.pirelli.com/), [Thomas Group](https://jobs.thomas-group.com/).
 
 ### German softgarden feeds with separate job hosts, 16 December 2026
 
@@ -233,7 +232,7 @@ The feed listed German openings. Each sample job pointed to a different host. Th
 
 - **Refuse automated visits (403):** Freudenberg and EagleBurgmann, Swiss Life.
 - **rexx job system** (its robots.txt disallows scripted clients, see AGENTS.md; their own addresses answer "allowed", so the owner could decide otherwise): TeamBank, iteratec, SVA, Böllhoff, Reclay, Hosokawa Alpine, INNEO, AKDB, ADAC.
-- **Jobs load by script, address not found:** ELO, Provinzial, ODDO BHF.
+- **Jobs load by script, address not found:** ELO, ODDO BHF.
 - **HUK-COBURG:** the Oracle host refused the robots.txt check (403) on 27 December. Leave it alone.
 - **Only PDFs or no list:** Kräuter Mix, SEG Automotive, ITQ, TII, Railslove, Berlin Heart. Edgeless Systems: its Personio board is empty. Boards of other companies with the same short name: CMS (a Dutch law firm), ITQ (itq.eu); Reply's Lever board lists US jobs only.
 - **Homepage not reached or no careers link:** T.A.S. force, ORmatiC, Valoon, Bioscientia, Münchener Verein, Mitsubishi Chemical, VSR, Reply. Kautex uses Taleo, which we don't read.

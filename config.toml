@@ -1040,7 +1040,7 @@ board = "hellofresh"
 [[company]]
 name = "Redcare Pharmacy"
 type = "smartrecruiters"
-company = "RedcarePharmacy"
+company = "redcare-pharmacy"
 
 [[company]]
 name = "Viessmann"
@@ -3388,9 +3388,9 @@ company_id = 1692
 
 [[company]]
 name = "DATAGROUP"
-type = "join"
-company = "datagroup"
-company_id = 10338
+type = "softgarden"
+url = "https://datagroup.softgarden.io"
+check_every_minutes = 60
 
 [[company]]
 name = "EXCO"
@@ -3779,11 +3779,8 @@ search = ["Werkstudent", "Working Student", "Praktikum", "Internship", "Thesis"]
 
 [[company]]
 name = "Rohde & Schwarz"
-type = "html"
-url = "https://jobs.rohde-schwarz.com/en_US/careers/SearchJobs/{search}"
-link_pattern = "/JobDetail/"
-page_param = "jobOffset"
-max_pages = 25
+type = "successfactors"
+url = "https://job.rohde-schwarz.com"
 check_every_minutes = 60
 
 [[company]]
@@ -15674,8 +15671,9 @@ check_every_minutes = 60
 
 [[company]]
 name = "1KOMMA5˚"
-type = "rss"
-url = "https://1komma5.teamtailor.com/jobs.rss"
+type = "join"
+company = "1komma5grad"
+check_every_minutes = 60
 
 [[company]]
 name = "2Care"
@@ -18628,8 +18626,8 @@ check_every_minutes = 60
 
 [[company]]
 name = "BetterDoc"
-type = "personio"
-account = "betterdoc"
+type = "join"
+company = "betterdoc"
 check_every_minutes = 60
 
 [[company]]
@@ -20761,8 +20759,9 @@ company_id = 159860
 
 [[company]]
 name = "Epic Brands Gmbh"
-type = "smartrecruiters"
-company = "EpicBrands"
+type = "join"
+company = "epicbrandsde"
+check_every_minutes = 60
 
 [[company]]
 name = "Equativ"
@@ -23240,8 +23239,11 @@ url = "https://jobs.deel.com/zama"
 # Found through web lists of top employers (Trendence 2026), confirmed in each host's robots.txt (2026-12-17)
 [[company]]
 name = "GlobalFoundries"
-type = "workday"
-url = "https://globalfoundries.wd1.myworkdayjobs.com/External"
+type = "eightfold"
+url = "https://globalfoundries.eightfold.ai"
+domain = "globalfoundries.com"
+location = ["Germany"]
+search = [""]
 
 [[company]]
 name = "Sony Europe"
@@ -33396,3 +33398,822 @@ max_pages = "6"
 name = "Blue Incite"
 type = "join"
 company = "blueincite"
+
+[[company]]
+name = "4am Robotics"
+type = "softgarden"
+url = "https://4am-robotics.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "adesso SE"
+type = "successfactors"
+url = "https://jobs.adesso-group.com"
+check_every_minutes = 60
+
+[[company]]
+name = "ADMEDES"
+type = "successfactors"
+url = "https://jobs.admedes.com"
+check_every_minutes = 60
+
+[[company]]
+name = "AGCO"
+type = "successfactors"
+url = "https://careers.agcocorp.com"
+check_every_minutes = 120
+
+[[company]]
+name = "BASALT (Allgemeine Baustoff-Handels-Contor)"
+type = "concludis"
+url = "https://basalt.concludis.de"
+check_every_minutes = 60
+
+[[company]]
+name = "ALTANA Management Services GmbH"
+type = "successfactors"
+url = "https://jobs.altana.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Anton Robotics"
+type = "join"
+company = "anton-roboticscom"
+check_every_minutes = 60
+
+[[company]]
+name = "Ariston Group"
+type = "successfactors"
+url = "https://careers.aristongroup.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Arthrex"
+type = "successfactors"
+url = "https://careers.arthrex.com"
+check_every_minutes = 60
+
+[[company]]
+name = "ATLAS (SmartRecruiters)"
+type = "smartrecruiters"
+company = "ATLAS4"
+
+[[company]]
+name = "Atos"
+type = "successfactors"
+url = "https://jobs.atos.net"
+check_every_minutes = 60
+
+[[company]]
+name = "Audi Formula Racing (students)"
+type = "personio"
+account = "audi-formula-racing-students"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Aventuras"
+type = "join"
+company = "aventuras-healthde"
+check_every_minutes = 60
+
+[[company]]
+name = "BANSE Objektverwaltung Süd"
+type = "join"
+company = "hausverwaltung-bayreuth"
+check_every_minutes = 60
+
+[[company]]
+name = "Bausparkasse Schwäbisch Hall"
+type = "successfactors"
+url = "https://jobs.schwaebisch-hall.de"
+check_every_minutes = 60
+
+[[company]]
+name = "BDO Deutschland"
+type = "successfactors"
+url = "https://jobs.bdo.de"
+check_every_minutes = 60
+
+[[company]]
+name = "BEGO"
+type = "recruitee"
+url = "https://career.bego.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Krone Gruppe"
+type = "successfactors"
+url = "https://jobs.krone.group"
+check_every_minutes = 60
+
+[[company]]
+name = "LG (Eschborn)"
+type = "successfactors"
+url = "https://recruit.lg.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Boot1"
+type = "join"
+company = "bootsschule1"
+check_every_minutes = 60
+
+[[company]]
+name = "Borussia Dortmund"
+type = "softgarden"
+url = "https://bvb.career.softgarden.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Bremer Tresor"
+type = "join"
+company = "bremertresor"
+check_every_minutes = 60
+
+[[company]]
+name = "Bull (Atos)"
+type = "successfactors"
+url = "https://jobs.bull.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Bühler"
+type = "successfactors"
+url = "https://jobs2.buhlergroup.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Capgemini (all countries)"
+type = "successfactors"
+url = "https://careers.capgemini.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Clariant"
+type = "successfactors"
+url = "https://careers.clariant.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Concept Reply"
+type = "join"
+company = "conceptreply"
+check_every_minutes = 60
+
+[[company]]
+name = "Conesso"
+type = "recruitee"
+url = "https://jobs.recruiting-pflege.de"
+check_every_minutes = 60
+
+[[company]]
+name = "congatec"
+type = "successfactors"
+url = "https://jobs.congatec.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Constellium"
+type = "successfactors"
+url = "https://jobs.constellium.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Continentale"
+type = "dvinci"
+url = "https://karriere.continentale.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Coty"
+type = "successfactors"
+url = "https://careers.coty.com"
+check_every_minutes = 60
+
+[[company]]
+name = "DERTOUR Group"
+type = "dvinci"
+url = "https://career.dertour-jobs.com"
+check_every_minutes = 60
+
+[[company]]
+name = "DOCMAiTE"
+type = "join"
+company = "docmaitede"
+check_every_minutes = 60
+
+[[company]]
+name = "Dohle Handelsgruppe (HIT)"
+type = "softgarden"
+url = "https://karriere.hit.de"
+check_every_minutes = 60
+
+[[company]]
+name = "EDAG"
+type = "successfactors"
+url = "https://careers.edag.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Eiffage Infra-Bau"
+type = "successfactors"
+url = "https://jobs.eiffage-infra.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Elektror airsystems"
+type = "successfactors"
+url = "https://jobs.elektror.com"
+check_every_minutes = 60
+
+[[company]]
+name = "ELMI Power"
+type = "join"
+company = "elmipowerde"
+check_every_minutes = 60
+
+[[company]]
+name = "Endress+Hauser"
+type = "successfactors"
+url = "https://careers.endress.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Eppowergrit"
+type = "personio"
+account = "eppowergrit"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "EURO Kartensysteme"
+type = "onlyfy"
+url = "https://euro-kartensysteme.onlyfy.jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "EVEREST"
+type = "join"
+company = "everest-xde732"
+check_every_minutes = 60
+
+[[company]]
+name = "Everllence"
+type = "successfactors"
+url = "https://jobs.everllence.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Ferrero"
+type = "successfactors"
+url = "https://jobs.ferrero.com"
+check_every_minutes = 120
+
+[[company]]
+name = "flatexDEGIRO"
+type = "successfactors"
+url = "https://jobs.flatexdegiro.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Fr. Jacob Söhne"
+type = "successfactors"
+url = "https://jobs.jacob-group.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Geberit"
+type = "successfactors"
+url = "https://jobs.geberit.com"
+check_every_minutes = 60
+
+[[company]]
+name = "genua"
+type = "successfactors"
+url = "https://jobs.genua.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Giesecke+Devrient"
+type = "successfactors"
+url = "https://careers.gi-de.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Grabarz & Partner"
+type = "greenhouse"
+board = "grabarzfinanzserviceholdinggmbhcokg"
+
+[[company]]
+name = "Grannel"
+type = "join"
+company = "grannel"
+check_every_minutes = 60
+
+[[company]]
+name = "Hamburger Energienetze"
+type = "successfactors"
+url = "https://jobs.stromnetz-hamburg.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Handtmann"
+type = "successfactors"
+url = "https://jobs.handtmann.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Harro Höfliger"
+type = "successfactors"
+url = "https://jobs.hoefliger.com"
+check_every_minutes = 60
+
+[[company]]
+name = "headraft"
+type = "personio"
+account = "headraft"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Heimstaden"
+type = "smartrecruiters"
+company = "heimstaden"
+
+[[company]]
+name = "Kannegiesser"
+type = "successfactors"
+url = "https://jobs.kannegiesser.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Hirschvogel"
+type = "successfactors"
+url = "https://jobs.hirschvogel.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Kern-Liebers"
+type = "successfactors"
+url = "https://jobs.kern-liebers.com"
+check_every_minutes = 60
+
+[[company]]
+name = "IAV"
+type = "successfactors"
+url = "https://apply.iav.com"
+check_every_minutes = 60
+
+[[company]]
+name = "ifm"
+type = "successfactors"
+url = "https://jobs.ifm.com"
+check_every_minutes = 60
+
+[[company]]
+name = "inno-train Diagnostik"
+type = "join"
+company = "inno-train"
+check_every_minutes = 60
+
+[[company]]
+name = "inno2grid"
+type = "join"
+company = "inno2grid"
+check_every_minutes = 60
+
+[[company]]
+name = "Innomotics"
+type = "successfactors"
+url = "https://jobs.innomotics.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Instone Real Estate"
+type = "successfactors"
+url = "https://jobs.instone.de"
+check_every_minutes = 60
+
+[[company]]
+name = "IONOS (second board)"
+type = "greenhouse"
+board = "ionos2"
+
+[[company]]
+name = "IQ Technologies for Earth and Space"
+type = "join"
+company = "iq-wireless"
+check_every_minutes = 60
+
+[[company]]
+name = "JamitLabs"
+type = "recruitee"
+url = "https://jointeam.jamitlabs.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Kistler"
+type = "successfactors"
+url = "https://jobs.kistler.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Kite IT"
+type = "rss"
+url = "https://karriere.kiteit.de/jobs.rss"
+
+[[company]]
+name = "Knauf Digital"
+type = "rss"
+url = "https://career.knaufdigital.com/jobs.rss"
+
+[[company]]
+name = "KNDS Deutschland"
+type = "successfactors"
+url = "https://jobs.knds.de"
+check_every_minutes = 60
+
+[[company]]
+name = "KnowWay"
+type = "join"
+company = "knowwayeu"
+check_every_minutes = 60
+
+[[company]]
+name = "Koenig & Bauer"
+type = "successfactors"
+url = "https://jobs.koenig-bauer.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Komax"
+type = "successfactors"
+url = "https://jobs.komaxgroup.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Konrad Technologies"
+type = "personio"
+account = "konrad-technologies"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Körber"
+type = "successfactors"
+url = "https://jobs.koerber.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Labrigart"
+type = "join"
+company = "labrigart"
+check_every_minutes = 60
+
+[[company]]
+name = "Lufthansa Innovation Hub"
+type = "join"
+company = "lh-innovationhub"
+check_every_minutes = 60
+
+[[company]]
+name = "Lüddemann Investments"
+type = "recruitee"
+url = "https://karriere.mariolueddemann.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Manugy"
+type = "join"
+company = "manugycom"
+check_every_minutes = 60
+
+[[company]]
+name = "Mast-Jägermeister"
+type = "successfactors"
+url = "https://career.jaegermeister.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Metso"
+type = "successfactors"
+url = "https://careers.metso.com"
+check_every_minutes = 60
+
+[[company]]
+name = "SWMH (Medien System Haus)"
+type = "successfactors"
+url = "https://karriere.swmh.de"
+check_every_minutes = 60
+
+[[company]]
+name = "MULTIVAC"
+type = "successfactors"
+url = "https://jobs.multivac.com"
+check_every_minutes = 60
+
+[[company]]
+name = "neuwerk"
+type = "oracle"
+url = "https://iamjgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "ORBIS SE"
+type = "successfactors"
+url = "https://jobs.orbis.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Ottobock SE"
+type = "successfactors"
+url = "https://jobs.ottobock.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Pactos"
+type = "join"
+company = "pactos"
+check_every_minutes = 60
+
+[[company]]
+name = "Pfennigparade SIGMETA"
+type = "onlyfy"
+url = "https://pfennigparade-sigmeta-gmbh.onlyfy.jobs"
+check_every_minutes = 60
+
+[[company]]
+name = "Pirelli"
+type = "successfactors"
+url = "https://jobs.pirelli.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Project A"
+type = "greenhouse"
+board = "project_a_ventures_management_gmbh"
+
+[[company]]
+name = "Project Lary"
+type = "rss"
+url = "https://jobs.project-lary.com/jobs.rss"
+
+[[company]]
+name = "Promik"
+type = "personio"
+account = "promik"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Provinzial"
+type = "successfactors"
+url = "https://karriere.provinzial.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Peek & Cloppenburg"
+type = "cornerstone"
+url = "https://puc.csod.com/ux/ats/careersite/1"
+
+[[company]]
+name = "RATIONAL"
+type = "successfactors"
+url = "https://jobs.rational-online.com"
+check_every_minutes = 60
+
+[[company]]
+name = "RoboService"
+type = "join"
+company = "roboserviceio"
+check_every_minutes = 60
+
+[[company]]
+name = "Roman Mayer GmbH Frankfurt"
+type = "recruitee"
+url = "https://karriere.romanmayer.com"
+check_every_minutes = 60
+
+[[company]]
+name = "RTLZWEI"
+type = "softgarden"
+url = "https://jobs-rtl2.softgarden.io"
+check_every_minutes = 60
+
+[[company]]
+name = "Röhm"
+type = "successfactors"
+url = "https://roehm.jobs.hr.cloud.sap"
+check_every_minutes = 60
+
+[[company]]
+name = "s.Oliver"
+type = "successfactors"
+url = "https://jobs.soliver-group.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Salzgitter"
+type = "successfactors"
+url = "https://jobs.salzgitter-ag.com"
+check_every_minutes = 60
+
+[[company]]
+name = "SANOVIO"
+type = "ashby"
+board = "sanovio"
+
+[[company]]
+name = "GMH Gruppe"
+type = "dvinci"
+url = "https://jobs.gmh-gruppe.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Schreiner Group"
+type = "successfactors"
+url = "https://jobs.schreiner-group.com"
+check_every_minutes = 120
+
+[[company]]
+name = "SICK"
+type = "successfactors"
+url = "https://jobs.sick.com"
+check_every_minutes = 60
+
+[[company]]
+name = "SinnKontor"
+type = "join"
+company = "sinnkontorde"
+check_every_minutes = 60
+
+[[company]]
+name = "Sonova"
+type = "successfactors"
+url = "https://jobs.sonova.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Speira"
+type = "successfactors"
+url = "https://jobs.speira.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Spira Labs"
+type = "join"
+company = "spira-labsai"
+check_every_minutes = 60
+
+[[company]]
+name = "Stuttgarter Straßenbahnen"
+type = "successfactors"
+url = "https://karriere.ssb-ag.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Superhuman"
+type = "ashby"
+board = "Superhuman Platform Inc"
+
+[[company]]
+name = "SV Werder Bremen"
+type = "softgarden"
+url = "https://karriere.werder.de"
+check_every_minutes = 60
+
+[[company]]
+name = "T.CON"
+type = "successfactors"
+url = "https://careers.team-con.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Tchibo"
+type = "successfactors"
+url = "https://jobs.tchibo.com"
+check_every_minutes = 120
+
+[[company]]
+name = "TE Connectivity"
+type = "successfactors"
+url = "https://careers.te.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Toyota Kreditbank"
+type = "successfactors"
+url = "https://jobs.toyota-bank-portal.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Toyota Racing"
+type = "successfactors"
+url = "https://careers.toyota-racing.com"
+check_every_minutes = 60
+
+[[company]]
+name = "TRILUX"
+type = "successfactors"
+url = "https://jobs.trilux.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Trocknerheld Wasserschadensanierung"
+type = "rss"
+url = "https://karriere.trocknerheld.de/jobs.rss"
+
+[[company]]
+name = "Vaillant Group"
+type = "successfactors"
+url = "https://jobs.vaillant-group.com"
+check_every_minutes = 60
+
+[[company]]
+name = "valantic"
+type = "successfactors"
+url = "https://jobs.valantic.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Verbund Katholischer Kliniken Düsseldorf gGmbH"
+type = "softgarden"
+url = "https://karriere.franziskus-duesseldorf.de"
+check_every_minutes = 60
+
+[[company]]
+name = "Vetter Pharma"
+type = "successfactors"
+url = "https://careers.vetter-pharma.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Vidia Equity"
+type = "personio"
+account = "vidia"
+domain = "jobs.personio.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Vitolus"
+type = "rss"
+url = "https://jobs.vitolus.de/jobs.rss"
+
+[[company]]
+name = "Wüstenrot & Württembergische (W&W)"
+type = "successfactors"
+url = "https://jobs.ww-ag.de"
+check_every_minutes = 60
+
+[[company]]
+name = "W. L. Gore & Associates"
+type = "successfactors"
+url = "https://wlgore.jobs.hr.cloud.sap"
+check_every_minutes = 60
+
+[[company]]
+name = "WBS.LEGAL"
+type = "join"
+company = "wbslegal"
+check_every_minutes = 60
+
+[[company]]
+name = "Westfalen"
+type = "successfactors"
+url = "https://karriere.westfalen.com"
+check_every_minutes = 60
+
+[[company]]
+name = "WMD Service"
+type = "recruitee"
+url = "https://karriere.wmd-alltagshelden.de"
+check_every_minutes = 60
+
+[[company]]
+name = "ZAVA"
+type = "rss"
+url = "https://jobs.zavamed.careers/jobs.rss"
+
+[[company]]
+name = "ZDF"
+type = "successfactors"
+url = "https://jobs.zdf.de"
+check_every_minutes = 60
+
+[[company]]
+name = "zeb"
+type = "successfactors"
+url = "https://career.zeb-consulting.com"
+check_every_minutes = 60
+
+[[company]]
+name = "Zentis"
+type = "dvinci"
+url = "https://zentis-karriere.dvinci-easy.com"
+check_every_minutes = 60
+
+[[company]]
+name = "ZEQ"
+type = "rss"
+url = "https://karriere.zeq.de/jobs.rss"

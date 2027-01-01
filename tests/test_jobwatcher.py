@@ -640,6 +640,18 @@ def test_recruitee(monkeypatch):
     assert [j.id for j in sources.fetch_jobs(company("recruitee", account="acme"))] == ["7"]
 
 
+def test_recruitee_at_the_employers_own_address(monkeypatch):
+    from jobwatcher import cli, config, http
+    asked = []
+    monkeypatch.setattr(sources, "get_json", lambda url: asked.append(url) or {"offers": [{"id": 7, "title": "Intern", "slug": "intern"}]})
+    own = company("recruitee", url="https://jobs.acme.example/")
+    assert [j.url for j in sources.fetch_jobs(own)] == ["https://jobs.acme.example/o/intern"]
+    assert asked == ["https://jobs.acme.example/api/offers/"]
+    config.share_successfactors_lane([own])
+    assert http.lane_of("jobs.acme.example")[0] == http.lane_of("x.recruitee.com")[0]
+    assert cli.board_key("recruitee", own.options) != cli.board_key("recruitee", {"url": "https://jobs.other.example"})
+
+
 @pytest.mark.parametrize("url, expected", [
     ("https://acme-gmbh.jobs.personio.de/", {"account": "acme-gmbh"}),
     ("https://acme.jobs.personio.com/job/1", {"account": "acme", "domain": "jobs.personio.com"}),

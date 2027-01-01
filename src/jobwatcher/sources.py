@@ -451,8 +451,9 @@ def personio_page(base: str) -> list[Job]:
 # --- Recruitee --------------------------------------------------------------
 
 def recruitee(c: Company) -> list[Job]:
-    account = c.require("account")
-    url = f"https://{quote(account)}.recruitee.com/api/offers/"
+    # `url`: an employer that shows its Recruitee jobs at its own address only (https://careers.toku.co).
+    base = str(c.options.get("url") or "").rstrip("/") or f"https://{quote(c.require('account'))}.recruitee.com"
+    url = f"{base}/api/offers/"
     data = get_json(url, max_bytes=40_000_000) if c.options.get("large_feed") is True else get_json(url)
     jobs = []
     for j in _rows(data, "offers", "Recruitee"):
@@ -471,7 +472,7 @@ def recruitee(c: Company) -> list[Job]:
         jobs.append(Job(
             id=str(j["id"]),
             title=(j.get("title") or "").strip(),
-            url=j.get("careers_url") or f"https://{account}.recruitee.com/o/{j.get('slug', '')}",
+            url=j.get("careers_url") or f"{base}/o/{j.get('slug', '')}",
             location=location,
             posted=j.get("published_at") or "",
             ad=f"{j.get('description') or ''} {j.get('requirements') or ''}".strip(),
@@ -607,6 +608,27 @@ def _sf_tail(words: list[str]) -> tuple[list[str], str]:
     return rest, ""
 
 
+_SF_FIELD = {tag: re.compile(rf"<{tag}>(.*?)</{tag}>", re.S) for tag in ("title", "link", "g:id", "g:location")}
+
+
+def _sf_feed(text: str) -> list[Job]:
+    """Some sites (Halliburton, Alstom, ExxonMobil) answer /sitemap.xml with a job feed instead of a list of links: the
+    title ends with its place, "HR Trainee (Pune, MH, IN, 411001)", and <g:location> says the place alone."""
+    jobs: dict[str, Job] = {}
+    text = re.sub(r"(?s)<description>\s*<!\[CDATA\[.*?\]\]>", "", text)   # an ad's text may hold tags of its own
+    for item in text.split("<item>")[1:]:
+        title, link, ident, place = (html_lib.unescape(m[1]).strip() if (m := rx.search(item)) else "" for rx in _SF_FIELD.values())
+        if not (title and link and ident):
+            continue
+        title = title.removesuffix(f"({place})").strip() or title
+        parts = [p.strip() for p in place.split(",")]
+        at = next((i for i in range(len(parts) - 1, 0, -1) if re.fullmatch("[A-Z]{2}", parts[i])), 0)   # the postcode stands behind it
+        if at:
+            place = _join(parts[0], _COUNTRY_CODES.get(parts[at], parts[at]))
+        jobs.setdefault(ident, Job(id=ident, title=title, url=link, location=place))
+    return list(jobs.values())
+
+
 def successfactors(c: Company) -> list[Job]:
     """An SAP SuccessFactors career site, read from its sitemap: every open job in one request, as
     /job/<place>-<title>-<state>-<postcode>/<id>/. Its feed and job API lie under /services/, which the
@@ -616,6 +638,8 @@ def successfactors(c: Company) -> list[Job]:
     base = c.require("url").rstrip("/")
     path = str(c.options.get("path") or "/")
     texts = [get_text(f"{base}/sitemap.xml")]
+    if "<rss" in texts[0][:500]:
+        return [j for j in _sf_feed(texts[0]) if urlparse(j.url).path.startswith(path)]
     if "<sitemapindex" in texts[0]:
         parts = re.findall(r"<loc>\s*([^<\s]+)", texts[0])
         if len(parts) > 5:

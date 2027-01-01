@@ -783,6 +783,7 @@ def add_fulltime(cfg: Config, path: Path, force: bool = False) -> None:
 # is due knocks on the same few servers dozens of times at once (2026-12-24: 46 sites got no connection).
 SUCCESSFACTORS_GAP = 4.0
 BITE_GAP = 2.0
+RECRUITEE_GAP = 2.0
 
 
 def share_successfactors_lane(companies: list[Company]) -> None:
@@ -793,6 +794,8 @@ def share_successfactors_lane(companies: list[Company]) -> None:
             http.share_lane(host, "successfactors", SUCCESSFACTORS_GAP)
         elif host and c.type == "bite":   # employers' own addresses, all on BITE's servers
             http.share_lane(host, "bite", BITE_GAP)
+        elif host and c.type == "recruitee":   # shown at the employer's address, served by Recruitee
+            http.share_lane(host, "recruitee", RECRUITEE_GAP)
 
 
 def load(path: Path) -> Config:
