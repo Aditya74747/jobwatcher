@@ -195,6 +195,25 @@ def test_an_ad_saved_as_misread_is_read_once_more(world):
     assert len(world.asked) == 4 and not world.sent
 
 
+def test_an_unwanted_kind_is_neither_read_nor_shown(world):
+    _first_check(world)
+    world.jobs = [_job(1, "Werkstudent Hochbau"), _job(2, "Werkstudent Marketing"), _job(3, "Praktikum Einkauf Hochbau"), _job(4, "Werkstudent Data Hochbau")]
+    world.ads = {f"https://muster.example/{i}": YES for i in (1, 2, 3)}
+    world.round()                                              # all wait to be read
+    world.cfg.filters.degree_avoid, world.cfg.filters.degree_keep = ["*hochbau"], ["einkauf*"]
+    world.cfg.filters.__post_init__()
+    for c in world.cfg.companies:
+        c.filters.degree_avoid, c.filters.degree_keep = ["*hochbau"], ["einkauf*"]
+        c.filters.__post_init__()
+    world.round(expect=2)
+    assert sorted(world.asked) == ["https://muster.example/2", "https://muster.example/3"]
+    assert world.open() == ["Praktikum Einkauf Hochbau", "Werkstudent Data Hochbau", "Werkstudent Marketing"]
+    world.jobs.append(_job(5, "Praktikum Hochbau"))
+    world.round()
+    world.round()
+    assert len(world.asked) == 2 and "Praktikum Hochbau" not in world.sent
+
+
 def test_jobs_open_before_never_go_to_the_phone(world):
     world.jobs = [_job(1, "Werkstudent Marketing"), _job(2, "Werkstudent Vertrieb", ad=YES)]
     world.ads = {"https://muster.example/1": YES}
@@ -291,3 +310,17 @@ def test_a_waiting_alert_never_carries_the_ad(world):
 def test_hr_under_its_other_names(title, hr):
     filters = load(Path(__file__).parent.parent / "config.toml").filters
     assert (filters.dropped_by(Job("1", title, "", "Berlin, Germany", degree="?")) == "avoid") is hr
+
+
+@pytest.mark.parametrize("title, wanted", [
+    ("Werkstudent Hochbau", False), ("Praktikum Entwicklung Fahrwerk", False), ("Werkstudent Arbeitssicherheit", False), ("Pharmazeut im Praktikum", False),
+    ("Werkstudent Steuerberatung", False), ("Working Student - Accounting", False), ("Werkstudent Legal", False), ("Praktikant Veranstaltungsmanagement", False),
+    ("Working Student PR & Communication", False), ("Industrial Design Intern", False), ("Werkstudent Interne Kommunikation", False),
+    ("Werkstudent Grafikdesign", True), ("Praktikum Video und Foto", True), ("Werkstudent Vertrieb", True), ("Werkstudent Nachhaltigkeit", True),
+    ("Werkstudent Marketing & Events", True), ("Werkstudent Controlling Immobilien", True), ("Praktikum Einkauf Chemie", True), ("Werkstudent Projektmanagement", True),
+    ("Praktikant Projektmanagement Fahrzeugprojekte", True), ("Master's Thesis Localisation of Safety Neurones in Text2Image Models", True),
+    ("Masterarbeit Graph Neural Networks für Umweltüberwachung", True), ("Werkstudent Digitales Bauen", True), ("Werkstudent Software Fahrwerk", True),
+])
+def test_the_kinds_the_owner_took_out(title, wanted):
+    filters = load(Path(__file__).parent.parent / "config.toml").filters
+    assert filters.matches(Job("1", title, "", "Berlin, Germany", degree="?")) is wanted

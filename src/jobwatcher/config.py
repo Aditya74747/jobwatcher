@@ -291,6 +291,10 @@ class Filters:
     # Broader tech words ("digital", "simulation", "automation"): they make a job count as a wanted
     # field, but don't rescue one in an avoided field ("Production Technology Assembly").
     broad: list[str] = field(default_factory=list)
+    # Kinds of other fields that aren't wanted even then, by words of the title: such an ad isn't read at all. A title that
+    # also has a `degree_keep` word is a wanted kind of work in that sector ("Einkauf Chemie").
+    degree_avoid: list[str] = field(default_factory=list)
+    degree_keep: list[str] = field(default_factory=list)
     # Wanted fields: technology, software, AI and data words.
     field: list[str] = field(default_factory=list)
     # When true, a job must mention a `field` word (used for job boards of all employers).
@@ -307,6 +311,8 @@ class Filters:
         self._locations = keyword_regex(self.locations)
         self._outside = keyword_regex(self.outside)
         self._avoid = keyword_regex(self.avoid)
+        self._degree_avoid = keyword_regex(self.degree_avoid)
+        self._degree_keep = keyword_regex(self.degree_keep)
         self._field = keyword_regex(self.field)
         self._home = keyword_regex(self.home)
         self._abroad = keyword_regex(self.abroad)
@@ -336,6 +342,16 @@ class Filters:
     def _avoided(self, text: str) -> re.Match[str] | None:
         """The unwanted field of work that folded text names."""
         return self._avoid.search(_NOT_HR.sub(" ", text) if "pe" in text else text) if self._avoid else None
+
+    def unwanted_kind(self, title: str) -> str:
+        """The word of a folded title that makes a job of another field an unwanted one; "" if none."""
+        word = self._degree_avoid.search(title) if self._degree_avoid else None
+        return word[0] if word and not (self._degree_keep and self._degree_keep.search(title)) else ""
+
+    def worth_reading(self, job: Job) -> bool:
+        """May the ad of a job of another field still be read, by its title? False for a kind that became unwanted while it waited."""
+        title = fold(job.title)
+        return self.open_degree and not self._avoided(title) and not self.unwanted_kind(title) and not (self._exclude and self._exclude.search(title))
 
     def location_ok(self, location: str) -> bool:
         """True if a job at this location is wanted. An empty location is always kept."""
@@ -484,8 +500,11 @@ class Filters:
             return "level", "its title names a senior level (filters.level)"
         if (word := self._avoided(title)) and not self.in_field(job, strong_only=True):
             return "avoid", f'"{word[0]}" in its title is an unwanted field, and no strong tech word outweighs it (filters.avoid, filters.field)'
-        if self.only_field and not self.in_field(job) and not (self.open_degree and job.degree and self._from_germany(job)):
-            return "field", "its title names no software, AI, data or tech word (filters.field, filters.broad)"
+        if self.only_field and not self.in_field(job):
+            if not (self.open_degree and job.degree and self._from_germany(job)):
+                return "field", "its title names no software, AI, data or tech word (filters.field, filters.broad)"
+            if word := self.unwanted_kind(title):
+                return "field", f'"{word}" in its title is a kind of other field that isn\'t wanted (filters.degree_avoid)'
         if not self.location_ok(job.location):
             return "outside", f'its place "{job.location}" is outside Europe (filters.outside)'
         if self.remote_only and self.live_in(job) == ["Elsewhere"]:
@@ -612,6 +631,8 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         broad=_str_list(table["broad"], f"{where}.broad") if "broad" in table else fallback.broad,
         only_field=bool(table["only_field"]) if "only_field" in table else fallback.only_field,
         open_degree=bool(table["open_degree"]) if "open_degree" in table else fallback.open_degree,
+        degree_avoid=_str_list(table["degree_avoid"], f"{where}.degree_avoid") if "degree_avoid" in table else fallback.degree_avoid,
+        degree_keep=_str_list(table["degree_keep"], f"{where}.degree_keep") if "degree_keep" in table else fallback.degree_keep,
         home=_str_list(table["home"], f"{where}.home") if "home" in table else fallback.home,
         abroad=_str_list(table["abroad"], f"{where}.abroad") if "abroad" in table else fallback.abroad,
         remote=_str_list(table["remote"], f"{where}.remote") if "remote" in table else fallback.remote,
@@ -621,7 +642,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
     )
 
 
-_LISTS = ("include", "exclude", "locations", "outside", "avoid", "field", "broad", "home", "abroad", "remote", "level")
+_LISTS = ("include", "exclude", "locations", "outside", "avoid", "degree_avoid", "degree_keep", "field", "broad", "home", "abroad", "remote", "level")
 
 
 def _fulltime_filters(table: dict[str, Any], student: Filters, places: list[str]) -> Filters:

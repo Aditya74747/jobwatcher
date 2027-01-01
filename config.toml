@@ -152,6 +152,59 @@ only_field = true
 # A job of any other field is shown too when its own ad accepts a comparable degree ("BWL oder ein vergleichbarer
 # Studiengang", owner's choice, 2026-12-31): on a page of their own and as an alert. `exclude` and `avoid` still hold.
 open_degree = true
+# ... but not these kinds (owner's list, 2027-01-01): dropped by the title, so their ads aren't even read. They count only
+# for jobs of other fields: a title with a `field` or `broad` word ("Digitales Bauen", "Simulation Fahrwerk") still comes.
+degree_avoid = [
+  # mechanical, vehicle and plant engineering
+  "fahrwerk*", "fahrsystem*", "fahrzeugbau*", "fahrzeugentwicklung*", "fahrzeugversuch*", "fahrzeugerprobung*", 
+  "fahrzeugsicherheit*", "fahrzeugeffizienz*", "fahrzeugkonzept*", "gesamtfahrzeug*", "schienenfahrzeug*", "fahrdynamik*", "vehicle dynamics",
+  "getriebe*", "triebwerk*", "*motoren", "motorenentwicklung*", "motorsag*", "trennschleifer*", "verbrennungs*", "antrieb*", "elektrischer antrieb*",
+  "powertrain*", "drive by wire", "bremse*", "bremssystem*", "lenkung*", "achse", "achsen", "chassis", "karosse*", "rohbau*", "turbine*", "turbo*",
+  "pumpe*", "hydraul*", "pneumat*", "stromungs*", "aerodynam*", "thermodynam*", "thermomanagement*", "thermal*", "thermische*",
+  "warmepump*", "kaltetechnik*", "klimatechnik*", "heizung*", "versorgungstechnik*", "energietechnik*", "anlagenbau*",
+  "anlagentechnik*", "anlagenplanung*", "elektrischer maschinen", "maschinentechnik*", "sondermaschinen*", "werkstoff*", "*werkstoffe", "materialwissenschaft*",
+  "materials", "kunststoff*", "metall*", "giess*", "umform*", "warmumform*", "schmied*", "prufstand*", "versuch", "versuchs*",
+  "*fahrzeugversuch", "erprobung*", "dauerlauf*", "prototypenbau*", "brennstoffzelle*", "elektrolyse*", "batteriezell*", "battery cell*",
+  "batteriesystem*", "zellpaket*", "hochvoltspeicher*", "luft- und raumfahrttechnik", "aerospace engineering", "aircraft structures", "launch vehicle",
+  "propulsion*", "kfz*", "akustik*", "crashtest*", "fussgangerschutz*", "feinwerktechnik*", "servicetechniker*", "apparatebau*", "korrosion*", "leichtbau*", "tribolog*", "strukturmechanik*", "fahrkomfort*", "fahrzeuggetriebe*", "motorenmanufaktur*", "machining",
+  "elektrolyt*", "elektroden", "batterieelektrod*", "fuel cell*", "electroplating",
+  # construction and real estate
+  "bau", "bauen", "bauabrechnung*", "bauakt*", "bauantrag*", "baubetrieb*", "baugewerb*", "bauherr*", "bauingenieur*", "baukalkulation*", "baukosten*",
+  "bauleit*", "baumanagement*", "bauphysik*", "bauplan*", "bauprojekt*", "bautechnik*", "bauuberwachung*", "bauunternehm*", "bauwes*", "bauwirtschaft*",
+  "bauzeich*", "grossbaustelle*", "baustelle*", "*hochbau", "*tiefbau", "strassenbau*", "ingenieurbau*", "stahlbau*", "holzbau*", "ausbaugewerk*", "architekt*",
+  "innenarchitekt*", "interior design*", "immobilien*", "real estate", "crem", "facility*", "gebaudemanagement*", "gebaudetechnik*", "tga", "vermessung*",
+  "construction*", "civil", "stadtplanung*", "tragwerk*",
+  # lab, chemistry, pharma, medical
+  "labor", "labors", "laborant*", "laboratory", "laborassist*", "chemie*", "*chemie", "chemical*", "chemist*", "biolog*", "biotech*", "bioverfahren*", "biochem*", "pharma*",
+  "klinisch*", "clinical*", "medizin*", "medical", "arzt*", "krankenhaus*", "patient*", "dialyse*", "lebensmittel*", "lebensmitteltechn*", "verfahrensentwicklung*",
+  "regulatory affairs", "katalys*", "synthese*", "membran*", "adsorb*", "in vitro", "crop*", "pflanz*", "virolog*", "viren", "drug*", "toxikolog*",
+  "gewebe*", "tissue", "scaffold*", "assay*", "stem cell*", "nanocarrier*", "nanopartikel*", "bioanalyt*",
+  # work safety and environment (sustainability and ESG stay)
+  "arbeitssicherheit*", "arbeitsschutz*", "arbeits- und gesundheitsschutz", "gesundheitsschutz*", "occupational", "ehs", "hse", "hsse", "sheq", "brandschutz*",
+  "gefahrstoff*", "umweltschutz*", "umweltmanagement*", "umwelttechnik*", "umwelt- und nachhaltigkeitsmanagement", "umweltmess*", "environmental*", "health & safety", "health and safety", "health, safety", "food safety",
+  # press, PR, internal communication
+  "pr", "presse*", "pressearbeit*", "public relations", "public affairs", "offentlichkeitsarbeit*", "unternehmenskommunikation*", "konzernkommunikation*",
+  "interne kommunikation", "interner kommunikation", "interne & externe kommunikation", "internal communication*", "corporate communication*",
+  "externe kommunikation", "werkstudent kommunikation", "praktikum kommunikation", "praktikant kommunikation", "bereich kommunikation", "d) kommunikation", "x) kommunikation",
+  "communications intern*", "redaktion*", "redakteur*", "editorial", "journalis*", "politische kommunikation", "unternehmenslobbying*", "lobby*",
+  # law, tax, audit, accounting
+  "legal*", "jura*", "jurist*", "*recht", "rechts*", "recht", "law", "lawyer*", "compliance*", "datenschutz*", "data protection", "patent*",
+  "tax*", "steuern", "steuer", "steuerberat*", "steuerrecht*", "steuerfach*", "steuerabteilung*", "transfer pricing", "verrechnungspreis*", "umsatzsteuer*", "audit*", "internal audit", "interne revision",
+  "revision", "wirtschaftspruf*", "buchhalt*", "*buchhaltung", "accounting", "accountant*", "accounts payable", "accounts receivable", "rechnungswesen*", "bilanzier*", "bilanzbuch*", "ifrs", "jahresabschluss*",
+  # events, tourism, catering
+  "event", "events", "eventmanagement*", "eventorgani*", "veranstalt*", "messe", "messen", "messebau*", "festival*", "touris*", "hotel*", "hospitality",
+  "gastro*", "catering*", "museum*", "besucherservice*", "kongress*", "theater*",
+  # industrial design (graphic, video and photo stay)
+  "industrial design*", "industriedesign*", "cmf", "exterieur design*", "interieur design*", "automotive design*", "fahrzeugdesign*", "transportation design*",
+]
+# ... unless the title also names a kind of work the owner wants: then the word above is only the sector ("Einkauf Chemie",
+# "Controlling Immobilien", "Marketing & Events").
+degree_keep = [
+  "*marketing*", "social media", "content*", "brand*", "sales*", "vertrieb*", "business development", "grafik*", "graphic*", "video*", "foto*", "photo*",
+  "einkauf*", "*einkauf", "procurement*", "purchas*", "sourcing*", "logisti*", "supply chain", "controlling", "controller*", "*controlling",
+  "finance", "finanzen", "m&a", "corporate finance", "financial planning", "produktmanage*", "product manage*", "strategie*", "strategy*", "strategisch*", "prozessmanage*", "process management",
+  "qualitatsmanagement*", "quality management", "underwriting*", "projektmanagement fahrzeug*", "cafm", "neural*", "text2image", "user interface*", "condition monitoring", "datenbasiert*", "datengestutzt*", "data-driven", "smartwatch*", "matlab*",
+]
 # Wanted fields: technology, software, AI and data.
 field = [
   "software*", "*software*", "developer*", "entwickler", "entwicklerin*", "softwareentwickl*",

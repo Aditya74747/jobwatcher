@@ -1063,7 +1063,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         untitled = store.pages_to_read(FIRST_CHECK_TITLES_PER_RUN, untitled=True)
         titles = pool.submit(read_first_titles, untitled, by_name, deadline) if untitled else None
         store.forget_degrees(misread)
-        degrees = store.degrees_to_read(4000)
+        degrees = [(name, job) for name, job in store.degrees_to_read(4000) if name in by_name and any(f.worth_reading(job) for _, f in by_name[name].judges())]
         ads_stop, ads_pool = threading.Event(), ThreadPoolExecutor(max_workers=1)
         ads = ads_pool.submit(read_degree_pages, degrees, by_name, deadline, ads_stop) if degrees else None
         futures = {pool.submit(fetch_in_time, c): c for c in companies}
