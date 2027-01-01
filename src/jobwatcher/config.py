@@ -221,6 +221,13 @@ _COMPANY_TAGLINE = re.compile(r"\|\s*(?:legal\s+)?ai(?:\s+tech)?\s+scale[\sâ€‘â€
 _CONTENT_WORK = re.compile(r"\b(?:content[\s-]+(?:marketing|creator|management)|social[\s-]+media)\b")
 
 
+# German "Personal" is HR, English "personal" isn't; planning crews and shifts is operations. Taken out before `avoid` is searched.
+_NOT_HR = re.compile(r"\bpersonal(?:is|iz|ity|ly|einsatz|kapazit|trainer|verantwort|pool|center)\w*|\bpeople advisory\b"
+                     r"|\bpersonal[\s-]+(?=(?:care|insurance|lending|clients?|income|tax|brands|protection|injuries|finance|banking|wealth|loans?|lines|credit|computer|computing|workspace|devices?|electronics|data|assistants?"
+                     r"|trainer|training|safety|protective|equipment|mobility|robot\w*|health|growth|brand|shopper|shopping|injury|ai|digital|technology|products?"
+                     r"|meeting|talk|contact|conversation|interests?|preferences?|development|experiences?|information|use|projects?|and professional)\b)")
+
+
 def field_title(text: str) -> str:
     """Remove misleading field words from a folded title. Keep the original for display and remote checks."""
     if "|" in text:
@@ -321,10 +328,14 @@ class Filters:
         if self._field.search(title) or (not strong_only and self._broad and self._broad.search(title)):
             return True
         # Found by a field search ("Werkstudent KI"), unless title or occupation is an unwanted field.
-        unwanted = self._avoid and (self._avoid.search(title) or self._avoid.search(fold(job.category)))
+        unwanted = self._avoided(title) or self._avoided(fold(job.category))
         if job.tags and not unwanted and self._field.search(fold(job.tags)):
             return True
         return bool(job.category and _is_generic(title, self._include) and self._field.search(fold(job.category)))
+
+    def _avoided(self, text: str) -> re.Match[str] | None:
+        """The unwanted field of work that folded text names."""
+        return self._avoid.search(_NOT_HR.sub(" ", text) if "pe" in text else text) if self._avoid else None
 
     def location_ok(self, location: str) -> bool:
         """True if a job at this location is wanted. An empty location is always kept."""
@@ -371,7 +382,7 @@ class Filters:
             return False
         if self._include and not self._include.search(title):
             return False
-        if (self._exclude and self._exclude.search(title)) or (self._avoid and self._avoid.search(title)):
+        if (self._exclude and self._exclude.search(title)) or self._avoided(title):
             return False
         return _is_generic(title, self._include) and not self.in_field(job) and self.location_ok(job.location) \
             and self.abroad_ok(job)   # no description makes an on-site job in Milan fit
@@ -471,7 +482,7 @@ class Filters:
             return "exclude", f'its title has the unwanted word "{word[0]}" (filters.exclude)'
         if not ignore_level and self._senior(title):
             return "level", "its title names a senior level (filters.level)"
-        if self._avoid and (word := self._avoid.search(title)) and not self.in_field(job, strong_only=True):
+        if (word := self._avoided(title)) and not self.in_field(job, strong_only=True):
             return "avoid", f'"{word[0]}" in its title is an unwanted field, and no strong tech word outweighs it (filters.avoid, filters.field)'
         if self.only_field and not self.in_field(job) and not (self.open_degree and job.degree and self._from_germany(job)):
             return "field", "its title names no software, AI, data or tech word (filters.field, filters.broad)"

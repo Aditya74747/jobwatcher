@@ -131,6 +131,19 @@ avoid = [
   "hr", "human resources", "personalwesen", "personalentwicklung*", "personalabteilung*",
   "personalmanagement*", "personalmarketing*", "personalreferent*", "recruiting*", "recruitment*", "recruiter*",
   "talent acquisition", "talent management", "employer branding", "learning and development",
+  # ... and under its other names (2027-01-01). "Personal Care", "Personaleinsatzplanung", "People Advisory (Tax)"
+  # are no HR: config._NOT_HR. Never "people" or "talent" alone ("NextGen Talent Internship").
+  "personal*", "hrbp*", "payroll*", "lohnabrechnung*", "lohn- und gehalt*", "entgeltabrechnung*", "entgelttransparenz*",
+  "werkstudent bewerbermanagement", "& bewerbermanagement", "und bewerbermanagement", "employer brand*", "people operations", "people ops", "people & organi*", "people and organi*",
+  "people services", "people experience", "people partner*", "people business partner*", "people & business partner*",
+  "people team", "people relations", "people management", "people function", "people strategy", "people analytics",
+  "people controlling", "people communication", "people & administration", "people & events", "people & workplace",
+  "people & learning", "people and learning", "people & talent", "people, finance", "people intern*", "people specialist",
+  "werkstudent people", "working student people", "praktikum people", "bereich people", "d) people",
+  "talent operations", "talent development", "talent partner*", "talent coordinator*", "talent retention", "talent discovery",
+  "talent team", "talent solutions", "talent brand*", "talent attraction", "talent assistant", "talent & people",
+  "talent & culture", "talents & culture", "talents and culture", "talent & growth", "talent & diversity",
+  "talentmanagement*", "talentforderung*", "talententwicklung*", "talentgewinnung*",
 ]
 # Alerts only for jobs in the wanted fields below (tech, software, AI, data), from every source and
 # every sector: a non-tech job counts when its title mentions AI or data. Set false (here or for one

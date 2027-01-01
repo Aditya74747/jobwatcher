@@ -607,6 +607,20 @@ class Store:
         """What the ads of this company's open jobs of other fields said about comparable degrees."""
         return dict(self.db.execute("SELECT job_id, said FROM degrees WHERE company = ?", (company,)))
 
+    def forget_degrees(self, wrong: Callable[[str], bool]) -> int:
+        """After a better rule: ads whose saved words turn out to say something else are read once more, they may accept a
+        comparable degree further down. Not those already on the phone, which would come twice."""
+        again = [(c, i) for c, i, said in self.db.execute("SELECT company, job_id, said FROM degrees WHERE said != ''").fetchall() if wrong(said)]
+        with self.db:
+            for key in again:
+                sent = self.db.execute("SELECT 1 FROM alerts WHERE company = ? AND job_id = ?", key).fetchone()
+                if sent:
+                    self.db.execute("UPDATE degrees SET said = '' WHERE company = ? AND job_id = ?", key)
+                else:
+                    self.db.execute("DELETE FROM degrees WHERE company = ? AND job_id = ?", key)
+                self.db.execute("UPDATE open_jobs SET wanted = ? WHERE company = ? AND job_id = ? AND wanted = 1", (0 if sent else ASK_DEGREE, *key))
+        return len(again)
+
     def note_degrees(self, company: str, search: str, read: list[Job], unread: list[Job]) -> None:
         """Jobs of other fields: those whose list carried the ad (`degree` says what was found), and those whose ad must be read first."""
         now = _now()

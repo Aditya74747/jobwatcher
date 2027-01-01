@@ -15,7 +15,7 @@ from functools import lru_cache
 
 from .config import fold
 
-_STUDY = re.compile(r"\b(studium\w*|studien\w*|studier\w*|student\w*|studies|study\w*|fachrichtung\w*|\w*hochschul(?!reif)\w*|universit\w*|immatrikul\w*"
+_STUDY = re.compile(r"\b(studium\w*|studien\w*|studier\w*|student\w*|studies|study\w*|fachrichtung\w*|\w*hochschul(?!reif|bereich)\w*|universit\w*|immatrikul\w*"
                     r"|eingeschrieben\w*|enrol\w*|degree\w*|bachelor\w*|master\w*|major\w*|graduat\w*|akademisch\w*)\b")
 _SAME = r"(vergleichbar|ahnlich|verwandt|artverwandt|gleichwertig)\w*"
 _SAME_EN = r"(comparable|similar|related|equivalent|relevant|adjacent)"
@@ -30,8 +30,16 @@ _CLEAR = re.compile(
 # ... and these only right after a word about studying ("experience in a similar area" is no degree).
 _NEARBY = re.compile(
     rf"\b{_SAME}\s+(\w+\s+){{0,2}}?(fach|facher\w*|fachbereich\w*|fachgebiet\w*|gebiet\w*|abschluss\w*|\w*richtung\w*|disziplin\w*|bereich\w*|\w*qualifikation\w*|schwerpunkt\w*|ausbildung\w*)\b"
-    rf"|\b{_SAME_EN}\s+(\w+\s+){{0,2}}?(fields?|subjects?|courses?|programs?|programmes?|areas?|qualifications?|(\w+ )?experience)\b"
-    rf"|(\b(oder|bzw|und|or|and)\b\.?|/|,)\s*(ein\w*\s+|a\s+|in\s+|something\s+)*({_SAME}|vglb\w*|o\. ?a\.|{_SAME_EN})(?!\w)")
+    rf"|\b{_SAME_EN}\s+(\w+\s+){{0,2}}?(fields?|subjects?|courses?|programs?|programmes?|areas?|qualifications?)\b"
+    rf"|(\b(oder|bzw|und|or|and)\b\.?|/|,)\s*(ein\w*\s+|a\s+|in\s+|something\s+)*({_SAME}|vglb\w*|o\. ?a\.|comparable|similar|related|equivalent)(?!\w)")
+# Comparable, but no studies: "oder vergleichbaren Rollen", "Python oder vergleichbare Sprache", "startup or similar environment".
+_OTHER_THING = re.compile(
+    r"\b((vergleichbar|ahnlich|verwandt|gleichwertig)(e|en|er|em)\s+(\w+\s+)?(rollen?|position\w*|tatigkeit\w*|aufgaben\w*|stellen?|umfeld\w*|branchen?|unternehmen|institution\w*|einrichtung\w*"
+    r"|sprachen?|programmiersprachen?|software|tools?|anwendung\w*|technologien?|methoden?|system\w*|plattform\w*)"
+    r"|(comparable|similar|related|equivalent)\s+((?!previous|prior|first|relevant|strong|good|basic|initial|solid)\w+\s+)?(roles?|positions?|environments?|projects?|tools?|software|compan(y|ies)|industr(y|ies)|technolog(y|ies)|languages?|platforms?|systems?))\b")
+# "stay resilient and relevant", "5 years of relevant experience": only "a relevant field", "relevant degree"... mean studies.
+_RELEVANT = re.compile(r"\b(relevant|adjacent)\b(?!\W+(\w+\W+){0,2}?(fields?|degrees?|disciplines?|subjects?|courses?|programs?|programmes?|areas?|qualifications?|stud(y|ies)|majors?|academic))")
+_TRAINING = re.compile(r"\b\w*ausbildung\w*|\w*erfahrung\w*|\w*kenntnisse\w*|\bexperience\b")
 _CONTEXT = 240
 
 _FAR = re.compile(
@@ -78,6 +86,18 @@ def _tokens(text: str) -> list[str]:
     return one + [" ".join(pair) for pair in zip(one, one[1:], strict=False)]
 
 
+def misread(sentence: str) -> bool:
+    """True if the ad's sentence compares something else than studies: roles, tools, an apprenticeship or experience.
+    Also asked about the sentences saved earlier; one that is cut off at its start ("…") may have named the studies there."""
+    folded = fold(sentence)
+    if (other := list(_OTHER_THING.finditer(folded))) and not re.search(rf"\b({_SAME}|{_SAME_EN})\b", folded[other[-1].end():] + folded[:other[-1].start()]):
+        return True
+    words = list(re.finditer(rf"\b({_SAME}|{_SAME_EN})\b|\b(any|all|jede\w*|alle\w*|beliebig\w*|egal|vglb\w*|o\. ?a)\b", folded))
+    if words and all(_RELEVANT.match(folded, m.start()) for m in words):
+        return True
+    return not sentence.startswith("…") and bool(_TRAINING.search(folded)) and not _STUDY.search(folded)
+
+
 def quote(text: str) -> str:
     """The words with which the ad accepts a comparable degree, "" if it doesn't (or only one far from IT and business)."""
     text = plain(text)
@@ -90,6 +110,8 @@ def quote(text: str) -> str:
         start = max((m.end() for m in re.finditer(r"[!?:•*]\s|(?<=[a-z]{3})\.\s", before)), default=0)
         end = found.end() + re.match(r"\w*( \w+){0,2}", folded[found.end():]).end()
         around = before[start:] + folded[found.start():end]
+        if misread(around):
+            continue
         if not _STUDY.search(around):
             around = before + folded[found.start():end]
         if _subjects(_FAR, around) and not _subjects(_NEAR, around):
@@ -97,5 +119,7 @@ def quote(text: str) -> str:
         first = found.start() - len(before) + start      # where the sentence begins
         begin = max(found.start() - 150, first)
         said = text[begin:end].strip(" ,;.-–•*/)")
-        return said if begin == first else "… " + said.split(" ", 1)[-1]
+        said = said if begin == first else "… " + said.split(" ", 1)[-1]
+        if not misread(said):      # asked about what is saved too, so that Store.forget_degrees never forgets it again
+            return said
     return ""

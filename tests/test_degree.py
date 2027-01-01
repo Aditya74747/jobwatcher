@@ -62,6 +62,12 @@ def test_the_ad_accepts_a_comparable_degree(text):
     "Studium der Humanmedizin oder ein vergleichbarer Studiengang",
     "Fachhochschulreife oder vergleichbarer Abschluss",
     "Du bist Student der Informatik",
+    # Comparable, but no studies (found in the first 2,900 real ads, 2027-01-01).
+    "Als Student bei uns: Erste Erfahrung in Sales, Beratung oder vergleichbaren Rollen ist von Vorteil",
+    "Werkstudent gesucht. Abgeschlossene Berufsausbildung im Bereich Büromanagement oder gleichwertige Kenntnisse",
+    "Student job. Previous experience in consulting, a startup or similar dynamic environment",
+    "For students. We empower our people to stay resilient and relevant in a changing world",
+    "Immatrikulierter Studierender, erster Kontakt mit AutoCAD oder vergleichbarer Software wünschenswert",
     NO,
     "",
 ])
@@ -169,6 +175,26 @@ def test_from_the_queue_to_the_page_and_the_phone(world):
     assert [j["title"] for j in json.loads(data(rows, world.cfg.filters))["jobs"]] == ["Werkstudent Data"]
 
 
+def test_the_next_sentence_about_studies_counts():
+    assert "related field" in quote("For students: Canva or similar design tools. You study Marketing, Business or a related field")
+    assert quote("Studying business administration, engineering or similar Previous project experience")
+
+
+def test_an_ad_saved_as_misread_is_read_once_more(world):
+    world.jobs = [_job(1, "Werkstudent Marketing"), _job(2, "Werkstudent Vertrieb"), _job(3, "Werkstudent Events")]
+    world.ads = {f"https://muster.example/{i}": text for i, text in ((1, YES), (2, NO), (3, YES))}
+    _first_check(world)
+    world.round(expect=3)
+    wrong = "Erste Erfahrung in Sales oder vergleichbaren Rollen ist"
+    with world.store.db:
+        world.store.db.execute("UPDATE degrees SET said = ? WHERE job_id IN ('1', '3')", (wrong,))
+    world.store.note_alerts("Muster AG", [_job(3, "Werkstudent Events")], "student")       # already on the phone: never again
+    world.round(expect=1)
+    assert world.asked[3:] == ["https://muster.example/1"] and world.open() == ["Werkstudent Marketing"]
+    world.round()
+    assert len(world.asked) == 4 and not world.sent
+
+
 def test_jobs_open_before_never_go_to_the_phone(world):
     world.jobs = [_job(1, "Werkstudent Marketing"), _job(2, "Werkstudent Vertrieb", ad=YES)]
     world.ads = {"https://muster.example/1": YES}
@@ -254,3 +280,14 @@ def test_a_generic_title_whose_page_names_no_field_is_read_for_the_degree(world)
 def test_a_waiting_alert_never_carries_the_ad(world):
     from jobwatcher.store import _queued
     assert "ad" not in json.loads(_queued(_job(1, "x", ad="long"))) and asdict(_job(1, "x"))["ad"] == ""
+
+
+@pytest.mark.parametrize("title, hr", [
+    ("Werkstudent Personal (w/m/d)", True), ("Werkstudent (m/w/d) - Bereich Personal", True), ("Working Student (f/m/x) People Operations", True),
+    ("Werkstudent/in im Personalamt", True), ("Werkstudent Payroll", True), ("Talent & Culture Intern", True), ("Praktikum im Bereich People & Events", True),
+    ("Internship Operational Marketing Personal Care", False), ("Werkstudent:in Personaleinsatzplanung und -steuerung", False), ("Personal Finance Intern", False),
+    ("Praktikant Go-To-Market - People Advisory Services Tax", False), ("Lean Intern - NextGen Talent Internship Program", False), ("Hiring People with Disabilities - Internship", False),
+])
+def test_hr_under_its_other_names(title, hr):
+    filters = load(Path(__file__).parent.parent / "config.toml").filters
+    assert (filters.dropped_by(Job("1", title, "", "Berlin, Germany", degree="?")) == "avoid") is hr

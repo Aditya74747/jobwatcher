@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 from . import http, market
 from .alert_text import is_junior, kind_of
 from .config import MANUAL_LINK_TYPES, MANY_EMPLOYERS, SNAPSHOT_TYPES, Company, Config, Filters, FullTime, base_name, fold
-from .degree import quote, worth_reading
+from .degree import misread, quote, worth_reading
 from .models import Job
 from .notify import Notifier, send_all
 from .sources import fetch_jobs, is_place, page_degree, page_description, page_facts, page_location, page_posting
@@ -1062,6 +1062,7 @@ def _run_companies(cfg: Config, store: Store, notifiers: list[Notifier], fulltim
         by_name = {c.name: c for c in cfg.companies + (cfg.fulltime.searches if cfg.fulltime else [])}
         untitled = store.pages_to_read(FIRST_CHECK_TITLES_PER_RUN, untitled=True)
         titles = pool.submit(read_first_titles, untitled, by_name, deadline) if untitled else None
+        store.forget_degrees(misread)
         degrees = store.degrees_to_read(4000)
         ads_stop, ads_pool = threading.Event(), ThreadPoolExecutor(max_workers=1)
         ads = ads_pool.submit(read_degree_pages, degrees, by_name, deadline, ads_stop) if degrees else None
