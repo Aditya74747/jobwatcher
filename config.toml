@@ -468,8 +468,10 @@ topic = "env:JOBWATCHER_NTFY_TOPIC"
 server = "https://ntfy.sh"
 priority = 4
 
+# Backup: gets only the student alerts that ntfy refuses, so no alert comes twice. Off while its two secrets are missing.
 [notify.telegram]
-enabled = false
+enabled = true
+backup = true
 bot_token = "env:TELEGRAM_BOT_TOKEN"
 chat_id = "env:TELEGRAM_CHAT_ID"
 

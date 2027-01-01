@@ -233,6 +233,9 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
                      + (f", and **{sum(len(v) for v in over.values())} good ones over the day's limit**, first on that page" if over else ""))
     if getattr(result, "fulltime_note", ""):
         lines.append(f"- **{result.fulltime_note}**")
+    if getattr(result, "by_backup", 0):
+        lines.append(f"- {result.by_backup} alert(s) went out by Telegram, because ntfy refused them"
+                     + (f"; {result.in_doubt} of them got no answer and may be missing" if result.in_doubt else ""))
     if getattr(result, "unsent", 0):
         lines.append(f"- **{result.unsent} alert(s) could not be sent; the next round sends them again**")
     incomplete = getattr(result, "incomplete", None) or {}

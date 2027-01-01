@@ -537,6 +537,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     with _with_site_pauses(Store(cfg.database)) as store:
         result = check_once(cfg, store, notifiers, Backoff(store), force_all=args.all, fulltime_notifiers=fulltime)
         result.unsent = len(store.unsent())
+        result.by_backup, result.in_doubt = sum(n.handed_over for n in notifiers), sum(n.in_doubt for n in notifiers)
     total = sum(len(v) for found in (result.alerted, result.fulltime) for v in found.values())
     log.info("Done: %d new matching job(s), %d site error(s).", total, len(result.failed))
     enabled = len([c for c in cfg.companies if c.enabled])
@@ -795,7 +796,7 @@ def cmd_test_notify(args: argparse.Namespace) -> int:
     sample = Job(id="test", title="Test alert from jobwatcher", url="https://example.com/jobs/test",
                  location="Anywhere")
     ok = True
-    for n in notifiers:
+    for n in notifiers + [n.backup for n in notifiers if n.backup]:
         try:
             n.send("jobwatcher", [sample])
             print(f"  {n.name}: sent")

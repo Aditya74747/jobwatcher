@@ -94,6 +94,9 @@ jobs:
           JOBWATCHER_NTFY_TOPIC: ${{ secrets.JOBWATCHER_NTFY_TOPIC }}
           # The full-time search's own topic (fulltime.toml); without it that search stays off.
           JOBWATCHER_NTFY_TOPIC_FULLTIME: ${{ secrets.JOBWATCHER_NTFY_TOPIC_FULLTIME }}
+          # Backup for student alerts that ntfy refuses; without these two there is no backup.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         # Workday is read from each site's sitemap, with OpenSSL's standard cipher list (http.WIDE_CIPHER_HOSTS).
         run: |
           uv run --frozen jobwatcher check --summary last-run.md

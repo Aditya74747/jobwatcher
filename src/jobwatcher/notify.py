@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import html
 import logging
 import os
@@ -16,7 +17,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 from .alert_text import describe, freshness
 from .config import ConfigError, resolve_secret
-from .http import post_json
+from .http import FetchError, NotReached, RoundOver, SitePaused, post_json
 from .models import Job
 
 log = logging.getLogger(__name__)
@@ -36,13 +37,26 @@ def _line(job: Job) -> str:
 class NotSent(Exception):
     """Some of the jobs could not be sent; the others were."""
 
-    def __init__(self, jobs: list[Job], reason: Exception) -> None:
-        super().__init__(str(reason))
-        self.jobs = jobs
+    def __init__(self, failed: list[tuple[Job, Exception]]) -> None:
+        super().__init__(str(failed[-1][1]))
+        self.failed = failed                   # each job with its own reason
+
+
+def refused(e: Exception) -> bool:
+    """The channel said no (403, 429) or still has to be left alone after that: it did not take the alert."""
+    return isinstance(e, SitePaused) or getattr(e, "status", 0) in (403, 429)
+
+
+def not_delivered(e: Exception) -> bool:
+    """Certainly not delivered. False when nobody knows, such as after a timeout while waiting for the answer."""
+    return refused(e) or isinstance(e, (NotReached, RoundOver)) or 400 <= getattr(e, "status", 0) < 500
 
 
 class Notifier:
     name = "notifier"
+    backup: Notifier | None = None             # gets what this channel refuses, and only that
+    handed_over = 0                            # alerts that went to the backup instead
+    in_doubt = 0                               # of those, the ones without an answer: perhaps not delivered
 
     def send(self, company: str, jobs: list[Job]) -> None:
         raise NotImplementedError
@@ -56,30 +70,30 @@ class PushStyle(Notifier):
     rest arrive in one more notification that still lists every job with its own link.
     """
 
+    list_size = 0                              # most jobs in one such list; 0: no limit
+
     def send(self, company: str, jobs: list[Job]) -> None:
         groups: dict[tuple[str, str, str], list[Job]] = {}
         for job in jobs:
             groups.setdefault((job.employer.strip().casefold(), job.title.strip().casefold(), job.location.strip().casefold()), []).append(job)
         ordered = list(groups.values())
-        failed: list[Job] = []
-        reason: Exception | None = None
+        failed: list[tuple[Job, Exception]] = []
         for same in ordered[:MAX_SEPARATE]:
             job = same[0]
             title, message = describe(company, job, openings=len(same))
             try:
                 self.push(title, message, job.url)
             except Exception as e:  # noqa: BLE001 - the next job may still get through
-                failed += same
-                reason = e
+                failed += [(j, e) for j in same]
         rest = ordered[MAX_SEPARATE:]
-        if rest:
+        size = self.list_size or len(rest) or 1
+        for some in (rest[i:i + size] for i in range(0, len(rest), size)):
             try:
-                self.push_list(f"{sum(len(g) for g in rest)} more new jobs at {company}", [g[0] for g in rest])
+                self.push_list(f"{sum(len(g) for g in some)} more new jobs at {company}", [g[0] for g in some])
             except Exception as e:  # noqa: BLE001
-                failed += [j for g in rest for j in g]
-                reason = e
-        if reason:
-            raise NotSent(failed, reason)
+                failed += [(j, e) for g in some for j in g]
+        if failed:
+            raise NotSent(failed)
 
     def push(self, title: str, message: str, url: str) -> None:
         raise NotImplementedError
@@ -143,6 +157,11 @@ def _applescript(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def _sequence(*parts: str) -> str:
+    """The same alert sent again (its first answer got lost) replaces the first one on the phone."""
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:24]
+
+
 class Ntfy(PushStyle):
     """Push to your phone through the free ntfy app (https://ntfy.sh)."""
 
@@ -160,7 +179,7 @@ class Ntfy(PushStyle):
         headers = {"Authorization": f"Bearer {self.token}"} if self.token else None
         payload: dict[str, Any] = {
             "topic": self.topic, "title": title, "message": message,
-            "priority": self.priority,
+            "priority": self.priority, "sequence_id": _sequence(url, title, message.partition("\n")[0]),
         }
         if url:
             payload["click"] = url
@@ -175,11 +194,13 @@ class Ntfy(PushStyle):
         headers = {"Authorization": f"Bearer {self.token}"} if self.token else None
         post_json(self.server, {"topic": self.topic, "title": title, "message": "\n".join(lines),
                                 "markdown": True, "priority": self.priority,
+                                "sequence_id": _sequence(*(j.url + j.title for j in jobs)),
                                 "click": jobs[0].url}, headers=headers)
 
 
-class Telegram(Notifier):
+class Telegram(PushStyle):
     name = "telegram"
+    list_size = 15                             # a message holds 4,096 characters
 
     def __init__(self, cfg: dict[str, Any]) -> None:
         self.token = str(resolve_secret(cfg.get("bot_token") or ""))
@@ -187,27 +208,22 @@ class Telegram(Notifier):
         if not self.token or not self.chat_id:
             raise ConfigError("[notify.telegram] needs bot_token and chat_id")
 
-    def send(self, company: str, jobs: list[Job]) -> None:
-        head = f"<b>{len(jobs)} new job{'s' if len(jobs) != 1 else ''} at {html.escape(company)}</b>"
-        lines = []
-        for j in jobs:
-            loc = f" ({html.escape(j.location)})" if j.location else ""
-            lines.append(f'• <a href="{html.escape(j.url, quote=True)}">{html.escape(j.title)}</a>{loc} · {freshness(j)}')
-        # Telegram messages are limited to 4096 characters.
-        chunk = head
-        for line in lines:
-            if len(chunk) + len(line) + 1 > 4000:
-                self._post(chunk)
-                chunk = ""
-            chunk = f"{chunk}\n{line}" if chunk else line
-        if chunk:
-            self._post(chunk)
+    def push(self, title: str, message: str, url: str) -> None:
+        link = f'\n<a href="{html.escape(url, quote=True)}">Open job</a>' if url else ""
+        self._post(f"<b>{html.escape(title[:200])}</b>\n{html.escape(message[:3000])}{link}")
+
+    def push_list(self, title: str, jobs: list[Job]) -> None:
+        lines = [f'• <a href="{html.escape(j.url, quote=True)}">{html.escape(j.title[:120])}</a>'
+                 + (f" ({html.escape(j.location[:60])})" if j.location else "") + f" · {freshness(j)}" for j in jobs]
+        self._post("\n".join([f"<b>{html.escape(title[:200])}</b>", *lines]))
 
     def _post(self, text: str) -> None:
-        post_json(
-            f"https://api.telegram.org/bot{self.token}/sendMessage",
-            {"chat_id": self.chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
-        )
+        try:
+            post_json(f"https://api.telegram.org/bot{self.token}/sendMessage", {
+                "chat_id": self.chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}, once=True)
+        except FetchError as e:                # the address holds the bot's token, and logs are public
+            e.args = (str(e).replace(self.token, "<token>"),)
+            raise e from None
 
 
 class Email(Notifier):
@@ -263,6 +279,7 @@ _CHANNELS = {"desktop": Desktop, "ntfy": Ntfy, "telegram": Telegram, "email": Em
 
 def build(notify_cfg: dict[str, dict[str, Any]]) -> list[Notifier]:
     notifiers: list[Notifier] = []
+    backup: Notifier | None = None
     for name, cfg in notify_cfg.items():
         if name not in _CHANNELS:
             raise ConfigError(f'Unknown notifier [notify.{name}]; use one of: {", ".join(_CHANNELS)}')
@@ -272,18 +289,53 @@ def build(notify_cfg: dict[str, dict[str, Any]]) -> list[Notifier]:
         if cls is Desktop and not desktop_available():
             log.debug("No desktop here (server or GitHub Actions); skipping pop-up alerts")
             continue
+        if cfg.get("backup"):                  # used only when ntfy refuses; without its secrets there is none
+            try:
+                backup = cls(cfg)
+            except ConfigError as e:
+                log.info("No backup channel: %s", e)
+            continue
         notifiers.append(cls() if cls is Desktop else cls(cfg))
+    for n in notifiers:
+        if isinstance(n, Ntfy):
+            n.backup = backup
     return notifiers
 
 
-def send_all(notifiers: list[Notifier], company: str, jobs: list[Job]) -> list[tuple[str, Job]]:
+UNCLEAR = "?"   # after a channel's name in `unsent`: an earlier try may have arrived
+
+
+def send_all(notifiers: list[Notifier], company: str, jobs: list[Job], unclear: bool = False) -> list[tuple[str, Job]]:
     """Send to every channel; one failing channel does not stop the others.
-    Returns what could not be sent, as (channel, job), so it can be sent again later."""
+    Returns what could not be sent, as (channel, job), so it can be sent again later.
+
+    A job goes to a channel or to its backup, never to both: the backup gets only what the channel
+    certainly did not take. `unclear`: an earlier try may have arrived, so the backup gets none of it."""
     unsent: list[tuple[str, Job]] = []
     for n in notifiers:
-        try:
-            n.send(company, jobs)
-        except Exception as e:  # noqa: BLE001 - report and carry on
-            log.error("Could not send %s alert: %s", n.name, e)
-            unsent += [(n.name, j) for j in (e.jobs if isinstance(e, NotSent) else jobs)]
+        over: list[Job] = []
+        for j, e in _try(n, company, jobs):
+            if n.backup and refused(e) and not unclear:
+                over.append(j)
+            else:
+                unsent.append((n.name + ("" if not_delivered(e) and not unclear else UNCLEAR), j))
+        if over and n.backup:
+            failed = _try(n.backup, company, over)
+            unsent += [(n.name, j) for j, e in failed if not_delivered(e)]
+            # No answer from the backup: it probably arrived, and it can't be taken back. Sent again it
+            # would be there twice; the job is on the page of open jobs in any case.
+            n.in_doubt += sum(not not_delivered(e) for _, e in failed)
+            n.handed_over += len(over) - sum(not_delivered(e) for _, e in failed)
     return unsent
+
+
+def _try(n: Notifier, company: str, jobs: list[Job]) -> list[tuple[Job, Exception]]:
+    try:
+        n.send(company, jobs)
+    except NotSent as e:
+        log.error("Could not send %s alert: %s", n.name, e)
+        return e.failed
+    except Exception as e:  # noqa: BLE001 - report and carry on
+        log.error("Could not send %s alert: %s", n.name, e)
+        return [(j, e) for j in jobs]
+    return []

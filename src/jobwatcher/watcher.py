@@ -20,7 +20,7 @@ from .alert_text import is_junior, kind_of
 from .config import MANUAL_LINK_TYPES, MANY_EMPLOYERS, SNAPSHOT_TYPES, Company, Config, Filters, FullTime, base_name, fold
 from .degree import misread, quote, worth_reading
 from .models import Job
-from .notify import Notifier, send_all
+from .notify import UNCLEAR, Notifier, send_all
 from .sources import fetch_jobs, is_place, page_degree, page_description, page_facts, page_location, page_posting
 from .store import Store
 
@@ -62,6 +62,8 @@ class CheckResult:
     late_pages: tuple[int, int] = (0, 0)      # pages read after the checks: for generic titles, for a missing place or date
     degree_pages: tuple[int, int] = (0, 0)    # ads of other fields read, and how many accept a comparable degree
     unsent: int = 0                                        # alerts still to be sent (tried again next round)
+    by_backup: int = 0                                     # alerts ntfy refused that went to the backup channel
+    in_doubt: int = 0                                      # of those, without an answer: perhaps not delivered
     # Three results per source: failed (above), incomplete (why some of its jobs may be missing), complete.
     incomplete: dict[str, list[str]] = field(default_factory=dict)
     complete: int = 0
@@ -788,12 +790,16 @@ def send_unsent(store: Store, notifiers: list[Notifier], fulltime_notifiers: lis
         else:
             waiting.setdefault((channel, company, job.fulltime), []).append(job)
     for (channel, company, fulltime), jobs in waiting.items():
-        targets = [n for n in (fulltime_notifiers if fulltime else notifiers) if n.name == channel]
+        name = channel.removesuffix(UNCLEAR)
+        targets = [n for n in (fulltime_notifiers if fulltime else notifiers) if n.name == name]
         if targets:
-            left = [j for _, j in send_all(targets, company, jobs)]
+            left = send_all(targets, company, jobs, unclear=channel != name)
             for j in jobs:
-                if j not in left:
+                now = next((c for c, other in left if other == j), None)
+                if now is None:
                     store.drop_unsent(channel, company, j)
+                elif now != channel:
+                    store.unsent_unclear(channel, now, company, j)
 
 
 def check_once(cfg: Config, store: Store, notifiers: list[Notifier],

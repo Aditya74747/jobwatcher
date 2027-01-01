@@ -102,7 +102,15 @@ def set_round_deadline(when: float | None) -> None:
 
 
 class FetchError(Exception):
-    """A page or API could not be fetched."""
+    """A page or API could not be fetched. `status`: the HTTP error it answered with, 0 without an answer."""
+
+    def __init__(self, message: str = "", status: int = 0) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+class NotReached(FetchError):
+    """No connection: the site cannot have received anything."""
 
 
 class RoundOver(FetchError):
@@ -181,7 +189,9 @@ def request(
     headers: dict[str, str] | None = None,
     timeout: float = TIMEOUT,
     max_bytes: int | None = None,
+    once: bool = False,
 ) -> bytes:
+    """`once`: never sent a second time by itself, for a message that must not arrive twice."""
     if getattr(_only_note, "urls", None) is not None:
         _only_note.urls.append(url)
         raise FetchError(f"not sent: {url}")
@@ -198,7 +208,7 @@ def request(
         with _registry_lock:
             lock = _host_locks.setdefault(_lane(host)[0], threading.Lock())
         with lock:
-            answer = _one_hop(url, host, payload, headers, timeout, max_bytes)
+            answer = _one_hop(url, host, payload, headers, timeout, max_bytes, once)
         if isinstance(answer, tuple):
             data, final = answer
             _answered.urls = (original, final)
@@ -218,7 +228,7 @@ def request(
 
 
 def _one_hop(url: str, host: str, payload: Any, headers: dict[str, str] | None,
-             timeout: float, max_bytes: int | None) -> tuple[bytes, str] | str:
+             timeout: float, max_bytes: int | None, once: bool = False) -> tuple[bytes, str] | str:
     """Return (response bytes, final URL) or a redirect location while holding the site's lock."""
     max_bytes = MAX_RESPONSE_BYTES if max_bytes is None else max_bytes
     hdrs = {
@@ -296,24 +306,24 @@ def _one_hop(url: str, host: str, payload: Any, headers: dict[str, str] | None,
                 own = e.code == 403 and host in _own_addresses
                 _pause_lane(host, max(wait or 0, 3600), host_only=own)
                 asked = f" (the site asks for a pause of {wait / 3600:.1f} h)" if wait and wait > MAX_RETRY_WAIT else ""
-                raise FetchError(f"HTTP {e.code} from {url}{asked}: not contacting {host if own else lane} again in this run") from e
+                raise FetchError(f"HTTP {e.code} from {url}{asked}: not contacting {host if own else lane} again in this run", e.code) from e
             if wait and wait > MAX_RETRY_WAIT:
                 _pause_lane(host, wait)
-                raise FetchError(f"HTTP {e.code} from {url} (the site asks to wait {wait / 60:.0f} min)") from e
+                raise FetchError(f"HTTP {e.code} from {url} (the site asks to wait {wait / 60:.0f} min)", e.code) from e
             # Busy (temporary server trouble): wait a little and try again.
-            if e.code in (502, 503, 504) and attempt < len(RETRY_DELAYS):
+            if e.code in (502, 503, 504) and attempt < len(RETRY_DELAYS) and not once:
                 time.sleep(wait or RETRY_DELAYS[attempt])
                 continue
-            raise FetchError(f"HTTP {e.code} from {url}") from e
+            raise FetchError(f"HTTP {e.code} from {url}", e.code) from e
         except urllib.error.URLError as e:
             if isinstance(e.reason, TimeoutError):
                 _note_timeout(host)
-            raise FetchError(f"Could not reach {url}: {e.reason}") from e
+            raise NotReached(f"Could not reach {url}: {e.reason}") from e
         except TimeoutError as e:
             raise FetchError(f"Timed out fetching {url}") from e
         except (ConnectionError, http.client.HTTPException, ssl.SSLError, OSError) as e:
             # The site dropped the connection mid-way (reset, closed early, broken TLS). Try once more.
-            if attempt == 0:
+            if attempt == 0 and not once:
                 time.sleep(RETRY_DELAYS[0])
                 continue
             raise FetchError(f"Connection to {url} failed: {e.__class__.__name__}: {e}") from e

@@ -372,6 +372,12 @@ class Store:
             self.db.execute("DELETE FROM unsent WHERE channel = ? AND company = ? AND job = ?",
                             (channel, company, _queued(job)))
 
+    def unsent_unclear(self, channel: str, now: str, company: str, job: Job) -> None:
+        """This waiting alert may have arrived after all: from now on it waits under the name `now`."""
+        with self.db:
+            self.db.execute("UPDATE OR REPLACE unsent SET channel = ? WHERE channel = ? AND company = ? AND job = ?",
+                            (now, channel, company, _queued(job)))
+
     def judge_again(self, company: str, job_ids: set[str], most: int) -> int:
         """Forget these new jobs, so the next check judges them again: they need their own page to be
         judged and it could not be read. After `most` tries a job stays as it is. Returns how many."""

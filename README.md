@@ -156,6 +156,8 @@ Good to know:
 2. Subscribe to the topic written under `[notify.ntfy]` in `config.toml`. Anyone who knows the topic name can read your alerts, so keep it private.
 3. Run `uv run jobwatcher test-notify` to check that it arrives.
 
+**Backup by Telegram (optional).** ntfy sometimes refuses alerts from GitHub's shared servers. With a Telegram bot, those alerts arrive there instead, never in both: write to **@BotFather** in Telegram, send `/newbot`, then send your new bot any message. Save the bot's token as the repository secret `TELEGRAM_BOT_TOKEN` and your own chat number as `TELEGRAM_CHAT_ID`.
+
 For Telegram or email, fill in those sections of `config.toml`. Passwords and tokens can be written as `"env:VARIABLE_NAME"`, so they're read from an environment variable and never stored in the file.
 
 ## Not getting blocked
